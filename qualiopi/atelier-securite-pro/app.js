@@ -1,770 +1,717 @@
-'use strict';
+(() => {
+  'use strict';
 
-(function () {
-  const COURSES = [
-    {
-      id: 'po-sst-01',
-      ref: 'PO-SST-01',
-      category: 'SST & MAC SST',
-      norm: 'INRS · Certificat SST',
-      title: 'Sauveteur Secouriste du Travail (SST — Formation Initiale)',
-      shortDesc:
-        'Intervenir efficacement face à une situation d\'accident du travail et contribuer à la prévention des risques professionnels dans l\'entreprise.',
-      hours: 14,
-      durationLabel: '14 h (2 jours)',
-      interPrice: 260,
-      intraPrice: 1390,
-      siteTravelFee: 140,
+  const PROGRAMS = {
+    'SST-INI': {
+      code: 'SST-INI',
+      family: 'SST',
+      title: 'Sauveteur Secouriste du Travail — Formation Initiale',
+      duration: '14 h · 2 jours',
+      interPrice: 350,
+      intraPrice: 1400,
       maxGroup: 10,
-      passRate: '99,1 %',
-      recycling: 'MAC SST obligatoire tous les 24 mois (7 h).',
-      updatedAt: '18/12/2026',
-      accessDelay: '7 jours ouvrés en inter-entreprises ; 2 à 3 semaines en intra-entreprise.',
-      audience: 'Tout salarié souhaitant acquérir les compétences de Sauveteur Secouriste du Travail (art. R.4224-15 du Code du travail).',
-      prerequisites: 'Aucun prérequis. Maîtrise orale du français recommandée pour les mises en situation d\'alerte.',
+      validity: 'Certificat INRS valable 24 mois (MAC SST 7 h avant échéance)',
+      audience: 'Tout salarié volontaire ou désigné par l’employeur pour intervenir en cas d’accident sur le lieu de travail.',
+      prerequisites: 'Aucun prérequis technique ou médical préalable.',
+      accessDelay: '5 jours ouvrés en inter-entreprises ; 72 h à 10 jours en intra sur site.',
       objectives: [
-        'Situer son rôle de SST dans l\'organisation de la prévention et des secours de l\'entreprise.',
-        'Protéger une zone d\'accident, examiner la victime, faire alerter les secours et secourir de manière adaptée.',
-        'Repérer les situations dangereuses dans son environnement de travail et relayer les informations prévention.'
+        'Situer son rôle de SST dans l’organisation des secours et de la prévention de l’entreprise.',
+        'Protéger une zone d’accident, examiner une victime, faire alerter et secourir efficacement.',
+        'Repérer les situations dangereuses et relayer les actions de prévention auprès de l’encadrement.'
       ],
-      program: [
-        'Module 1 : Cadre juridique du SST et prévention des risques professionnels.',
-        'Module 2 : Protéger, examiner, faire alerter — conduite à tenir face aux urgences vitales.',
-        'Module 3 : Secourir — saignement abondant, étouffement, malaise, brûlures, plaies, arrêt cardiaque (RCP + DAE).',
-        'Module 4 : Épreuves certificatives INRS (2 épreuves pratiques individuelles évaluées sur grille officielle).'
-      ],
-      methods:
-        'Formateur certifié INRS. Mannequins adulte/enfant/nourrisson connectés, défibrillateurs de formation (DAE), kits de maquillage de plaies, plan d\'intervention SST remis à chaque stagiaire.',
-      evaluation:
-        'Évaluation certificative continue et 2 épreuves pratiques finales conformes à la grille INRS. Délivrance du certificat national SST valable 24 mois et de l\'attestation de réalisation.',
-      sessions: [
-        { date: '14-15 janv. 2027', seats: 4 },
-        { date: '28-29 janv. 2027', seats: 7 }
-      ]
+      plateau: 'Mannequins adultes/enfants/nourrissons connectés, défibrillateur (DAE) de formation, kits de simulation d’hémorragies et brûlures, plan d’intervention INRS.',
+      evaluation: 'Épreuves certificatives pratiques conformes à la grille INRS (2 mises en situation évaluées). Délivrance du certificat SST national.',
+      accessibility: 'Centres PMR. Adaptations pédagogiques étudiées en amont avec Marc-Antoine Le Goff (psh@prevouest-formation.fr · 02 40 63 19 45) dans le respect du référentiel INRS.',
+      results: 'Taux de certification 2026 : 99,1 % sur 340 stagiaires évalués.'
     },
-    {
-      id: 'po-sst-02',
-      ref: 'PO-SST-02',
-      category: 'SST & MAC SST',
-      norm: 'INRS · Recyclage 24 mois',
-      title: 'Maintien et Actualisation des Compétences SST (MAC SST)',
-      shortDesc:
-        'Renouveler la validité du certificat SST pour 24 mois, actualiser les gestes d\'urgence et renforcer la démarche de prévention interne.',
-      hours: 7,
-      durationLabel: '7 h (1 jour)',
-      interPrice: 165,
-      intraPrice: 950,
-      siteTravelFee: 110,
+    'SST-MAC': {
+      code: 'SST-MAC',
+      family: 'SST',
+      title: 'Maintien & Actualisation des Compétences SST (Recyclage)',
+      duration: '7 h · 1 jour',
+      interPrice: 210,
+      intraPrice: 820,
       maxGroup: 10,
-      passRate: '99,4 %',
-      recycling: 'À renouveler tous les 24 mois avant échéance du certificat.',
-      updatedAt: '18/12/2026',
-      accessDelay: '7 jours ouvrés en inter-entreprises ; 2 semaines en intra-entreprise.',
-      audience: 'Salariés titulaires du certificat SST (ou certificat expiré souhaitant une remise à niveau réglementaire).',
-      prerequisites: 'Être titulaire du certificat SST délivré par un organisme habilité par le réseau Assurance Maladie / INRS.',
+      validity: 'Renouvellement certificat INRS pour 24 mois supplémentaires',
+      audience: 'Salariés déjà titulaires d’un certificat SST souhaitant maintenir leur qualification réglementaire.',
+      prerequisites: 'Être titulaire du certificat SST (ou MAC SST) — présentation de la carte SST à l’entrée.',
+      accessDelay: '5 jours ouvrés en inter ; 72 h à 10 jours en intra.',
       objectives: [
-        'Maintenir ses compétences de secouriste à un niveau au moins équivalent à la formation initiale.',
-        'Intégrer les dernières évolutions réglementaires et techniques des gestes de secours INRS.',
-        'Analyser les retours d\'expérience terrain pour améliorer la prévention des risques dans l\'entreprise.'
+        'Actualiser les gestes de secours conformément aux dernières recommandations INRS.',
+        'Réaliser un retour d’expérience sur les situations à risques rencontrées en entreprise.',
+        'Valider les compétences d’intervention d’urgence et de prévention terrain.'
       ],
-      program: [
-        'Retour d\'expérience sur les actions de secours et de prévention menées depuis la dernière certification.',
-        'Actualisation des gestes d\'urgence (RCP, DAE, hémorragies, obstructions, traumatismes).',
-        'Mises en situation d\'accident simulé et épreuves certificatives MAC SST INRS.'
-      ],
-      methods:
-        'Ateliers 100 % opérationnels sur mannequins connectés avec feedback compression/ventilation, scénarios adaptés au secteur de l\'entreprise (atelier, chantier, entrepôt, bureaux).',
-      evaluation:
-        'Épreuves certificatives INRS (2 mises en situation évaluées). Renouvellement du certificat national SST pour 24 mois.',
-      sessions: [
-        { date: '21 janv. 2027', seats: 3 },
-        { date: '4 févr. 2027', seats: 6 }
-      ]
+      plateau: 'Mannequins de réanimation avec retour compression en direct, DAE pédagogique, matériel de dégagement d’urgence.',
+      evaluation: 'Évaluation certificative continue et épreuve pratique de mise en situation (grille INRS).',
+      accessibility: 'Locaux ERP PMR à Nantes, Rennes et Angers. Contact référent handicap : psh@prevouest-formation.fr.',
+      results: 'Taux de renouvellement 2026 : 99,6 % sur 280 stagiaires.'
     },
-    {
-      id: 'po-elec-01',
-      ref: 'PO-ELEC-01',
-      category: 'Habilitation Électrique B0-BR-BC',
-      norm: 'NF C 18-510 · Basse Tension',
-      title: 'Habilitation Électrique Non-Électricien — B0 / H0 / H0V & BS / BE Manœuvre',
-      shortDesc:
-        'Sécuriser les interventions élémentaires en basse tension (remplacement d\'appareillage, réarmement, manœuvres) et travaux non électriques en zone à risque.',
-      hours: 14,
-      durationLabel: '14 h (2 jours)',
-      interPrice: 340,
+    'R489-1A35': {
+      code: 'R489-1A/3/5',
+      family: 'CACES',
+      title: 'CACES R489 — Chariots de manutention Cat. 1A, 3 & 5',
+      duration: '21 h · 3 jours',
+      interPrice: 890,
+      intraPrice: 3100,
+      maxGroup: 6,
+      validity: 'Certificat CACES R489 valable 5 ans (autorisation de conduite employeur requise)',
+      audience: 'Caristes, préparateurs de commandes, magasiniers et opérateurs logistiques.',
+      prerequisites: 'Avoir 18 ans révolus, maîtriser la langue française (lecture consignes sécurité), aptitude médicale à la conduite d’engins et EPI (chaussures de sécurité, gilet haute visibilité).',
+      accessDelay: '7 jours ouvrés en inter ; 10 jours en intra (sous réserve conformité du site testeur).',
+      objectives: [
+        'Vérifier la conformité réglementaire du chariot avant prise de poste (VGP, niveaux, organes de sécurité).',
+        'Circuler en sécurité en charge et à vide, gerber et dégerber en palettier jusqu’à 6 mètres.',
+        'Appliquer les règles de stabilité, plaques de charge et consignes de fin de poste.'
+      ],
+      plateau: 'Zone couverte de 1 800 m² certifiée OTC : chariots frontaux cat. 3, rétractables cat. 5, transpalettes cat. 1A, palettiers réels et charges calibrées.',
+      evaluation: 'Tests théoriques (QCM 100 questions) et pratiques réalisés par un testeur indépendant certifié (OTC). Délivrance du certificat CACES R489.',
+      accessibility: 'Étude préalable obligatoire avec le référent handicap et le médecin du travail pour compatibilité conduite d’engins.',
+      results: 'Taux de réussite 2026 : 96,4 % sur 215 candidats évalués.'
+    },
+    'H0B0-BS': {
+      code: 'H0B0-BS',
+      family: 'ELEC',
+      title: 'Habilitation Électrique NF C 18-510 — H0B0 / BS / BE Manœuvre',
+      duration: '14 h · 2 jours',
+      interPrice: 440,
       intraPrice: 1580,
-      siteTravelFee: 160,
       maxGroup: 10,
-      passRate: '98,2 %',
-      recycling: 'Recyclage recommandé tous les 3 ans (norme NF C 18-510).',
-      updatedAt: '18/12/2026',
-      accessDelay: '7 jours ouvrés en inter-entreprises ; 3 semaines en intra-entreprise.',
-      audience: 'Agents de maintenance polyvalents, techniciens de chantier, gardiens, personnels intervenant à proximité d\'installations électriques.',
-      prerequisites: 'Aucun prérequis électrique pour B0/H0/H0V. Notions élémentaires en électricité recommandées pour BS / BE Manœuvre.',
+      validity: 'Recyclage recommandé tous les 3 ans (norme NF C 18-510)',
+      audience: 'Agents de maintenance non-électriciens, gardiens, techniciens amenés à réaliser des interventions élémentaires ou manœuvres en basse tension.',
+      prerequisites: 'Aucune qualification électrique préalable requise ; aptitude médicale et compréhension des consignes en français.',
+      accessDelay: '5 jours ouvrés en inter ; 7 jours en intra.',
       objectives: [
-        'Identifier les risques électriques, les zones d\'environnement et les limites d\'intervention des indices B0, H0, H0V, BS et BE Manœuvre.',
-        'Appliquer la mise hors tension, vérifier l\'absence de tension (VAT) et poser une condamnation simple.',
-        'Utiliser correctement les équipements de protection individuelle (EPI) et collective (EPC) adaptés.',
-        'Réagir de manière sécurisée en cas d\'accident ou d\'incendie d\'origine électrique.'
+        'Identifier les risques électriques, zones d’environnement et limites d’intervention BS / BE Manœuvre.',
+        'Réaliser une mise hors tension pour son propre compte, une VAT et un remplacement à l’identique (prise, luminaire, fusible).',
+        'Réagir face à un accident ou un incendie d’origine électrique.'
       ],
-      program: [
-        'Jour 1 : Grandeurs électriques, effets du courant, domaines de tension, zones d\'environnement, rôles et limites d\'habilitation.',
-        'Jour 2 : Procédure d\'intervention BS (mise hors tension, VAT, remplacement à l\'identique), manœuvres BE, travaux pratiques sur platines normées et épreuves finales.'
-      ],
-      methods:
-        'Plateau électrique pédagogique de Saint-Herblain (armoires BT normées, vérificateurs d\'absence de tension, gants isolants, écrans faciaux) ou valise pédagogique mobile en intra.',
-      evaluation:
-        'Épreuve théorique (QCM normé NF C 18-510) + épreuve pratique sur armoire électrique. Remise à l\'employeur de l\'avis après formation et du projet de titre d\'habilitation.',
-      sessions: [
-        { date: '19-20 janv. 2027', seats: 5 },
-        { date: '9-10 févr. 2027', seats: 8 }
-      ]
+      plateau: 'Cellules basse tension pédagogiques consignables, EPI isolants (gants classe 0, écran facial), vérificateurs d’absence de tension (VAT) conformes.',
+      evaluation: 'Contrôle théorique écrit et épreuve pratique sur platine pédagogique. Remise d’un avis d’habilitation nominatif à l’employeur.',
+      accessibility: 'Locaux accessibles PMR ; adaptations matérielles et temps majoré possibles via le référent PSH.',
+      results: 'Avis favorables délivrés en 2026 : 98,9 % sur 195 stagiaires.'
     },
-    {
-      id: 'po-elec-02',
-      ref: 'PO-ELEC-02',
-      category: 'Habilitation Électrique B0-BR-BC',
-      norm: 'NF C 18-510 · Électriciens',
-      title: 'Habilitation Électrique Électriciens — B1V / B2V / BR / BC',
-      shortDesc:
-        'Exécuter des travaux au voisinage, réaliser des dépannages basse tension et assurer les consignations électriques en conformité stricte NF C 18-510.',
-      hours: 21,
-      durationLabel: '21 h (3 jours)',
-      interPrice: 495,
-      intraPrice: 2150,
-      siteTravelFee: 190,
-      maxGroup: 8,
-      passRate: '97,8 %',
-      recycling: 'Recyclage recommandé tous les 3 ans (10,5 h).',
-      updatedAt: '18/12/2026',
-      accessDelay: '10 jours ouvrés en inter-entreprises ; 3 semaines en intra-entreprise.',
-      audience: 'Électriciens industriels, techniciens de maintenance, chargés de travaux (B2V), d\'intervention générale (BR) et de consignation (BC).',
-      prerequisites: 'Compétences techniques attestées en électricité basse tension (diplôme ou expérience professionnelle en électrotechnique/maintenance).',
-      objectives: [
-        'Maîtriser les prescriptions de sécurité de la norme NF C 18-510 pour les opérations B1V, B2V, BR et BC.',
-        'Réaliser une consignation complète en 1 ou 2 étapes et rédiger l\'attestation de consignation.',
-        'Conduire des interventions de dépannage, mesurage et essais en sécurité avec EPI conformes.',
-        'Encadrer les exécutants et baliser les zones de travail au voisinage de pièces nues sous tension.'
-      ],
-      program: [
-        'Jour 1 : Risques électriques, régimes de neutre, zones d\'environnement, rôles B1V / B2V / BR / BC.',
-        'Jour 2 : Consignation et déconsignation (BC), dépannage et connexion sous tension limitée (BR), documents réglementaires.',
-        'Jour 3 : Mises en situation complètes sur cellules et armoires industrielles BT, QCM théorique et évaluation pratique individuelle.'
-      ],
-      methods:
-        'Effectif limité à 8 stagiaires. Armoires électriques industrielles BT, multimètres CAT IV, VAT, tapis et nappes isolantes, cadenas de consignation.',
-      evaluation:
-        'Contrôle des connaissances théoriques + évaluation pratique individuelle sur armoire BT selon critères NF C 18-510. Avis après formation et titre pré-rempli transmis à l\'employeur.',
-      sessions: [
-        { date: '25-27 janv. 2027', seats: 2 },
-        { date: '15-17 févr. 2027', seats: 6 }
-      ]
-    },
-    {
-      id: 'po-inc-01',
-      ref: 'PO-INC-01',
-      category: 'Incendie EPI',
-      norm: 'Code du travail R.4227-28 · APSAD R6',
+    'EPI-INC': {
+      code: 'EPI-INC',
+      family: 'INCENDIE',
       title: 'Équipier de Première Intervention (EPI) & Manipulation Extincteurs',
-      shortDesc:
-        'Donner l\'alerte, attaquer un début d\'incendie sur feu réel avec l\'extincteur adapté et accompagner l\'évacuation des locaux en sécurité.',
-      hours: 3.5,
-      durationLabel: '3,5 h (0,5 jour)',
-      interPrice: 130,
-      intraPrice: 780,
-      siteTravelFee: 120,
+      duration: '3,5 h · 0,5 jour',
+      interPrice: 180,
+      intraPrice: 680,
       maxGroup: 12,
-      passRate: '99,8 %',
-      recycling: 'Exercice et recyclage conseillés tous les 12 mois (art. R.4227-39).',
-      updatedAt: '18/12/2026',
-      accessDelay: '7 jours ouvrés en inter ; 10 jours ouvrés en intra avec unité mobile feu écologique.',
-      audience: 'Tout salarié désigné Équipier de Première Intervention ou personnel souhaitant maîtriser les moyens de première extinction.',
-      prerequisites: 'Aucun prérequis. Tenue de travail couvrante et chaussures fermées demandées pour la pratique feu réel.',
+      validity: 'Recyclage annuel recommandé (Code du travail art. R4227-28)',
+      audience: 'Tout salarié désigné équipier de première intervention, guide-file ou serre-file.',
+      prerequisites: 'Aucun prérequis.',
+      accessDelay: '5 jours ouvrés en inter ; 72 h en intra (unité mobile feux réels sur parking entreprise).',
       objectives: [
-        'Comprendre le mécanisme de naissance et propagation d\'un feu (classes de feux A, B, C, F).',
-        'Choisir et manipuler efficacement les extincteurs (eau pulvérisée, CO2, poudre) et RIA.',
-        'Appliquer les consignes d\'alarme, de mise en sécurité et d\'évacuation de son établissement.'
+        'Identifier les classes de feux et choisir l’agent extincteur adapté sans mise en danger.',
+        'Éteindre un départ de feu réel sur bac écologique à l’aide d’extincteurs eau pulvérisée et CO2.',
+        'Déclencher l’alarme et encadrer l’évacuation vers le point de rassemblement.'
       ],
-      program: [
-        'Partie théorique (1 h 30) : triangle du feu, agents extincteurs, consignes internes et conduite d\'évacuation.',
-        'Partie pratique (2 h 00) : extinction individuelle sur bac à flammes écologique gaz (feux secs, liquides, armoire électrique simulée) et visite des moyens de secours.'
-      ],
-      methods:
-        'Formateur issu des services de secours. Générateur de flammes écologique au gaz propane (zéro résidu), extincteurs de formation eau + additif et CO2.',
-      evaluation:
-        'Évaluation pratique individuelle de la manipulation des extincteurs et du respect des distances de sécurité. Attestation de formation pour registre de sécurité incendie.',
-      sessions: [
-        { date: '18 janv. 2027 (matin)', seats: 6 },
-        { date: '2 févr. 2027 (matin)', seats: 9 }
-      ]
-    },
-    {
-      id: 'po-haut-01',
-      ref: 'PO-HAUT-01',
-      category: 'Travail en hauteur',
-      norm: 'CNAM R457 · Port du Harnais',
-      title: 'Travail en Hauteur, Port du Harnais Antichute & Échafaudages Roulants (R457)',
-      shortDesc:
-        'Vérifier et porter son EPI antichute, choisir ses points d\'ancrage, calculer le tirant d\'air et monter/utiliser un échafaudage roulant en sécurité.',
-      hours: 7,
-      durationLabel: '7 h (1 jour)',
-      interPrice: 245,
-      intraPrice: 1290,
-      siteTravelFee: 165,
-      maxGroup: 8,
-      passRate: '98,4 %',
-      recycling: 'Actualisation recommandée tous les 3 ans.',
-      updatedAt: '18/12/2026',
-      accessDelay: '7 jours ouvrés en inter ; 2 à 3 semaines en intra-entreprise.',
-      audience: 'Techniciens de maintenance industrielle, monteurs, couvreurs, opérateurs logistiques et BTP exposés au risque de chute de hauteur.',
-      prerequisites: 'Aptitude médicale au travail en hauteur (absence de contre-indication au port du harnais). Chaussures de sécurité obligatoires.',
-      objectives: [
-        'Identifier les risques de chute de hauteur et privilégier les protections collectives.',
-        'Contrôler avant utilisation, ajuster et porter un harnais antichute, longes et absorbeurs d\'énergie.',
-        'Calculer le tirant d\'air et sécuriser ses déplacements sur lignes de vie ou points d\'ancrage EN 795.',
-        'Monter, vérifier et utiliser un échafaudage roulant conformément à la recommandation CNAM R457.'
-      ],
-      program: [
-        'Matin : Réglementation travail en hauteur, facteurs de chute, calcul du tirant d\'air, vérification des EPI (VGP), notices échafaudages R457.',
-        'Après-midi : Port du harnais, déplacement sur structure sécurisée, ancrages temporaires, montage et réception d\'un échafaudage roulant sur notre tour pédagogique.'
-      ],
-      methods:
-        'Tour pédagogique intérieure 6 m à Saint-Herblain avec ligne de vie verticale/horizontale, échafaudage roulant normé, lots de harnais EN 361 et antichutes à rappel automatique.',
-      evaluation:
-        'QCM de connaissances réglementaires + évaluation pratique individuelle (contrôle EPI, réglage harnais, parcours sécurisé, vérification échafaudage). Attestation de compétences.',
-      sessions: [
-        { date: '22 janv. 2027', seats: 3 },
-        { date: '11 févr. 2027', seats: 5 }
-      ]
+      plateau: 'Aire feux réels bac gaz écologique sans fumée toxique, extincteurs pédagogiques à pression permanente et auxiliaire, déclencheurs manuels.',
+      evaluation: 'Validation pratique individuelle de l’extinction sur feu réel et quiz consignes d’évacuation. Attestation de formation.',
+      accessibility: 'Accessible à tout public ; adaptation possible de la gestuelle extincteur avec le référent PSH.',
+      results: 'Satisfaction 2026 : 98,8 % sur 110 stagiaires.'
     }
-  ];
-
-  // Barèmes horaires indicatifs OPCO 2026 (€ HT / heure / stagiaire)
-  const OPCO_RATES = {
-    opco2i: { label: 'OPCO 2i (Industrie)', pme: 28, eti: 16 },
-    constructys: { label: 'Constructys (BTP)', pme: 32, eti: 18 },
-    akto: { label: 'AKTO (Services & Logistique)', pme: 25, eti: 14 },
-    atlas: { label: 'Atlas (Ingénierie)', pme: 24, eti: 12 },
-    ocapiat: { label: 'OCAPIAT (Agroalimentaire)', pme: 29, eti: 15 },
-    mobilites: { label: 'OPCO Mobilités', pme: 27, eti: 15 },
-    none: { label: 'Autofinancement entreprise', pme: 0, eti: 0 }
   };
 
-  let activeCategory = 'all';
-  let lastFocused = null;
-  let lastSimulationSummary = '';
+  const SESSIONS = [
+    { id: 'S-44-01', code: 'SST-INI', city: 'Nantes', dates: '14–15 janv. 2027', seatsLeft: 2, seatsMax: 10 },
+    { id: 'S-35-02', code: 'SST-MAC', city: 'Rennes', dates: '19 janv. 2027', seatsLeft: 3, seatsMax: 10 },
+    { id: 'S-44-03', code: 'R489-1A35', city: 'Nantes', dates: '20–22 janv. 2027', seatsLeft: 1, seatsMax: 6 },
+    { id: 'S-49-04', code: 'H0B0-BS', city: 'Angers', dates: '26–27 janv. 2027', seatsLeft: 5, seatsMax: 10 },
+    { id: 'S-44-05', code: 'EPI-INC', city: 'Nantes', dates: '29 janv. 2027 (matin)', seatsLeft: 7, seatsMax: 12 },
+    { id: 'S-35-06', code: 'R489-1A35', city: 'Rennes', dates: '3–5 févr. 2027', seatsLeft: 0, seatsMax: 6 },
+    { id: 'S-49-07', code: 'SST-INI', city: 'Angers', dates: '9–10 févr. 2027', seatsLeft: 4, seatsMax: 10 },
+    { id: 'S-44-08', code: 'H0B0-BS', city: 'Nantes', dates: '11–12 févr. 2027', seatsLeft: 2, seatsMax: 10 },
+    { id: 'S-35-09', code: 'EPI-INC', city: 'Rennes', dates: '17 févr. 2027 (après-midi)', seatsLeft: 6, seatsMax: 12 },
+    { id: 'S-49-10', code: 'SST-MAC', city: 'Angers', dates: '24 févr. 2027', seatsLeft: 3, seatsMax: 10 }
+  ];
 
-  const coursesGrid = document.getElementById('courses-grid');
-  const sessionsTbody = document.getElementById('sessions-tbody');
-  const categoryButtons = document.querySelectorAll('#category-filters .cat-btn');
+  const state = {
+    city: 'all',
+    cert: 'all',
+    activeRnqCode: 'SST-INI',
+    bookingUnitPrice: 350,
+    bookingIsIntra: false,
+    bookingIntraTotal: 0,
+    arbCourse: 'SST-INI',
+    arbCount: 5,
+    lenis: null
+  };
 
-  // Estimateur DOM
-  const simCourse = document.getElementById('sim-course');
-  const simTrainees = document.getElementById('sim-trainees');
-  const simTraineesVal = document.getElementById('sim-trainees-val');
-  const simGroupNote = document.getElementById('sim-group-note');
-  const btnMinus = document.getElementById('btn-minus');
-  const btnPlus = document.getElementById('btn-plus');
-  const simLocationRadios = document.querySelectorAll('input[name="simLocation"]');
-  const simOpco = document.getElementById('sim-opco');
-  const simSize = document.getElementById('sim-size');
+  const formatEur = (v) => `${Math.round(v).toLocaleString('fr-FR')} €`;
 
-  const resCourseTitle = document.getElementById('res-course-title');
-  const resMeta = document.getElementById('res-meta');
-  const resTotalCost = document.getElementById('res-total-cost');
-  const resUnitCost = document.getElementById('res-unit-cost');
-  const resOpcoLabel = document.getElementById('res-opco-label');
-  const resOpcoAmount = document.getElementById('res-opco-amount');
-  const resNetCost = document.getElementById('res-net-cost');
-  const resBarOpco = document.getElementById('res-bar-opco');
-  const resCoveragePct = document.getElementById('res-coverage-pct');
-  const resModeTag = document.getElementById('res-mode-tag');
+  // =========================================================================
+  // 1. LIVE SESSIONS TABLE
+  // =========================================================================
+  const tbody = document.getElementById('sessions-tbody');
+  const sessionsCount = document.getElementById('sessions-count');
 
-  // Modale DOM
-  const programModal = document.getElementById('program-modal');
-  const modalSheetBody = document.getElementById('modal-sheet-body');
-  const btnCloseModal = document.getElementById('btn-close-modal');
-  const btnPrintModal = document.getElementById('btn-print-modal');
+  function renderSessions() {
+    if (!tbody) return;
+    const filtered = SESSIONS.filter((s) => {
+      const prog = PROGRAMS[s.code];
+      const cityOk = state.city === 'all' || s.city === state.city;
+      const certOk = state.cert === 'all' || (prog && prog.family === state.cert);
+      return cityOk && certOk;
+    });
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
+    if (sessionsCount) {
+      sessionsCount.textContent = `${filtered.length} session${filtered.length > 1 ? 's' : ''} affichée${filtered.length > 1 ? 's' : ''}`;
+    }
 
-  function formatEuro(amount) {
-    return `${Math.round(amount).toLocaleString('fr-FR')} € HT`;
-  }
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr class="empty-row"><td colspan="6">Aucune session inter-entreprises ne correspond à ce filtre. Utilisez le module Intra ci-dessous pour planifier sur site sous 72 h.</td></tr>`;
+      return;
+    }
 
-  function getFilteredCourses() {
-    if (activeCategory === 'all') return COURSES;
-    return COURSES.filter((c) => c.category === activeCategory);
-  }
+    tbody.innerHTML = filtered.map((s) => {
+      const p = PROGRAMS[s.code];
+      const occupied = s.seatsMax - s.seatsLeft;
+      const pct = Math.round((occupied / s.seatsMax) * 100);
+      const isFull = s.seatsLeft === 0;
+      const isLow = s.seatsLeft > 0 && s.seatsLeft <= 3;
+      const stateCls = isFull ? 'is-full' : isLow ? 'is-low' : '';
+      const seatLabel = isFull
+        ? 'Complet'
+        : `${s.seatsLeft} / ${s.seatsMax} place${s.seatsLeft > 1 ? 's' : ''} restante${s.seatsLeft > 1 ? 's' : ''}`;
 
-  function renderCourses() {
-    if (!coursesGrid) return;
-    const list = getFilteredCourses();
-
-    coursesGrid.innerHTML = list
-      .map((course) => {
-        const nextSess = course.sessions[0];
-        return `
-        <article class="course-card">
-          <div>
-            <div class="course-card__head">
-              <span class="norm-tag">${escapeHtml(course.norm)}</span>
-              <span class="ref-code">${escapeHtml(course.ref)} · MAJ ${escapeHtml(course.updatedAt)}</span>
+      return `
+        <tr>
+          <td><span class="code-badge mono">${p.code}</span></td>
+          <td>
+            <span class="session-title">${p.title}</span>
+            <div class="session-sub">
+              <span class="mono">${p.duration}</span>
+              <button type="button" class="link-rnq js-open-rnq" data-code="${s.code}">Fiche RNQ V10</button>
             </div>
-            <h3>${escapeHtml(course.title)}</h3>
-            <p class="course-card__desc">${escapeHtml(course.shortDesc)}</p>
-
-            <dl class="course-specs">
-              <div>
-                <dt>Durée</dt>
-                <dd>${escapeHtml(course.durationLabel)}</dd>
-              </div>
-              <div>
-                <dt>Inter / pers.</dt>
-                <dd>${formatEuro(course.interPrice)}</dd>
-              </div>
-              <div>
-                <dt>Réussite 2026</dt>
-                <dd>${escapeHtml(course.passRate)}</dd>
-              </div>
-            </dl>
-
-            <div class="next-session-strip">
-              <span>Prochaine inter Nantes : <strong>${escapeHtml(nextSess.date)}</strong></span>
-              <strong>${nextSess.seats} places restantes</strong>
+          </td>
+          <td>
+            <span class="city-strong">${s.city}</span>
+            <span class="date-sub mono">${s.dates}</span>
+          </td>
+          <td class="seats-cell">
+            <div class="seats-label ${stateCls}">
+              <span>${seatLabel}</span>
+              <span class="mono">${pct}%</span>
             </div>
-          </div>
-
-          <div class="course-card__actions">
-            <button type="button" class="btn btn--primary btn--sm" data-open-sheet="${escapeHtml(course.id)}">
-              Fiche Qualiopi (Ind. 1)
+            <div class="seats-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+              <div class="seats-fill ${stateCls}" style="width: ${pct}%"></div>
+            </div>
+          </td>
+          <td class="price-cell mono">${formatEur(p.interPrice)}</td>
+          <td class="col-action">
+            <button type="button" class="btn ${isFull ? 'btn-outline' : 'btn-signal'} btn-sm js-book-session" data-session-id="${s.id}" ${isFull ? 'disabled' : ''}>
+              ${isFull ? 'Complet' : 'Réserver'}
             </button>
-            <button type="button" class="btn btn--outline btn--sm" data-estimate-course="${escapeHtml(course.id)}">
-              Estimer OPCO / Intra
-            </button>
-          </div>
-        </article>
+          </td>
+        </tr>
       `;
-      })
-      .join('');
+    }).join('');
 
-    coursesGrid.querySelectorAll('[data-open-sheet]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const course = COURSES.find((c) => c.id === btn.dataset.openSheet);
-        if (course) openModal(course, btn);
-      });
+    tbody.querySelectorAll('.js-open-rnq').forEach((btn) => {
+      btn.addEventListener('click', () => openRnqDrawer(btn.dataset.code));
     });
-
-    coursesGrid.querySelectorAll('[data-estimate-course]').forEach((btn) => {
+    tbody.querySelectorAll('.js-book-session').forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (simCourse) {
-          simCourse.value = btn.dataset.estimateCourse;
-          updateEstimator();
-        }
-        const simSection = document.getElementById('simulateur-opco');
-        if (simSection) simSection.scrollIntoView({ behavior: 'smooth' });
+        const sess = SESSIONS.find((item) => item.id === btn.dataset.sessionId);
+        if (sess) openBookingForSession(sess);
       });
     });
   }
 
-  function renderSessionsTable() {
-    if (!sessionsTbody) return;
-    const list = getFilteredCourses();
-    const rows = [];
-
-    list.forEach((course) => {
-      course.sessions.forEach((sess) => {
-        const pillClass = sess.seats <= 3 ? 'seats-pill seats-pill--low' : 'seats-pill seats-pill--ok';
-        rows.push(`
-          <tr>
-            <td><strong>${escapeHtml(sess.date)}</strong></td>
-            <td>${escapeHtml(course.title)}</td>
-            <td>${escapeHtml(course.norm)}</td>
-            <td>${escapeHtml(course.durationLabel)}</td>
-            <td>${formatEuro(course.interPrice)}</td>
-            <td><span class="${pillClass}">${sess.seats} places</span></td>
-            <td>
-              <button type="button" class="btn btn--outline btn--sm" data-reserve-course="${escapeHtml(course.id)}">
-                Pré-inscrire
-              </button>
-            </td>
-          </tr>
-        `);
-      });
-    });
-
-    sessionsTbody.innerHTML = rows.join('');
-
-    sessionsTbody.querySelectorAll('[data-reserve-course]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (simCourse && simTrainees) {
-          simCourse.value = btn.dataset.reserveCourse;
-          simTrainees.value = '1';
-          const centreRadio = document.querySelector('input[name="simLocation"][value="centre"]');
-          if (centreRadio) centreRadio.checked = true;
-          updateEstimator();
-        }
-        const simSection = document.getElementById('simulateur-opco');
-        if (simSection) simSection.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-  }
-
-  categoryButtons.forEach((btn) => {
+  document.querySelectorAll('#city-filters .f-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      activeCategory = btn.dataset.category;
-      categoryButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
-      renderCourses();
-      renderSessionsTable();
+      state.city = btn.dataset.city;
+      document.querySelectorAll('#city-filters .f-btn').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      renderSessions();
     });
   });
 
-  // Estimateur OPCO & Devis Intra
-  function populateEstimatorSelect() {
-    if (!simCourse) return;
-    COURSES.forEach((c) => {
-      const opt = document.createElement('option');
-      opt.value = c.id;
-      opt.textContent = `${c.title} (${c.durationLabel})`;
-      simCourse.appendChild(opt);
+  document.querySelectorAll('#cert-filters .f-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.cert = btn.dataset.cert;
+      document.querySelectorAll('#cert-filters .f-btn').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      renderSessions();
     });
-  }
+  });
 
-  function updateEstimator() {
-    if (!simCourse || !simTrainees) return;
-    const course = COURSES.find((c) => c.id === simCourse.value) || COURSES[0];
-    const trainees = Math.max(1, Math.min(12, parseInt(simTrainees.value, 10) || 1));
-    const location = document.querySelector('input[name="simLocation"]:checked')?.value || 'centre';
-    const opcoKey = simOpco ? simOpco.value : 'opco2i';
-    const sizeKey = simSize ? simSize.value : 'pme';
+  // =========================================================================
+  // 2. ARBITRE ÉCONOMIQUE INTER VS INTRA-ENTREPRISE (SLIDER 1–12 SALARIÉS)
+  // =========================================================================
+  const arbCourseSelect = document.getElementById('arb-course');
+  const arbRange = document.getElementById('arb-headcount');
+  const arbOut = document.getElementById('arb-headcount-out');
 
-    simTraineesVal.textContent = trainees > 1 ? `${trainees} salariés` : '1 salarié';
+  function updateArbitre() {
+    const p = PROGRAMS[state.arbCourse];
+    if (!p) return;
+    const n = state.arbCount;
 
-    // Calcul du nombre de groupes réglementaires
-    const groupsNeeded = Math.ceil(trainees / course.maxGroup);
-    let totalCost = 0;
-    let modeLabel = '';
+    // Inter : coût unitaire * n ; Intra : forfait fixe (si n > maxGroup, 2e session ou majoration proportionnelle)
+    const interTotal = p.interPrice * n;
+    const groupsNeeded = Math.ceil(n / p.maxGroup);
+    const intraTotal = p.intraPrice * groupsNeeded;
+    const intraUnit = Math.round(intraTotal / n);
 
-    if (location === 'site') {
-      totalCost = groupsNeeded * (course.intraPrice + course.siteTravelFee);
-      modeLabel =
-        groupsNeeded > 1
-          ? `Intra sur site (${groupsNeeded} groupes · déplacement matériel inclus)`
-          : 'Intra sur votre site (déplacement & matériel inclus)';
-    } else {
-      const interTotal = trainees * course.interPrice;
-      const intraCentreTotal = groupsNeeded * course.intraPrice;
-      if (trainees >= 4 && intraCentreTotal < interTotal) {
-        totalCost = intraCentreTotal;
-        modeLabel =
-          groupsNeeded > 1
-            ? `Intra au centre Nantes (${groupsNeeded} groupes dédiés)`
-            : 'Forfait groupe dédié — Centre Prev\'Ouest Nantes';
-      } else {
-        totalCost = interTotal;
-        modeLabel = 'Inscription Inter-entreprises — Centre Nantes';
-      }
+    const intraWins = intraTotal <= interTotal;
+    const diff = Math.abs(interTotal - intraTotal);
+
+    // Seuil de bascule exact (4 salariés par construction)
+    const breakEven = Math.ceil(p.intraPrice / p.interPrice);
+
+    if (arbOut) arbOut.textContent = `${n} salarié${n > 1 ? 's' : ''}`;
+
+    const thresholdCopy = document.getElementById('arb-threshold-copy');
+    if (thresholdCopy) {
+      thresholdCopy.innerHTML = groupsNeeded > 1
+        ? `Capacité max ${p.maxGroup} stagiaires/groupe : <strong class="mono">${groupsNeeded} groupes intra</strong> inclus dans le calcul (${p.code}).`
+        : `Seuil de bascule exact pour ${p.code} : <strong class="mono">dès ${breakEven} salariés</strong>, le forfait intra sur site devient plus avantageux.`;
     }
 
-    if (simGroupNote) {
-      if (groupsNeeded > 1) {
-        simGroupNote.classList.add('is-warn');
-        simGroupNote.textContent = `Plafond réglementaire ${course.norm} : ${course.maxGroup} stagiaires max/session. Le chiffrage intègre automatiquement ${groupsNeeded} groupes pour garantir la conformité.`;
-      } else {
-        simGroupNote.classList.remove('is-warn');
-        simGroupNote.textContent = `Effectif conforme au plafond réglementaire (${course.maxGroup} stagiaires max par groupe).`;
-      }
+    const verdictBar = document.getElementById('arb-verdict-bar');
+    const verdictTag = document.getElementById('arb-verdict-tag');
+    const savingsEl = document.getElementById('arb-savings');
+
+    if (verdictBar) verdictBar.classList.toggle('is-inter-win', !intraWins);
+    if (verdictTag) {
+      verdictTag.textContent = intraWins
+        ? 'RECOMMANDATION : INTRA SUR SITE'
+        : 'RECOMMANDATION : INTER-ENTREPRISES';
+    }
+    if (savingsEl) {
+      savingsEl.textContent = diff === 0
+        ? 'Coût équivalent (Intra conseillé sur site)'
+        : intraWins
+          ? `Économie Intra : ${formatEur(diff)}`
+          : `Économie Inter : ${formatEur(diff)}`;
     }
 
-    const opcoInfo = OPCO_RATES[opcoKey] || OPCO_RATES.none;
-    const hourlyRate = opcoInfo[sizeKey] || 0;
-    const maxOpcoEligible = trainees * course.hours * hourlyRate;
-    const opcoCoverage = Math.min(totalCost, Math.round(maxOpcoEligible));
-    const netCost = Math.max(0, totalCost - opcoCoverage);
-    const coveragePct = totalCost > 0 ? Math.round((opcoCoverage / totalCost) * 100) : 0;
-    const unitCost = totalCost / trainees;
+    document.getElementById('card-inter')?.classList.toggle('is-recommended', !intraWins);
+    document.getElementById('card-intra')?.classList.toggle('is-recommended', intraWins);
 
-    resCourseTitle.textContent = course.title;
-    resMeta.textContent = `${trainees} ${trainees > 1 ? 'salariés' : 'salarié'} · ${course.durationLabel} · ${location === 'site' ? 'Sur votre site' : 'Centre Nantes'}`;
-    resTotalCost.textContent = formatEuro(totalCost);
-    resUnitCost.textContent = `${Math.round(unitCost).toLocaleString('fr-FR')} € HT`;
-    resOpcoLabel.textContent =
-      opcoKey === 'none'
-        ? 'Prise en charge OPCO'
-        : `Prise en charge estimée — ${opcoInfo.label}`;
-    resOpcoAmount.textContent = opcoCoverage > 0 ? `- ${formatEuro(opcoCoverage)}` : '0 € HT';
-    resNetCost.textContent = formatEuro(netCost);
-    resBarOpco.style.width = `${coveragePct}%`;
-    resCoveragePct.textContent = `Prise en charge estimée : ${coveragePct} %`;
-    resModeTag.textContent = modeLabel;
+    document.getElementById('arb-inter-total').textContent = formatEur(interTotal);
+    document.getElementById('arb-inter-unit').textContent = `${formatEur(p.interPrice)} / salarié · ${n} inscrit${n > 1 ? 's' : ''}`;
 
-    lastSimulationSummary = `${course.ref} (${trainees} pers., ${location === 'site' ? 'sur site' : 'centre Nantes'}, ${opcoInfo.label}) — Total ${formatEuro(totalCost)}, OPCO estimé ${formatEuro(opcoCoverage)}, reste à charge ${formatEuro(netCost)}`;
+    document.getElementById('arb-intra-total').textContent = formatEur(intraTotal);
+    document.getElementById('arb-intra-unit').textContent = `Soit ${formatEur(intraUnit)} / salarié · max ${p.maxGroup} pers./groupe`;
+
+    const maxCost = Math.max(interTotal, intraTotal, 1);
+    document.getElementById('bar-inter').style.width = `${Math.round((interTotal / maxCost) * 100)}%`;
+    document.getElementById('bar-intra').style.width = `${Math.round((intraTotal / maxCost) * 100)}%`;
   }
 
-  if (simCourse) simCourse.addEventListener('change', updateEstimator);
-  if (simTrainees) simTrainees.addEventListener('input', updateEstimator);
-  if (simOpco) simOpco.addEventListener('change', updateEstimator);
-  if (simSize) simSize.addEventListener('change', updateEstimator);
-  simLocationRadios.forEach((r) => r.addEventListener('change', updateEstimator));
+  arbCourseSelect?.addEventListener('change', (e) => {
+    state.arbCourse = e.target.value;
+    updateArbitre();
+  });
 
-  if (btnMinus && simTrainees) {
-    btnMinus.addEventListener('click', () => {
-      simTrainees.value = String(Math.max(1, parseInt(simTrainees.value, 10) - 1));
-      updateEstimator();
+  arbRange?.addEventListener('input', (e) => {
+    state.arbCount = Number(e.target.value);
+    updateArbitre();
+  });
+
+  document.getElementById('btn-arb-rnq')?.addEventListener('click', () => {
+    openRnqDrawer(state.arbCourse);
+  });
+
+  document.getElementById('btn-arb-book')?.addEventListener('click', () => {
+    const p = PROGRAMS[state.arbCourse];
+    const n = state.arbCount;
+    const interTotal = p.interPrice * n;
+    const groupsNeeded = Math.ceil(n / p.maxGroup);
+    const intraTotal = p.intraPrice * groupsNeeded;
+    const intraWins = intraTotal <= interTotal;
+
+    openBookingDrawer({
+      modeTag: intraWins ? 'DEVIS INTRA SUR SITE' : 'PRÉ-INSCRIPTION INTER',
+      summaryTitle: `${p.code} — ${p.title}`,
+      summaryMeta: intraWins
+        ? `Forfait Intra sur site (${groupsNeeded} groupe${groupsNeeded > 1 ? 's' : ''}) · Économie estimée ${formatEur(Math.max(0, interTotal - intraTotal))}`
+        : `Format Inter-entreprises en centre · ${formatEur(p.interPrice)} net / stagiaire`,
+      sessionField: intraWins
+        ? `${p.code} · INTRA SUR SITE (${n} salariés)`
+        : `${p.code} · INTER CENTRE (${n} salarié${n > 1 ? 's' : ''})`,
+      seats: n,
+      unitPrice: p.interPrice,
+      isIntra: intraWins,
+      intraTotal
+    });
+  });
+
+  // =========================================================================
+  // 3. PROGRAMS INDEX & RNQ V10 DRAWER + A4 PRINT
+  // =========================================================================
+  const programsList = document.getElementById('programs-list');
+  function renderProgramsList() {
+    if (!programsList) return;
+    programsList.innerHTML = Object.entries(PROGRAMS).map(([key, p]) => `
+      <article class="prog-item">
+        <div><span class="code-badge mono">${p.code}</span></div>
+        <div>
+          <h3>${p.title}</h3>
+          <p>${p.audience}</p>
+          <p class="prog-meta mono">${p.duration} · Inter ${formatEur(p.interPrice)} · Intra ${formatEur(p.intraPrice)}</p>
+        </div>
+        <div>
+          <button type="button" class="btn btn-outline btn-sm js-open-prog" data-code="${key}">Fiche RNQ V10</button>
+        </div>
+      </article>
+    `).join('');
+
+    programsList.querySelectorAll('.js-open-prog').forEach((btn) => {
+      btn.addEventListener('click', () => openRnqDrawer(btn.dataset.code));
     });
   }
 
-  if (btnPlus && simTrainees) {
-    btnPlus.addEventListener('click', () => {
-      simTrainees.value = String(Math.min(12, parseInt(simTrainees.value, 10) + 1));
-      updateEstimator();
-    });
+  const backdrop = document.getElementById('drawer-backdrop');
+  const bookingDrawer = document.getElementById('booking-drawer');
+  const rnqDrawer = document.getElementById('rnq-drawer');
+  const rnqBody = document.getElementById('rnq-body');
+  const printSheet = document.getElementById('print-sheet');
+
+  function closeAllDrawers() {
+    bookingDrawer?.classList.remove('is-open');
+    bookingDrawer?.setAttribute('aria-hidden', 'true');
+    rnqDrawer?.classList.remove('is-open');
+    rnqDrawer?.setAttribute('aria-hidden', 'true');
+    if (backdrop) backdrop.hidden = true;
+    document.body.style.overflow = '';
+    if (state.lenis) state.lenis.start();
   }
 
-  // Formulaire de demande de devis pré-rempli (Ind. 4)
-  const quoteForm = document.getElementById('quote-form');
-  const quoteFeedback = document.getElementById('quote-feedback');
+  function openRnqDrawer(codeKey) {
+    const p = PROGRAMS[codeKey];
+    if (!p || !rnqDrawer) return;
+    closeAllDrawers();
+    state.activeRnqCode = codeKey;
 
-  if (quoteForm && quoteFeedback) {
-    quoteForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const company = quoteForm.company.value.trim();
-      const contact = quoteForm.contact.value.trim();
-      const email = quoteForm.email.value.trim();
+    document.getElementById('rnq-code').textContent = p.code;
+    document.getElementById('rnq-title').textContent = p.title;
 
-      if (!company || !contact || !email || !email.includes('@')) {
-        quoteFeedback.className = 'feedback-msg feedback-msg--err';
-        quoteFeedback.textContent = 'Merci de renseigner votre entreprise, votre nom et une adresse email professionnelle valide.';
-        quoteFeedback.hidden = false;
-        return;
-      }
-
-      const refId = `DEV-PO-2026-${String(Math.floor(1000 + Math.random() * 9000))}`;
-      const pshNote = quoteForm.psh.checked
-        ? ' Alerte confidentielle transmise à notre référent handicap Marc-Antoine Le Goff.'
-        : '';
-
-      quoteFeedback.className = 'feedback-msg feedback-msg--ok';
-      quoteFeedback.innerHTML = `
-        <strong>Dossier devis enregistré : ${escapeHtml(refId)}</strong><br>
-        ${escapeHtml(contact)} (${escapeHtml(company)}), votre simulation (<em>${escapeHtml(lastSimulationSummary)}</em>) a été transmise à notre pôle administratif. Devis, convention et fiche programme Ind. 1 envoyés sous 24h ouvrées.${escapeHtml(pshNote)}
-      `;
-      quoteFeedback.hidden = false;
-      quoteForm.reset();
-    });
-  }
-
-  // Modale Fiche Programme Qualiopi Ind. 1
-  function openModal(course, triggerEl) {
-    if (!programModal || !modalSheetBody) return;
-    lastFocused = triggerEl || document.activeElement;
-
-    const objectivesHtml = course.objectives.map((o) => `<li>${escapeHtml(o)}</li>`).join('');
-    const programHtml = course.program.map((p) => `<li>${escapeHtml(p)}</li>`).join('');
-    const sessionsHtml = course.sessions
-      .map((s) => `${escapeHtml(s.date)} (${s.seats} places)`)
-      .join(' · ');
-
-    modalSheetBody.innerHTML = `
-      <header class="sheet-head">
+    rnqBody.innerHTML = `
+      <dl class="rnq-spec-grid">
         <div>
-          <p class="kicker" style="margin-bottom:0.2rem;">Prev'Ouest Formation · NDA 52 44 09832 44 · Certifié Qualiopi (Actions de formation)</p>
-          <h2 id="modal-title">${escapeHtml(course.title)}</h2>
-          <p style="margin:0;color:#526071;font-size:0.9rem;">Référentiel : ${escapeHtml(course.norm)} · Taux de réussite 2026 : ${escapeHtml(course.passRate)}</p>
-        </div>
-        <div style="text-align:right;font-size:0.82rem;color:#526071;white-space:nowrap;">
-          <div><strong>Réf. ${escapeHtml(course.ref)}</strong></div>
-          <div>MAJ : ${escapeHtml(course.updatedAt)}</div>
-          <div>Conforme RNQ V10 — Ind. 1</div>
-        </div>
-      </header>
-
-      <dl class="sheet-kpis">
-        <div>
-          <dt>Durée</dt>
-          <dd>${escapeHtml(course.durationLabel)}</dd>
+          <dt>Durée réglementaire</dt>
+          <dd class="mono">${p.duration}</dd>
         </div>
         <div>
-          <dt>Tarif Inter</dt>
-          <dd>${formatEuro(course.interPrice)} / pers.</dd>
+          <dt>Tarifs nets (exo. TVA)</dt>
+          <dd class="mono">Inter ${formatEur(p.interPrice)} · Intra ${formatEur(p.intraPrice)}</dd>
         </div>
         <div>
-          <dt>Tarif Intra (groupe)</dt>
-          <dd>${formatEuro(course.intraPrice)}</dd>
+          <dt>Validité / Recyclage</dt>
+          <dd>${p.validity}</dd>
         </div>
         <div>
-          <dt>Effectif max / groupe</dt>
-          <dd>${course.maxGroup} stagiaires</dd>
+          <dt>Délai d’accès</dt>
+          <dd>${p.accessDelay}</dd>
         </div>
       </dl>
 
-      <section class="sheet-block">
-        <h3>Objectifs pédagogiques opérationnels</h3>
-        <ul>${objectivesHtml}</ul>
-      </section>
+      <div class="rnq-block">
+        <h3>Public visé &amp; prérequis</h3>
+        <p><strong>Public :</strong> ${p.audience}</p>
+        <p><strong>Prérequis :</strong> ${p.prerequisites}</p>
+      </div>
 
-      <section class="sheet-block sheet-2col">
-        <div>
-          <h3>Public visé</h3>
-          <p>${escapeHtml(course.audience)}</p>
-        </div>
-        <div>
-          <h3>Prérequis</h3>
-          <p>${escapeHtml(course.prerequisites)}</p>
-        </div>
-      </section>
+      <div class="rnq-block">
+        <h3>Objectifs opérationnels mesurables</h3>
+        <ul>${p.objectives.map((o) => `<li>${o}</li>`).join('')}</ul>
+      </div>
 
-      <section class="sheet-block">
-        <h3>Contenu détaillé de la formation</h3>
-        <ul>${programHtml}</ul>
-      </section>
+      <div class="rnq-block">
+        <h3>Plateau technique &amp; moyens mobilisés</h3>
+        <p>${p.plateau}</p>
+      </div>
 
-      <section class="sheet-block sheet-2col">
-        <div>
-          <h3>Délais d'accès &amp; prochaines sessions</h3>
-          <p>${escapeHtml(course.accessDelay)}</p>
-          <p><strong>Sessions inter Nantes :</strong> ${sessionsHtml}</p>
-        </div>
-        <div>
-          <h3>Recyclage &amp; financements</h3>
-          <p>${escapeHtml(course.recycling)}</p>
-          <p>Éligible prise en charge OPCO (OPCO 2i, Constructys, AKTO, Atlas, OCAPIAT, Mobilités).</p>
-        </div>
-      </section>
+      <div class="rnq-block">
+        <h3>Modalités d’évaluation certificative</h3>
+        <p>${p.evaluation}</p>
+      </div>
 
-      <section class="sheet-block sheet-2col">
-        <div>
-          <h3>Méthodes &amp; plateau technique</h3>
-          <p>${escapeHtml(course.methods)}</p>
-        </div>
-        <div>
-          <h3>Modalités d'évaluation &amp; sanction</h3>
-          <p>${escapeHtml(course.evaluation)}</p>
-        </div>
-      </section>
+      <div class="rnq-block">
+        <h3>Accessibilité PMR &amp; situation de handicap (Ind. 26)</h3>
+        <p>${p.accessibility}</p>
+      </div>
 
-      <section class="sheet-block">
-        <h3>Accessibilité Handicap (Ind. 26)</h3>
-        <p>
-          Locaux de Saint-Herblain accessibles PMR. Toute situation de handicap fait l'objet d'une étude d'aménagement individualisée en lien avec notre référent handicap, <strong>Marc-Antoine Le Goff</strong> (02 40 63 19 45 · psh@prevouest-formation.fr), et si nécessaire la médecine du travail.
-        </p>
-      </section>
-
-      <footer class="sheet-footer">
-        <span>Prev'Ouest Formation SAS — SIRET 812 649 103 00031 — NDA 52 44 09832 44 (Pays de la Loire ; cet enregistrement ne vaut pas agrément de l'État) — Certificat Qualiopi n° FR-Q26-07814.</span>
-        <button type="button" class="btn btn--amber btn--sm no-print" id="modal-to-estimator">Chiffrer avec l'estimateur OPCO</button>
-      </footer>
+      <div class="rnq-block">
+        <h3>Indicateurs de résultats 2026 (Ind. 2 &amp; 3)</h3>
+        <p class="mono">${p.results}</p>
+      </div>
     `;
 
-    const toEstBtn = document.getElementById('modal-to-estimator');
-    if (toEstBtn) {
-      toEstBtn.addEventListener('click', () => {
-        if (simCourse) {
-          simCourse.value = course.id;
-          updateEstimator();
-        }
-        closeModal();
-        const est = document.getElementById('simulateur-opco');
-        if (est) est.scrollIntoView({ behavior: 'smooth' });
-      });
-    }
-
-    programModal.hidden = false;
-    document.body.classList.add('modal-open');
-    if (btnCloseModal) btnCloseModal.focus();
+    if (backdrop) backdrop.hidden = false;
+    rnqDrawer.classList.add('is-open');
+    rnqDrawer.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (state.lenis) state.lenis.stop();
   }
 
-  function closeModal() {
-    if (!programModal || programModal.hidden) return;
-    programModal.hidden = true;
-    document.body.classList.remove('modal-open');
-    if (lastFocused && typeof lastFocused.focus === 'function') {
-      lastFocused.focus();
-    }
-  }
-
-  if (btnCloseModal) btnCloseModal.addEventListener('click', closeModal);
-  if (programModal) {
-    programModal.addEventListener('click', (e) => {
-      if (e.target === programModal) closeModal();
-    });
-  }
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && programModal && !programModal.hidden) closeModal();
+  document.getElementById('btn-print-rnq')?.addEventListener('click', () => {
+    const p = PROGRAMS[state.activeRnqCode];
+    if (!p || !printSheet) return;
+    printSheet.innerHTML = `
+      <div style="display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:6pt;margin-bottom:10pt;">
+        <div><strong>PRÉVOUEST FORMATIONS</strong> · Nantes / Rennes / Angers<br><span style="font-size:8.5pt;">Qualiopi Actions de formation (FR-Q26-07814) · NDA 52 44 09832 44</span></div>
+        <div style="text-align:right;font-size:9pt;"><strong>Fiche RNQ V10 (Ind. 1)</strong><br>Code ${p.code}</div>
+      </div>
+      <h1>${p.title}</h1>
+      <div class="p-grid">
+        <div><strong>Durée :</strong> ${p.duration}</div>
+        <div><strong>Tarifs nets :</strong> Inter ${formatEur(p.interPrice)} / Intra ${formatEur(p.intraPrice)}</div>
+        <div><strong>Validité :</strong> ${p.validity}</div>
+        <div><strong>Délai d’accès :</strong> ${p.accessDelay}</div>
+      </div>
+      <h2>Public &amp; prérequis</h2>
+      <p><strong>Public :</strong> ${p.audience}<br><strong>Prérequis :</strong> ${p.prerequisites}</p>
+      <h2>Objectifs opérationnels</h2>
+      <ul>${p.objectives.map((o) => `<li>${o}</li>`).join('')}</ul>
+      <h2>Plateau technique &amp; évaluation</h2>
+      <p>${p.plateau}<br>${p.evaluation}</p>
+      <h2>Accessibilité handicap &amp; indicateurs</h2>
+      <p>${p.accessibility}<br>${p.results}</p>
+      <div class="p-foot">PrévOuest Formation SAS · SIRET 812 649 103 00031 · 18 rue de la Johardière, 44800 Saint-Herblain · 02 40 63 19 40. L’enregistrement de la déclaration d’activité ne vaut pas agrément de l’État.</div>
+    `;
+    window.print();
   });
-  if (btnPrintModal) {
-    btnPrintModal.addEventListener('click', () => window.print());
+
+  document.getElementById('btn-print-cert')?.addEventListener('click', () => {
+    if (!printSheet) return;
+    printSheet.innerHTML = `
+      <h1>Justificatif Qualiopi — N° FR-Q26-07814</h1>
+      <p><strong>Organisme certificateur :</strong> APAVE Certification</p>
+      <p><strong>Titulaire :</strong> PrévOuest Formation SAS · SIRET 812 649 103 00031 · NDA 52 44 09832 44</p>
+      <p><strong>Catégorie certifiée :</strong> Actions de formation (L.6313-1 - 1°)</p>
+      <p><strong>Validité :</strong> jusqu’au 30 novembre 2028 (audit de surveillance 2026 : 0 écart).</p>
+      <p><strong>Habilitation INRS :</strong> n° 1482091/2025/SST · Organisme Testeur Certifié CACES R489.</p>
+      <div class="p-foot">L’enregistrement de la déclaration d’activité ne vaut pas agrément de l’État.</div>
+    `;
+    window.print();
+  });
+
+  document.getElementById('btn-rnq-book')?.addEventListener('click', () => {
+    const p = PROGRAMS[state.activeRnqCode];
+    if (!p) return;
+    openBookingDrawer({
+      modeTag: 'PRÉ-INSCRIPTION FORMATION',
+      summaryTitle: `${p.code} — ${p.title}`,
+      summaryMeta: `${p.duration} · Inter ${formatEur(p.interPrice)} / stag. · Intra ${formatEur(p.intraPrice)}`,
+      sessionField: `${p.code} · Prochaine session inter disponible`,
+      seats: 1,
+      unitPrice: p.interPrice,
+      isIntra: false,
+      intraTotal: p.intraPrice
+    });
+  });
+
+  document.getElementById('btn-rnq-arb')?.addEventListener('click', () => {
+    state.arbCourse = state.activeRnqCode;
+    if (arbCourseSelect) arbCourseSelect.value = state.arbCourse;
+    updateArbitre();
+    closeAllDrawers();
+    document.getElementById('arbitre')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // =========================================================================
+  // 4. PRE-FILLED BOOKING DRAWER
+  // =========================================================================
+  const bSeats = document.getElementById('b-seats');
+  const bEstimate = document.getElementById('b-estimate');
+  const bookingStatus = document.getElementById('booking-status');
+
+  function refreshBookingEstimate() {
+    const seats = Math.max(1, Number(bSeats?.value || 1));
+    const total = state.bookingIsIntra ? state.bookingIntraTotal : state.bookingUnitPrice * seats;
+    if (bEstimate) bEstimate.value = formatEur(total);
   }
 
-  // Formulaire de réclamation horodaté (Ind. 30)
-  const claimForm = document.getElementById('claim-form');
-  const claimResult = document.getElementById('claim-result');
+  function openBookingDrawer(opts) {
+    closeAllDrawers();
+    state.bookingUnitPrice = opts.unitPrice;
+    state.bookingIsIntra = opts.isIntra;
+    state.bookingIntraTotal = opts.intraTotal || 0;
 
-  if (claimForm && claimResult) {
-    claimForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const name = claimForm.name.value.trim();
-      const email = claimForm.email.value.trim();
-      const details = claimForm.details.value.trim();
+    document.getElementById('booking-mode-tag').textContent = opts.modeTag;
+    document.getElementById('b-sum-title').textContent = opts.summaryTitle;
+    document.getElementById('b-sum-meta').textContent = opts.summaryMeta;
+    document.getElementById('b-session').value = opts.sessionField;
+    if (bSeats) {
+      bSeats.value = String(opts.seats || 1);
+      bSeats.max = String(opts.maxSeats || 12);
+    }
+    if (bookingStatus) bookingStatus.hidden = true;
+    refreshBookingEstimate();
 
-      if (!name || !email || !email.includes('@') || !details) {
-        claimResult.className = 'ticket-result ticket-result--err';
-        claimResult.textContent = 'Veuillez renseigner votre nom, un email valide et l\'exposé factuel de votre réclamation.';
-        claimResult.hidden = false;
-        return;
+    if (backdrop) backdrop.hidden = false;
+    bookingDrawer?.classList.add('is-open');
+    bookingDrawer?.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (state.lenis) state.lenis.stop();
+  }
+
+  function openBookingForSession(sess) {
+    const p = PROGRAMS[sess.code];
+    openBookingDrawer({
+      modeTag: `SESSION INTER · ${sess.city.toUpperCase()}`,
+      summaryTitle: `${p.code} — ${p.title}`,
+      summaryMeta: `${sess.city} · ${sess.dates} · ${sess.seatsLeft} place(s) disponible(s) · ${formatEur(p.interPrice)} / stag.`,
+      sessionField: `${p.code} · ${sess.city} — ${sess.dates} (${sess.id})`,
+      seats: 1,
+      maxSeats: sess.seatsLeft,
+      unitPrice: p.interPrice,
+      isIntra: false,
+      intraTotal: p.intraPrice
+    });
+  }
+
+  bSeats?.addEventListener('input', refreshBookingEstimate);
+
+  document.getElementById('btn-header-book')?.addEventListener('click', () => openBookingForSession(SESSIONS[0]));
+  document.getElementById('btn-mobile-book')?.addEventListener('click', () => {
+    setMobileMenu(false);
+    openBookingForSession(SESSIONS[0]);
+  });
+  document.getElementById('btn-close-booking')?.addEventListener('click', closeAllDrawers);
+  document.getElementById('btn-close-rnq')?.addEventListener('click', closeAllDrawers);
+  backdrop?.addEventListener('click', closeAllDrawers);
+
+  document.getElementById('booking-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const company = document.getElementById('b-company').value.trim();
+    const contact = document.getElementById('b-contact').value.trim();
+    const email = document.getElementById('b-email').value.trim();
+    const phone = document.getElementById('b-phone').value.trim();
+
+    if (!company || !contact || !email || !email.includes('@') || !phone) {
+      bookingStatus.hidden = false;
+      bookingStatus.classList.add('is-error');
+      bookingStatus.textContent = 'Merci de compléter les coordonnées entreprise, contact, courriel et téléphone.';
+      return;
+    }
+
+    const ref = `PRE-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    bookingStatus.hidden = false;
+    bookingStatus.classList.remove('is-error');
+    bookingStatus.textContent = `Pré-inscription enregistrée sous la référence ${ref} (${bEstimate.value}). Les places sont posées en option 48 h et votre convention Qualiopi est transmise sous 4 h ouvrées.`;
+  });
+
+  // =========================================================================
+  // 5. COMPLAINT / QUALITY REGISTRY FORM
+  // =========================================================================
+  const complaintForm = document.getElementById('complaint-form');
+  const complaintStatus = document.getElementById('complaint-status');
+
+  complaintForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('c-name').value.trim();
+    const company = document.getElementById('c-company').value.trim();
+    const email = document.getElementById('c-email').value.trim();
+    const details = document.getElementById('c-details').value.trim();
+
+    if (!name || !company || !email || !email.includes('@') || !details) {
+      complaintStatus.hidden = false;
+      complaintStatus.classList.add('is-error');
+      complaintStatus.textContent = 'Merci de renseigner l’ensemble des champs obligatoires avant dépôt au registre qualité.';
+      return;
+    }
+
+    const ticket = `QUAL-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    complaintStatus.hidden = false;
+    complaintStatus.classList.remove('is-error');
+    complaintStatus.textContent = `Signalement inscrit au registre Qualiopi sous le n° ${ticket}. Accusé de réception sous 48 h ouvrées et réponse corrective écrite sous 8 jours ouvrés.`;
+    complaintForm.reset();
+  });
+
+  // =========================================================================
+  // 6. MOBILE MENU & KEYBOARD ESC
+  // =========================================================================
+  const menuToggle = document.getElementById('menu-toggle');
+  const menuClose = document.getElementById('menu-close');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+
+  function setMobileMenu(open) {
+    if (!mobileDrawer || !menuToggle) return;
+    mobileDrawer.classList.toggle('is-open', open);
+    mobileDrawer.setAttribute('aria-hidden', String(!open));
+    menuToggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (state.lenis) open ? state.lenis.stop() : state.lenis.start();
+  }
+
+  menuToggle?.addEventListener('click', () => setMobileMenu(true));
+  menuClose?.addEventListener('click', () => setMobileMenu(false));
+  mobileDrawer?.addEventListener('click', (e) => {
+    if (e.target === mobileDrawer) setMobileMenu(false);
+  });
+  mobileDrawer?.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => setMobileMenu(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeAllDrawers();
+      if (mobileDrawer?.classList.contains('is-open')) setMobileMenu(false);
+    }
+  });
+
+  // =========================================================================
+  // 7. LENIS + GSAP SCROLLTRIGGER (STATIC AUDITED KPIS) + HUB BACK LINK
+  // =========================================================================
+  function initMotion() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    if (window.Lenis) {
+      state.lenis = new window.Lenis({ duration: 1.0, smoothWheel: true });
+      if (window.gsap && window.ScrollTrigger) {
+        state.lenis.on('scroll', window.ScrollTrigger.update);
+        window.gsap.ticker.add((t) => state.lenis.raf(t * 1000));
+        window.gsap.ticker.lagSmoothing(0);
       }
+    }
 
-      const now = new Date();
-      const pad = (n) => String(n).padStart(2, '0');
-      const codeDate = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
-      const ticket = `REC-PO-${codeDate}-${Math.floor(1000 + Math.random() * 9000)}`;
-      const dateTxt = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} à ${pad(now.getHours())}h${pad(now.getMinutes())}`;
+    if (window.gsap && window.ScrollTrigger) {
+      const { gsap, ScrollTrigger } = window;
+      gsap.registerPlugin(ScrollTrigger);
 
-      claimResult.className = 'ticket-result ticket-result--ok';
-      claimResult.innerHTML = `
-        <strong>Réclamation enregistrée — Ticket ${escapeHtml(ticket)}</strong><br>
-        Horodatage : ${escapeHtml(dateTxt)} · Déclarant : ${escapeHtml(name)} (${escapeHtml(claimForm.role.value)}) · Objet : ${escapeHtml(claimForm.topic.value)}.<br>
-        Accusé de réception qualifié sous 48h ouvrées et plan d'action sous 10 jours ouvrés.
-      `;
-      claimResult.hidden = false;
-      claimForm.reset();
-    });
-  }
-
-  // Menu mobile
-  const navToggle = document.getElementById('nav-toggle');
-  const mainNav = document.getElementById('main-nav');
-  if (navToggle && mainNav) {
-    navToggle.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('is-open');
-      navToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-    mainNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mainNav.classList.remove('is-open');
-        navToggle.setAttribute('aria-expanded', 'false');
+      gsap.utils.toArray('.hero-frame, .plateau-box, .tech-panel').forEach((el) => {
+        gsap.from(el, {
+          y: 18,
+          duration: 0.7,
+          ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: { trigger: el, start: 'top 92%', once: true }
+        });
       });
-    });
+    }
   }
 
-  // Bouton discret retour portfolio UNIQUEMENT si ?from=hub
-  if (new URLSearchParams(window.location.search).get('from') === 'hub') {
-    const backBtn = document.createElement('a');
-    backBtn.href = '../../index.html?niche=qualiopi';
-    backBtn.className = 'portfolio-back-btn';
-    backBtn.textContent = '← Retour au portfolio';
-    document.body.appendChild(backBtn);
+  function initHubBackLink() {
+    if (new URLSearchParams(window.location.search).get('from') === 'hub') {
+      const link = document.createElement('a');
+      link.className = 'hub-back-link';
+      link.href = '../../index.html?niche=qualiopi';
+      link.innerHTML = `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <span>Retour au portfolio</span>
+      `;
+      document.body.appendChild(link);
+    }
   }
 
-  populateEstimatorSelect();
-  renderCourses();
-  renderSessionsTable();
-  updateEstimator();
+  renderSessions();
+  renderProgramsList();
+  updateArbitre();
+  initHubBackLink();
+  window.addEventListener('load', initMotion);
 })();

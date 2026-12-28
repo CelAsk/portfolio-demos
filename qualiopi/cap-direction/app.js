@@ -1,716 +1,784 @@
-'use strict';
+(() => {
+  'use strict';
 
-(function () {
   const COURSES = [
     {
-      id: 'cd-mgt-01',
-      ref: 'CD-MGT-01',
-      version: 'v4.2',
-      updatedAt: '15/12/2026',
-      theme: 'Management',
-      formats: ['Inter', 'Intra'],
-      title: 'Manager de proximité : posture, délégation et courage managérial',
-      summary:
-        'Structurer son autorité légitime, cadrer les attentes sans micro-manager et conduire des échanges exigeants avec son équipe.',
-      duration: '21 heures (3 jours)',
-      nextSession: '20-22 janvier 2027 (Lyon 6e)',
-      priceInter: '1 650 € HT / stagiaire',
-      priceIntra: '4 200 € HT / groupe (jusqu\'à 10 pers.)',
-      financing: 'Éligible OPCO et Plan de développement des compétences (TVA 20 % ou exonération selon convention).',
-      accessDelay: '15 jours ouvrés en inter-entreprises (sous réserve de places) ; 3 à 5 semaines en intra après signature de la convention.',
-      audience: 'Managers de proximité, chefs d\'équipe, responsables de service ou cadres nouvellement nommés en PME et ETI.',
-      prerequisites: 'Exercer ou prendre prochainement une fonction d\'encadrement hiérarchique ou fonctionnel (minimum 1 collaborateur).',
+      id: 'CD-LEAD-01',
+      category: 'leadership',
+      categoryLabel: 'Leadership',
+      title: 'Leadership décisionnel & posture de dirigeant',
+      summary: 'Structurer ses arbitrages sous contrainte, clarifier sa délégation et ancrer une autorité lisible auprès des équipes de direction.',
+      duration: '14 h · 2 jours',
+      hours: 14,
+      formatKey: 'inter2',
+      cities: 'Paris 8e · Lyon 6e',
+      nextDate: '22–23 janv. 2027',
+      price: 1950,
+      intraPrice: 5400,
+      audience: 'Dirigeants de PME/ETI, directeurs généraux adjoints, directeurs de business unit.',
+      prerequisites: 'Exercer une responsabilité de direction ou encadrer une équipe de managers depuis au moins 2 ans.',
+      accessDelay: '14 jours ouvrés après validation de la convention et de l’entretien de positionnement amont.',
       objectives: [
-        'Clarifier sa posture managériale et situer son périmètre de responsabilité face à la direction et à l\'équipe.',
-        'Déléguer des missions en structurant objectifs, niveau d\'autonomie et points de contrôle.',
-        'Conduire un entretien de feedback positif ou de recadrage factuel à l\'aide d\'une grille structurée.',
-        'Réguler les tensions interpersonnelles et prévenir les désengagements précoces.'
+        'Diagnostiquer son style de décision et identifier les biais cognitifs en situation d’incertitude.',
+        'Formuler un cadre de délégation contractuel distinguant autonomie, contrôle et escalade.',
+        'Conduire un entretien d’arbitrage exigeant tout en préservant l’engagement des cadres clés.'
       ],
-      modules: [
-        {
-          title: 'Jour 1 — Posture du manager & pilotage individuel',
-          detail: 'Diagnostic de ses styles de management, fixation d\'objectifs mesurables, rituels hebdomadaires utiles.'
-        },
-        {
-          title: 'Jour 2 — Délégation responsable & feedback exigeant',
-          detail: 'Matrice de délégation, conduite d\'un recadrage factuel (méthode DESC adaptée), ateliers filmés sur cas réels.'
-        },
-        {
-          title: 'Jour 3 — Dynamique collective & plan d\'action 90 jours',
-          detail: 'Animation de réunions décisionnelles, gestion des situations délicates, rédaction de la feuille de route individuelle.'
-        }
-      ],
-      methods:
-        'Apports méthodologiques ciblés (30 %) et entraînements pratiques (70 %) : mises en situation issues des réalités des participants, grilles d\'entretien remises en version papier et numérique, salle équipée vidéo-projection à Lyon 6e.',
-      evaluation:
-        'Questionnaire de positionnement envoyé 10 jours avant la session ; évaluations formatives lors des jeux de rôles ; quiz de validation des acquis et évaluation à chaud en fin de J3 ; attestation de fin de formation et certificat de réalisation ; bilan à froid à 90 jours.',
-      satisfaction: '98,1 % de satisfaction (118 stagiaires en 2026)'
+      methods: 'Apports méthodologiques ciblés (25 %), analyses de cas issus des participants (45 %), simulations filmées et débriefing entre pairs (30 %). Support remis au format numérique et papier.',
+      evaluation: 'Positionnement individuel à J-10, mises en situation évaluées sur grille critériée en fin de parcours, évaluation à chaud (Ind. 2), attestation de réalisation et suivi d’application à J+60.',
+      accessibility: 'Locaux ERP accessibles PMR à Paris 8e et Lyon 6e. Étude d’aménagements dédiés avec la Référente Handicap Claire Delacroix (handicap@cap-direction.fr · 04 72 83 19 42).',
+      indicators: 'Satisfaction 2026 : 98,1 % · Assiduité : 99,4 % · 94 participants évalués.',
+      days: [
+        { title: 'Jour 1 — Cartographie des décisions et cadre d’autorité', detail: 'Matrice d’arbitrage sous incertitude, posture du dirigeant, détection des zones de flou organisationnel, étude de deux cas réels.' },
+        { title: 'Jour 2 — Délégation contractuelle et communication d’alignement', detail: 'Architecture de délégation, gestion des résistances managériales, plan d’action personnel à 90 jours.' }
+      ]
     },
     {
-      id: 'cd-rh-02',
-      ref: 'CD-RH-02',
-      version: 'v3.8',
-      updatedAt: '15/12/2026',
-      theme: 'RH',
-      formats: ['Inter', 'Intra', 'Distanciel'],
-      title: 'Mener les entretiens professionnels, annuels et de recadrage',
-      summary:
-        'Maîtriser le cadre légal des entretiens obligatoires et transformer ces rendez-vous en leviers de fidélisation et de clarté managériale.',
-      duration: '14 heures (2 jours)',
-      nextSession: '4-5 février 2027 (Lyon 6e ou Visio)',
-      priceInter: '1 190 € HT / stagiaire',
-      priceIntra: '2 950 € HT / groupe (jusqu\'à 10 pers.)',
-      financing: 'Éligible financement OPCO et Plan de développement des compétences.',
-      accessDelay: '15 jours ouvrés en inter-entreprises ou distanciel ; 3 semaines en intra-entreprise.',
-      audience: 'Responsables RH, managers opérationnels, dirigeants de PME conduisant les entretiens annuels et professionnels.',
-      prerequisites: 'Aucun prérequis académique. Être amené à préparer ou conduire des entretiens individuels de collaborateurs.',
+      id: 'CD-LEAD-02',
+      category: 'leadership',
+      categoryLabel: 'Leadership',
+      title: 'Manager des managers en phase de croissance',
+      summary: 'Passer du management opérationnel direct à l’animation d’une ligne managériale autonome sans perte de qualité ni surcharge décisionnelle.',
+      duration: '14 h · 2 jours',
+      hours: 14,
+      formatKey: 'inter2',
+      cities: 'Lyon 6e · Paris 8e',
+      nextDate: '4–5 févr. 2027',
+      price: 1950,
+      intraPrice: 5400,
+      audience: 'Directeurs opérationnels, directeurs de site, responsables de départements encadrant des N-1 managers.',
+      prerequisites: 'Encadrer au minimum deux responsables d’équipe ou chefs de service.',
+      accessDelay: '14 jours ouvrés entre l’inscription validée et le début de session.',
       objectives: [
-        'Distinguer obligations légales de l\'entretien professionnel (art. L.6315-1) et finalités de l\'entretien annuel d\'évaluation.',
-        'Préparer et structurer un entretien objectif fondé sur des faits observables et des critères partagés.',
-        'Formuler des axes de progrès clairs, recueillir les besoins en formation et rédiger un compte rendu exploitable.',
-        'Gérer les objections, le désaccord ou la charge émotionnelle pendant un entretien sensible.'
+        'Mettre en place un rituel de pilotage hebdomadaire centré sur les écarts et les arbitrages.',
+        'Accompagner la montée en autonomie de ses N-1 sans se substituer à eux auprès des équipes terrain.',
+        'Harmoniser les pratiques d’évaluation et de recadrage sur l’ensemble du périmètre.'
       ],
-      modules: [
-        {
-          title: 'Jour 1 — Cadre légal & conduite d\'un entretien structuré',
-          detail: 'Obligations employeur, bilan à 6 ans, préparation des grilles, techniques d\'écoute active et de questionnement.'
-        },
-        {
-          title: 'Jour 2 — Entretiens sensibles & plans de développement',
-          detail: 'Simulations d\'entretiens annuels difficiles, recadrage constructif, formalisation des engagements écrits.'
-        }
-      ],
-      methods:
-        'Études de grilles réelles anonymisées, binômes d\'entraînement avec débriefing croisé, livret de trames d\'entretiens prêtes à l\'emploi. En distanciel : classe virtuelle synchrone (Zoom Pro / Teams) avec sous-salles d\'exercices.',
-      evaluation:
-        'Positionnement amont, grille d\'observation critériée sur deux entretiens simulés, questionnaire de validation des connaissances juridiques et méthodologiques, certificat de réalisation.',
-      satisfaction: '97,6 % de satisfaction (94 stagiaires en 2026)'
+      methods: 'Co-développement structuré, ateliers de conception de rituels managériaux, jeux de rôles sur entretiens de recadrage N-1.',
+      evaluation: 'Quiz de positionnement initial, étude de cas pratique notée en binôme, grille d’auto-évaluation des acquis et bilan à 60 jours.',
+      accessibility: 'Salles accessibles PMR. Adaptations pédagogiques, temps majoré ou supports contrastés sur sollicitation auprès de Claire Delacroix.',
+      indicators: 'Satisfaction 2026 : 96,9 % · Assiduité : 98,8 % · 78 participants évalués.',
+      days: [
+        { title: 'Jour 1 — Redéfinir la valeur ajoutée du N+2', detail: 'Sortir du réflexe pompier, structurer la subsidiarité, calibrer les indicateurs de pilotage sans micro-management.' },
+        { title: 'Jour 2 — Aligner et développer ses managers relais', detail: 'Conduire des entretiens de responsabilisation, réguler les tensions inter-services, formaliser la feuille de route trimestrielle.' }
+      ]
     },
     {
-      id: 'cd-chg-03',
-      ref: 'CD-CHG-03',
-      version: 'v2.9',
-      updatedAt: '15/12/2026',
-      theme: 'Conduite du changement',
-      formats: ['Inter', 'Intra'],
-      title: 'Piloter une transformation d\'équipe sans perdre l\'engagement',
-      summary:
-        'Accompagner une réorganisation, un nouvel outil métier ou une croissance rapide en mobilisant les relais internes et en traitant les résistances.',
-      duration: '14 heures (2 jours)',
-      nextSession: '11-12 février 2027 (Lyon 6e)',
-      priceInter: '1 280 € HT / stagiaire',
-      priceIntra: '3 100 € HT / groupe (jusqu\'à 10 pers.)',
-      financing: 'Éligible financement OPCO et Plan de développement des compétences.',
-      accessDelay: '15 jours ouvrés en inter ; 4 semaines en intra après entretien de cadrage.',
-      audience: 'Directeurs de service, chefs de projet transformation, DRH et managers impliqués dans un projet de changement organisationnel.',
-      prerequisites: 'Avoir un projet de transformation en cours ou prévu dans les 6 prochains mois (cas fil rouge travaillé en séance).',
+      id: 'CD-COMEX-01',
+      category: 'comex',
+      categoryLabel: 'Comex',
+      title: 'Alignement stratégique et dynamique de Comex',
+      summary: 'Transformer une réunion de reporting en instance de décision collective, réduire les silos et sécuriser l’exécution du plan à 3 ans.',
+      duration: '21 h · 3 jours',
+      hours: 21,
+      formatKey: 'comex3',
+      cities: 'Paris 8e · Intra',
+      nextDate: '10–12 févr. 2027',
+      price: 2850,
+      intraPrice: 7800,
+      audience: 'Membres de comité de direction, PDG, DG, directeurs financiers, industriels, commerciaux et RH.',
+      prerequisites: 'Siéger dans un comité de direction ou préparer son intégration au Comex.',
+      accessDelay: '14 jours ouvrés (ou 21 jours pour un déploiement intra sur-mesure incluant entretiens individuels).',
       objectives: [
-        'Cartographier les parties prenantes, les impacts métiers et les zones de résistance prévisibles.',
-        'Construire un plan de communication et de concertation adapté à chaque étape du changement.',
-        'Identifier et outiller les managers relais pour sécuriser l\'appropriation sur le terrain.',
-        'Définir des indicateurs simples d\'adoption et ajuster le dispositif en continu.'
+        'Refondre l’ordre du jour et les règles de décision d’un Comex pour consacrer 70 % du temps à l’arbitrage.',
+        'Identifier et lever les non-dits inter-directions qui freinent la mise en œuvre stratégique.',
+        'Décliner un cap stratégique en trois priorités trimestrielles mesurables et partagées.'
       ],
-      modules: [
-        {
-          title: 'Jour 1 — Diagnostic d\'impact & lecture des résistances',
-          detail: 'Courbe du changement, matrice des alliés et freins, analyse des impacts humains sur le cas réel de chaque stagiaire.'
-        },
-        {
-          title: 'Jour 2 — Plan de déploiement & animation des relais',
-          detail: 'Séquencement des annonces, ateliers participatifs d\'appropriation, tableau de bord de suivi à 3 et 6 mois.'
-        }
-      ],
-      methods:
-        'Travail en sous-groupes sur les projets réels des participants, canevas de cartographie d\'impacts, co-développement encadré par un consultant senior en organisation.',
-      evaluation:
-        'Diagnostic initial avant session, soutenance courte du plan de conduite du changement devant le groupe avec grille d\'évaluation formateur, attestation de réalisation.',
-      satisfaction: '96,8 % de satisfaction (62 stagiaires en 2026)'
+      methods: 'Diagnostic de maturité de gouvernance, simulation de séance de Comex sous contrainte de crise, atelier de charte décisionnelle.',
+      evaluation: 'Audit initial des pratiques de gouvernance, élaboration d’une charte de fonctionnement évaluée par l’intervenant, suivi post-session à J+60.',
+      accessibility: 'Locaux PMR et possibilité d’intervention intra sur site adapté. Contact référente handicap : handicap@cap-direction.fr.',
+      indicators: 'Satisfaction 2026 : 98,4 % · Assiduité : 99,5 % · 66 participants évalués.',
+      days: [
+        { title: 'Jour 1 — Architecture d’un Comex décisionnel', detail: 'Séparer l’information de l’arbitrage, règles de préparation des dossiers, responsabilités solidaires.' },
+        { title: 'Jour 2 — Réguler les désaccords productifs', detail: 'Sortir du consensus mou, traiter les conflits de ressources entre directions, simulation de crise.' },
+        { title: 'Jour 3 — De la décision à la cascade managériale', detail: 'Communication unifiée post-Comex, suivi des engagements trimestriels, revue de gouvernance.' }
+      ]
     },
     {
-      id: 'cd-rh-04',
-      ref: 'CD-RH-04',
-      version: 'v3.1',
-      updatedAt: '15/12/2026',
-      theme: 'RH',
-      formats: ['Intra', 'Distanciel'],
-      title: 'Recruter sans biais et structurer l\'intégration (Onboarding PME)',
-      summary:
-        'Fiabiliser vos recrutements, sécuriser la non-discrimination légale et réduire le turnover pendant la période d\'essai.',
-      duration: '14 heures (2 jours)',
-      nextSession: '25-26 février 2027 (Classe virtuelle)',
-      priceInter: '1 150 € HT / stagiaire',
-      priceIntra: '2 850 € HT / groupe (jusqu\'à 10 pers.)',
-      financing: 'Éligible OPCO (notamment actions de professionnalisation RH PME < 50 salariés).',
-      accessDelay: '15 jours ouvrés en classe virtuelle ; 3 semaines en intra-entreprise.',
-      audience: 'Chargés de recrutement, RRH, dirigeants de PME et managers opérationnels participant aux entretiens d\'embauche.',
-      prerequisites: 'Aucun prérequis spécifique. Connaissance basique du processus de recrutement en entreprise souhaitable.',
+      id: 'CD-COMEX-02',
+      category: 'comex',
+      categoryLabel: 'Comex',
+      title: 'Gouvernance financière et arbitrage d’investissement',
+      summary: 'Maîtriser les leviers de création de valeur, lire un bilan sous l’angle du cash et défendre une décision d’investissement devant actionnaires ou banquiers.',
+      duration: '21 h · 3 jours',
+      hours: 21,
+      formatKey: 'comex3',
+      cities: 'Paris 8e · Lyon 6e',
+      nextDate: '3–5 mars 2027',
+      price: 2850,
+      intraPrice: 7800,
+      audience: 'Dirigeants non-financiers, directeurs de BU, membres de Comex impliqués dans les budgets et CAPEX.',
+      prerequisites: 'Avoir la responsabilité d’un centre de profit ou participer aux arbitrages budgétaires annuels.',
+      accessDelay: '14 jours ouvrés après signature de la convention.',
       objectives: [
-        'Définir un besoin de recrutement en compétences observables et rédiger une offre attractive conforme au cadre légal.',
-        'Conduire un entretien structuré évitant les biais cognitifs et les critères discriminatoires (art. L.1132-1).',
-        'Évaluer objectivement les candidats à l\'aide d\'une scorecard partagée entre RH et managers.',
-        'Bâtir un parcours d\'intégration sur 90 jours incluant points d\'étape et suivi de période d\'essai.'
+        'Analyser rapidement la rentabilité opérationnelle, le BFR et la génération de trésorerie d’une activité.',
+        'Évaluer un dossier d’investissement (VAN, TRI, délai de récupération) avec scénarios de sensibilité.',
+        'Présenter un arbitrage budgétaire argumenté devant un conseil d’administration ou un comité bancaire.'
       ],
-      modules: [
-        {
-          title: 'Jour 1 — Définition du poste, cadre légal & entretien structuré',
-          detail: 'Prévention des discriminations, grille de compétences, questions comportementales (méthode STAR), mises en situation.'
-        },
-        {
-          title: 'Jour 2 — Aide à la décision & parcours d\'intégration 90 jours',
-          detail: 'Grille de scoring multi-évaluateurs, annonce de décision, feuille de route J-15 à J+90 et rôle du parrain interne.'
-        }
-      ],
-      methods:
-        'Ateliers de rédaction d\'annonces, simulations d\'entretiens de recrutement, kit complet de scorecards et checklists d\'onboarding transmis au format éditable.',
-      evaluation:
-        'Positionnement amont, analyse critique d\'une grille d\'entretien, mise en situation évaluée et quiz réglementaire non-discrimination.',
-      satisfaction: '97,2 % de satisfaction (54 stagiaires en 2026)'
+      methods: 'Études de comptes réels anonymisés d’ETI, modélisation sur cas chiffré, soutenance orale devant un jury de pairs.',
+      evaluation: 'Test diagnostic comptable amont, soutenance d’un cas d’arbitrage CAPEX évaluée sur grille, attestation d’acquis.',
+      accessibility: 'Locaux conformes PMR, supports numériques accessibles (PDF balisés, police agrandie sur demande).',
+      indicators: 'Satisfaction 2026 : 97,2 % · Assiduité : 99,0 % · 58 participants évalués.',
+      days: [
+        { title: 'Jour 1 — Lecture stratégique du compte de résultat et du cash', detail: 'EBE, capacité d’autofinancement, pilotage du BFR, signaux faibles de tension de trésorerie.' },
+        { title: 'Jour 2 — Arbitrages CAPEX et financement de croissance', detail: 'Coût du capital, critères de sélection d’investissement, effets de levier et covenants.' },
+        { title: 'Jour 3 — Soutenance et dialogue actionnarial', detail: 'Préparation d’un dossier de comité d’investissement, mise en situation de soutenance et débriefing.' }
+      ]
     },
     {
-      id: 'cd-com-05',
-      ref: 'CD-COM-05',
-      version: 'v4.0',
-      updatedAt: '15/12/2026',
-      theme: 'Commercial',
-      formats: ['Inter', 'Intra'],
-      title: 'Négociation commerciale B2B complexe & défense de la marge',
-      summary:
-        'Préparer vos négociations à forts enjeux, répondre aux acheteurs professionnels et concéder uniquement contre contreparties mesurées.',
-      duration: '21 heures (3 jours)',
-      nextSession: '9-11 mars 2027 (Lyon 6e)',
-      priceInter: '1 720 € HT / stagiaire',
-      priceIntra: '4 350 € HT / groupe (jusqu\'à 8 pers.)',
-      financing: 'Éligible financement OPCO et Plan de développement des compétences.',
-      accessDelay: '15 jours ouvrés en inter-entreprises ; 4 semaines en intra-entreprise.',
-      audience: 'Responsables grands comptes, ingénieurs d\'affaires, directeurs commerciaux et dirigeants vendant en cycle B2B.',
-      prerequisites: 'Disposer d\'au moins 1 an d\'expérience en vente B2B ou en négociation de contrats de prestations/équipements.',
+      id: 'CD-TRANS-01',
+      category: 'transformation',
+      categoryLabel: 'Transformation',
+      title: 'Conduire une transformation organisationnelle',
+      summary: 'Séquencer un projet de réorganisation, d’intégration post-acquisition ou de bascule numérique sans rupture opérationnelle ni démobilisation.',
+      duration: '14 h · 2 jours',
+      hours: 14,
+      formatKey: 'inter2',
+      cities: 'Lyon 6e · Paris 8e',
+      nextDate: '18–19 mars 2027',
+      price: 1950,
+      intraPrice: 5400,
+      audience: 'Dirigeants, DRH, directeurs de transformation, chefs de programmes stratégiques.',
+      prerequisites: 'Piloter ou sponsoriser un projet de transformation touchant au moins 20 collaborateurs.',
+      accessDelay: '14 jours ouvrés après confirmation d’inscription.',
       objectives: [
-        'Structurer une préparation de négociation intégrant MESORE, point de rupture et cartographie des décideurs.',
-        'Défendre la valeur ajoutée de son offre face aux tactiques de pression tarifaire des acheteurs.',
-        'Piloter un tableau de concessions/contreparties protégeant la marge nette du contrat.',
-        'Conclure et verrouiller les engagements écrits sans céder en fin de parcours.'
+        'Cartographier les parties prenantes, les zones d’impact métier et les risques de rupture opérationnelle.',
+        'Concevoir un plan de déploiement phasé associant managers intermédiaires et relais terrain.',
+        'Piloter l’adoption par des indicateurs concrets d’usage et ajuster le dispositif en continu.'
       ],
-      modules: [
-        {
-          title: 'Jour 1 — Architecture de la négociation & valeur perçue',
-          detail: 'Préparation stratégique, calcul du coût des concessions, identification des leviers non tarifaires.'
-        },
-        {
-          title: 'Jour 2 — Tactiques acheteurs & simulations haute fidélité',
-          detail: 'Décryptage des 8 tactiques classiques d\'achat, simulations filmées face à un acheteur exigeant, débriefing individuel.'
-        },
-        {
-          title: 'Jour 3 — Négociation multi-interlocuteurs & verrouillage',
-          detail: 'Gestion d\'un comité de décision, conclusion contractuelle, ancrage sur deux dossiers réels en cours.'
-        }
-      ],
-      methods:
-        'Effectif volontairement réduit à 8 personnes. Simulations intensives basées sur les offres réelles des participants, enregistrement vidéo commenté et grille de calcul de marge.',
-      evaluation:
-        'Auto-positionnement amont, grille d\'évaluation comportementale sur 2 négociations simulées (préparation, argumentation, préservation marge), attestation de fin de formation.',
-      satisfaction: '97,9 % de satisfaction (48 stagiaires en 2026)'
+      methods: 'Travail direct sur le projet réel de chaque participant, boîte à outils de conduite du changement, retours d’expérience sectoriels.',
+      evaluation: 'Diagnostic projet initial, présentation du plan de conduite de transformation en fin de J2, point d’avancement à J+60.',
+      accessibility: 'Sites PMR Paris et Lyon. Aménagements individuels étudiés avant session par la référente handicap.',
+      indicators: 'Satisfaction 2026 : 97,0 % · Assiduité : 99,2 % · 64 participants évalués.',
+      days: [
+        { title: 'Jour 1 — Cadrage des impacts et stratégie d’alliance', detail: 'Analyse des pertes et gains par population, identification des sponsors et des points de blocage.' },
+        { title: 'Jour 2 — Séquençage, communication et ancrage', detail: 'Feuille de route de transition sur 6 mois, dispositifs d’accompagnement managérial, indicateurs d’adoption.' }
+      ]
     },
     {
-      id: 'cd-mgt-06',
-      ref: 'CD-MGT-06',
-      version: 'v2.5',
-      updatedAt: '15/12/2026',
-      theme: 'Management',
-      formats: ['Intra', 'Inter'],
-      title: 'Direction de PME : gouvernance, CODIR et alignement stratégique',
-      summary:
-        'Professionnaliser le fonctionnement de votre comité de direction, clarifier les arbitrages et aligner les priorités annuelles.',
-      duration: '14 heures (2 jours)',
-      nextSession: '18-19 mars 2027 (Lyon 6e)',
-      priceInter: '1 580 € HT / stagiaire',
-      priceIntra: '3 900 € HT / CODIR (jusqu\'à 8 membres)',
-      financing: 'Éligible financement OPCO (volet dirigeants salariés / cadres dirigeants) et plan de formation.',
-      accessDelay: '15 jours ouvrés en inter ; 4 à 6 semaines en intra pour un CODIR complet.',
-      audience: 'Dirigeants de PME/ETI, directeurs généraux adjoints et membres de comités de direction.',
-      prerequisites: 'Exercer une responsabilité de direction générale ou siéger au sein d\'un CODIR / comité de pilotage.',
+      id: 'CD-TRANS-02',
+      category: 'transformation',
+      categoryLabel: 'Transformation',
+      title: 'Dialogue social et négociation en contexte tendu',
+      summary: 'Préparer une négociation d’accord collectif ou une consultation CSE sensible avec méthode, sécurité juridique et maîtrise de la relation.',
+      duration: '14 h · 2 jours',
+      hours: 14,
+      formatKey: 'inter2',
+      cities: 'Paris 8e · Lyon 6e',
+      nextDate: '1–2 avr. 2027',
+      price: 1950,
+      intraPrice: 5400,
+      audience: 'DRH, directeurs de site, dirigeants présidant le CSE, responsables relations sociales.',
+      prerequisites: 'Participer à la conduite des instances représentatives du personnel ou aux négociations collectives.',
+      accessDelay: '14 jours ouvrés entre validation administrative et entrée en session.',
       objectives: [
-        'Définir la charte de fonctionnement, le rythme et les règles de décision d\'un comité de direction efficace.',
-        'Distinguer temps opérationnel et temps stratégique pour éviter l\'enlisement des réunions CODIR.',
-        'Décliner 3 à 5 priorités trimestrielles mesurables et aligner les responsables de pôles.',
-        'Renforcer la solidarité de décision et le relais managérial vers les équipes.'
+        'Structurer une feuille de route de négociation (mandat, zone d’accord, scénarios de repli).',
+        'Conduire une séance de CSE tendue en maintenant un cadre factuel, respectueux et juridiquement sécurisé.',
+        'Sécuriser la rédaction des accords et la communication auprès des salariés.'
       ],
-      modules: [
-        {
-          title: 'Jour 1 — Diagnostic de gouvernance & clarification des rôles',
-          detail: 'Audit express des pratiques CODIR, responsabilités croisées, gestion des désaccords constructifs en comité.'
-        },
-        {
-          title: 'Jour 2 — Feuille de route stratégique & rituels de pilotage',
-          detail: 'Architecture des indicateurs clés, conduite d\'arbitrages, charte d\'engagements CODIR immédiatement applicable.'
-        }
-      ],
-      methods:
-        'Animation par un ancien dirigeant d\'ETI et consultant en gouvernance. Ateliers d\'alignement, matrices RACI de direction et études de cas de PME industrielles et de services.',
-      evaluation:
-        'Entretien préparatoire individuel avant session, production d\'une charte CODIR et d\'un tableau d\'indicateurs validés en fin de J2, suivi à 90 jours.',
-      satisfaction: '96,5 % de satisfaction (36 dirigeants en 2026)'
+      methods: 'Co-animation par un ex-DRH industriel et un avocat en droit social, simulations réalistes de séances CSE et négociations NAO/réorganisation.',
+      evaluation: 'Questionnaire de positionnement juridique, mise en situation de négociation évaluée, synthèse individuelle d’acquis.',
+      accessibility: 'Accès PMR intégral. Adaptation possible des mises en situation et supports sur demande auprès de Claire Delacroix.',
+      indicators: 'Satisfaction 2026 : 96,8 % · Assiduité : 98,9 % · 52 participants évalués.',
+      days: [
+        { title: 'Jour 1 — Stratégie de négociation et sécurisation juridique', detail: 'Préparation du mandat, calendrier social, obligations d’information-consultation, gestion des expertises.' },
+        { title: 'Jour 2 — Conduite de séance sensible et sortie par le haut', detail: 'Simulations filmées de négociation tendue, techniques de désescalade, formalisation de l’accord.' }
+      ]
     }
   ];
 
-  let activeTheme = 'all';
-  let activeFormat = 'all';
-  let lastFocusedEl = null;
+  // Paramètres indicatifs OPCO 2026-2027
+  const OPCO_PROFILES = {
+    atlas: { label: 'ATLAS', smallRate: 0.72, smallCap: 95, medRate: 0.42, medCap: 60, largeRate: 0.18, largeCap: 35 },
+    opco2i: { label: 'OPCO 2i', smallRate: 0.68, smallCap: 90, medRate: 0.45, medCap: 65, largeRate: 0.22, largeCap: 40 },
+    opcoep: { label: 'OPCO EP', smallRate: 0.75, smallCap: 95, medRate: 0.38, medCap: 55, largeRate: 0.15, largeCap: 30 },
+    akto: { label: 'AKTO', smallRate: 0.65, smallCap: 85, medRate: 0.40, medCap: 55, largeRate: 0.16, largeCap: 30 },
+    afdas: { label: 'AFDAS', smallRate: 0.70, smallCap: 90, medRate: 0.40, medCap: 58, largeRate: 0.18, largeCap: 32 }
+  };
 
-  const coursesGrid = document.getElementById('courses-grid');
-  const catalogCount = document.getElementById('catalog-count');
-  const themeButtons = document.querySelectorAll('#theme-filters .filter-btn');
-  const formatButtons = document.querySelectorAll('#format-filters .filter-btn');
-  const needCourseSelect = document.getElementById('need-course');
-  const programModal = document.getElementById('program-modal');
-  const programDocument = document.getElementById('program-document');
-  const btnCloseModal = document.getElementById('btn-close-modal');
-  const btnPrintSheet = document.getElementById('btn-print-sheet');
+  const FORMATS = {
+    inter2: { label: 'Inter-entreprises 2 jours', hours: 14, unitPrice: 1950, isGroup: false },
+    comex3: { label: 'Parcours Comex 3 jours', hours: 21, unitPrice: 2850, isGroup: false },
+    intra2: { label: 'Intra sur-mesure 2 jours', hours: 14, groupPrice: 5400, isGroup: true }
+  };
 
-  function escapeHtml(value) {
-    return String(value)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  function populateCourseSelect() {
-    if (!needCourseSelect) return;
-    COURSES.forEach((course) => {
-      const option = document.createElement('option');
-      option.value = `${course.ref} — ${course.title}`;
-      option.textContent = `${course.ref} · ${course.title} (${course.duration})`;
-      needCourseSelect.appendChild(option);
-    });
-    const customOption = document.createElement('option');
-    customOption.value = 'Parcours sur mesure / Ingénierie pédagogique';
-    customOption.textContent = 'Besoin spécifique — Ingénierie sur mesure';
-    needCourseSelect.appendChild(customOption);
-  }
-
-  function formatLabels(formats) {
-    const map = {
-      Inter: 'Inter-entreprises',
-      Intra: 'Intra-entreprise',
-      Distanciel: 'Distanciel'
-    };
-    return formats
-      .map((f) => `<span class="format-tag">${escapeHtml(map[f] || f)}</span>`)
-      .join('');
-  }
-
-  function renderCourses() {
-    if (!coursesGrid) return;
-
-    const filtered = COURSES.filter((course) => {
-      const themeMatch = activeTheme === 'all' || course.theme === activeTheme;
-      const formatMatch = activeFormat === 'all' || course.formats.includes(activeFormat);
-      return themeMatch && formatMatch;
-    });
-
-    if (catalogCount) {
-      const label = filtered.length > 1 ? 'programmes disponibles' : 'programme disponible';
-      catalogCount.textContent = `${filtered.length} ${label}`;
+  const SIZE_INFO = {
+    small: {
+      label: 'Moins de 50 salariés',
+      device: 'Plan de Développement PDC',
+      hint: 'Éligible aux fonds mutualisés du Plan de Développement des Compétences (prise en charge majorée).'
+    },
+    medium: {
+      label: '50 à 299 salariés',
+      device: 'Co-financement OPCO / FNE',
+      hint: 'Mobilisation des dispositifs thématiques de branche, FNE-Formation ou versements conventionnels.'
+    },
+    large: {
+      label: '300 salariés et +',
+      device: 'Plan interne & dispositifs ciblés',
+      hint: 'Financement principal sur budget formation interne, complété selon accords de branche ou transitions.'
     }
+  };
 
-    if (filtered.length === 0) {
-      coursesGrid.innerHTML = `
-        <div class="empty-state">
-          <h3>Aucun programme ne correspond à cette combinaison</h3>
-          <p>Tous nos parcours peuvent être adaptés en intra-entreprise ou en classe virtuelle sur mesure.</p>
-          <button type="button" class="btn btn--secondary btn--sm" id="reset-filters-btn">Réinitialiser les filtres</button>
+  const state = {
+    filter: 'all',
+    activeCourse: null,
+    sim: {
+      size: 'small',
+      opco: 'atlas',
+      format: 'inter2',
+      participants: 3
+    },
+    lastSimSnapshot: null,
+    lenis: null
+  };
+
+  const formatEur = (val) => `${Math.round(val).toLocaleString('fr-FR')} €`;
+
+  // =========================================================================
+  // 1. CATALOGUE EXPLORER & SLIDE-OVER RNQ V10 DRAWER
+  // =========================================================================
+  const catalogueList = document.getElementById('catalogue-list');
+  const filterButtons = document.querySelectorAll('#catalogue-filters .filter-tab');
+  const drawer = document.getElementById('rnq-drawer');
+  const drawerBackdrop = document.getElementById('rnq-backdrop');
+  const drawerCode = document.getElementById('drawer-code');
+  const drawerBody = document.getElementById('drawer-body');
+  const printSheet = document.getElementById('print-sheet');
+
+  function renderCatalogue() {
+    if (!catalogueList) return;
+    const filtered = state.filter === 'all'
+      ? COURSES
+      : COURSES.filter((c) => c.category === state.filter);
+
+    catalogueList.innerHTML = filtered.map((c) => `
+      <article class="course-row" data-course-id="${c.id}">
+        <div class="course-meta-col">
+          <span class="course-ref">${c.id}</span>
+          <span class="course-cat">${c.categoryLabel}</span>
         </div>
-      `;
-      const resetBtn = document.getElementById('reset-filters-btn');
-      if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-          activeTheme = 'all';
-          activeFormat = 'all';
-          syncFilterButtons();
-          renderCourses();
-        });
-      }
-      return;
-    }
+        <div class="course-main">
+          <h3>${c.title}</h3>
+          <p>${c.summary}</p>
+        </div>
+        <div class="course-logistics">
+          <strong>${c.duration}</strong>
+          <span>${c.cities}</span><br>
+          <span>Prochaine : ${c.nextDate}</span>
+        </div>
+        <div class="course-price">
+          ${formatEur(c.price)}
+          <span>net / pers. (intra ${formatEur(c.intraPrice)})</span>
+        </div>
+        <div class="course-action">
+          <button type="button" class="btn btn-outline btn-sm js-open-rnq" data-id="${c.id}">
+            Consulter la fiche RNQ
+          </button>
+        </div>
+      </article>
+    `).join('');
 
-    coursesGrid.innerHTML = filtered
-      .map(
-        (course) => `
-        <article class="course-card">
-          <div>
-            <div class="course-card__top">
-              <span class="course-card__theme">${escapeHtml(course.theme)}</span>
-              <span class="course-card__ref">Réf. ${escapeHtml(course.ref)} · MAJ ${escapeHtml(course.updatedAt)}</span>
-            </div>
-            <h3 class="course-card__title">${escapeHtml(course.title)}</h3>
-            <p class="course-card__summary">${escapeHtml(course.summary)}</p>
+    catalogueList.querySelectorAll('.js-open-rnq').forEach((btn) => {
+      btn.addEventListener('click', () => openRnqDrawer(btn.dataset.id));
+    });
+  }
 
-            <dl class="course-card__specs">
-              <div>
-                <dt>Durée</dt>
-                <dd>${escapeHtml(course.duration)}</dd>
-              </div>
-              <div>
-                <dt>Tarif Inter</dt>
-                <dd>${escapeHtml(course.priceInter.replace(' / stagiaire', ''))}</dd>
-              </div>
-              <div>
-                <dt>Tarif Intra</dt>
-                <dd>${escapeHtml(course.priceIntra.split(' / ')[0])}</dd>
-              </div>
-            </dl>
-
-            <div class="course-card__formats" aria-label="Formats disponibles">
-              ${formatLabels(course.formats)}
-            </div>
-          </div>
-
-          <div class="course-card__footer">
-            <span class="course-card__session">Prochaine session : ${escapeHtml(course.nextSession)}</span>
-            <button type="button" class="btn btn--primary btn--sm" data-open-course="${escapeHtml(course.id)}">
-              Fiche Qualiopi (Ind. 1)
-            </button>
-          </div>
-        </article>
-      `
-      )
-      .join('');
-
-    coursesGrid.querySelectorAll('[data-open-course]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const course = COURSES.find((c) => c.id === btn.dataset.openCourse);
-        if (course) openProgramModal(course, btn);
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.filter = btn.dataset.filter;
+      filterButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
       });
-    });
-  }
-
-  function syncFilterButtons() {
-    themeButtons.forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.theme === activeTheme);
-    });
-    formatButtons.forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.format === activeFormat);
-    });
-  }
-
-  themeButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeTheme = btn.dataset.theme;
-      syncFilterButtons();
-      renderCourses();
+      renderCatalogue();
     });
   });
 
-  formatButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeFormat = btn.dataset.format;
-      syncFilterButtons();
-      renderCourses();
-    });
-  });
+  function openRnqDrawer(courseId) {
+    const course = COURSES.find((c) => c.id === courseId);
+    if (!course || !drawer) return;
+    state.activeCourse = course;
+    drawerCode.textContent = course.id;
 
-  function openProgramModal(course, triggerEl) {
-    if (!programModal || !programDocument) return;
-    lastFocusedEl = triggerEl || document.activeElement;
+    drawerBody.innerHTML = `
+      <div class="drawer-header-block">
+        <h2 id="drawer-title">${course.title}</h2>
+        <p>${course.summary}</p>
+      </div>
 
-    const objectivesHtml = course.objectives
-      .map((item) => `<li>${escapeHtml(item)}</li>`)
-      .join('');
-
-    const modulesHtml = course.modules
-      .map(
-        (mod) => `
-        <div class="doc-module">
-          <strong>${escapeHtml(mod.title)}</strong>
-          <p>${escapeHtml(mod.detail)}</p>
+      <dl class="drawer-specs">
+        <div class="drawer-spec-cell">
+          <dt>Durée &amp; format</dt>
+          <dd>${course.duration} · Présentiel (6 à 12 pairs)</dd>
         </div>
-      `
-      )
-      .join('');
-
-    programDocument.innerHTML = `
-      <header class="doc-header">
-        <div>
-          <p class="doc-header__org">Cap Direction Formation · NDA 84 69 18421 69 · Certifié Qualiopi (Actions de formation)</p>
-          <h2 id="modal-program-title">${escapeHtml(course.title)}</h2>
-          <p style="margin:0;color:#566171;font-size:0.88rem;">Domaine : ${escapeHtml(course.theme)} · ${escapeHtml(course.satisfaction)}</p>
+        <div class="drawer-spec-cell">
+          <dt>Tarif net de taxe</dt>
+          <dd>${formatEur(course.price)} / pers. · Intra ${formatEur(course.intraPrice)}</dd>
         </div>
-        <div class="doc-header__meta">
-          <div><strong>Réf. ${escapeHtml(course.ref)}</strong> (${escapeHtml(course.version)})</div>
-          <div>Mise à jour : ${escapeHtml(course.updatedAt)}</div>
-          <div>Fiche conforme RNQ V10 — Ind. 1</div>
+        <div class="drawer-spec-cell">
+          <dt>Villes &amp; prochaine session</dt>
+          <dd>${course.cities} · ${course.nextDate}</dd>
         </div>
-      </header>
-
-      <dl class="doc-summary-grid">
-        <div>
-          <dt>Durée</dt>
-          <dd>${escapeHtml(course.duration)}</dd>
-        </div>
-        <div>
-          <dt>Formats</dt>
-          <dd>${escapeHtml(course.formats.join(' / '))}</dd>
-        </div>
-        <div>
-          <dt>Tarif Inter</dt>
-          <dd>${escapeHtml(course.priceInter)}</dd>
-        </div>
-        <div>
-          <dt>Tarif Intra</dt>
-          <dd>${escapeHtml(course.priceIntra)}</dd>
+        <div class="drawer-spec-cell">
+          <dt>Délai d’accès</dt>
+          <dd>${course.accessDelay}</dd>
         </div>
       </dl>
 
-      <section class="doc-section">
-        <h3>Objectifs pédagogiques opérationnels et évaluables</h3>
-        <p>À l'issue de la formation, le stagiaire sera capable de :</p>
-        <ul>${objectivesHtml}</ul>
-      </section>
+      <div class="drawer-sec">
+        <h3>Public visé &amp; prérequis</h3>
+        <p><strong>Public :</strong> ${course.audience}</p>
+        <p style="margin-top:8px;"><strong>Prérequis :</strong> ${course.prerequisites}</p>
+      </div>
 
-      <section class="doc-section doc-two-col">
-        <div>
-          <h3>Public visé</h3>
-          <p>${escapeHtml(course.audience)}</p>
-        </div>
-        <div>
-          <h3>Prérequis</h3>
-          <p>${escapeHtml(course.prerequisites)}</p>
-        </div>
-      </section>
+      <div class="drawer-sec">
+        <h3>Objectifs pédagogiques mesurables</h3>
+        <ul>
+          ${course.objectives.map((o) => `<li>${o}</li>`).join('')}
+        </ul>
+      </div>
 
-      <section class="doc-section">
+      <div class="drawer-sec">
         <h3>Programme détaillé</h3>
-        <div class="doc-modules">${modulesHtml}</div>
-      </section>
+        <div class="drawer-days">
+          ${course.days.map((d) => `
+            <div class="drawer-day">
+              <strong>${d.title}</strong>
+              <p>${d.detail}</p>
+            </div>
+          `).join('')}
+        </div>
+      </div>
 
-      <section class="doc-section doc-two-col">
-        <div>
-          <h3>Délais &amp; modalités d'accès</h3>
-          <p>${escapeHtml(course.accessDelay)}</p>
-          <p>Prochaine session inter programmée : <strong>${escapeHtml(course.nextSession)}</strong>.</p>
-        </div>
-        <div>
-          <h3>Tarifs &amp; financements</h3>
-          <p><strong>Inter :</strong> ${escapeHtml(course.priceInter)}<br><strong>Intra :</strong> ${escapeHtml(course.priceIntra)}</p>
-          <p>${escapeHtml(course.financing)}</p>
-        </div>
-      </section>
+      <div class="drawer-sec">
+        <h3>Méthodes mobilisées &amp; modalités d’évaluation</h3>
+        <p><strong>Pédagogie :</strong> ${course.methods}</p>
+        <p style="margin-top:8px;"><strong>Évaluation :</strong> ${course.evaluation}</p>
+      </div>
 
-      <section class="doc-section doc-two-col">
-        <div>
-          <h3>Méthodes pédagogiques &amp; moyens techniques</h3>
-          <p>${escapeHtml(course.methods)}</p>
-        </div>
-        <div>
-          <h3>Modalités d'évaluation &amp; sanction</h3>
-          <p>${escapeHtml(course.evaluation)}</p>
-        </div>
-      </section>
+      <div class="drawer-sec">
+        <h3>Accessibilité PMR &amp; situation de handicap (Ind. 26)</h3>
+        <p>${course.accessibility}</p>
+      </div>
 
-      <section class="doc-section">
-        <h3>Accessibilité aux personnes en situation de handicap (Ind. 26)</h3>
-        <p>
-          Nos locaux (42 cours Franklin Roosevelt, Lyon 6e) sont accessibles aux personnes à mobilité réduite. Pour toute situation de handicap nécessitant une adaptation pédagogique, technique ou organisationnelle, contactez notre référente handicap, <strong>Claire Delorme</strong>, dès l'inscription : <strong>04 72 18 44 12</strong> ou <strong>handicap@capdirection-formation.fr</strong> (réponse sous 48h ouvrées).
-        </p>
-      </section>
-
-      <footer class="doc-footer-actions">
-        <div class="doc-legal-stamp">
-          Cap Direction Formation SAS — SIRET 894 312 508 00024 — NDA 84 69 18421 69 (Auvergne-Rhône-Alpes ; cet enregistrement ne vaut pas agrément de l'État) — Certificat Qualiopi n° FR-Q26-04198 (Actions de formation).
-        </div>
-        <button type="button" class="btn btn--primary btn--sm no-print" id="btn-request-this-course">
-          Demander un devis / Recueil de besoin
-        </button>
-      </footer>
+      <div class="drawer-sec">
+        <h3>Indicateurs de résultats du module (Ind. 2)</h3>
+        <p class="tabular">${course.indicators}</p>
+      </div>
     `;
 
-    const requestBtn = document.getElementById('btn-request-this-course');
-    if (requestBtn) {
-      requestBtn.addEventListener('click', () => {
-        if (needCourseSelect) {
-          needCourseSelect.value = `${course.ref} — ${course.title}`;
-        }
-        closeProgramModal();
-        const needsSection = document.getElementById('recueil-besoins');
-        if (needsSection) {
-          needsSection.scrollIntoView({ behavior: 'smooth' });
-        }
+    drawerBackdrop.hidden = false;
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (state.lenis) state.lenis.stop();
+    const closeBtn = document.getElementById('btn-close-rnq');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeRnqDrawer() {
+    if (!drawer) return;
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    drawerBackdrop.hidden = true;
+    document.body.style.overflow = '';
+    if (state.lenis) state.lenis.start();
+  }
+
+  document.getElementById('btn-close-rnq')?.addEventListener('click', closeRnqDrawer);
+  drawerBackdrop?.addEventListener('click', closeRnqDrawer);
+
+  document.getElementById('btn-print-rnq')?.addEventListener('click', () => {
+    const c = state.activeCourse;
+    if (!c || !printSheet) return;
+    printSheet.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #000;padding-bottom:8pt;margin-bottom:12pt;">
+        <div>
+          <strong>CAP DIRECTION FORMATION</strong> · Paris 8e &amp; Lyon 6e<br>
+          <span style="font-size:8.5pt;">Certifié Qualiopi Actions de formation (N° FR-Q26-04192) · NDA 84 69 21408 69</span>
+        </div>
+        <div style="text-align:right;font-size:9pt;"><strong>Fiche Programme RNQ V10</strong><br>Réf. ${c.id}</div>
+      </div>
+      <h1>${c.title}</h1>
+      <p>${c.summary}</p>
+      <div class="p-meta">
+        <div><strong>Durée :</strong> ${c.duration}</div>
+        <div><strong>Tarif net (exo. TVA) :</strong> ${formatEur(c.price)} / pers. (Intra ${formatEur(c.intraPrice)})</div>
+        <div><strong>Lieux &amp; session :</strong> ${c.cities} · ${c.nextDate}</div>
+        <div><strong>Délai d’accès :</strong> ${c.accessDelay}</div>
+      </div>
+      <h2>Public visé et prérequis</h2>
+      <p><strong>Public :</strong> ${c.audience}<br><strong>Prérequis :</strong> ${c.prerequisites}</p>
+      <h2>Objectifs pédagogiques mesurables</h2>
+      <ul>${c.objectives.map((o) => `<li>${o}</li>`).join('')}</ul>
+      <h2>Programme séquencé</h2>
+      ${c.days.map((d) => `<p><strong>${d.title}</strong> — ${d.detail}</p>`).join('')}
+      <h2>Méthodes pédagogiques et évaluation</h2>
+      <p>${c.methods} ${c.evaluation}</p>
+      <h2>Accessibilité handicap et indicateurs</h2>
+      <p>${c.accessibility}<br>${c.indicators}</p>
+      <div class="p-foot">
+        Cap Direction Formation SAS · SIRET 849 312 508 00024 · 19 cours Vitton, 69006 Lyon · 04 72 83 19 40 · conseil@cap-direction.fr<br>
+        L’enregistrement de la déclaration d’activité ne vaut pas agrément de l’État. Document actualisé en décembre 2026.
+      </div>
+    `;
+    window.print();
+  });
+
+  document.getElementById('btn-drawer-inquire')?.addEventListener('click', () => {
+    const c = state.activeCourse;
+    closeRnqDrawer();
+    const progSelect = document.getElementById('f-program');
+    const typeSelect = document.getElementById('f-type');
+    if (progSelect && c) {
+      const match = Array.from(progSelect.options).find((o) => o.value.startsWith(c.id));
+      if (match) progSelect.value = match.value;
+    }
+    if (typeSelect) typeSelect.value = 'devis';
+    document.getElementById('contact-demande')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.getElementById('btn-drawer-sim')?.addEventListener('click', () => {
+    const c = state.activeCourse;
+    closeRnqDrawer();
+    if (c && c.formatKey) {
+      setSimFormat(c.formatKey);
+    }
+    document.getElementById('simulateur')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // =========================================================================
+  // 2. SIMULATEUR FINANCEMENT OPCO / PLAN DE DÉVELOPPEMENT
+  // =========================================================================
+  const simSizeBtns = document.querySelectorAll('#sim-size-group .seg-btn');
+  const simFormatBtns = document.querySelectorAll('#sim-format-group .seg-btn');
+  const simOpcoSelect = document.getElementById('sim-opco');
+  const simRange = document.getElementById('sim-participants');
+  const simParticipantsOut = document.getElementById('sim-participants-val');
+
+  function setSimFormat(formatKey) {
+    state.sim.format = formatKey;
+    simFormatBtns.forEach((b) => {
+      const active = b.dataset.format === formatKey;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-checked', String(active));
+    });
+    updateSimulator();
+  }
+
+  function updateSimulator() {
+    const { size, opco, format, participants } = state.sim;
+    const profile = OPCO_PROFILES[opco];
+    const fmt = FORMATS[format];
+    const sizeMeta = SIZE_INFO[size];
+
+    const totalHours = fmt.hours * participants;
+    const totalCost = fmt.isGroup ? fmt.groupPrice : fmt.unitPrice * participants;
+    const perPerson = totalCost / participants;
+
+    let rate = profile.smallRate;
+    let hourlyCap = profile.smallCap;
+    if (size === 'medium') {
+      rate = profile.medRate;
+      hourlyCap = profile.medCap;
+    } else if (size === 'large') {
+      rate = profile.largeRate;
+      hourlyCap = profile.largeCap;
+    }
+
+    const capLimit = totalHours * hourlyCap;
+    const rawOpco = Math.min(totalCost * rate, capLimit);
+    const opcoAmount = Math.round(rawOpco);
+    const companyAmount = Math.max(0, Math.round(totalCost - opcoAmount));
+
+    const opcoPct = totalCost > 0 ? Math.round((opcoAmount / totalCost) * 100) : 0;
+    const companyPct = 100 - opcoPct;
+
+    state.lastSimSnapshot = {
+      sizeLabel: sizeMeta.label,
+      device: sizeMeta.device,
+      opcoLabel: profile.label,
+      formatLabel: fmt.label,
+      participants,
+      totalHours,
+      totalCost,
+      perPerson,
+      opcoAmount,
+      companyAmount,
+      opcoPct,
+      companyPct,
+      hourlyCap
+    };
+
+    if (simParticipantsOut) {
+      simParticipantsOut.textContent = `${participants} participant${participants > 1 ? 's' : ''}`;
+    }
+    const hintEl = document.getElementById('sim-size-hint');
+    if (hintEl) hintEl.textContent = sizeMeta.hint;
+
+    const tagEl = document.getElementById('sim-device-tag');
+    if (tagEl) tagEl.textContent = `${profile.label} · ${sizeMeta.device}`;
+
+    const totalEl = document.getElementById('sim-total-cost');
+    if (totalEl) totalEl.textContent = formatEur(totalCost);
+
+    const perEl = document.getElementById('sim-per-person');
+    if (perEl) {
+      perEl.textContent = `Soit ${formatEur(perPerson)} net par participant · ${totalHours} h cumulées`;
+    }
+
+    const opcoPctEl = document.getElementById('sim-opco-pct');
+    const compPctEl = document.getElementById('sim-company-pct');
+    const barOpco = document.getElementById('sim-bar-opco');
+    const barCompany = document.getElementById('sim-bar-company');
+
+    if (opcoPctEl) opcoPctEl.textContent = `${opcoPct} %`;
+    if (compPctEl) compPctEl.textContent = `${companyPct} %`;
+    if (barOpco) barOpco.style.width = `${opcoPct}%`;
+    if (barCompany) barCompany.style.width = `${companyPct}%`;
+
+    const opcoEurEl = document.getElementById('sim-opco-eur');
+    const compEurEl = document.getElementById('sim-company-eur');
+    const capEl = document.getElementById('sim-hourly-cap');
+
+    if (opcoEurEl) opcoEurEl.textContent = formatEur(opcoAmount);
+    if (compEurEl) compEurEl.textContent = formatEur(companyAmount);
+    if (capEl) capEl.textContent = `${hourlyCap} € / h / stagiaire`;
+  }
+
+  simSizeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.sim.size = btn.dataset.size;
+      simSizeBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-checked', String(active));
+      });
+      updateSimulator();
+    });
+  });
+
+  simFormatBtns.forEach((btn) => {
+    btn.addEventListener('click', () => setSimFormat(btn.dataset.format));
+  });
+
+  simOpcoSelect?.addEventListener('change', (e) => {
+    state.sim.opco = e.target.value;
+    updateSimulator();
+  });
+
+  simRange?.addEventListener('input', (e) => {
+    state.sim.participants = Number(e.target.value);
+    updateSimulator();
+  });
+
+  document.getElementById('btn-sim-inquire')?.addEventListener('click', () => {
+    const s = state.lastSimSnapshot;
+    const msg = document.getElementById('f-message');
+    const typeSelect = document.getElementById('f-type');
+    if (typeSelect) typeSelect.value = state.sim.format === 'intra2' ? 'intra' : 'devis';
+    if (msg && s) {
+      msg.value = `Simulation OPCO (${s.opcoLabel}, ${s.sizeLabel}) — ${s.formatLabel} pour ${s.participants} participant(s). Coût global estimé : ${formatEur(s.totalCost)} (OPCO ${s.opcoPct} % / reste à charge ${formatEur(s.companyAmount)}). Merci de me transmettre la convention et le devis officiel.`;
+    }
+    document.getElementById('contact-demande')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.getElementById('btn-sim-print')?.addEventListener('click', () => {
+    const s = state.lastSimSnapshot;
+    if (!s || !printSheet) return;
+    printSheet.innerHTML = `
+      <div style="border-bottom:2px solid #000;padding-bottom:8pt;margin-bottom:14pt;">
+        <strong>CAP DIRECTION FORMATION</strong> — Simulation de financement OPCO<br>
+        <span style="font-size:8.5pt;">Certifié Qualiopi Actions de formation (N° FR-Q26-04192) · NDA 84 69 21408 69</span>
+      </div>
+      <h1>Estimation budgétaire &amp; financement ${s.opcoLabel}</h1>
+      <div class="p-meta">
+        <div><strong>Effectif entreprise :</strong> ${s.sizeLabel}</div>
+        <div><strong>Dispositif mobilisé :</strong> ${s.device}</div>
+        <div><strong>Format retenu :</strong> ${s.formatLabel}</div>
+        <div><strong>Effectif à former :</strong> ${s.participants} participant(s) (${s.totalHours} h cumulées)</div>
+      </div>
+      <h2>Synthèse financière (exonérée de TVA — art. 261-4-4° CGI)</h2>
+      <p><strong>Coût pédagogique total :</strong> ${formatEur(s.totalCost)} (${formatEur(s.perPerson)} / participant)</p>
+      <p><strong>Prise en charge ${s.opcoLabel} estimée (${s.opcoPct} %) :</strong> ${formatEur(s.opcoAmount)} (plafond horaire retenu : ${s.hourlyCap} € / h)</p>
+      <p><strong>Reste à charge net entreprise (${s.companyPct} %) :</strong> ${formatEur(s.companyAmount)}</p>
+      <div class="p-foot">
+        Simulation non contractuelle basée sur les barèmes indicatifs OPCO 2026–2027. Contact financement : conseil@cap-direction.fr · 04 72 83 19 40.
+      </div>
+    `;
+    window.print();
+  });
+
+  // =========================================================================
+  // 3. CERTIFICAT MODAL & GOVERNANCE / COMPLAINT FORM
+  // =========================================================================
+  const certModal = document.getElementById('cert-modal');
+  function openCertModal() {
+    if (!certModal) return;
+    certModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (state.lenis) state.lenis.stop();
+  }
+  function closeCertModal() {
+    if (!certModal) return;
+    certModal.hidden = true;
+    document.body.style.overflow = '';
+    if (state.lenis) state.lenis.start();
+  }
+
+  document.getElementById('btn-open-cert')?.addEventListener('click', openCertModal);
+  document.getElementById('btn-close-cert')?.addEventListener('click', closeCertModal);
+  certModal?.addEventListener('click', (e) => {
+    if (e.target === certModal) closeCertModal();
+  });
+  document.getElementById('btn-print-cert')?.addEventListener('click', () => {
+    if (!printSheet) return;
+    printSheet.innerHTML = `
+      <h1>Certificat Qualiopi — N° FR-Q26-04192</h1>
+      <p><strong>Organisme certificateur :</strong> Bureau Veritas Certification France</p>
+      <p><strong>Titulaire :</strong> Cap Direction Formation SAS — SIREN 849 312 508 — NDA 84 69 21408 69</p>
+      <p><strong>Catégorie d’action certifiée :</strong> Actions de formation (L.6313-1 - 1°)</p>
+      <p><strong>Validité :</strong> du 15 octobre 2025 au 14 octobre 2028 (audit de surveillance novembre 2026 : 0 écart).</p>
+      <div class="p-foot">L’enregistrement de la déclaration d’activité ne vaut pas agrément de l’État.</div>
+    `;
+    window.print();
+  });
+
+  const govForm = document.getElementById('governance-form');
+  const formFeedback = document.getElementById('form-feedback');
+  govForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('f-name').value.trim();
+    const company = document.getElementById('f-company').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const message = document.getElementById('f-message').value.trim();
+    const type = document.getElementById('f-type').value;
+
+    if (!name || !company || !email || !email.includes('@') || !message) {
+      formFeedback.hidden = false;
+      formFeedback.classList.add('is-error');
+      formFeedback.textContent = 'Merci de renseigner votre nom, entreprise, courriel professionnel et l’objet détaillé de votre démarche.';
+      return;
+    }
+
+    const prefix = type === 'reclamation' ? 'REC' : type === 'handicap' ? 'PSH' : 'DEM';
+    const ref = `${prefix}-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    formFeedback.hidden = false;
+    formFeedback.classList.remove('is-error');
+
+    if (type === 'reclamation') {
+      formFeedback.textContent = `Réclamation enregistrée au registre qualité sous la référence ${ref}. Un accusé de réception formel vous est adressé sous 48 h ouvrées et une réponse écrite motivée sous 10 jours ouvrés.`;
+    } else if (type === 'handicap') {
+      formFeedback.textContent = `Dossier transmis à Claire Delacroix, Référente Handicap (réf. ${ref}). Elle vous contactera sous 48 h ouvrées pour étudier les aménagements adaptés.`;
+    } else {
+      formFeedback.textContent = `Demande enregistrée sous la référence ${ref}. Votre conseiller Cap Direction vous transmet le programme détaillé et le devis OPCO sous 24 h ouvrées.`;
+    }
+    govForm.reset();
+  });
+
+  // =========================================================================
+  // 4. MOBILE MENU & KEYBOARD ESC
+  // =========================================================================
+  const menuToggle = document.getElementById('menu-toggle');
+  const menuClose = document.getElementById('menu-close');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+
+  function setMobileMenu(open) {
+    if (!mobileDrawer || !menuToggle) return;
+    mobileDrawer.classList.toggle('is-open', open);
+    mobileDrawer.setAttribute('aria-hidden', String(!open));
+    menuToggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (state.lenis) open ? state.lenis.stop() : state.lenis.start();
+  }
+
+  menuToggle?.addEventListener('click', () => setMobileMenu(true));
+  menuClose?.addEventListener('click', () => setMobileMenu(false));
+  mobileDrawer?.addEventListener('click', (e) => {
+    if (e.target === mobileDrawer) setMobileMenu(false);
+  });
+  mobileDrawer?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMobileMenu(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (drawer?.classList.contains('is-open')) closeRnqDrawer();
+      if (certModal && !certModal.hidden) closeCertModal();
+      if (mobileDrawer?.classList.contains('is-open')) setMobileMenu(false);
+    }
+  });
+
+  // =========================================================================
+  // 5. LENIS + GSAP SCROLLTRIGGER (ZERO OPACITY-0 TRAPS, STATIC AUDITED KPIS)
+  // =========================================================================
+  function initMotion() {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    if (window.Lenis) {
+      state.lenis = new window.Lenis({
+        duration: 1.05,
+        smoothWheel: true
+      });
+      if (window.gsap && window.ScrollTrigger) {
+        state.lenis.on('scroll', window.ScrollTrigger.update);
+        window.gsap.ticker.add((time) => {
+          state.lenis.raf(time * 1000);
+        });
+        window.gsap.ticker.lagSmoothing(0);
+      } else {
+        const raf = (time) => {
+          state.lenis.raf(time);
+          requestAnimationFrame(raf);
+        };
+        requestAnimationFrame(raf);
+      }
+    }
+
+    if (window.gsap && window.ScrollTrigger) {
+      const { gsap, ScrollTrigger } = window;
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Subtle architectural vertical lift (elements stay fully opaque, never trapped at opacity 0)
+      gsap.utils.toArray('.hero-frame, .method-media, .gov-block').forEach((el) => {
+        gsap.from(el, {
+          y: 22,
+          duration: 0.75,
+          ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 92%',
+            once: true
+          }
+        });
       });
     }
-
-    programModal.hidden = false;
-    document.body.classList.add('modal-open');
-    if (btnCloseModal) btnCloseModal.focus();
   }
 
-  function closeProgramModal() {
-    if (!programModal || programModal.hidden) return;
-    programModal.hidden = true;
-    document.body.classList.remove('modal-open');
-    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-      lastFocusedEl.focus();
+  // =========================================================================
+  // 6. FLOATING ?from=hub BACK LINK
+  // =========================================================================
+  function initHubBackLink() {
+    if (new URLSearchParams(window.location.search).get('from') === 'hub') {
+      const link = document.createElement('a');
+      link.className = 'hub-back-link';
+      link.href = '../../index.html?niche=qualiopi';
+      link.innerHTML = `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <span>Retour au portfolio</span>
+      `;
+      document.body.appendChild(link);
     }
   }
 
-  if (btnCloseModal) {
-    btnCloseModal.addEventListener('click', closeProgramModal);
-  }
-
-  if (programModal) {
-    programModal.addEventListener('click', (event) => {
-      if (event.target === programModal) closeProgramModal();
-    });
-  }
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && programModal && !programModal.hidden) {
-      closeProgramModal();
-    }
-  });
-
-  if (btnPrintSheet) {
-    btnPrintSheet.addEventListener('click', () => {
-      window.print();
-    });
-  }
-
-  // Onglets Qualité (Handicap / Réclamation / Certificat)
-  const tabButtons = document.querySelectorAll('[data-quality-tab]');
-  const tabPanels = document.querySelectorAll('.tab-panel');
-
-  function activateQualityTab(tabName) {
-    tabButtons.forEach((btn) => {
-      const isSelected = btn.dataset.qualityTab === tabName;
-      btn.classList.toggle('is-active', isSelected);
-      btn.setAttribute('aria-selected', String(isSelected));
-    });
-    tabPanels.forEach((panel) => {
-      const isTarget = panel.id === `panel-${tabName}`;
-      panel.classList.toggle('is-active', isTarget);
-      panel.hidden = !isTarget;
-    });
-  }
-
-  tabButtons.forEach((btn) => {
-    btn.addEventListener('click', () => activateQualityTab(btn.dataset.qualityTab));
-  });
-
-  document.querySelectorAll('[data-open-quality-tab]').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      const targetTab = trigger.dataset.openQualityTab;
-      activateQualityTab(targetTab);
-      const section = document.getElementById('qualite-psh');
-      if (section) section.scrollIntoView({ behavior: 'smooth' });
-    });
-  });
-
-  // Formulaire Recueil des Besoins (Ind. 4)
-  const needsForm = document.getElementById('needs-form');
-  const needsFeedback = document.getElementById('needs-feedback');
-
-  if (needsForm && needsFeedback) {
-    needsForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const company = needsForm.company.value.trim();
-      const name = needsForm.name.value.trim();
-      const email = needsForm.email.value.trim();
-      const course = needsForm.course.value.trim();
-      const context = needsForm.context.value.trim();
-
-      if (!company || !name || !email || !email.includes('@') || !course || !context) {
-        needsFeedback.className = 'form-feedback form-feedback--error';
-        needsFeedback.innerHTML =
-          'Merci de renseigner tous les champs obligatoires (entreprise, interlocuteur, email valide, formation et contexte).';
-        needsFeedback.hidden = false;
-        return;
-      }
-
-      const refNumber = `BES-2026-${String(Math.floor(1000 + Math.random() * 9000))}`;
-      const pshMention = needsForm.psh.checked
-        ? ' Une copie confidentielle a été orientée vers Claire Delorme (Référente Handicap).'
-        : '';
-
-      needsFeedback.className = 'form-feedback form-feedback--success';
-      needsFeedback.innerHTML = `
-        <strong>Recueil des besoins enregistré — Dossier ${escapeHtml(refNumber)}</strong><br>
-        Merci ${escapeHtml(name)} (${escapeHtml(company)}). Votre demande concernant <em>${escapeHtml(course)}</em> a bien été transmise à notre direction pédagogique. Un entretien de cadrage vous sera proposé sous 24h ouvrées.${escapeHtml(pshMention)}
-      `;
-      needsFeedback.hidden = false;
-      needsForm.reset();
-    });
-  }
-
-  // Registre de Réclamation Horodaté (Ind. 30)
-  const claimForm = document.getElementById('claim-form');
-  const claimTicket = document.getElementById('claim-ticket');
-
-  if (claimForm && claimTicket) {
-    claimForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const name = claimForm.name.value.trim();
-      const email = claimForm.email.value.trim();
-      const message = claimForm.message.value.trim();
-      const role = claimForm.role.value;
-      const category = claimForm.category.value;
-      const session = claimForm.session.value.trim() || 'Non précisée';
-
-      if (!name || !email || !email.includes('@') || !message) {
-        claimTicket.className = 'form-feedback form-feedback--error';
-        claimTicket.innerHTML =
-          'Veuillez compléter votre identité, une adresse email valide et la description factuelle de la réclamation.';
-        claimTicket.hidden = false;
-        return;
-      }
-
-      const now = new Date();
-      const pad = (n) => String(n).padStart(2, '0');
-      const stampCode = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
-      const rand = String(Math.floor(1000 + Math.random() * 9000));
-      const ticketId = `REC-CD-${stampCode}-${rand}`;
-      const formattedDate = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} à ${pad(now.getHours())}h${pad(now.getMinutes())}`;
-
-      claimTicket.className = 'ticket-box';
-      claimTicket.innerHTML = `
-        <p style="margin:0 0 0.3rem;font-weight:600;">Réclamation enregistrée au registre qualité (Ind. 30)</p>
-        <div class="ticket-box__code">Ticket de suivi : ${escapeHtml(ticketId)}</div>
-        <ul class="ticket-box__meta">
-          <li><strong>Horodatage :</strong> ${escapeHtml(formattedDate)}</li>
-          <li><strong>Déclarant :</strong> ${escapeHtml(name)} (${escapeHtml(role)}) — ${escapeHtml(email)}</li>
-          <li><strong>Catégorie :</strong> ${escapeHtml(category)} · Session : ${escapeHtml(session)}</li>
-        </ul>
-        <p style="margin:0;">Accusé de réception qualifié sous 48 heures ouvrées et réponse motivée sous 10 jours ouvrés maximum.</p>
-      `;
-      claimTicket.hidden = false;
-      claimForm.reset();
-    });
-  }
-
-  // Menu mobile
-  const navToggle = document.getElementById('nav-toggle');
-  const mainNav = document.getElementById('main-nav');
-  if (navToggle && mainNav) {
-    navToggle.addEventListener('click', () => {
-      const open = mainNav.classList.toggle('is-open');
-      navToggle.setAttribute('aria-expanded', String(open));
-    });
-    mainNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mainNav.classList.remove('is-open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  // Bouton discret retour au portfolio UNIQUEMENT si ?from=hub
-  if (new URLSearchParams(window.location.search).get('from') === 'hub') {
-    const backLink = document.createElement('a');
-    backLink.href = '../../index.html?niche=qualiopi';
-    backLink.className = 'portfolio-back-btn';
-    backLink.textContent = '← Retour au portfolio';
-    document.body.appendChild(backLink);
-  }
-
-  populateCourseSelect();
-  renderCourses();
+  // Init
+  renderCatalogue();
+  updateSimulator();
+  initHubBackLink();
+  window.addEventListener('load', initMotion);
 })();

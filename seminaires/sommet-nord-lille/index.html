@@ -4,395 +4,450 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Forum Direction &amp; Transformation 2027 — Groupe Nordia · Euratechnologies Lille</title>
-  <meta name="description" content="Forum Direction & Transformation du Groupe Nordia & Filiales le 18 mars 2027 à Euratechnologies, Lille.">
+  <title>SNL. — Sommet Industrie & IA du Nord · Lille (18 Novembre 2027)</title>
+  <meta name="description" content="Sommet Industrie & IA du Nord à Lille Grand Palais le 18 novembre 2027. Une journée, 8 keynotes et 450 dirigeants industriels et technologiques.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Groupe Nordia — Forum Direction & Transformation">
-        <span class="brand-square" aria-hidden="true">N</span>
-        <span class="brand-meta">
-          <strong>Groupe Nordia</strong>
-          <span>Forum Transformation · 18.03.27</span>
-        </span>
+  <a class="skip-link" href="#orateurs">Aller au contenu principal</a>
+
+  <!-- Floating Return to Hub (?from=hub only) -->
+  <a id="hub-return" class="hub-return" href="../../index.html?niche=seminaires" hidden aria-label="Retour à la sélection Séminaires">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M10.5 3.5L6 8L10.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+    </svg>
+    <span>Retour Hub</span>
+  </a>
+
+  <!-- Sticky Architectural Header (Wix 2376: 1px hairline + flush edge-to-edge violet Réserver CTA) -->
+  <header class="site-header" id="site-header">
+    <div class="header-bar">
+      <a href="#hero" class="snl-logo" aria-label="SNL. Sommet Nord Lille — Accueil">
+        <span>SNL</span><span class="violet-dot" aria-hidden="true"></span>
       </a>
 
-      <nav class="site-nav" id="main-nav" aria-label="Navigation principale">
-        <a href="#agenda">Agenda 3 salles</a>
-        <a href="#accreditation">Accréditation</a>
-        <a href="#ressources">Ressources &amp; FAQ</a>
+      <nav class="header-nav" aria-label="Navigation principale">
+        <a href="#orateurs">Orateurs</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#lieu">Le Lieu</a>
+        <a href="#billetterie">Accréditation</a>
       </nav>
 
-      <div class="header-actions">
-        <button type="button" class="btn-parcours" id="open-drawer-btn" aria-controls="parcours-drawer" aria-expanded="false">
-          Mon parcours <span class="parcours-count" id="header-parcours-count">0</span>
+      <div class="header-right">
+        <button type="button" class="mobile-burger" id="snl-burger" aria-expanded="false" aria-controls="snl-mobile-drawer" aria-label="Ouvrir la navigation">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M2.5 6.5H17.5M2.5 13.5H17.5" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
         </button>
-        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">
-          <span></span>
-          <span></span>
-        </button>
+        <a href="#billetterie" class="header-cta-flush">Réserver</a>
       </div>
     </div>
   </header>
 
+  <!-- Mobile Drawer -->
+  <div class="snl-drawer" id="snl-mobile-drawer" aria-hidden="true">
+    <div class="snl-drawer-panel">
+      <div class="snl-drawer-top">
+        <span class="snl-logo"><span>SNL</span><span class="violet-dot" aria-hidden="true"></span></span>
+        <button type="button" class="snl-drawer-close" id="snl-drawer-close" aria-label="Fermer le menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5L15.5 15.5M15.5 4.5L4.5 15.5" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="snl-drawer-links" aria-label="Navigation mobile">
+        <a href="#orateurs" data-snl-close>Orateurs</a>
+        <a href="#agenda" data-snl-close>Agenda</a>
+        <a href="#lieu" data-snl-close>Le Lieu</a>
+        <a href="#billetterie" data-snl-close>Pass & Accréditation</a>
+      </nav>
+      <div class="snl-drawer-foot">
+        <p>18 Novembre 2027 · Lille Grand Palais</p>
+        <a href="#billetterie" class="btn-violet full-width" data-snl-close>Réserver un pass</a>
+      </div>
+    </div>
+  </div>
+
   <main>
-    <!-- Hero Architectural Suisse -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-left">
-            <p class="kicker">FORUM ANNUEL · GROUPE NORDIA &amp; FILIALES</p>
-            <h1>Forum Direction &amp; Transformation</h1>
-            <p class="hero-lead">
-              Une journée opérationnelle à Euratechnologies réunissant les 240 dirigeants, directeurs métiers et chefs de projets transformation de nos cinq filiales autour de trois salles thématiques.
-            </p>
-            <div class="hero-cta-row">
-              <a href="#agenda" class="btn btn-black">Construire mon parcours</a>
-              <a href="#accreditation" class="btn btn-brick">Accréditation express</a>
-            </div>
-          </div>
+    <!-- 1. HERO 100VH WITH INTERACTIVE THREE.JS WEBGL 3D CONTOUR TERRAIN / SPHERE -->
+    <section class="hero" id="hero">
+      <canvas id="snl-webgl" class="hero-webgl" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
 
-          <figure class="hero-right">
-            <div class="hero-img-frame">
-              <img src="../../assets/img/n1_sommet_lille_hero.jpg" alt="Auditorium en briques rouges à Euratechnologies Lille">
-            </div>
-            <figcaption class="hero-caption">
-              <span>BLANCHISSERIE EURATECHNOLOGIES · LILLE</span>
-              <span>50°38'N · 3°01'E</span>
-            </figcaption>
-          </figure>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-edition">Édition 2027 · Hauts-de-France · Auditorium Vauban</p>
+          <h1 class="hero-title">Sommet Industrie &amp; IA du Nord</h1>
+          <p class="hero-lead">Une journée de conférences techniques et de retours d'usine réunissant 450 dirigeants industriels, chercheurs en IA et investisseurs européens à Lille.</p>
         </div>
 
-        <div class="index-strip" aria-label="Repères du forum">
-          <div class="index-cell">
-            <span class="index-num">01</span>
-            <span class="index-label">Date</span>
-            <strong>Jeudi 18 mars 2027</strong>
+        <!-- Bottom-Right Fused 1px Bordered Tabular Bar (Wix 2376 + Eventify) -->
+        <div class="hero-fused-bar">
+          <div class="fused-cells">
+            <div class="fused-cell">
+              <span class="fused-k">DATE</span>
+              <span class="fused-v">18 NOV 2027</span>
+            </div>
+            <div class="fused-cell">
+              <span class="fused-k">LIEU</span>
+              <span class="fused-v">LILLE GRAND PALAIS</span>
+            </div>
+            <div class="fused-cell fused-countdown" aria-label="Compte à rebours avant le 18 novembre 2027">
+              <span class="fused-k">OUVERTURE DANS</span>
+              <span class="fused-v fused-digits" id="snl-cd">---J : --H : --M : --S</span>
+            </div>
           </div>
-          <div class="index-cell">
-            <span class="index-num">02</span>
-            <span class="index-label">Lieu</span>
-            <strong>Euratechnologies, Lille</strong>
-          </div>
-          <div class="index-cell">
-            <span class="index-num">03</span>
-            <span class="index-label">Audience</span>
-            <strong>240 dirigeants &amp; filiales</strong>
-          </div>
-          <div class="index-cell">
-            <span class="index-num">04</span>
-            <span class="index-label">Format</span>
-            <strong>3 salles · 11 conférences</strong>
+          <a href="#agenda" class="fused-cta">Billets &amp; Agenda</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LES ORATEURS (White Editorial Sheet Framed over Ice-Slate #CBD1DE Gutters) -->
+    <section class="section-speakers" id="orateurs">
+      <div class="ice-gutter">
+        <div class="editorial-sheet">
+          <header class="sheet-head reveal-snl">
+            <h2 class="serif-heading-dark">Les Orateurs</h2>
+            <p class="sheet-lead">Huit prises de parole sans complaisance, ancrées dans les ateliers de production, les centres de calcul et les bureaux d'études européens.</p>
+          </header>
+
+          <div class="zigzag-list">
+            <!-- Speaker 01 (Portrait Left) -->
+            <article class="zigzag-row reveal-snl">
+              <div class="vertical-rail" aria-hidden="true">01 ——— IA &amp; Usine 4.0</div>
+              <div class="zigzag-media">
+                <img src="../../assets/img/gal_speaker_6.jpg" alt="Portrait noir et blanc de Hélène Carpentier" class="bw-portrait">
+              </div>
+              <div class="zigzag-copy">
+                <span class="speaker-time-tag">09:00 · Auditorium Vauban</span>
+                <h3>Hélène Carpentier</h3>
+                <p class="speaker-org">Directrice Industrielle · Flandres Aérostructures</p>
+                <p class="speaker-talk">Contrôle qualité par vision embarquée sur lignes critiques</p>
+                <p class="speaker-bio">En deux ans, ses équipes ont ramené le taux de rebut composite de 3,8 % à 0,4 % grâce à des modèles de vision entraînés localement sur site, sans dépendance cloud externe.</p>
+              </div>
+            </article>
+
+            <!-- Speaker 02 (Portrait Right - Zig-Zag Reversed) -->
+            <article class="zigzag-row is-reversed reveal-snl">
+              <div class="vertical-rail" aria-hidden="true">02 ——— Robotique Industrielle</div>
+              <div class="zigzag-media">
+                <img src="../../assets/img/gal_speaker_7.jpg" alt="Portrait noir et blanc de Marc-Antoine Lemaire" class="bw-portrait">
+              </div>
+              <div class="zigzag-copy">
+                <span class="speaker-time-tag">11:00 · Auditorium Vauban</span>
+                <h3>Marc-Antoine Lemaire</h3>
+                <p class="speaker-org">Cofondateur &amp; CTO · NordKinematics</p>
+                <p class="speaker-talk">Cellules robotiques auto-calibrées pour moyennes séries</p>
+                <p class="speaker-bio">Pionnier de la commande adaptative en temps réel, il démontre comment les ETI manufacturières rentabilisent la robotique flexible sur des lots inférieurs à 150 pièces.</p>
+              </div>
+            </article>
+
+            <!-- Speaker 03 (Portrait Left) -->
+            <article class="zigzag-row reveal-snl">
+              <div class="vertical-rail" aria-hidden="true">03 ——— Souveraineté Calcul</div>
+              <div class="zigzag-media">
+                <img src="../../assets/img/gal_speaker_3.jpg" alt="Portrait noir et blanc de Salma Benali" class="bw-portrait">
+              </div>
+              <div class="zigzag-copy">
+                <span class="speaker-time-tag">14:30 · Lab EuraTechnologies</span>
+                <h3>Salma Benali</h3>
+                <p class="speaker-org">VP Infrastructures · EuroCompute Lille</p>
+                <p class="speaker-talk">Clusters GPU industriels à récupération de chaleur fatale</p>
+                <p class="speaker-bio">Architecte du premier centre de calcul industriel des Hauts-de-France couplé au réseau de chaleur urbain, elle détaille les coûts réels d'inférence souveraine.</p>
+              </div>
+            </article>
+
+            <!-- Speaker 04 (Portrait Right - Zig-Zag Reversed) -->
+            <article class="zigzag-row is-reversed reveal-snl">
+              <div class="vertical-rail" aria-hidden="true">04 ——— Décarbonation Nord</div>
+              <div class="zigzag-media">
+                <img src="../../assets/img/gal_speaker_4.jpg" alt="Portrait noir et blanc de Thomas Verhaeghe" class="bw-portrait">
+              </div>
+              <div class="zigzag-copy">
+                <span class="speaker-time-tag">16:45 · Auditorium Vauban</span>
+                <h3>Thomas Verhaeghe</h3>
+                <p class="speaker-org">Directeur Stratégie · Corridor Dunkerque-Lille</p>
+                <p class="speaker-talk">Jumeaux numériques énergétiques des bassins industriels</p>
+                <p class="speaker-bio">À l'interface entre sidérurgie, chimie et réseaux électriques, il présente les premiers résultats d'optimisation prédictive de consommation à l'échelle de la vallée de l'Escaut.</p>
+              </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Agenda Multi-Salles Interactif -->
-    <section class="section" id="agenda">
-      <div class="container">
-        <div class="section-head">
+    <!-- 3. AGENDA ON MIDNIGHT NAVY #0B132B (Giant Ghosted Outline Timestamps — Eventify Signature) -->
+    <section class="section-agenda" id="agenda">
+      <div class="snl-container">
+        <div class="agenda-top reveal-snl">
           <div>
-            <p class="kicker">01 / PROGRAMME MULTI-SALLES</p>
-            <h2>Agenda interactif de la journée</h2>
+            <h2 class="serif-heading-light">Agenda du 18 novembre</h2>
+            <p class="agenda-sub">Deux espaces complémentaires au sein de Lille Grand Palais : keynotes plénières et démonstrations techniques en direct.</p>
           </div>
-          <div class="section-head-right">
-            <p>
-              Sélectionnez les conférences qui correspondent à vos priorités. Les chevauchements horaires entre salles sont détectés automatiquement dans votre parcours personnalisé.
-            </p>
+
+          <div class="room-tabs" role="group" aria-label="Filtrer par salle">
+            <button type="button" class="room-tab is-active" data-room="all" aria-pressed="true">Toutes les salles</button>
+            <button type="button" class="room-tab" data-room="auditorium" aria-pressed="false">Auditorium Vauban</button>
+            <button type="button" class="room-tab" data-room="lab" aria-pressed="false">Lab EuraTechnologies</button>
           </div>
         </div>
 
-        <div class="agenda-toolbar">
-          <div class="room-filters" role="tablist" aria-label="Filtrer par salle">
-            <button type="button" class="room-tab is-active" role="tab" aria-selected="true" data-room="all">Toutes les salles (11)</button>
-            <button type="button" class="room-tab" role="tab" aria-selected="false" data-room="Grande Halle">Grande Halle</button>
-            <button type="button" class="room-tab" role="tab" aria-selected="false" data-room="Salle Brique">Salle Brique</button>
-            <button type="button" class="room-tab" role="tab" aria-selected="false" data-room="Studio Lab">Studio Lab</button>
-          </div>
+        <div class="agenda-rows" id="agenda-rows">
+          <article class="agenda-row reveal-snl" data-room="auditorium">
+            <div class="agenda-info">
+              <span class="agenda-room">Auditorium Vauban · Keynote d'ouverture</span>
+              <h3>Contrôle qualité par vision embarquée sur lignes critiques</h3>
+              <p>Hélène Carpentier (Flandres Aérostructures) — Architecture matérielle embarquée, latence sous 12 ms et gouvernance des jeux de données atelier.</p>
+            </div>
+            <div class="agenda-ghost-time" aria-label="09 heures 00">09:00</div>
+          </article>
 
-          <div class="agenda-summary-bar">
-            <span id="agenda-conflict-indicator" class="conflict-inline" hidden>Conflit horaire dans votre sélection</span>
-            <button type="button" class="btn btn-outline-sm" id="inline-open-drawer">
-              Ouvrir mon parcours (<span id="inline-parcours-count">0</span>)
-            </button>
-          </div>
-        </div>
+          <article class="agenda-row reveal-snl" data-room="auditorium">
+            <div class="agenda-info">
+              <span class="agenda-room">Auditorium Vauban · Plénière</span>
+              <h3>Cellules robotiques auto-calibrées pour moyennes séries</h3>
+              <p>Marc-Antoine Lemaire (NordKinematics) — Démonstration sur scène d'une trajectoire corrigée en direct et amortissement CAPEX sur 24 mois.</p>
+            </div>
+            <div class="agenda-ghost-time" aria-label="11 heures 00">11:00</div>
+          </article>
 
-        <div class="agenda-slots" id="agenda-slots" aria-live="polite">
-          <!-- Peuplé par app.js -->
+          <article class="agenda-row reveal-snl" data-room="lab">
+            <div class="agenda-info">
+              <span class="agenda-room">Lab EuraTechnologies · Session Technique</span>
+              <h3>Clusters GPU industriels à récupération de chaleur fatale</h3>
+              <p>Salma Benali (EuroCompute Lille) — Benchmarks de modèles spécialisés, coûts par million de requêtes et hébergement certifié SecNumCloud.</p>
+            </div>
+            <div class="agenda-ghost-time" aria-label="14 heures 30">14:30</div>
+          </article>
+
+          <article class="agenda-row reveal-snl" data-room="auditorium">
+            <div class="agenda-info">
+              <span class="agenda-room">Auditorium Vauban · Table Ronde</span>
+              <h3>Jumeaux numériques énergétiques des bassins industriels</h3>
+              <p>Thomas Verhaeghe &amp; dirigeants de sites électro-intensifs — Pilotage temps réel des effacements et stockage thermique haute température.</p>
+            </div>
+            <div class="agenda-ghost-time" aria-label="16 heures 45">16:45</div>
+          </article>
+
+          <article class="agenda-row reveal-snl" data-room="lab">
+            <div class="agenda-info">
+              <span class="agenda-room">Lab EuraTechnologies · Clôture &amp; Démonstrateurs</span>
+              <h3>Cocktail industriel &amp; parcours de 14 démonstrateurs IA</h3>
+              <p>Rencontres directes avec les équipes R&amp;D, démonstrations hardware en fonctionnement et échanges investisseurs-dirigeants.</p>
+            </div>
+            <div class="agenda-ghost-time" aria-label="18 heures 30">18:30</div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Accréditation Express & Badge Nominatif QR SVG -->
-    <section class="section section-white" id="accreditation">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="kicker">02 / ACCRÉDITATION EXPRESS</p>
-            <h2>Obtenir votre badge nominatif</h2>
+    <!-- 4. OVERLAPPING FLOATING WHITE METRICS BRIDGE (01 | 08 | 450 + Vertical 1px Violet Hairlines) -->
+    <section class="metrics-bridge-band" aria-label="Chiffres clés du sommet">
+      <div class="snl-container">
+        <div class="metrics-bridge-box reveal-snl">
+          <div class="bridge-stat">
+            <span class="bridge-num">01</span>
+            <span class="bridge-label">JOURNÉE INTENSIVE</span>
           </div>
-          <div class="section-head-right">
-            <p>
-              Validez votre présence en trente secondes. Votre badge d'accès au format architectural avec QR code personnel est généré instantanément et inclut votre parcours sélectionné.
-            </p>
+          <div class="bridge-stat">
+            <span class="bridge-num">08</span>
+            <span class="bridge-label">KEYNOTES TECHNIQUES</span>
           </div>
+          <div class="bridge-stat">
+            <span class="bridge-num">450</span>
+            <span class="bridge-label">DIRIGEANTS &amp; CTO</span>
+          </div>
+          <a href="#billetterie" class="bridge-cta">Réserver un Pass</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LE LIEU — 50/50 B&W SPLIT ON ICE-SLATE #CBD1DE -->
+    <section class="section-venue" id="lieu">
+      <div class="venue-split">
+        <div class="venue-photo-col">
+          <img src="../../assets/img/n1_sommet_lille_hero.jpg" alt="Architecture intérieure contemporaine de Lille Grand Palais en noir et blanc" class="venue-bw-photo">
         </div>
 
-        <div class="accred-grid">
-          <form class="accred-form" id="accred-form" novalidate>
-            <div class="form-row-2">
-              <div class="field">
-                <label for="n-firstname">Prénom <span class="req">*</span></label>
-                <input type="text" id="n-firstname" name="firstName" placeholder="Thomas" required>
+        <div class="venue-info-col">
+          <div class="venue-info-inner reveal-snl">
+            <h2 class="serif-heading-dark">Lille Grand Palais</h2>
+            <p class="venue-desc">Conçu par Rem Koolhaas au carrefour ferroviaire de l'Europe du Nord-Ouest, Lille Grand Palais accueille le sommet dans l'Auditorium Vauban et les espaces d'exposition attenants, à 6 minutes à pied des deux gares TGV.</p>
+
+            <dl class="venue-specs">
+              <div class="spec-row">
+                <dt>Paris Nord · TGV</dt>
+                <dd>1h00 directe · Gare Lille Flandres à 450 m</dd>
               </div>
-              <div class="field">
-                <label for="n-lastname">Nom <span class="req">*</span></label>
-                <input type="text" id="n-lastname" name="lastName" placeholder="Vermeulen" required>
+              <div class="spec-row">
+                <dt>Londres · Eurostar</dt>
+                <dd>1h20 directe · Gare Lille Europe à 550 m</dd>
               </div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="field">
-                <label for="n-email">Email professionnel <span class="req">*</span></label>
-                <input type="email" id="n-email" name="email" placeholder="t.vermeulen@groupe-nordia.fr" required>
+              <div class="spec-row">
+                <dt>Bruxelles · Eurostar</dt>
+                <dd>35 min directe · Cadencement toutes les heures</dd>
               </div>
-              <div class="field">
-                <label for="n-entity">Filiale / Entité <span class="req">*</span></label>
-                <select id="n-entity" name="entity" required>
-                  <option value="">Sélectionner votre entité</option>
-                  <option value="Nordia Holding — Siège Lille">Nordia Holding — Siège Lille</option>
-                  <option value="Nordia Énergie &amp; Réseaux">Nordia Énergie &amp; Réseaux</option>
-                  <option value="Nordia Logistique &amp; Fret">Nordia Logistique &amp; Fret</option>
-                  <option value="Nordia Digital &amp; Data">Nordia Digital &amp; Data</option>
-                  <option value="Nordia Immobilier Industriel">Nordia Immobilier Industriel</option>
-                  <option value="Direction Invitée / Partenaire">Direction Invitée / Partenaire</option>
-                </select>
+              <div class="spec-row">
+                <dt>Adresse</dt>
+                <dd>1 Boulevard des Cités Unies, 59777 Lille</dd>
               </div>
-            </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div class="form-row-2">
-              <div class="field">
-                <label for="n-role">Fonction <span class="req">*</span></label>
-                <input type="text" id="n-role" name="role" placeholder="Directeur des Opérations" required>
-              </div>
-              <div class="field">
-                <label for="n-lunch">Déjeuner sur place (12h15)</label>
-                <select id="n-lunch" name="lunch">
-                  <option value="Menu standard">Menu standard</option>
-                  <option value="Menu végétarien">Menu végétarien</option>
-                  <option value="Sans gluten / sans lactose">Sans gluten / sans lactose</option>
-                  <option value="Sans déjeuner">Sans déjeuner</option>
-                </select>
-              </div>
-            </div>
+    <!-- 6. INTERACTIVE TICKET PASS CONFIGURATOR (Dirigeant / Équipe / Presse -> QR SVG + .ICS) -->
+    <section class="section-tickets" id="billetterie">
+      <div class="ice-gutter">
+        <div class="editorial-sheet ticket-sheet">
+          <div class="ticket-head reveal-snl">
+            <h2 class="serif-heading-dark">Accréditation &amp; Pass 2027</h2>
+            <p class="sheet-lead">Sélectionnez votre catégorie d'accès pour calculer votre commande et générer immédiatement votre pass nominatif QR + invitation agenda.</p>
+          </div>
 
-            <label class="checkbox-line">
-              <input type="checkbox" id="n-cocktail" name="cocktail" checked>
-              <span>Je participe au cocktail de clôture &amp; networking à la Grande Halle (18h15 – 20h00).</span>
-            </label>
+          <div class="ticket-grid">
+            <!-- Left: Tier Selector + Live Calculator -->
+            <div class="ticket-tiers">
+              <div class="tier-list" role="radiogroup" aria-label="Choix du pass">
+                <button type="button" class="tier-card is-selected" data-tier="dirigeant" aria-checked="true" role="radio">
+                  <div class="tier-top">
+                    <span class="tier-name">Pass Dirigeant</span>
+                    <span class="tier-price">690 € HT</span>
+                  </div>
+                  <p class="tier-desc">Accès intégral Auditorium Vauban + Lab EuraTechnologies, déjeuner assis, dossier benchmark IA 2027 et cocktail de clôture.</p>
+                </button>
 
-            <div class="form-alert" id="accred-error" role="alert" hidden></div>
+                <button type="button" class="tier-card" data-tier="equipe" aria-checked="false" role="radio">
+                  <div class="tier-top">
+                    <span class="tier-name">Pass Équipe (Lot de 3)</span>
+                    <span class="tier-price">1 650 € HT</span>
+                  </div>
+                  <p class="tier-desc">Trois accès nominatifs pour votre COMEX ou direction technique (-20 %), table réservée au déjeuner et accès prioritaire aux démonstrateurs.</p>
+                </button>
 
-            <button type="submit" class="btn btn-brick btn-full">Générer mon badge d'accréditation</button>
-          </form>
-
-          <!-- Zone Badge -->
-          <div class="badge-stage" aria-live="polite">
-            <div class="badge-empty" id="badge-empty">
-              <span class="badge-empty-code">NRD · 27 · LIL</span>
-              <h3>Aperçu du badge d'accès</h3>
-              <p>
-                Complétez le formulaire ci-contre pour générer votre badge nominatif avec QR code de contrôle d'entrée à l'accueil d'Euratechnologies (ouverture des portes à 08h15).
-              </p>
-              <ul class="badge-specs">
-                <li>Entrée rapide par QR code sur mobile ou imprimé</li>
-                <li>Synchronisation automatique avec votre parcours 3 salles</li>
-                <li>Wi-Fi sécurisé imprimé au dos du badge sur place</li>
-              </ul>
-            </div>
-
-            <div class="badge-card" id="badge-card" hidden>
-              <div class="badge-top-band">
-                <span>GROUPE NORDIA</span>
-                <span id="badge-id">NRD-27-0000</span>
+                <button type="button" class="tier-card" data-tier="presse" aria-checked="false" role="radio">
+                  <div class="tier-top">
+                    <span class="tier-name">Pass Presse</span>
+                    <span class="tier-price">Accréditation · 0 €</span>
+                  </div>
+                  <p class="tier-desc">Réservé aux journalistes et analystes accrédités sur présentation de carte de presse. Salle presse fibre 10 Gb/s et accès interviews.</p>
+                </button>
               </div>
 
-              <div class="badge-body">
-                <p class="badge-event-title">FORUM DIRECTION &amp; TRANSFORMATION · 18.03.2027</p>
-                <h3 class="badge-person-name" id="badge-name">—</h3>
-                <p class="badge-person-role" id="badge-role">—</p>
-                <p class="badge-person-entity" id="badge-entity">—</p>
-
-                <div class="badge-qr-row">
-                  <div class="badge-qr-box" id="badge-qr" aria-label="QR code badge Nordia"></div>
-                  <div class="badge-meta-col">
-                    <div>
-                      <span>Lieu</span>
-                      <strong>Euratechnologies, Lille</strong>
-                    </div>
-                    <div>
-                      <span>Restauration</span>
-                      <strong id="badge-lunch">—</strong>
-                    </div>
-                    <div>
-                      <span>Networking 18h15</span>
-                      <strong id="badge-cocktail">—</strong>
-                    </div>
+              <div class="qty-summary">
+                <div class="qty-control" id="qty-control">
+                  <span class="qty-label">Quantité</span>
+                  <div class="qty-stepper">
+                    <button type="button" id="qty-minus" aria-label="Diminuer la quantité">−</button>
+                    <span id="qty-value" class="qty-num">1</span>
+                    <button type="button" id="qty-plus" aria-label="Augmenter la quantité">+</button>
                   </div>
                 </div>
 
-                <div class="badge-parcours-note" id="badge-parcours-note">
-                  <!-- Mis à jour dynamiquement selon la sélection agenda -->
+                <div class="price-breakdown">
+                  <div><span>Sous-total HT</span><strong id="price-ht">690,00 €</strong></div>
+                  <div><span>TVA (20 %)</span><strong id="price-tva">138,00 €</strong></div>
+                  <div class="price-total"><span>Total TTC</span><strong id="price-ttc">828,00 €</strong></div>
                 </div>
               </div>
+            </div>
 
-              <div class="badge-actions">
-                <button type="button" class="btn btn-black" id="btn-print-badge">Imprimer mon badge</button>
-                <button type="button" class="btn btn-outline-sm" id="btn-badge-ics">Agenda (.ics)</button>
+            <!-- Right: Registration Form & Live Digital Pass -->
+            <div class="ticket-form-col">
+              <form id="snl-pass-form" class="snl-form" novalidate>
+                <div class="snl-field">
+                  <label for="snl-name">Nom et prénom du titulaire</label>
+                  <input type="text" id="snl-name" placeholder="Ex. Antoine Lefebvre" required>
+                </div>
+
+                <div class="snl-field-row">
+                  <div class="snl-field">
+                    <label for="snl-role">Fonction</label>
+                    <input type="text" id="snl-role" placeholder="Directeur Technique" required>
+                  </div>
+                  <div class="snl-field">
+                    <label for="snl-company">Entreprise / Rédaction</label>
+                    <input type="text" id="snl-company" placeholder="Métallurgie des Flandres" required>
+                  </div>
+                </div>
+
+                <div class="snl-field">
+                  <label for="snl-email">Courriel professionnel</label>
+                  <input type="email" id="snl-email" placeholder="a.lefebvre@entreprise.fr" required>
+                </div>
+
+                <div class="snl-field">
+                  <label for="snl-room-pref">Atelier prioritaire souhaité</label>
+                  <select id="snl-room-pref">
+                    <option value="Auditorium Vauban · Vision & Robotique">Auditorium Vauban · Vision &amp; Robotique</option>
+                    <option value="Lab EuraTechnologies · Clusters GPU & IA">Lab EuraTechnologies · Clusters GPU &amp; IA</option>
+                    <option value="Parcours mixte plénières + démonstrateurs">Parcours mixte plénières + démonstrateurs</option>
+                  </select>
+                </div>
+
+                <p class="snl-error" id="snl-form-error" role="alert" hidden></p>
+
+                <button type="submit" class="btn-violet full-width">Valider &amp; émettre mon Pass SNL.</button>
+              </form>
+
+              <!-- Issued Pass Card -->
+              <div class="snl-issued-pass" id="snl-issued-pass" hidden>
+                <div class="snl-pass-card">
+                  <div class="snl-pass-top">
+                    <span class="snl-pass-brand">SNL<span class="violet-dot" aria-hidden="true"></span> 2027</span>
+                    <span class="snl-pass-tier" id="out-tier">PASS DIRIGEANT</span>
+                  </div>
+                  <div class="snl-pass-body">
+                    <div class="snl-pass-meta">
+                      <span class="snl-pass-id" id="out-id">SNL-27-0000</span>
+                      <h3 id="out-name">Antoine Lefebvre</h3>
+                      <p id="out-org">Directeur Technique · Métallurgie des Flandres</p>
+                      <dl class="snl-pass-dl">
+                        <div><dt>Date</dt><dd>18 novembre 2027 · 08h30</dd></div>
+                        <div><dt>Lieu</dt><dd>Lille Grand Palais</dd></div>
+                        <div><dt>Montant</dt><dd id="out-total">828,00 € TTC</dd></div>
+                      </dl>
+                    </div>
+                    <div class="snl-pass-qr" id="out-qr" aria-label="QR Code du pass SNL"></div>
+                  </div>
+                </div>
+
+                <div class="snl-pass-actions">
+                  <button type="button" class="btn-violet" id="snl-download-ics">Télécharger l'invitation (.ics)</button>
+                  <button type="button" class="btn-dark-outline" id="snl-reset-pass">Modifier ma commande</button>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Ressources, Replays & FAQ Logistique -->
-    <section class="section" id="ressources">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="kicker">03 / DOCUMENTATION &amp; ACCÈS</p>
-            <h2>Espace ressources &amp; logistique</h2>
-          </div>
-          <div class="section-head-right">
-            <p>
-              Retrouvez les supports de présentation, la synthèse exécutive préparatoire et toutes les informations d'accès depuis les gares Lille-Europe et Lille-Flandres.
-            </p>
-          </div>
-        </div>
-
-        <div class="resource-tabs" role="tablist" aria-label="Onglets ressources">
-          <button type="button" class="resource-tab is-active" role="tab" aria-selected="true" data-panel="panel-slides">Slides PDF</button>
-          <button type="button" class="resource-tab" role="tab" aria-selected="false" data-panel="panel-synthese">Synthèse</button>
-          <button type="button" class="resource-tab" role="tab" aria-selected="false" data-panel="panel-faq">FAQ logistique TGV Lille-Europe</button>
-        </div>
-
-        <!-- Tab 1: Slides PDF -->
-        <div class="resource-panel" id="panel-slides" role="tabpanel">
-          <div class="slides-list" id="slides-list">
-            <!-- Peuplé par app.js -->
-          </div>
-          <div class="slide-preview-box" id="slide-preview-box" hidden>
-            <div class="preview-head">
-              <strong id="preview-title"></strong>
-              <button type="button" class="text-btn" id="close-preview-btn">Fermer l'aperçu</button>
-            </div>
-            <p id="preview-summary"></p>
-            <ul id="preview-points"></ul>
-          </div>
-        </div>
-
-        <!-- Tab 2: Synthèse -->
-        <div class="resource-panel" id="panel-synthese" role="tabpanel" hidden>
-          <div class="synthese-grid">
-            <div class="synthese-text">
-              <h3>Note de cadrage — Transformation 2027</h3>
-              <p>
-                Le cycle 2025–2026 a posé le socle de convergence SI entre nos cinq filiales. L'édition 2027 du Forum consacre 60 % de son temps aux retours d'expérience mesurés sur le terrain : automatisation documentaire, pilotage énergétique des entrepôts et gouvernance des données clients.
-              </p>
-              <dl class="kpi-strip">
-                <div>
-                  <dt>Sites interconnectés</dt>
-                  <dd>34 plateformes</dd>
-                </div>
-                <div>
-                  <dt>Équipes formées IA &amp; Data</dt>
-                  <dd>620 collaborateurs</dd>
-                </div>
-                <div>
-                  <dt>Objectif sobriété 2027</dt>
-                  <dd>−18 % kWh / m²</dd>
-                </div>
-              </dl>
-              <p class="synthese-meta">
-                Les enregistrements vidéo intégraux de la Grande Halle et de la Salle Brique seront publiés sur l'intranet Nordia 48 heures après la clôture du forum.
-              </p>
-            </div>
-            <figure class="synthese-photo">
-              <img src="../../assets/img/gal_formation_atelier.jpg" alt="Session d'atelier collaboratif des équipes Groupe Nordia">
-              <figcaption>Session préparatoire inter-filiales · Studio Lab, Euratechnologies.</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <!-- Tab 3: FAQ Logistique TGV Lille-Europe -->
-        <div class="resource-panel" id="panel-faq" role="tabpanel" hidden>
-          <div class="faq-list" id="faq-list">
-            <!-- Peuplé par app.js -->
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>Groupe Nordia &amp; Filiales</strong>
-        <p>Forum Direction &amp; Transformation · 18 mars 2027 · 165 Avenue de Bretagne, 59000 Lille</p>
+  <!-- 7. CRISP ELECTRIC VIOLET #8F00FF CLOSING FOOTER BAR -->
+  <footer class="snl-footer">
+    <div class="snl-container footer-inner">
+      <div class="footer-brand-block">
+        <span class="footer-logo">SNL<span class="white-dot" aria-hidden="true"></span></span>
+        <span class="footer-meta">Sommet Industrie &amp; IA du Nord · 18 novembre 2027 · Lille Grand Palais</span>
       </div>
-      <div class="footer-contact">
-        <span>Cellule Forum : forum2027@groupe-nordia.fr · +33 (0)3 20 91 44 10</span>
+      <div class="footer-links">
+        <a href="mailto:secretariat@sommet-nord-lille.fr">secretariat@sommet-nord-lille.fr</a>
+        <a href="#orateurs">Orateurs</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#billetterie">Pass</a>
       </div>
     </div>
   </footer>
 
-  <!-- Tiroir Mon Parcours Personnalisé -->
-  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
-  <aside class="parcours-drawer" id="parcours-drawer" role="dialog" aria-modal="true" aria-label="Mon parcours personnalisé" hidden>
-    <div class="drawer-header">
-      <div>
-        <p class="kicker">MON PARCOURS PERSONNALISÉ</p>
-        <h3>Sélection du 18 mars (<span id="drawer-count">0</span>)</h3>
-      </div>
-      <button type="button" class="drawer-close" id="close-drawer-btn" aria-label="Fermer le panneau">Fermer</button>
-    </div>
-
-    <div class="drawer-conflict-banner" id="drawer-conflict-banner" hidden>
-      <strong>Chevauchement horaire détecté</strong>
-      <p id="drawer-conflict-text"></p>
-    </div>
-
-    <div class="drawer-body" id="drawer-list">
-      <!-- Peuplé par app.js -->
-    </div>
-
-    <div class="drawer-footer">
-      <div class="drawer-footer-actions">
-        <button type="button" class="btn btn-black" id="btn-print-parcours">Exporter / Imprimer mon parcours</button>
-        <button type="button" class="btn btn-outline-sm" id="btn-parcours-ics">Télécharger (.ics)</button>
-      </div>
-      <button type="button" class="text-btn" id="btn-clear-parcours">Réinitialiser ma sélection</button>
-    </div>
-  </aside>
-
-  <!-- Zone dédiée à l'impression propre du parcours -->
-  <section class="print-itinerary-sheet" id="print-itinerary-sheet" aria-hidden="true">
-    <div class="print-header">
-      <strong>GROUPE NORDIA — FORUM DIRECTION &amp; TRANSFORMATION</strong>
-      <span>Jeudi 18 mars 2027 · Euratechnologies Lille</span>
-    </div>
-    <h2>Mon parcours personnalisé</h2>
-    <div id="print-itinerary-content"></div>
-  </section>
-
-  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

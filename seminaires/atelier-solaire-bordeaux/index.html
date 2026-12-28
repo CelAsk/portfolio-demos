@@ -4,457 +4,581 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Rencontres Commerciales 2027 — Maison Véra · Saint-Émilion</title>
-  <meta name="description" content="Rencontres Commerciales Maison Véra les 22 et 23 mai 2027 au Château de la Pierrière, Saint-Émilion.">
+  <title>Atelier Solaire 27 — Convention Annuelle · Bordeaux (24–26 Juin 2027)</title>
+  <meta name="description" content="Convention Annuelle Atelier Solaire à Bordeaux du 24 au 26 juin 2027. Trois jours d'ateliers collectifs, plénières et soirées au cœur des vignobles de Pessac-Léognan.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Maison Véra — Rencontres Commerciales">
-        <span class="brand-monogram">Maison Véra</span>
-        <span class="brand-divider" aria-hidden="true"></span>
-        <span class="brand-edition">Saint-Émilion · Mai 2027</span>
+  <a class="skip-link" href="#apropos">Aller au contenu principal</a>
+
+  <!-- Floating Return to Hub (?from=hub only) -->
+  <a id="hub-return" class="hub-return" href="../../index.html?niche=seminaires" hidden aria-label="Retour à la sélection Séminaires">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M10.5 3.5L6 8L10.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+    </svg>
+    <span>Retour Hub</span>
+  </a>
+
+  <!-- Right-Gutter Vertical 5-Dot Navigation Rail (Wix 2141 signature) -->
+  <aside class="dot-rail" aria-label="Repères de section">
+    <a href="#hero" class="rail-dot is-active" data-section="hero" aria-label="Ouverture">
+      <span class="rail-tooltip">Ouverture</span>
+    </a>
+    <a href="#apropos" class="rail-dot" data-section="apropos" aria-label="À propos">
+      <span class="rail-tooltip">À propos</span>
+    </a>
+    <a href="#programme" class="rail-dot" data-section="programme" aria-label="Programme">
+      <span class="rail-tooltip">Programme</span>
+    </a>
+    <a href="#sejour" class="rail-dot" data-section="sejour" aria-label="Château et séjour">
+      <span class="rail-tooltip">Séjour</span>
+    </a>
+    <a href="#accreditation" class="rail-dot" data-section="accreditation" aria-label="Accréditation">
+      <span class="rail-tooltip">Accréditation</span>
+    </a>
+  </aside>
+
+  <!-- Outer Poster-Board Ivory Frame Header -->
+  <header class="site-header" id="site-header">
+    <div class="poster-shell header-bar">
+      <a href="#hero" class="brand-lockup" aria-label="Atelier Solaire 27 — Accueil">
+        <span class="brand-slash" aria-hidden="true">/</span>
+        <span class="brand-title">ATELIER SOLAIRE</span>
+        <span class="brand-year">27</span>
       </a>
 
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir la navigation">
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav class="site-nav" id="main-nav" aria-label="Navigation principale">
-        <a href="#parcours">Parcours 48h</a>
-        <a href="#intervenants">Intervenants</a>
-        <a href="#rsvp">Activités &amp; RSVP</a>
-        <a href="#logistique">Accès &amp; Domaine</a>
-        <a href="#rsvp" class="nav-link-accent">Répondre à l'invitation</a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#apropos">À propos</a>
+        <a href="#programme">Programme</a>
+        <a href="#sejour">Château & Séjour</a>
+        <a href="#archives">Archives</a>
+        <a href="#accreditation" class="btn-navy btn-nav-cta">Accréditation</a>
       </nav>
+
+      <button type="button" class="mobile-toggle" id="mobile-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <path d="M3 7H19M3 15H19" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+      </button>
     </div>
   </header>
 
+  <!-- Mobile Drawer -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <div class="mobile-menu-head">
+        <span class="mobile-brand">/ ATELIER SOLAIRE 27</span>
+        <button type="button" class="mobile-close" id="mobile-close" aria-label="Fermer le menu">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <path d="M5 5L17 17M17 5L5 17" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Navigation mobile">
+        <a href="#apropos" data-close-mobile>/ À propos</a>
+        <a href="#programme" data-close-mobile>/ Programme</a>
+        <a href="#sejour" data-close-mobile>/ Château & Séjour</a>
+        <a href="#archives" data-close-mobile>/ Archives</a>
+        <a href="#accreditation" data-close-mobile>/ Accréditation</a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <p>24 — 26 juin 2027 · Bordeaux · Pessac-Léognan</p>
+      </div>
+    </div>
+  </div>
+
   <main>
-    <!-- Hero Patrimonial & Gastronomique -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-top">
-          <p class="eyebrow">Rencontres Commerciales Annuelles &nbsp;·&nbsp; 22 &amp; 23 Mai 2027</p>
-          <h1>Deux journées à <em>Saint-Émilion</em> pour cultiver nos alliances.</h1>
-          <div class="hero-subrow">
-            <p class="hero-lead">
-              Maison Véra réunit ses 65 directeurs régionaux et partenaires privilégiés au Château de la Pierrière. Quarante-huit heures dédiées à notre feuille de route commerciale, aux dégustations de terroir et au dîner d'été dans la cour d'honneur.
-            </p>
-            <div class="hero-actions">
-              <a href="#rsvp" class="btn btn-wine">Confirmer ma venue</a>
-              <a href="#parcours" class="btn btn-outline">Découvrir le parcours</a>
-            </div>
-          </div>
-        </div>
-
-        <figure class="hero-visual">
-          <div class="hero-image-box">
-            <img src="../../assets/img/n1_vera_bordeaux_hero.jpg" alt="Table dressée dans la cour du Château de la Pierrière au cœur du vignoble de Saint-Émilion">
-          </div>
-          <figcaption class="hero-meta-strip">
-            <div>
-              <span>Domaine</span>
-              <strong>Château de la Pierrière, Saint-Émilion</strong>
-            </div>
-            <div>
-              <span>Dates</span>
-              <strong>Jeudi 22 &amp; Vendredi 23 mai 2027</strong>
-            </div>
-            <div>
-              <span>Convives</span>
-              <strong>65 directeurs régionaux &amp; partenaires</strong>
-            </div>
-            <div>
-              <span>Réponse souhaitée</span>
-              <strong>Avant le 30 avril 2027</strong>
-            </div>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Parcours 48h -->
-    <section class="section parcours-section" id="parcours">
-      <div class="container">
-        <div class="section-intro-row">
-          <div>
-            <p class="eyebrow">Le rythme du séjour</p>
-            <h2>Un parcours 48h entre stratégie &amp; art de vivre</h2>
-          </div>
-          <p class="intro-copy">
-            Chaque séquence a été imaginée pour alterner temps de décision collective, découverte des coteaux en équipages et moments de table hors du temps.
-          </p>
-        </div>
-
-        <div class="parcours-tabs" role="tablist" aria-label="Choisir une journée">
-          <button type="button" class="parcours-tab is-active" role="tab" aria-selected="true" data-day="day1">
-            Jeudi 22 mai · Plénière, Vignes &amp; Dîner aux chandelles
-          </button>
-          <button type="button" class="parcours-tab" role="tab" aria-selected="false" data-day="day2">
-            Vendredi 23 mai · Alliances, Ateliers &amp; Déjeuner au Chai
-          </button>
-        </div>
-
-        <div class="parcours-grid">
-          <div class="parcours-timeline" id="parcours-timeline" aria-live="polite">
-            <!-- Peuplé par app.js -->
+    <!-- 1. FRAMED INSET HERO + CHAMFERED TOP-LEFT SKY-COBALT POSTER CARD -->
+    <section class="section-hero" id="hero">
+      <div class="poster-shell">
+        <div class="hero-board">
+          <div class="hero-photo-frame">
+            <img src="../../assets/img/n1_vera_bordeaux_hero.jpg" alt="Domaine architectural bordelais baigné de lumière estivale" class="hero-photo" fetchpriority="high">
           </div>
 
-          <div class="parcours-editorial-photos">
-            <figure class="photo-card">
-              <img src="../../assets/img/gal_domaine_vignes.jpg" alt="Parcelles de vignes ensoleillées sur les coteaux de Saint-Émilion">
-              <figcaption>Les parcelles calcaires du plateau — départ du rallye 2CV à 14h30.</figcaption>
-            </figure>
-            <figure class="photo-card">
-              <img src="../../assets/img/gal_domaine_nuit.jpg" alt="Cour illuminée de la bastide pour le dîner aux chandelles">
-              <figcaption>Cour d'honneur du Château — dîner aux chandelles du jeudi soir.</figcaption>
-            </figure>
+          <div class="chamfer-card hero-poster-card">
+            <div class="hero-card-meta">
+              <span>24 — 26 JUIN 2027</span>
+              <span class="meta-sep" aria-hidden="true">/</span>
+              <span>BORDEAUX · PESSAC-LÉOGNAN</span>
+            </div>
+
+            <h1 class="hero-heading">Convention Annuelle Atelier Solaire</h1>
+            <p class="hero-summary">Trois journées hors les murs pour aligner nos 110 équipes, prototyper nos chantiers 2028 et célébrer les réalisations de l'année au cœur des graves bordelaises.</p>
+
+            <div class="hero-countdown" aria-label="Compte à rebours avant le 24 juin 2027">
+              <div class="cd-cell">
+                <span class="cd-num" id="b-days">---</span>
+                <span class="cd-unit">Jours</span>
+              </div>
+              <span class="cd-colon" aria-hidden="true">:</span>
+              <div class="cd-cell">
+                <span class="cd-num" id="b-hours">--</span>
+                <span class="cd-unit">Heures</span>
+              </div>
+              <span class="cd-colon" aria-hidden="true">:</span>
+              <div class="cd-cell">
+                <span class="cd-num" id="b-mins">--</span>
+                <span class="cd-unit">Min</span>
+              </div>
+              <span class="cd-colon" aria-hidden="true">:</span>
+              <div class="cd-cell">
+                <span class="cd-num" id="b-secs">--</span>
+                <span class="cd-unit">Sec</span>
+              </div>
+            </div>
+
+            <div class="hero-card-actions">
+              <a href="#accreditation" class="btn-navy">Confirmer ma venue</a>
+              <a href="#programme" class="btn-navy-outline">Voir les 3 jours</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Trombinoscope Éditorial des 4 Intervenants -->
-    <section class="section speakers-section" id="intervenants">
-      <div class="container">
-        <div class="section-intro-row">
-          <div>
-            <p class="eyebrow">Voix de l'édition 2027</p>
-            <h2>Direction &amp; invités d'honneur</h2>
+    <!-- 2. / À PROPOS ON #FAF8EE + SKY-COBALT DIAGONAL-DIVIDED METRICS BAR -->
+    <section class="section-apropos" id="apropos">
+      <div class="poster-shell">
+        <div class="apropos-grid reveal-block">
+          <div class="apropos-title-col">
+            <h2 class="section-title"><span class="title-slash" aria-hidden="true">/</span> À PROPOS</h2>
           </div>
-          <p class="intro-copy">
-            Quatre interventions resserrées, sans diapositives superflues, pour partager nos priorités commerciales et ouvrir le dialogue sur la relation client haut de gamme.
-          </p>
+
+          <div class="apropos-body-col">
+            <p class="apropos-lead">
+              Une fois par an, l'ensemble des pôles ingénierie, design, opérations et produit d'Atelier Solaire quitte les bureaux pour investir quatre domaines viticoles au sud de Bordeaux.
+            </p>
+            <div class="apropos-columns">
+              <p>Pensée comme un grand atelier à ciel ouvert plutôt qu'un congrès descendant, l'édition 2027 alterne sessions plénières courtes le matin, chantiers collaboratifs en groupes mixtes l'après-midi et grandes tablées d'été sous les chênes.</p>
+              <p>Chaque participant compose librement son parcours selon ses priorités métier, tout en partageant trois temps forts communs : l'ouverture dans l'orangerie, le laboratoire projets du vendredi et le banquet final au chai.</p>
+            </div>
+          </div>
         </div>
 
-        <div class="speakers-grid">
-          <article class="speaker-card">
-            <div class="speaker-monogram-frame">
-              <span class="speaker-index">01</span>
-              <span class="speaker-initials" aria-hidden="true">CD</span>
-              <span class="speaker-time">Jeudi · 10h30</span>
-            </div>
-            <div class="speaker-body">
-              <p class="speaker-role">Directrice Générale · Maison Véra</p>
-              <h3>Camille Delmas</h3>
-              <p class="speaker-talk">«&nbsp;Croissance sélective : consolider nos maisons partenaires en France et au Benelux.&nbsp;»</p>
-              <p class="speaker-bio">À la tête de Maison Véra depuis 2019, Camille pilote la stratégie de distribution sélective et l'ouverture des nouveaux comptoirs régionaux.</p>
-            </div>
-          </article>
-
-          <article class="speaker-card">
-            <div class="speaker-monogram-frame">
-              <span class="speaker-index">02</span>
-              <span class="speaker-initials" aria-hidden="true">AL</span>
-              <span class="speaker-time">Jeudi · 11h15</span>
-            </div>
-            <div class="speaker-body">
-              <p class="speaker-role">Directeur Commercial France · Maison Véra</p>
-              <h3>Antoine Larcher</h3>
-              <p class="speaker-talk">«&nbsp;Feuille de route 2027–2028 : nouveaux formats de proximité et accompagnement terrain.&nbsp;»</p>
-              <p class="speaker-bio">Ancien directeur régional Sud-Ouest, Antoine coordonne les sept directions commerciales et le programme d'animation des partenaires indépendants.</p>
-            </div>
-          </article>
-
-          <article class="speaker-card">
-            <div class="speaker-monogram-frame">
-              <span class="speaker-index">03</span>
-              <span class="speaker-initials" aria-hidden="true">SB</span>
-              <span class="speaker-time">Jeudi · 17h30</span>
-            </div>
-            <div class="speaker-body">
-              <p class="speaker-role">Œnologue &amp; Propriétaire · Château de la Pierrière</p>
-              <h3>Sébastien Bardeau</h3>
-              <p class="speaker-talk">«&nbsp;L'exigence du millésime : temps long, transmission et constance d'une signature.&nbsp;»</p>
-              <p class="speaker-bio">Quatrième génération sur les coteaux de Saint-Émilion, Sébastien animera la dégustation commentée de trois millésimes en chai à barriques.</p>
-            </div>
-          </article>
-
-          <article class="speaker-card">
-            <div class="speaker-monogram-frame">
-              <span class="speaker-index">04</span>
-              <span class="speaker-initials" aria-hidden="true">HM</span>
-              <span class="speaker-time">Vendredi · 09h30</span>
-            </div>
-            <div class="speaker-body">
-              <p class="speaker-role">Invitée · Directrice Études Retail &amp; Hospitalité</p>
-              <h3>Hélène Marceau</h3>
-              <p class="speaker-talk">«&nbsp;Ce que les clients attendent réellement d'une maison indépendante en 2027.&nbsp;»</p>
-              <p class="speaker-bio">Spécialiste des réseaux de distribution spécialisée, elle présentera les résultats d'une étude inédite menée auprès de 1 200 clients fidèles.</p>
-            </div>
-          </article>
+        <!-- Sky-Blue Diagonal-Divided Metrics Bar -->
+        <div class="metrics-bar reveal-block" aria-label="Chiffres clés de la convention">
+          <div class="metric-item">
+            <span class="metric-num">12</span>
+            <span class="metric-label">ATELIERS</span>
+          </div>
+          <span class="metric-slash" aria-hidden="true">/</span>
+          <div class="metric-item">
+            <span class="metric-num">3</span>
+            <span class="metric-label">JOURS</span>
+          </div>
+          <span class="metric-slash" aria-hidden="true">/</span>
+          <div class="metric-item">
+            <span class="metric-num">110</span>
+            <span class="metric-label">ÉQUIPES</span>
+          </div>
+          <span class="metric-slash" aria-hidden="true">/</span>
+          <div class="metric-item">
+            <span class="metric-num">4</span>
+            <span class="metric-label">DOMAINES</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Sélecteur Team Building + RSVP Complet -->
-    <section class="section rsvp-section" id="rsvp">
-      <div class="container">
-        <div class="section-intro-row">
-          <div>
-            <p class="eyebrow">Votre participation &amp; expérience</p>
-            <h2>Composez votre séjour au château</h2>
+    <!-- 3. / PROGRAMME ON OLIVE-SAND #D9D8B8 (3-Column Day Matrix + Oversized Sky-Blue Numerals) -->
+    <section class="section-programme" id="programme">
+      <div class="poster-shell">
+        <div class="olive-board">
+          <div class="programme-top reveal-block">
+            <h2 class="section-title"><span class="title-slash" aria-hidden="true">/</span> PROGRAMME</h2>
+
+            <div class="track-filters" role="group" aria-label="Filtrer le programme par parcours">
+              <button type="button" class="track-btn is-active" data-track="all" aria-pressed="true">Tous les parcours</button>
+              <button type="button" class="track-btn" data-track="pleniere" aria-pressed="false">Plénière</button>
+              <button type="button" class="track-btn" data-track="ateliers" aria-pressed="false">Ateliers</button>
+              <button type="button" class="track-btn" data-track="soirees" aria-pressed="false">Soirées</button>
+            </div>
           </div>
-          <p class="intro-copy">
-            Choisissez votre activité de jeudi après-midi parmi nos trois formats en groupes réduits, puis complétez vos préférences d'accueil et de transfert.
-          </p>
-        </div>
 
-        <div class="rsvp-layout">
-          <form class="rsvp-form" id="vera-rsvp-form" novalidate>
-            <!-- Activités Team Building -->
-            <div class="form-block">
-              <div class="block-head">
-                <h3>1. Activité Team Building — Jeudi 14h30</h3>
-                <span class="block-sub">Jauges mises à jour en temps réel</span>
-              </div>
-              <div class="activity-grid" id="activity-grid" role="radiogroup" aria-label="Choix de l'activité Team Building">
-                <!-- Peuplé par app.js -->
-              </div>
-
-              <div class="team-selector">
-                <p class="field-label-inline">Choix d'équipe souhaité</p>
-                <div class="team-pills" role="radiogroup" aria-label="Choix de l'équipe">
-                  <label class="team-pill">
-                    <input type="radio" name="team" value="Équipe Merlot" checked>
-                    <span>Équipe Merlot</span>
-                  </label>
-                  <label class="team-pill">
-                    <input type="radio" name="team" value="Équipe Cabernet Franc">
-                    <span>Équipe Cabernet Franc</span>
-                  </label>
-                  <label class="team-pill">
-                    <input type="radio" name="team" value="Équipe Calcaire">
-                    <span>Équipe Calcaire</span>
-                  </label>
-                  <label class="team-pill">
-                    <input type="radio" name="team" value="Affectation libre">
-                    <span>Affectation libre</span>
-                  </label>
+          <div class="day-matrix" id="day-matrix">
+            <!-- Day 1: 24 JUIN -->
+            <div class="day-column reveal-block" data-day="24">
+              <header class="day-col-head">
+                <span class="day-big-num" aria-hidden="true">24</span>
+                <div class="day-col-meta">
+                  <h3>24 JUIN</h3>
+                  <span>Jeudi · Cap & Architecture</span>
                 </div>
+              </header>
+
+              <div class="day-slots">
+                <article class="slot-item" data-track="pleniere">
+                  <div class="slot-top">
+                    <span class="slot-time">09:30</span>
+                    <span class="slot-tag">Plénière</span>
+                  </div>
+                  <h4>Arrivée TGV Saint-Jean & accueil café dans la cour</h4>
+                  <p>Remise des carnets de convention et ouverture par la direction générale.</p>
+                </article>
+
+                <article class="slot-item" data-track="pleniere">
+                  <div class="slot-top">
+                    <span class="slot-time">11:00</span>
+                    <span class="slot-tag">Plénière</span>
+                  </div>
+                  <h4>Feuille de route solaire 2028 : nos 4 chantiers clés</h4>
+                  <p>Orangerie du Château · Bilan consolidé et ambitions européennes.</p>
+                </article>
+
+                <article class="slot-item" data-track="ateliers">
+                  <div class="slot-top">
+                    <span class="slot-time">14:30</span>
+                    <span class="slot-tag">Ateliers</span>
+                  </div>
+                  <h4>Sprints transverses : Produit, Terrain & Relation Client</h4>
+                  <p>6 salles réparties entre la Chartreuse et le Pavillon Est.</p>
+                </article>
+
+                <article class="slot-item" data-track="soirees">
+                  <div class="slot-top">
+                    <span class="slot-time">19:30</span>
+                    <span class="slot-tag">Soirées</span>
+                  </div>
+                  <h4>Apéritif d'ouverture dans les allées de vignes</h4>
+                  <p>Dégustation commentée par le maître de chai & dîner brasero.</p>
+                </article>
               </div>
             </div>
 
-            <!-- Coordonnées -->
-            <div class="form-block">
-              <div class="block-head">
-                <h3>2. Coordonnées &amp; Direction</h3>
-              </div>
-              <div class="grid-2">
-                <div class="field">
-                  <label for="v-firstname">Prénom <span class="req">*</span></label>
-                  <input type="text" id="v-firstname" name="firstName" placeholder="Julien" required>
+            <!-- Day 2: 25 JUIN -->
+            <div class="day-column reveal-block" data-day="25">
+              <header class="day-col-head">
+                <span class="day-big-num" aria-hidden="true">25</span>
+                <div class="day-col-meta">
+                  <h3>25 JUIN</h3>
+                  <span>Vendredi · Laboratoire Collectif</span>
                 </div>
-                <div class="field">
-                  <label for="v-lastname">Nom <span class="req">*</span></label>
-                  <input type="text" id="v-lastname" name="lastName" placeholder="Moreau" required>
-                </div>
-              </div>
-              <div class="grid-2">
-                <div class="field">
-                  <label for="v-email">Email professionnel <span class="req">*</span></label>
-                  <input type="email" id="v-email" name="email" placeholder="j.moreau@maison-vera.fr" required>
-                </div>
-                <div class="field">
-                  <label for="v-region">Direction régionale / Partenaire <span class="req">*</span></label>
-                  <select id="v-region" name="region" required>
-                    <option value="">Sélectionner votre rattachement</option>
-                    <option value="Direction Paris &amp; Île-de-France">Direction Paris &amp; Île-de-France</option>
-                    <option value="Direction Grand Ouest &amp; Nouvelle-Aquitaine">Direction Grand Ouest &amp; Nouvelle-Aquitaine</option>
-                    <option value="Direction Auvergne-Rhône-Alpes">Direction Auvergne-Rhône-Alpes</option>
-                    <option value="Direction Sud-Est &amp; Méditerranée">Direction Sud-Est &amp; Méditerranée</option>
-                    <option value="Direction Nord &amp; Est">Direction Nord &amp; Est</option>
-                    <option value="Direction Belgique &amp; Luxembourg">Direction Belgique &amp; Luxembourg</option>
-                    <option value="Maison Partenaire Invitée">Maison Partenaire Invitée</option>
-                  </select>
-                </div>
+              </header>
+
+              <div class="day-slots">
+                <article class="slot-item" data-track="ateliers">
+                  <div class="slot-top">
+                    <span class="slot-time">09:00</span>
+                    <span class="slot-tag">Ateliers</span>
+                  </div>
+                  <h4>Atelier Maquette : nouveaux parcours clients 2028</h4>
+                  <p>Travail en binômes inter-régions avec restitution sur panneaux grand format.</p>
+                </article>
+
+                <article class="slot-item" data-track="pleniere">
+                  <div class="slot-top">
+                    <span class="slot-time">11:30</span>
+                    <span class="slot-tag">Plénière</span>
+                  </div>
+                  <h4>Parole aux équipes : 8 réalisations marquantes de l'année</h4>
+                  <p>Format rythmé de 7 minutes par équipe dans le grand amphithéâtre.</p>
+                </article>
+
+                <article class="slot-item" data-track="ateliers">
+                  <div class="slot-top">
+                    <span class="slot-time">15:00</span>
+                    <span class="slot-tag">Ateliers</span>
+                  </div>
+                  <h4>Clinique opérationnelle & défis entre quatre domaines</h4>
+                  <p>Parcours à vélo électrique entre les châteaux voisins et ateliers plein air.</p>
+                </article>
+
+                <article class="slot-item" data-track="soirees">
+                  <div class="slot-top">
+                    <span class="slot-time">20:00</span>
+                    <span class="slot-tag">Soirées</span>
+                  </div>
+                  <h4>Grande tablée estivale au chai à barriques</h4>
+                  <p>Menu de saison du Sud-Ouest et concert acoustique en cour d'honneur.</p>
+                </article>
               </div>
             </div>
 
-            <!-- Table, Dégustation, Chambre & Transfert -->
-            <div class="form-block">
-              <div class="block-head">
-                <h3>3. Table, Hébergement &amp; Transfert</h3>
-              </div>
-
-              <div class="grid-2">
-                <div class="field">
-                  <label for="v-beverage">Préférence dégustation &amp; accords</label>
-                  <select id="v-beverage" name="beverage">
-                    <option value="Accords Grands Crus de Saint-Émilion">Accords Grands Crus de Saint-Émilion</option>
-                    <option value="Parcours sans alcool (infusions &amp; jus de cépages)">Parcours sans alcool (infusions &amp; jus de cépages)</option>
-                    <option value="Découverte modérée &amp; alternatives sans alcool">Découverte modérée &amp; alternatives sans alcool</option>
-                  </select>
+            <!-- Day 3: 26 JUIN -->
+            <div class="day-column reveal-block" data-day="26">
+              <header class="day-col-head">
+                <span class="day-big-num" aria-hidden="true">26</span>
+                <div class="day-col-meta">
+                  <h3>26 JUIN</h3>
+                  <span>Samedi · Engagements & Clôture</span>
                 </div>
-                <div class="field">
-                  <label for="v-allergies">Régime alimentaire &amp; allergies</label>
-                  <input type="text" id="v-allergies" name="allergies" placeholder="Ex. végétarien, allergie crustacés, aucun...">
-                </div>
-              </div>
+              </header>
 
-              <div class="grid-2">
-                <div class="field">
-                  <label for="v-room">Hébergement nuit du jeudi 22 mai</label>
-                  <select id="v-room" name="room">
-                    <option value="Chambre individuelle — Pavillon du Château">Chambre individuelle — Pavillon du Château</option>
-                    <option value="Chambre partagée (lits jumeaux) avec un pair">Chambre partagée (lits jumeaux) avec un pair</option>
-                    <option value="Sans hébergement (retour en soirée)">Sans hébergement (retour en soirée)</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="v-transfer">Transfert Gare Bordeaux Saint-Jean</label>
-                  <select id="v-transfer" name="transfer">
-                    <option value="Navette privée — Départ Gare Saint-Jean 09h15">Navette privée — Départ Gare Saint-Jean 09h15</option>
-                    <option value="Navette privée — Départ Gare Saint-Jean 10h00">Navette privée — Départ Gare Saint-Jean 10h00</option>
-                    <option value="Arrivée en véhicule personnel (parking domaine)">Arrivée en véhicule personnel (parking domaine)</option>
-                  </select>
-                </div>
-              </div>
+              <div class="day-slots">
+                <article class="slot-item" data-track="ateliers">
+                  <div class="slot-top">
+                    <span class="slot-time">09:30</span>
+                    <span class="slot-tag">Ateliers</span>
+                  </div>
+                  <h4>Vote collectif sur les 6 initiatives pilotes Q3–Q4</h4>
+                  <p>Sélection directe des budgets d'expérimentation portés par les équipes.</p>
+                </article>
 
-              <div class="field roommate-field" id="roommate-field" hidden>
-                <label for="v-roommate">Nom du collègue souhaité pour le partage de chambre (optionnel)</label>
-                <input type="text" id="v-roommate" name="roommate" placeholder="Ex. Sophie Bernard">
-              </div>
-            </div>
+                <article class="slot-item" data-track="pleniere">
+                  <div class="slot-top">
+                    <span class="slot-time">11:15</span>
+                    <span class="slot-tag">Plénière</span>
+                  </div>
+                  <h4>Synthèse commune & calendrier du second semestre</h4>
+                  <p>Orangerie · Engagements pris en séance et publication du livre de bord.</p>
+                </article>
 
-            <div class="form-error" id="vera-error" role="alert" hidden></div>
+                <article class="slot-item" data-track="soirees">
+                  <div class="slot-top">
+                    <span class="slot-time">12:45</span>
+                    <span class="slot-tag">Soirées</span>
+                  </div>
+                  <h4>Déjeuner champêtre de clôture sous les platanes</h4>
+                  <p>Paniers producteurs locaux et photo d'équipe grand format.</p>
+                </article>
 
-            <div class="form-footer-bar">
-              <button type="submit" class="btn btn-wine btn-lg">Valider mon RSVP &amp; recevoir ma confirmation</button>
-              <p class="form-note">Votre place dans l'activité sélectionnée est réservée dès validation.</p>
-            </div>
-          </form>
-
-          <!-- Carton de confirmation nominatif -->
-          <aside class="confirmation-column" aria-live="polite">
-            <div class="invitation-standby" id="invitation-standby">
-              <p class="eyebrow">Votre carton personnel</p>
-              <h3>Confirmation nominative &amp; agenda</h3>
-              <p>
-                À la validation de votre inscription, votre carton d'accueil personnalisé s'affichera ici avec votre équipe assignée, votre horaire de navette depuis Bordeaux Saint-Jean et le fichier agenda (.ics) prêt à importer.
-              </p>
-              <div class="standby-image">
-                <img src="../../assets/img/gal_seminaire_cocktail.jpg" alt="Cocktail d'accueil Maison Véra">
+                <article class="slot-item" data-track="pleniere">
+                  <div class="slot-top">
+                    <span class="slot-time">15:00</span>
+                    <span class="slot-tag">Plénière</span>
+                  </div>
+                  <h4>Départs coordonnés des navettes TGV & Aéroport Mérignac</h4>
+                  <p>Rotations garanties pour tous les trains vers Paris, Lyon et Nantes.</p>
+                </article>
               </div>
             </div>
-
-            <div class="invitation-card" id="invitation-card" hidden>
-              <div class="invitation-border">
-                <div class="invitation-top">
-                  <span class="invitation-maison">Maison Véra</span>
-                  <span class="invitation-ref" id="conf-ref">MV-SE-000</span>
-                </div>
-
-                <p class="invitation-subtitle">Carton de Confirmation · Saint-Émilion</p>
-                <h3 class="invitation-guest" id="conf-name">—</h3>
-                <p class="invitation-region" id="conf-region">—</p>
-
-                <div class="invitation-rule"></div>
-
-                <dl class="invitation-details">
-                  <div>
-                    <dt>Activité choisie</dt>
-                    <dd id="conf-activity">—</dd>
-                  </div>
-                  <div>
-                    <dt>Équipe</dt>
-                    <dd id="conf-team">—</dd>
-                  </div>
-                  <div>
-                    <dt>Dégustation</dt>
-                    <dd id="conf-beverage">—</dd>
-                  </div>
-                  <div>
-                    <dt>Table &amp; Allergies</dt>
-                    <dd id="conf-allergies">—</dd>
-                  </div>
-                  <div>
-                    <dt>Hébergement</dt>
-                    <dd id="conf-room">—</dd>
-                  </div>
-                  <div>
-                    <dt>Transfert</dt>
-                    <dd id="conf-transfer">—</dd>
-                  </div>
-                </dl>
-
-                <div class="invitation-actions">
-                  <button type="button" class="btn btn-wine" id="btn-vera-ics">Télécharger l'invitation (.ics)</button>
-                  <button type="button" class="btn btn-outline" id="btn-vera-print">Imprimer le carton</button>
-                </div>
-              </div>
-            </div>
-          </aside>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Plan Logistique & Accès -->
-    <section class="section logistics-section" id="logistique">
-      <div class="container">
-        <div class="section-intro-row">
-          <div>
-            <p class="eyebrow">Plan logistique</p>
-            <h2>Rejoindre le Château de la Pierrière</h2>
-          </div>
-          <p class="intro-copy">
-            Situé à quarante-cinq minutes de la gare Bordeaux Saint-Jean, le domaine est intégralement privatisé pour nos deux journées.
-          </p>
+    <!-- 4. / CHÂTEAU & SÉJOUR (Panoramic Vineyard Image + 2nd Chamfered Sky-Blue Card) -->
+    <section class="section-sejour" id="sejour">
+      <div class="poster-shell">
+        <div class="sejour-head reveal-block">
+          <h2 class="section-title"><span class="title-slash" aria-hidden="true">/</span> CHÂTEAU & SÉJOUR</h2>
+          <p class="sejour-intro">Quatre domaines voisins à 25 minutes au sud de Bordeaux, reliés par nos navettes électriques et une piste cyclable privée.</p>
         </div>
 
-        <div class="logistics-grid">
-          <div class="logistics-item">
-            <span class="log-num">01</span>
-            <h3>Train &amp; Navettes privées</h3>
-            <p>
-              TGV Paris Montparnasse → Bordeaux Saint-Jean en 2h04 (arrivées conseillées à 08h56 ou 09h42). Nos vans privés vous attendent devant le parvis Belcier, panneau «&nbsp;Maison Véra&nbsp;».
-            </p>
-            <p class="log-meta">Départs navettes : 09h15 &amp; 10h00 · Retour vendredi 15h15</p>
+        <div class="sejour-composition reveal-block">
+          <div class="sejour-panorama">
+            <img src="../../assets/img/gal_domaine_vignes.jpg" alt="Panorama des vignes et du domaine viticole à Bordeaux" class="sejour-img">
           </div>
 
-          <div class="logistics-item">
-            <span class="log-num">02</span>
-            <h3>Adresse &amp; Stationnement</h3>
-            <p>
-              Château de la Pierrière, Lieu-dit La Pierrière Nord, 33330 Saint-Émilion. Accès par la D243 depuis Libourne (12 min). Parking ombragé sécurisé dans l'enceinte du parc.
-            </p>
-            <p class="log-meta">GPS : 44.8942° N, 0.1558° W</p>
+          <div class="chamfer-card sejour-card">
+            <div class="sejour-card-grid">
+              <div class="sejour-pillar">
+                <h3><span class="pillar-slash" aria-hidden="true">/</span> Navettes TGV Saint-Jean</h3>
+                <p>Départs cadencés toutes les 25 minutes depuis le parvis Sud de la gare Bordeaux Saint-Jean et depuis l'aéroport de Mérignac dès 08h30 le jeudi.</p>
+              </div>
+              <div class="sejour-pillar">
+                <h3><span class="pillar-slash" aria-hidden="true">/</span> Chambres &amp; Chartreuse</h3>
+                <p>Chambres individuelles pré-attribuées sur les quatre domaines partenaires. L'attribution exacte figure sur votre badge nominatif après validation.</p>
+              </div>
+              <div class="sejour-pillar">
+                <h3><span class="pillar-slash" aria-hidden="true">/</span> Dress code estival</h3>
+                <p>Tenue décontractée de journée adaptée aux ateliers extérieurs et chaussures plates pour les vignes ; veste légère conseillée pour le dîner au chai.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unlockable Post-Event Photo Vault (BORDEAUX27) -->
+        <div class="archives-block reveal-block" id="archives">
+          <div class="archives-top">
+            <div>
+              <h3 class="archives-title"><span class="title-slash" aria-hidden="true">/</span> COFFRE PHOTOS ÉDITION PRÉCÉDENTE</h3>
+              <p class="archives-sub">Accès interne collaborateurs — saisissez le code interne pour ouvrir les clichés HD.</p>
+            </div>
+            <span class="archives-badge" id="b-vault-badge">Verrouillé</span>
           </div>
 
-          <div class="logistics-item">
-            <span class="log-num">03</span>
-            <h3>Tenues recommandées</h3>
-            <p>
-              Prévoyez des chaussures confortables pour la sortie dans les vignes du jeudi après-midi (chemins gravillonnés) et une veste légère pour le dîner en extérieur dans la cour d'honneur.
-            </p>
-            <p class="log-meta">Contact organisation : rencontres@maison-vera.fr · +33 (0)5 57 24 81 19</p>
+          <div class="vault-wrapper">
+            <div class="b-vault-grid is-locked" id="b-vault-grid">
+              <button type="button" class="b-vault-card" data-b-photo="0" disabled>
+                <img src="../../assets/img/gal_domaine_vignes.jpg" alt="Allée de vignes au domaine principal">
+                <span>Allée des graves · Matinée d'ouverture</span>
+              </button>
+              <button type="button" class="b-vault-card" data-b-photo="1" disabled>
+                <img src="../../assets/img/gal_seminaire_cocktail.jpg" alt="Échanges d'équipes autour du cocktail d'été">
+                <span>Cocktail des pôles · Cour d'honneur</span>
+              </button>
+              <button type="button" class="b-vault-card" data-b-photo="2" disabled>
+                <img src="../../assets/img/gal_domaine_nuit.jpg" alt="Grande tablée illuminée en soirée">
+                <span>Banquet du vendredi soir · Chai</span>
+              </button>
+              <button type="button" class="b-vault-card" data-b-photo="3" disabled>
+                <img src="../../assets/img/n1_vera_bordeaux_hero.jpg" alt="Architecture de pierre claire du château">
+                <span>Façade Sud · Lumière de fin d'après-midi</span>
+              </button>
+            </div>
+
+            <div class="b-vault-overlay" id="b-vault-overlay">
+              <div class="b-vault-box">
+                <h4>Ouvrir les archives photos</h4>
+                <p>Entrez le mot de passe partagé sur l'intranet Atelier Solaire.</p>
+                <form id="b-vault-form" class="b-vault-form" novalidate>
+                  <label for="b-vault-input" class="sr-only">Code d'accès archives</label>
+                  <input type="text" id="b-vault-input" placeholder="Code interne" autocomplete="off" spellcheck="false" required>
+                  <button type="submit" class="btn-navy">Déverrouiller</button>
+                </form>
+                <p class="b-vault-hint">Code démo : <button type="button" id="b-fill-code" class="b-code-btn">BORDEAUX27</button></p>
+                <p class="b-vault-error" id="b-vault-error" role="alert" hidden></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. / ACCRÉDITATION ON OLIVE-SAND #D9D8B8 (Underline-Only Inputs -> QR SVG + .ICS) -->
+    <section class="section-accreditation" id="accreditation">
+      <div class="poster-shell">
+        <div class="olive-board accred-board">
+          <div class="accred-grid">
+            <div class="accred-left reveal-block">
+              <h2 class="section-title"><span class="title-slash" aria-hidden="true">/</span> ACCRÉDITATION</h2>
+              <p class="accred-lead">Confirmez votre présence avant le 15 mai 2027 pour bloquer votre chambre sur le domaine et recevoir immédiatement votre pass QR nominatif.</p>
+
+              <dl class="accred-facts">
+                <div>
+                  <dt>Dates</dt>
+                  <dd>Du jeudi 24 juin 09h30 au samedi 26 juin 15h00</dd>
+                </div>
+                <div>
+                  <dt>Lieu principal</dt>
+                  <dd>Château Lagrange & Domaines de Pessac-Léognan</dd>
+                </div>
+                <div>
+                  <dt>Contact logistique</dt>
+                  <dd>convention@atelier-solaire.fr</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="accred-right reveal-block">
+              <form id="b-rsvp-form" class="underline-form" novalidate>
+                <div class="u-field">
+                  <label for="b-name">Nom et prénom</label>
+                  <input type="text" id="b-name" name="name" placeholder="Ex. Julien Marchand" required>
+                </div>
+
+                <div class="u-row">
+                  <div class="u-field">
+                    <label for="b-team">Pôle / Équipe</label>
+                    <input type="text" id="b-team" name="team" placeholder="Ex. Design Produit" required>
+                  </div>
+                  <div class="u-field">
+                    <label for="b-email">Courriel professionnel</label>
+                    <input type="email" id="b-email" name="email" placeholder="j.marchand@atelier-solaire.fr" required>
+                  </div>
+                </div>
+
+                <div class="u-row">
+                  <div class="u-field">
+                    <label for="b-track">Parcours privilégié</label>
+                    <select id="b-track" name="track">
+                      <option value="Parcours Complet (3 jours)">Parcours Complet (3 jours)</option>
+                      <option value="Plénières & Ateliers Produit">Plénières & Ateliers Produit</option>
+                      <option value="Plénières & Opérations Terrain">Plénières & Opérations Terrain</option>
+                    </select>
+                  </div>
+                  <div class="u-field">
+                    <label for="b-shuttle">Arrivée & navette</label>
+                    <select id="b-shuttle" name="shuttle">
+                      <option value="Navette TGV Bordeaux Saint-Jean">Navette TGV Bordeaux Saint-Jean</option>
+                      <option value="Navette Aéroport Mérignac">Navette Aéroport Mérignac</option>
+                      <option value="Accès autonome au domaine">Accès autonome au domaine</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="u-field">
+                  <label for="b-notes">Régime alimentaire ou besoin spécifique (facultatif)</label>
+                  <input type="text" id="b-notes" name="notes" placeholder="Végétarien, sans gluten, PMR…">
+                </div>
+
+                <p class="u-error" id="b-rsvp-error" role="alert" hidden></p>
+
+                <div class="u-submit-wrap">
+                  <button type="submit" class="btn-navy btn-large">Émettre mon Pass Nominatif</button>
+                </div>
+              </form>
+
+              <!-- Generated Nominal Pass + QR SVG + .ICS -->
+              <div class="b-pass-panel" id="b-pass-panel" hidden>
+                <div class="chamfer-card b-pass-card">
+                  <div class="b-pass-top">
+                    <span>/ PASS NOMINATIF · BORDEAUX 27</span>
+                    <strong id="b-pass-code">SOL-27-0000</strong>
+                  </div>
+                  <div class="b-pass-body">
+                    <div class="b-pass-info">
+                      <h3 id="b-pass-name">Julien Marchand</h3>
+                      <p class="b-pass-team" id="b-pass-team">Design Produit</p>
+                      <ul class="b-pass-meta">
+                        <li><strong>Parcours :</strong> <span id="b-pass-track"></span></li>
+                        <li><strong>Navette :</strong> <span id="b-pass-shuttle"></span></li>
+                        <li><strong>Domaine :</strong> Château Lagrange, Pessac-Léognan</li>
+                      </ul>
+                    </div>
+                    <div class="b-pass-qr" id="b-pass-qr" aria-label="QR Code du pass convention"></div>
+                  </div>
+                </div>
+
+                <div class="b-pass-actions">
+                  <button type="button" class="btn-navy" id="b-download-ics">Télécharger le calendrier (.ics)</button>
+                  <button type="button" class="btn-navy-outline" id="b-edit-pass">Modifier mes informations</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- POSTER FOOTER -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <p class="footer-maison">Maison Véra</p>
-        <p class="footer-sub">Rencontres Commerciales 2027 · Château de la Pierrière, Saint-Émilion</p>
-      </div>
-      <div class="footer-nav">
-        <a href="#parcours">Parcours 48h</a>
-        <a href="#intervenants">Intervenants</a>
-        <a href="#rsvp">RSVP</a>
-        <a href="#logistique">Accès</a>
+    <div class="poster-shell">
+      <div class="footer-box">
+        <div class="footer-left">
+          <span class="footer-brand"><span class="title-slash" aria-hidden="true">/</span> ATELIER SOLAIRE 27</span>
+          <p>Convention Annuelle · 24 — 26 juin 2027 · Pessac-Léognan, Bordeaux</p>
+        </div>
+        <div class="footer-right">
+          <a href="#apropos">À propos</a>
+          <a href="#programme">Programme</a>
+          <a href="#sejour">Château & Séjour</a>
+          <a href="#accreditation">Accréditation</a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <!-- LIGHTBOX FOR ARCHIVE PHOTOS -->
+  <div class="b-lightbox" id="b-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visionneuse archives">
+    <button type="button" class="b-lb-close" id="b-lb-close" aria-label="Fermer la photo">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <path d="M5 5L17 17M17 5L5 17" stroke="currentColor" stroke-width="1.6"/>
+      </svg>
+    </button>
+    <button type="button" class="b-lb-nav b-lb-prev" id="b-lb-prev" aria-label="Précédente">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <path d="M13.5 4.5L7 11L13.5 17.5" stroke="currentColor" stroke-width="1.6"/>
+      </svg>
+    </button>
+    <figure class="b-lb-fig">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="" id="b-lb-img">
+      <figcaption id="b-lb-cap"></figcaption>
+    </figure>
+    <button type="button" class="b-lb-nav b-lb-next" id="b-lb-next" aria-label="Suivante">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <path d="M8.5 4.5L15 11L8.5 17.5" stroke="currentColor" stroke-width="1.6"/>
+      </svg>
+    </button>
+  </div>
+
+  <script src="app.js" defer></script>
 </body>
 </html>

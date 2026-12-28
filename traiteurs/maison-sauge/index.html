@@ -4,577 +4,674 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Maison Sauge — Cuisine de Réception &amp; Traiteur Gastronomique en Provence</title>
-  <meta name="description" content="Maison Sauge, traiteur gastronomique pour mariages et réceptions privées en Avignon, Luberon et Alpilles. Carte de saison et configurateur de pré-devis immédiat.">
+  <title>Maison Sauge — Haute Gastronomie & Réceptions Privées · Paris</title>
+  <meta name="description" content="Traiteur gastronomique à Paris et en Île-de-France. Menus de saison, option 100 % végétale, arts de la table et configurateur de réception sur mesure.">
+
+  <!-- Fonts: Cormorant Garamond (Google) + Satoshi (Fontshare) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="site-header" id="top">
-    <div class="container header-inner">
+  <!-- Floating Back to Hub Pill (visible only with ?from=hub) -->
+  <a id="hub-back-link" class="hub-back-link" href="../../index.html?niche=traiteurs" hidden>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M19 12H5"></path>
+      <path d="M12 19l-7-7 7-7"></path>
+    </svg>
+    <span>Retour au portfolio</span>
+  </a>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
       <a href="#top" class="brand" aria-label="Maison Sauge — Accueil">
         <span class="brand-name">Maison Sauge</span>
-        <span class="brand-sub">Avignon · Luberon · Alpilles</span>
+        <span class="brand-city">Paris</span>
       </a>
 
       <nav class="main-nav" aria-label="Navigation principale">
         <a href="#maison">La Maison</a>
-        <a href="#carte">Carte de Saison</a>
-        <a href="#devis">Pré-Devis</a>
-        <a href="#receptions">Savoir-Faire</a>
+        <a href="#menus">Livre de Menus</a>
+        <a href="#savoir-faire">Arts de la Table</a>
+        <a href="#configurateur">Configurateur</a>
+        <a href="#degustation">Dégustation</a>
       </nav>
 
       <div class="header-actions">
-        <a href="#devis" class="btn btn-outline-sm">Composer un pré-devis</a>
-        <button class="nav-toggle" id="navToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav">
+        <a href="#configurateur" class="btn-outline-light header-cta">Estimer une réception</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-drawer">
           <span></span>
           <span></span>
         </button>
       </div>
     </div>
-
-    <div class="mobile-nav" id="mobileNav" hidden>
-      <a href="#maison">La Maison</a>
-      <a href="#carte">Carte de Saison</a>
-      <a href="#devis">Configurateur de Pré-Devis</a>
-      <a href="#receptions">Savoir-Faire &amp; Témoignages</a>
-      <a href="#degustation" class="mobile-nav-cta">Demander une dégustation</a>
-    </div>
   </header>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero" aria-label="Présentation Maison Sauge">
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="mobile-drawer-top">
+        <span class="brand-name">Maison Sauge</span>
+        <button class="drawer-close" id="drawer-close" type="button" aria-label="Fermer le menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-nav-links" aria-label="Navigation mobile">
+        <a href="#maison">La Maison</a>
+        <a href="#menus">Livre de Menus</a>
+        <a href="#savoir-faire">Arts de la Table</a>
+        <a href="#configurateur">Configurateur & Devis</a>
+        <a href="#degustation">Dégustation Privée</a>
+      </nav>
+      <div class="mobile-drawer-meta">
+        <p>14 rue du Faubourg Saint-Honoré, 75008 Paris</p>
+        <p>+33 (0)1 42 68 54 10 — reception@maisonsauge.fr</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <!-- 1. Cinematic 100vh Hero -->
+    <section class="hero" aria-label="Introduction">
       <div class="hero-media">
-        <img src="../../assets/img/n5_maison_sauge_hero.jpg" alt="Table de réception provençale Maison Sauge dressée de tartelettes aux tomates anciennes, figues fraîches et burrata" width="1344" height="756">
-        <div class="hero-scrim" aria-hidden="true"></div>
+        <img src="../../assets/img/n5_maison_sauge_hero.jpg" alt="Table gastronomique dressée par Maison Sauge à Paris" class="hero-img" id="hero-img">
+        <div class="hero-scrim"></div>
       </div>
 
-      <div class="container hero-content">
-        <p class="eyebrow eyebrow-light">Traiteur gastronomique · Mariages &amp; réceptions privées</p>
-        <h1 class="hero-title">Cuisine de réception,<br><em>façonnée par la saison provençale.</em></h1>
-        <p class="hero-lead">De la récolte matinale en vallée de la Durance au dressage à la minute sous les platanes. Une seule réception par jour, de 30 à 250 convives, en Luberon, Alpilles et Pays d'Avignon.</p>
-        <div class="hero-actions">
-          <a href="#devis" class="btn btn-primary">Estimer mon pré-devis 2027</a>
-          <a href="#carte" class="btn btn-ghost-light">Lire la carte de saison</a>
-        </div>
-      </div>
-
-      <div class="hero-ledger">
-        <div class="container ledger-grid">
-          <div class="ledger-item">
-            <span class="ledger-value">1 réception / jour</span>
-            <span class="ledger-label">Exclusivité complète de notre brigade</span>
+      <div class="hero-content container">
+        <div class="hero-editorial">
+          <div class="hero-meta-line">
+            <span>Paris &amp; Île-de-France</span>
+            <span class="hairline-sep" aria-hidden="true"></span>
+            <span>Saison Automne — Hiver</span>
           </div>
-          <div class="ledger-item">
-            <span class="ledger-value">30 à 250 convives</span>
-            <span class="ledger-label">Dîners assis, braseros &amp; brunchs</span>
-          </div>
-          <div class="ledger-item">
-            <span class="ledger-value">94 % producteurs locaux</span>
-            <span class="ledger-label">Vaucluse, Crau &amp; Méditerranée</span>
-          </div>
-          <div class="ledger-item">
-            <span class="ledger-value">Saison 2027</span>
-            <span class="ledger-label">Disponibilités consultables en direct</span>
+          <h1 class="hero-title">L'art de recevoir, dressé à la minute.</h1>
+          <p class="hero-lead">
+            Maison de haute gastronomie événementielle. Des tables privées aux dîners de gala, nous composons des réceptions sur mesure de 40 à 300 convives, guidées par le produit brut et le geste juste.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#menus" class="btn-brass">Feuilleter le livre de menus</a>
+            <a href="#configurateur" class="btn-ghost-light">Composer mon devis</a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- LA MAISON -->
-    <section class="section editorial-section" id="maison">
-      <div class="container editorial-grid">
-        <div class="editorial-copy">
-          <p class="eyebrow">La Maison · Depuis 2016</p>
-          <h2 class="section-title">L'exigence d'une table étoilée, portée au cœur de votre domaine.</h2>
-          <p class="body-lg">Fondée à Avignon par le chef Henri Delacroix et la cheffe pâtissière Claire Bastide, Maison Sauge conçoit chaque réception comme un menu éphémère. Aucun plat préparé la veille sous vide : nos cuisiniers installent un véritable passe en coulisses pour envoyer chaud, vif et juste.</p>
-          <p class="body-text">Nous travaillons au plus près de vingt-deux producteurs fidèles : maraîchers bio de Cavaillon, moulins à huile AOP des Baux-de-Provence, pêche de petit métier à Martigues et vergers de figues noires de Caromb. Nos arts de la table — grès tourné dans la Drôme, lin lavé et verres soufflés — prolongent la justesse de l'assiette.</p>
-
-          <dl class="maison-commitments">
-            <div class="commitment-row">
-              <dt>Cuisson sur place</dt>
-              <dd>Four mixte mobile, braseros au bois d'olivier et brigade dédiée pour préserver les textures jusqu'à la dernière table.</dd>
-            </div>
-            <div class="commitment-row">
-              <dt>Dégustation privée</dt>
-              <dd>Séance de dégustation offerte pour deux personnes au laboratoire de L'Isle-sur-la-Sorgue dès validation de votre date.</dd>
-            </div>
-            <div class="commitment-row">
-              <dt>Transparence tarifaire</dt>
-              <dd>Notre configurateur de pré-devis reflète nos tarifs réels 2027 — personnel, arts de la table et TVA détaillés sans surprise.</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="editorial-visuals">
-          <figure class="editorial-fig-tall">
-            <img src="../../assets/img/gal_catering_buffet.jpg" alt="Buffet gastronomique dressé sur nappage naturel avec pièces salées de saison" width="659" height="1100" loading="lazy">
-            <figcaption>Dressage de pièces salées en grès brut — Bastide de Gordes</figcaption>
-          </figure>
-          <figure class="editorial-fig-wide">
-            <img src="../../assets/img/n1_vera_bordeaux_hero.jpg" alt="Longue table de réception dans une cour en pierre de taille" width="1344" height="756" loading="lazy">
-            <figcaption>Dîner aux chandelles dans une cour en pierre — Arts de la table lin lavé</figcaption>
-          </figure>
+        <div class="hero-footer-strip">
+          <div class="hero-spec">
+            <span class="spec-val">40 — 300</span>
+            <span class="spec-label">Convives en dîner assis ou cocktail</span>
+          </div>
+          <div class="hero-spec">
+            <span class="spec-val">100 %</span>
+            <span class="spec-label">Cuisine minute en office sur site</span>
+          </div>
+          <div class="hero-spec">
+            <span class="spec-val">72 h</span>
+            <span class="spec-label">Maturation, jus réduits &amp; levains maison</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CARTE DE SAISON -->
-    <section class="section menu-section" id="carte">
+    <!-- 2. Editorial Manifesto & Vertical Portrait Feature (Silk Paper) -->
+    <section class="section-silk manifesto-section" id="maison">
       <div class="container">
-        <div class="section-header menu-header">
-          <div>
-            <p class="eyebrow">Carte de Saison · 2027</p>
-            <h2 class="section-title">Des menus vivants, pensés pour être lus sans effort.</h2>
+        <div class="manifesto-grid">
+          <div class="manifesto-copy reveal-block">
+            <h2 class="section-title-dark">Une brigade de restaurant, libre des murs.</h2>
+            <p class="editorial-paragraph">
+              Fondée par deux anciens chefs de maisons étoilées parisiennes, Maison Sauge conçoit chaque réception comme un service unique. Aucune carte figée ni préparation standardisée : nos fonds mijotent trois jours avant l'événement, nos légumes arrivent le matin même des maraîchers du Vexin et nos dressages s'achèvent au moment précis où vos invités prennent place.
+            </p>
+            <p class="editorial-paragraph muted">
+              Pour les maisons de couture, les institutions culturelles ou les mariages confidentiels, nous orchestrons l'intégralité du temps de table : création culinaire, sommellerie, porcelaine de Limoges et mise en scène florale.
+            </p>
+
+            <dl class="editorial-ledger">
+              <div class="ledger-row">
+                <dt>Origine des produits</dt>
+                <dd>Pêche de ligne bretonne, maraîchage bio d'Île-de-France, élevages fermiers tracés</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Écriture végétale</dt>
+                <dd>Chaque menu dispose de sa déclinaison 100 % végétale travaillée au même niveau d'exigence</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Lieux partenaires</dt>
+                <dd>Hôtels particuliers parisiens, musées, orangeries et châteaux dans un rayon de 120 km</dd>
+              </div>
+            </dl>
           </div>
-          <p class="section-intro">Parcourez nos créations par saison et par temps fort de réception. Origine des produits et allergènes sont précisés pour chaque assiette afin de faciliter vos échanges avec vos invités.</p>
-        </div>
 
-        <div class="menu-controls" role="region" aria-label="Filtres de la carte de saison">
-          <div class="season-switcher" role="tablist" aria-label="Choix de la saison">
-            <button type="button" class="season-tab is-active" role="tab" aria-selected="true" data-season="printemps-ete">
-              <span class="season-name">Printemps — Été</span>
-              <span class="season-months">Avril à Septembre</span>
-            </button>
-            <button type="button" class="season-tab" role="tab" aria-selected="false" data-season="automne-hiver">
-              <span class="season-name">Automne — Hiver</span>
-              <span class="season-months">Octobre à Mars</span>
-            </button>
-          </div>
-
-          <label class="veg-toggle">
-            <input type="checkbox" id="vegOnlyToggle">
-            <span class="veg-toggle-box" aria-hidden="true"></span>
-            <span>Afficher uniquement les créations végétales / végétariennes</span>
-          </label>
-        </div>
-
-        <div class="category-bar" id="menuCategories" role="tablist" aria-label="Temps forts du repas">
-          <!-- Injecté par app.js -->
-        </div>
-
-        <div class="menu-board" id="menuBoard" aria-live="polite">
-          <!-- Injecté par app.js -->
-        </div>
-
-        <div class="menu-footnote">
-          <p><strong>Régimes &amp; attentions particulières :</strong> Chaque menu se décline intégralement en version végétarienne, sans gluten ou sans lactose sans supplément. Nos équipes adaptent les assiettes nominatives jusqu'à 10 jours avant la réception.</p>
-          <a href="#devis" class="text-link">Composer votre budget avec cette carte</a>
+          <figure class="manifesto-figure reveal-block">
+            <div class="portrait-frame">
+              <img src="../../assets/img/gal_catering_buffet.jpg" alt="Assiette gastronomique dressée à la minute sur porcelaine blanche par Maison Sauge" loading="lazy">
+            </div>
+            <figcaption class="figure-caption">
+              <span>Dressage à l'assiette — Cuisine minute de saison</span>
+              <span>Hôtel de Bourrienne, Paris Xe</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- CONFIGURATEUR DE PRÉ-DEVIS -->
-    <section class="section configurator-section" id="devis">
+    <!-- 3. Interactive Seasonal Menu Book (Obsidian Velvet) -->
+    <section class="section-obsidian menu-book-section" id="menus">
       <div class="container">
-        <div class="section-header">
+        <div class="menu-book-header reveal-block">
           <div>
-            <p class="eyebrow">Configurateur de Pré-Devis · Saison 2027</p>
-            <h2 class="section-title">Estimez votre réception et vérifiez nos disponibilités en direct.</h2>
+            <div class="season-stamp">Collection Automne — Hiver 2026 / 2027</div>
+            <h2 class="section-title-light">Le Livre de Menus</h2>
           </div>
-          <p class="section-intro">Ajustez votre nombre de convives, votre formule gastronomique et vos options de service. Votre pré-devis se calcule instantanément en HT et TTC, prêt à être imprimé ou transmis pour une dégustation.</p>
+
+          <div class="vegetal-control" role="region" aria-label="Filtre culinaire">
+            <span class="vegetal-status" id="vegetal-status-label">Carte Classique</span>
+            <button type="button" class="toggle-switch" id="vegetal-toggle" role="switch" aria-checked="false" aria-label="Activer l'option 100 pour cent végétale">
+              <span class="toggle-knob"></span>
+            </button>
+            <span class="vegetal-label-right">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"></path>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+              </svg>
+              Option 100 % Végétale
+            </span>
+          </div>
         </div>
 
-        <div class="configurator-layout">
-          <!-- COLONNE GAUCHE : FORMULAIRE -->
-          <div class="config-controls">
+        <!-- Menu Book Tabs -->
+        <div class="menu-tabs" role="tablist" aria-label="Formats de menus">
+          <button type="button" class="menu-tab is-active" role="tab" aria-selected="true" data-menu="cocktail">
+            <span class="tab-title">Cocktail Dînatoire</span>
+            <span class="tab-sub">18 pièces &amp; 2 ateliers minute</span>
+          </button>
+          <button type="button" class="menu-tab" role="tab" aria-selected="false" data-menu="diner">
+            <span class="tab-title">Dîner Assis 4 Temps</span>
+            <span class="tab-sub">Service à l'assiette en brigade</span>
+          </button>
+          <button type="button" class="menu-tab" role="tab" aria-selected="false" data-menu="brunch">
+            <span class="tab-title">Brunch du Lendemain</span>
+            <span class="tab-sub">Grandes tablées &amp; boulangerie chaude</span>
+          </button>
+        </div>
 
-            <!-- 1. TYPE D'EVENEMENT -->
-            <fieldset class="config-block">
-              <legend class="config-legend"><span class="step-num">01</span> Nature de la réception</legend>
-              <div class="choice-grid choice-grid-3" id="eventTypeGroup">
-                <label class="choice-card is-selected">
-                  <input type="radio" name="eventType" value="mariage" checked>
-                  <span class="choice-title">Mariage</span>
-                  <span class="choice-desc">Cocktail, dîner complet &amp; accompagnement dédié</span>
-                </label>
-                <label class="choice-card">
-                  <input type="radio" name="eventType" value="bapteme">
-                  <span class="choice-title">Baptême &amp; Anniversaire</span>
-                  <span class="choice-desc">Déjeuner familial ou dîner festif en Provence</span>
-                </label>
-                <label class="choice-card">
-                  <input type="radio" name="eventType" value="privee">
-                  <span class="choice-title">Réception Privée</span>
-                  <span class="choice-desc">Dîner de domaine, rallye, soirée sur mesure</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <!-- 2. DATE 2027 & DISPONIBILITE -->
-            <fieldset class="config-block">
-              <legend class="config-legend"><span class="step-num">02</span> Date souhaitée en 2027 &amp; disponibilité</legend>
-              <div class="date-row">
-                <div class="field-group">
-                  <label for="eventDate" class="field-label">Sélectionner une date (2027)</label>
-                  <input type="date" id="eventDate" class="text-input" min="2027-01-01" max="2027-12-31" value="2027-06-19">
-                </div>
-                <div class="quick-dates">
-                  <span class="field-label">Samedis prisés 2027</span>
-                  <div class="quick-date-list" id="quickDateList">
-                    <button type="button" class="date-chip" data-date="2027-05-22">22 mai</button>
-                    <button type="button" class="date-chip is-active" data-date="2027-06-19">19 juin</button>
-                    <button type="button" class="date-chip" data-date="2027-07-03">3 juil.</button>
-                    <button type="button" class="date-chip" data-date="2027-09-11">11 sept.</button>
-                    <button type="button" class="date-chip" data-date="2027-09-25">25 sept.</button>
-                  </div>
-                </div>
-              </div>
-              <div class="availability-box" id="availabilityBox" role="status" aria-live="polite">
-                <!-- Injecté par app.js -->
-              </div>
-            </fieldset>
-
-            <!-- 3. NOMBRE DE CONVIVES -->
-            <fieldset class="config-block">
-              <legend class="config-legend"><span class="step-num">03</span> Nombre de convives</legend>
-              <div class="guest-control">
-                <div class="guest-header">
-                  <span class="guest-caption">De 30 à 250 convives adultes</span>
-                  <div class="guest-stepper">
-                    <button type="button" class="stepper-btn" id="guestMinus" aria-label="Diminuer de 5 convives">−</button>
-                    <output class="guest-output" id="guestOutput" for="guestRange">110</output>
-                    <span class="guest-unit">convives</span>
-                    <button type="button" class="stepper-btn" id="guestPlus" aria-label="Augmenter de 5 convives">+</button>
-                  </div>
-                </div>
-                <input type="range" id="guestRange" class="range-input" min="30" max="250" step="5" value="110" aria-label="Nombre de convives">
-                <div class="range-scale" aria-hidden="true">
-                  <span>30</span>
-                  <span>80</span>
-                  <span>140</span>
-                  <span>200</span>
-                  <span>250</span>
-                </div>
-              </div>
-            </fieldset>
-
-            <!-- 4. FORMULE CULINAIRE -->
-            <fieldset class="config-block">
-              <legend class="config-legend"><span class="step-num">04</span> Formule culinaire</legend>
-              <div class="formula-list" id="formulaGroup">
-                <label class="formula-card is-selected">
-                  <input type="radio" name="formula" value="classique" checked>
-                  <div class="formula-top">
-                    <span class="formula-name">Cocktail 14 pièces + Dîner 3 temps</span>
-                    <span class="formula-price">98 € <span>HT / pers.</span></span>
-                  </div>
-                  <p class="formula-desc">14 pièces salées froides &amp; chaudes, entrée de saison, plat chaud dressé minute, sélection de fromages affinés ou dessert pâtissier, café et mignardises.</p>
-                </label>
-
-                <label class="formula-card">
-                  <input type="radio" name="formula" value="gastronomique">
-                  <div class="formula-top">
-                    <span class="formula-name">Cocktail 18 pièces + Dîner Gastronomique 4 temps</span>
-                    <span class="formula-price">128 € <span>HT / pers.</span></span>
-                  </div>
-                  <p class="formula-desc">18 pièces signature, amuse-bouche à table, entrée maritime ou végétale, plat noble de Provence, chariot de fromages du Ventoux, dessert signature ou pièce montée de choux caramélisés.</p>
-                </label>
-
-                <label class="formula-card">
-                  <input type="radio" name="formula" value="brasero">
-                  <div class="formula-top">
-                    <span class="formula-name">Buffet Provençal &amp; Brasero au Feu de Bois</span>
-                    <span class="formula-price">82 € <span>HT / pers.</span></span>
-                  </div>
-                  <p class="formula-desc">Grande table d'antipasti provençaux, cuissons minute au brasero bois d'olivier (loup de mer, agneau des Alpilles, légumes confits), grande table de desserts d'été.</p>
-                </label>
-              </div>
-            </fieldset>
-
-            <!-- 5. ATELIERS CULINAIRES LIVE -->
-            <fieldset class="config-block">
-              <legend class="config-legend"><span class="step-num">05</span> Ateliers culinaires live pendant le cocktail</legend>
-              <p class="config-helper">Animés en direct par nos cuisiniers devant vos invités — tarification par convive.</p>
-              <div class="option-grid">
-                <label class="option-card">
-                  <input type="checkbox" name="workshop" value="jambon">
-                  <div class="option-head">
-                    <span class="option-title">Découpe Jambon Ibérique Bellota</span>
-                    <span class="option-price">+12 € HT/pers.</span>
-                  </div>
-                  <span class="option-desc">Tranché au couteau sur griffe, pain cristal à la tomate frottée et huile vierge des Baux.</span>
-                </label>
-
-                <label class="option-card">
-                  <input type="checkbox" name="workshop" value="burrata">
-                  <div class="option-head">
-                    <span class="option-title">Bar à Burrata, Figues &amp; Tomates Anciennes</span>
-                    <span class="option-price">+9 € HT/pers.</span>
-                  </div>
-                  <span class="option-desc">Burrata des Pouilles minute, poutargue râpée, pistou de basilic pourpre et focaccia au romarin.</span>
-                </label>
-
-                <label class="option-card">
-                  <input type="checkbox" name="workshop" value="huitres">
-                  <div class="option-head">
-                    <span class="option-title">Écailler — Huîtres de Bouzigues</span>
-                    <span class="option-price">+14 € HT/pers.</span>
-                  </div>
-                  <span class="option-desc">Ouvertes minute sur lit de glace pilée, vinaigre à l'échalote rose, citron de Menton et beurre aux algues.</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <!-- 6. PRESTATIONS & SERVICE -->
-            <fieldset class="config-block">
-              <legend class="config-legend"><span class="step-num">06</span> Prestations complémentaires &amp; service</legend>
-              <div class="option-grid">
-                <label class="option-card">
-                  <input type="checkbox" name="service" value="brunch">
-                  <div class="option-head">
-                    <span class="option-title">Brunch provençal du lendemain</span>
-                    <span class="option-price">+34 € HT/pers.</span>
-                  </div>
-                  <span class="option-desc">Viennoiseries artisanales, fougasses, œufs fermiers, salades du potager, jus pressés et café de spécialité.</span>
-                </label>
-
-                <label class="option-card is-checked">
-                  <input type="checkbox" name="service" value="artsTable" checked>
-                  <div class="option-head">
-                    <span class="option-title">Arts de la table &amp; nappage lin lavé</span>
-                    <span class="option-price">+16 € HT/pers.</span>
-                  </div>
-                  <span class="option-desc">Assiettes en grès artisanal, couverts laiton ou inox brossé, verrerie complète, nappes et serviettes en lin naturel.</span>
-                </label>
-
-                <label class="option-card is-checked">
-                  <input type="checkbox" name="service" value="personnel" checked>
-                  <div class="option-head">
-                    <span class="option-title">Personnel de salle &amp; Maître d'hôtel</span>
-                    <span class="option-price" id="staffPriceHint">Calculé selon convives</span>
-                  </div>
-                  <span class="option-desc">1 Maître d'hôtel dédié + 1 serveur pour 15 convives + brigade cuisine sur site (amplitude 10h, montage inclus).</span>
-                </label>
-
-                <label class="option-card">
-                  <input type="checkbox" name="service" value="vins">
-                  <div class="option-head">
-                    <span class="option-title">Accord vins de Provence &amp; Vallée du Rhône</span>
-                    <span class="option-price">+29 € HT/pers.</span>
-                  </div>
-                  <span class="option-desc">Sélection de notre sommelier : cuvées biologiques Coteaux d'Aix, Luberon blanc et Châteauneuf-du-Pape (TVA 20 %).</span>
-                </label>
-              </div>
-            </fieldset>
+        <!-- Menu Book Spread -->
+        <div class="menu-spread" id="menu-spread" role="tabpanel">
+          <div class="menu-pages" id="menu-pages">
+            <!-- Populated dynamically by app.js with instant fallback content -->
           </div>
 
-          <!-- COLONNE DROITE : FEUILLE DE PRÉ-DEVIS LIVE -->
-          <aside class="quote-sheet" id="quoteSheet" aria-label="Récapitulatif du pré-devis">
-            <div class="quote-letterhead">
-              <div class="quote-brand">
-                <span class="quote-brand-name">Maison Sauge</span>
-                <span class="quote-brand-meta">Pré-devis estimatif · Saison 2027</span>
-              </div>
-              <span class="quote-ref" id="quoteRef">Réf. MS-2027-0619</span>
+          <aside class="menu-visual-col">
+            <div class="menu-photo-wrap is-landscape" id="menu-photo-wrap">
+              <img src="../../assets/img/gal_catering_cocktail.jpg" alt="Cocktail dînatoire Maison Sauge" id="menu-photo">
             </div>
-
-            <div class="quote-meta-grid">
-              <div>
-                <span class="qmeta-label">Réception</span>
-                <strong id="summaryEventType">Mariage</strong>
+            <div class="menu-summary-box">
+              <div class="menu-summary-top">
+                <div>
+                  <span class="summary-kicker" id="menu-diet-badge">Création de saison</span>
+                  <h3 class="summary-title" id="menu-summary-title">Cocktail Dînatoire</h3>
+                </div>
+                <div class="summary-price">
+                  <span class="price-figure" id="menu-summary-price">78 €</span>
+                  <span class="price-unit">HT / convive</span>
+                </div>
               </div>
-              <div>
-                <span class="qmeta-label">Date retenue</span>
-                <strong id="summaryDate">Samedi 19 juin 2027</strong>
-              </div>
-              <div>
-                <span class="qmeta-label">Convives</span>
-                <strong id="summaryGuests">110 personnes</strong>
-              </div>
-              <div>
-                <span class="qmeta-label">Statut date</span>
-                <strong id="summaryAvail">Disponible</strong>
-              </div>
-            </div>
-
-            <table class="quote-table" aria-label="Détail des postes du pré-devis">
-              <thead>
-                <tr>
-                  <th scope="col">Prestation</th>
-                  <th scope="col" class="num">Base</th>
-                  <th scope="col" class="num">Total HT</th>
-                </tr>
-              </thead>
-              <tbody id="quoteLines">
-                <!-- Injecté par app.js -->
-              </tbody>
-            </table>
-
-            <div class="quote-totals">
-              <div class="total-row">
-                <span>Sous-total HT</span>
-                <span class="num" id="totalHT">0 €</span>
-              </div>
-              <div class="total-row total-row-muted">
-                <span>TVA Restauration (10 %)</span>
-                <span class="num" id="tva10">0 €</span>
-              </div>
-              <div class="total-row total-row-muted" id="tva20Row">
-                <span>TVA Service, Arts de table &amp; Vins (20 %)</span>
-                <span class="num" id="tva20">0 €</span>
-              </div>
-              <div class="total-row total-grand">
-                <span>Total estimatif TTC</span>
-                <strong class="num" id="totalTTC">0 €</strong>
-              </div>
-              <div class="per-guest-bar">
-                <span>Budget moyen par convive</span>
-                <strong id="perGuestDisplay">0 € HT · 0 € TTC</strong>
-              </div>
-            </div>
-
-            <div class="quote-actions no-print">
-              <button type="button" class="btn btn-primary btn-full" id="printQuoteBtn">
-                Générer mon pré-devis imprimable
-              </button>
-              <button type="button" class="btn btn-outline btn-full" id="openTastingBtn">
-                Demander une dégustation avec ce pré-devis
+              <p class="summary-note" id="menu-summary-note">
+                Inclut le dressage sur plateaux d'ardoise et laiton brossé, la vaisselle de dégustation et le nappage des buffets.
+              </p>
+              <button type="button" class="btn-brass full-width" id="select-menu-for-quote">
+                Retenir cette formule dans le configurateur
               </button>
             </div>
-
-            <p class="quote-disclaimer">Estimation indicative établie sur nos tarifs 2027 en Provence (frais de déplacement inclus dans un rayon de 45 km autour d'Avignon). Devis définitif remis sous 24h ouvrées après échange téléphonique.</p>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- DEMANDE DE DÉGUSTATION -->
-    <section class="section tasting-section no-print" id="degustation">
-      <div class="container tasting-grid">
-        <div class="tasting-info">
-          <p class="eyebrow eyebrow-light">Dégustation au laboratoire</p>
-          <h2 class="section-title section-title-light">Rencontrez notre chef et goûtez votre futur menu.</h2>
-          <p class="tasting-lead">Nous recevons chaque couple ou organisateur en privé dans notre atelier de L'Isle-sur-la-Sorgue, autour d'une table dressée pour deux à quatre personnes. Votre configuration actuelle est jointe automatiquement à votre demande.</p>
-          <div class="tasting-recap" id="tastingRecapBox">
-            <!-- Injecté par app.js -->
-          </div>
-        </div>
-
-        <form class="tasting-form" id="tastingForm" novalidate>
-          <div class="form-row-2">
-            <div class="field-group">
-              <label for="clientName" class="field-label">Prénom &amp; Nom *</label>
-              <input type="text" id="clientName" name="clientName" class="text-input" placeholder="Camille &amp; Julien Moreau" required>
-            </div>
-            <div class="field-group">
-              <label for="clientEmail" class="field-label">Adresse e-mail *</label>
-              <input type="email" id="clientEmail" name="clientEmail" class="text-input" placeholder="camille.moreau@exemple.fr" required>
-            </div>
-          </div>
-
-          <div class="form-row-2">
-            <div class="field-group">
-              <label for="clientPhone" class="field-label">Téléphone *</label>
-              <input type="tel" id="clientPhone" name="clientPhone" class="text-input" placeholder="06 12 34 56 78" required>
-            </div>
-            <div class="field-group">
-              <label for="clientVenue" class="field-label">Lieu de réception pressenti</label>
-              <input type="text" id="clientVenue" name="clientVenue" class="text-input" placeholder="Ex. Bastide de Capelongue, Mas à Saint-Rémy...">
-            </div>
-          </div>
-
-          <div class="field-group">
-            <label for="clientNotes" class="field-label">Envies culinaires ou précisions</label>
-            <textarea id="clientNotes" name="clientNotes" class="text-input textarea-input" rows="3" placeholder="Allergies particulières, ambiance souhaitée, horaires envisagés..."></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-gold btn-full">Transmettre ma demande de dégustation</button>
-          <p class="form-status" id="tastingStatus" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-
-    <!-- SAVOIR-FAIRE & TEMOIGNAGES -->
-    <section class="section stories-section no-print" id="receptions">
+    <!-- 4. Tableware & Craft Band (Silk Paper) -->
+    <section class="section-silk craft-section" id="savoir-faire">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">Savoir-Faire &amp; Récits</p>
-            <h2 class="section-title">À table dans les plus beaux mas du Sud.</h2>
-          </div>
-          <p class="section-intro">Nous accompagnons les propriétés de réception du Luberon, des Alpilles et du Gard dans une orchestration calme, précise et chaleureuse.</p>
+        <div class="craft-top reveal-block">
+          <h2 class="section-title-dark">Scénographie de table &amp; cadence de service.</h2>
+          <p class="craft-intro">
+            La justesse d'un dîner tient autant à la température d'une sauce qu'au silence des maîtres d'hôtel et au grain d'une nappe en lin lavé.
+          </p>
         </div>
 
-        <div class="stories-feature">
-          <figure class="story-image">
-            <img src="../../assets/img/gal_catering_cocktail.jpg" alt="Cocktail de réception préparé par la brigade Maison Sauge" width="1000" height="668" loading="lazy">
-          </figure>
-          <div class="story-details">
-            <p class="eyebrow">Orchestration en coulisses</p>
-            <h3>Un service fluide, présent sans jamais s'imposer.</h3>
-            <p>Nos maîtres d'hôtel assurent le lien permanent avec votre wedding planner, votre lieu et votre DJ. Le rythme du cocktail, le passage à table et le service des vins suivent une partition millimétrée pour que vous profitiez de chaque conversation.</p>
-            <ul class="story-list">
-              <li>Repérage technique offert sur le domaine 45 jours avant le jour J</li>
-              <li>Cuisine autonome même sur les bastides sans office équipé</li>
-              <li>Gestion complète des boissons apportées sans droit de bouchon sur le champagne</li>
-            </ul>
-          </div>
+        <div class="craft-wide-media reveal-block">
+          <img src="../../assets/img/gal_catering_table2.jpg" alt="Table gastronomique de saison dressée en porcelaine, grès artisanal et verrerie cristalline" loading="lazy">
         </div>
 
-        <div class="testimonials-grid">
-          <blockquote class="testimonial-card">
-            <p>« Nos 135 invités parlent encore de l'atelier burrata-figues sous les cyprès et du loup rôti servi brûlant à toute la salle en moins de dix minutes. Le pré-devis en ligne correspondait au centime près à la facture finale. »</p>
-            <footer>
-              <strong>Pauline &amp; Thomas V.</strong>
-              <span>Mariage en juin · Mas à Eygalières (135 convives)</span>
-            </footer>
-          </blockquote>
+        <div class="craft-columns reveal-block">
+          <article class="craft-item">
+            <div class="craft-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="5"></circle>
+              </svg>
+            </div>
+            <h3>Porcelaine &amp; Verrerie</h3>
+            <p>Assiettes en biscuit de Limoges, verres en cristal soufflé bouche Zalto et couverts en acier brossé ou laiton mat, choisis pour dialoguer avec l'architecture du lieu.</p>
+          </article>
 
-          <blockquote class="testimonial-card">
-            <p>« Une brigade d'une bienveillance rare. Henri a adapté l'intégralité de notre menu pour douze convives végétaliens sans que personne ne se sente à part. Le brunch du dimanche autour du bassin était un bonheur absolu. »</p>
-            <footer>
-              <strong>Claire &amp; Antoine R.</strong>
-              <span>Mariage en septembre · Domaine à Ménerbes (95 convives)</span>
-            </footer>
-          </blockquote>
+          <article class="craft-item">
+            <div class="craft-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M8 22h8"></path>
+                <path d="M12 15v7"></path>
+                <path d="M7 2h10l-1 7a4 4 0 0 1-8 0L7 2z"></path>
+              </svg>
+            </div>
+            <h3>Cave &amp; Accords Botaniques</h3>
+            <p>Notre chef sommelier sélectionne des vignerons indépendants en biodynamie ainsi qu'une carte complète d'infusions froides, verjus et kombuchas de gastronomie.</p>
+          </article>
 
-          <blockquote class="testimonial-card">
-            <p>« Pour les 60 ans de mon père dans la cour de notre maison familiale à Uzès, Maison Sauge a transformé le jardin en table gastronomique, puis laissé la cuisine immaculée à deux heures du matin. »</p>
-            <footer>
-              <strong>Hélène de M.</strong>
-              <span>Réception privée en mai · Uzès (65 convives)</span>
-            </footer>
-          </blockquote>
+          <article class="craft-item">
+            <div class="craft-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 3v18"></path>
+                <path d="M5 9h14"></path>
+                <path d="M7 21h10"></path>
+              </svg>
+            </div>
+            <h3>Brigade Dédiée</h3>
+            <p>Un maître d'hôtel pour 12 convives en dîner assis, encadré par un directeur de réception présent du repérage technique jusqu'au dernier départ.</p>
+          </article>
         </div>
       </div>
     </section>
+
+    <!-- 5. Live Reception Configurator & Printable A4 Pro-Forma (Obsidian) -->
+    <section class="section-obsidian configurator-section" id="configurateur">
+      <div class="container">
+        <div class="configurator-header reveal-block">
+          <h2 class="section-title-light">Configurateur de Réception</h2>
+          <p class="configurator-lead">
+            Composez le cadre de votre événement pour obtenir immédiatement une estimation transparente par convive et éditer votre pro-forma au format A4.
+          </p>
+        </div>
+
+        <div class="configurator-layout">
+          <!-- Left: Controls -->
+          <div class="config-controls">
+
+            <!-- Event Type -->
+            <div class="control-group">
+              <label class="control-label">Nature de la réception</label>
+              <div class="segmented-grid" id="event-type-group" role="radiogroup" aria-label="Nature de la réception">
+                <button type="button" class="seg-btn is-active" data-event="Dîner de Gala">Dîner de Gala</button>
+                <button type="button" class="seg-btn" data-event="Mariage">Mariage</button>
+                <button type="button" class="seg-btn" data-event="Cocktail de Maison">Cocktail de Maison</button>
+                <button type="button" class="seg-btn" data-event="Réception Privée">Réception Privée</button>
+              </div>
+            </div>
+
+            <!-- Guest Count Slider -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="guest-slider">Nombre de convives</label>
+                <span class="guest-readout"><strong id="guest-count-val">120</strong> invités</span>
+              </div>
+              <input type="range" id="guest-slider" class="brass-slider" min="40" max="300" step="5" value="120">
+              <div class="slider-scale">
+                <span>40</span>
+                <button type="button" class="quick-guest" data-guests="60">60</button>
+                <button type="button" class="quick-guest" data-guests="120">120</button>
+                <button type="button" class="quick-guest" data-guests="200">200</button>
+                <span>300</span>
+              </div>
+            </div>
+
+            <!-- Culinary Formula -->
+            <div class="control-group">
+              <label class="control-label">Formule gastronomique</label>
+              <div class="choice-stack" id="formula-group">
+                <label class="choice-row is-selected">
+                  <input type="radio" name="formula" value="cocktail" data-price="78" data-label="Cocktail Dînatoire (18 pièces & 2 ateliers)">
+                  <span class="choice-main">
+                    <span class="choice-title">Cocktail Dînatoire</span>
+                    <span class="choice-desc">18 pièces salées &amp; sucrées + 2 ateliers minute</span>
+                  </span>
+                  <span class="choice-price">78 € HT</span>
+                </label>
+
+                <label class="choice-row">
+                  <input type="radio" name="formula" value="diner" data-price="135" data-label="Dîner Assis 4 Temps" checked>
+                  <span class="choice-main">
+                    <span class="choice-title">Dîner Assis 4 Temps</span>
+                    <span class="choice-desc">Mise en bouche, entrée, plat, fromage ou pré-dessert &amp; dessert</span>
+                  </span>
+                  <span class="choice-price">135 € HT</span>
+                </label>
+
+                <label class="choice-row">
+                  <input type="radio" name="formula" value="diner_brunch" data-price="182" data-label="Dîner Assis 4 Temps + Brunch du Lendemain">
+                  <span class="choice-main">
+                    <span class="choice-title">Dîner 4 Temps &amp; Brunch du Lendemain</span>
+                    <span class="choice-desc">Parcours complet sur deux journées de réception</span>
+                  </span>
+                  <span class="choice-price">182 € HT</span>
+                </label>
+              </div>
+
+              <label class="inline-check-row">
+                <input type="checkbox" id="cfg-vegetal">
+                <span class="custom-check" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span>Déclinaison 100 % végétale pour l'ensemble du menu (inclus sans supplément)</span>
+              </label>
+            </div>
+
+            <!-- Wine Pairing -->
+            <div class="control-group">
+              <label class="control-label">Accords mets, vins &amp; boissons</label>
+              <div class="choice-stack" id="wine-group">
+                <label class="choice-row">
+                  <input type="radio" name="wine" value="botanical" data-price="18" data-tax="0.10" data-label="Accords Botaniques sans alcool">
+                  <span class="choice-main">
+                    <span class="choice-title">Accords Botaniques (Sans Alcool)</span>
+                    <span class="choice-desc">Infusions gastronomiques, verjus, eaux minérales &amp; café</span>
+                  </span>
+                  <span class="choice-price">+18 € HT</span>
+                </label>
+
+                <label class="choice-row is-selected">
+                  <input type="radio" name="wine" value="sommelier" data-price="38" data-tax="0.20" data-label="Sélection Sommelier & Champagne Brut" checked>
+                  <span class="choice-main">
+                    <span class="choice-title">Sélection Sommelier &amp; Champagne</span>
+                    <span class="choice-desc">Champagne de vigneron, 2 vins en biodynamie, eaux &amp; café</span>
+                  </span>
+                  <span class="choice-price">+38 € HT</span>
+                </label>
+
+                <label class="choice-row">
+                  <input type="radio" name="wine" value="grandcru" data-price="72" data-tax="0.20" data-label="Grands Crus & Champagne Millésimé">
+                  <span class="choice-main">
+                    <span class="choice-title">Grands Crus &amp; Champagne Millésimé</span>
+                    <span class="choice-desc">Cuvées parcellaires de Bourgogne, Bordeaux &amp; Champagne millésimé</span>
+                  </span>
+                  <span class="choice-price">+72 € HT</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Tableware & Brigade -->
+            <div class="control-group">
+              <label class="control-label">Arts de la table &amp; personnel de réception</label>
+              <div class="options-stack">
+                <label class="option-check">
+                  <input type="checkbox" id="opt-tableware" data-mode="per_guest" data-price="14" data-tax="0.20" checked>
+                  <span class="custom-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <span class="option-info">
+                    <span class="option-name">Arts de la Table Limoges, Cristal &amp; Lin Lavé</span>
+                    <span class="option-sub">Mise en place complète, nappage et reprise</span>
+                  </span>
+                  <span class="option-cost">+14 € / inv.</span>
+                </label>
+
+                <label class="option-check">
+                  <input type="checkbox" id="opt-brigade" data-mode="per_guest" data-price="22" data-tax="0.20" checked>
+                  <span class="custom-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <span class="option-info">
+                    <span class="option-name">Maître d'Hôtel &amp; Brigade en Salle (6h)</span>
+                    <span class="option-sub">1 maître d'hôtel pour 12 convives + chef de réception</span>
+                  </span>
+                  <span class="option-cost">+22 € / inv.</span>
+                </label>
+
+                <label class="option-check">
+                  <input type="checkbox" id="opt-atelier" data-mode="flat" data-price="850" data-tax="0.10">
+                  <span class="custom-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <span class="option-info">
+                    <span class="option-name">Atelier Live Chef en Salle (Truffe ou Découpe)</span>
+                    <span class="option-sub">Animation culinaire sur guéridon en laiton</span>
+                  </span>
+                  <span class="option-cost">+850 € HT</span>
+                </label>
+
+                <label class="option-check">
+                  <input type="checkbox" id="opt-floral" data-mode="flat" data-price="1200" data-tax="0.20">
+                  <span class="custom-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <span class="option-info">
+                    <span class="option-name">Scénographie Florale &amp; Bougies de Table</span>
+                    <span class="option-sub">Compositions de saison en fleurs françaises</span>
+                  </span>
+                  <span class="option-cost">+1 200 € HT</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Client details for A4 Pro-Forma -->
+            <div class="control-group proforma-meta-inputs">
+              <span class="control-label">Personnaliser l'en-tête du pro-forma A4 (optionnel)</span>
+              <div class="meta-inputs-grid">
+                <div class="meta-field">
+                  <label for="pf-client">Nom ou Maison</label>
+                  <input type="text" id="pf-client" placeholder="ex. Maison Valois" autocomplete="organization">
+                </div>
+                <div class="meta-field">
+                  <label for="pf-date">Date souhaitée</label>
+                  <input type="text" id="pf-date" placeholder="ex. 16 oct. 2027">
+                </div>
+                <div class="meta-field">
+                  <label for="pf-venue">Lieu / Arrondissement</label>
+                  <input type="text" id="pf-venue" placeholder="ex. Paris 8e">
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right: Live Silk Paper Pro-Forma Sheet -->
+          <aside class="proforma-sheet" id="proforma-sheet" aria-live="polite">
+            <div class="proforma-head">
+              <div>
+                <div class="proforma-brand">Maison Sauge · Paris</div>
+                <h3 class="proforma-title">Devis Pro-Forma Indicatif</h3>
+              </div>
+              <div class="proforma-ref">
+                <span id="pf-ref-code">REF. MS-2027-412</span>
+                <span id="pf-today"></span>
+              </div>
+            </div>
+
+            <div class="proforma-context">
+              <div class="pf-ctx-item">
+                <span>Réception</span>
+                <strong id="out-event-type">Dîner de Gala</strong>
+              </div>
+              <div class="pf-ctx-item">
+                <span>Convives</span>
+                <strong id="out-guests">120 personnes</strong>
+              </div>
+              <div class="pf-ctx-item" id="pf-client-row" hidden>
+                <span>Client</span>
+                <strong id="out-client"></strong>
+              </div>
+              <div class="pf-ctx-item" id="pf-date-row" hidden>
+                <span>Date &amp; Lieu</span>
+                <strong id="out-date-venue"></strong>
+              </div>
+            </div>
+
+            <div class="proforma-per-guest">
+              <span>Estimation par convive</span>
+              <div class="per-guest-figures">
+                <strong id="out-per-guest-ht">209,00 € HT</strong>
+                <span id="out-per-guest-ttc">237,50 € TTC</span>
+              </div>
+            </div>
+
+            <table class="proforma-table">
+              <thead>
+                <tr>
+                  <th>Prestation</th>
+                  <th class="num">TVA</th>
+                  <th class="num">Total HT</th>
+                </tr>
+              </thead>
+              <tbody id="proforma-lines">
+                <!-- Dynamically rendered -->
+              </tbody>
+            </table>
+
+            <div class="proforma-totals">
+              <div class="tot-row">
+                <span>Total Hors Taxes (HT)</span>
+                <span class="num" id="out-total-ht">25 080,00 €</span>
+              </div>
+              <div class="tot-row sub">
+                <span>TVA Restauration (10 %)</span>
+                <span class="num" id="out-tva-10">1 620,00 €</span>
+              </div>
+              <div class="tot-row sub">
+                <span>TVA Vins &amp; Scénographie (20 %)</span>
+                <span class="num" id="out-tva-20">1 776,00 €</span>
+              </div>
+              <div class="tot-row grand">
+                <span>Total Toutes Taxes Comprises (TTC)</span>
+                <span class="num" id="out-total-ttc">28 476,00 €</span>
+              </div>
+            </div>
+
+            <p class="proforma-footnote">
+              Tarifs indicatifs hors frais de logistique spécifique au lieu. Validité 30 jours. Dégustation préalable offerte dès confirmation d'option.
+            </p>
+
+            <div class="proforma-actions no-print">
+              <button type="button" class="btn-dark-solid" id="btn-print-proforma">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                <span>Imprimer le Pro-Forma A4</span>
+              </button>
+              <a href="#degustation" class="btn-outline-dark" id="btn-prefill-tasting">Réserver une dégustation avec ce projet</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Private Tasting Request (Silk Paper) -->
+    <section class="section-silk tasting-section" id="degustation">
+      <div class="container">
+        <div class="tasting-grid">
+          <div class="tasting-info reveal-block">
+            <h2 class="section-title-dark">Salon de Dégustation Privé</h2>
+            <p class="editorial-paragraph">
+              Avant chaque réception d'envergure, notre chef vous reçoit à la table d'essai du VIIIe arrondissement pour affiner les accords, goûter les mets de saison et arrêter le choix des arts de la table.
+            </p>
+            <div class="tasting-details">
+              <div>
+                <span class="detail-label">Adresse</span>
+                <p>14 rue du Faubourg Saint-Honoré, 75008 Paris</p>
+              </div>
+              <div>
+                <span class="detail-label">Ligne directe réceptions</span>
+                <p>+33 (0)1 42 68 54 10</p>
+              </div>
+              <div>
+                <span class="detail-label">Horaires du bureau</span>
+                <p>Du lundi au samedi, de 9h00 à 19h30</p>
+              </div>
+            </div>
+          </div>
+
+          <form class="tasting-form reveal-block" id="tasting-form" novalidate>
+            <div class="form-row-2">
+              <div class="field-line">
+                <label for="f-name">Nom et prénom</label>
+                <input type="text" id="f-name" name="name" required placeholder="Camille Laurent">
+              </div>
+              <div class="field-line">
+                <label for="f-email">Adresse email</label>
+                <input type="email" id="f-email" name="email" required placeholder="camille@maison.fr">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-line">
+                <label for="f-phone">Téléphone</label>
+                <input type="tel" id="f-phone" name="phone" placeholder="06 12 34 56 78">
+              </div>
+              <div class="field-line">
+                <label for="f-date">Date envisagée</label>
+                <input type="text" id="f-date" name="date" placeholder="Automne 2027">
+              </div>
+            </div>
+
+            <div class="field-line">
+              <label for="f-notes">Votre projet (lieu, nombre de convives, souhaits particuliers)</label>
+              <textarea id="f-notes" name="notes" rows="3" placeholder="Ex. Dîner assis pour 120 convives, accord sommelier..."></textarea>
+            </div>
+
+            <div class="form-submit-row">
+              <button type="submit" class="btn-dark-solid">Envoyer ma demande de dégustation</button>
+              <span class="form-privacy">Réponse sous 24 heures ouvrées par notre directeur de réception.</span>
+            </div>
+
+            <div class="form-feedback" id="form-feedback" role="status" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <footer class="site-footer no-print">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <span class="brand-name">Maison Sauge</span>
-        <p>Cuisine de réception &amp; traiteur gastronomique en Provence. Mariages, dîners privés et art de la table.</p>
+  <!-- Footer (Obsidian) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">Maison Sauge</div>
+          <p class="footer-tagline">Haute gastronomie événementielle · Paris &amp; Île-de-France</p>
+        </div>
+        <a href="mailto:reception@maisonsauge.fr" class="footer-email">reception@maisonsauge.fr</a>
       </div>
-      <div>
-        <h3 class="footer-heading">Atelier &amp; Dégustations</h3>
-        <p>14 Rue de la Banasterie, 84000 Avignon<br>Laboratoire culinaire — L'Isle-sur-la-Sorgue</p>
+
+      <div class="footer-bottom">
+        <span>© 2026 Maison Sauge — Démonstration éditoriale</span>
+        <div class="footer-links">
+          <a href="#menus">Livre de Menus</a>
+          <a href="#configurateur">Configurateur</a>
+          <a href="#degustation">Contact</a>
+        </div>
       </div>
-      <div>
-        <h3 class="footer-heading">Contact direct</h3>
-        <p>bonjour@maisonsauge-provence.fr<br>04 90 82 41 19 · Du mardi au samedi</p>
-      </div>
-      <div>
-        <h3 class="footer-heading">Navigation</h3>
-        <ul class="footer-links">
-          <li><a href="#maison">La Maison</a></li>
-          <li><a href="#carte">Carte de Saison 2027</a></li>
-          <li><a href="#devis">Configurateur de Pré-Devis</a></li>
-          <li><a href="#degustation">Demander une dégustation</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <span>© 2027 Maison Sauge Provence — Tous droits réservés.</span>
-      <span>Site démonstration · Tarifs indicatifs de présentation</span>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <!-- Verified CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

@@ -1,643 +1,829 @@
 (() => {
   'use strict';
 
-  /* Floating return to portfolio hub button (only if ?from=hub) */
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('from') === 'hub') {
-    const backLink = document.createElement('a');
-    backLink.href = '../../index.html?niche=artisans';
-    backLink.className = 'hub-back-btn';
-    backLink.textContent = '← Retour au portfolio';
-    document.body.appendChild(backLink);
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --------------------------------------------------------------------------
+     1. Hub Back Link (?from=hub)
+     -------------------------------------------------------------------------- */
+  const hubReturn = document.getElementById('hub-return');
+  if (hubReturn && new URLSearchParams(window.location.search).get('from') === 'hub') {
+    hubReturn.hidden = false;
   }
 
-  /* Mobile menu */
-  const menuToggle = document.getElementById('menuToggle');
-  const mobileNav = document.getElementById('mobileNav');
-  if (menuToggle && mobileNav) {
+  /* --------------------------------------------------------------------------
+     2. Lenis Smooth Scroll & Mobile Drawer
+     -------------------------------------------------------------------------- */
+  if (!prefersReducedMotion && typeof window.Lenis === 'function') {
+    const lenis = new window.Lenis({
+      duration: 1.0,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
+    const raf = (time) => {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    };
+    requestAnimationFrame(raf);
+  }
+
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  if (menuToggle && mobileDrawer) {
+    const closeDrawer = () => {
+      mobileDrawer.hidden = true;
+      menuToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    };
     menuToggle.addEventListener('click', () => {
-      const open = !mobileNav.hidden;
-      mobileNav.hidden = open;
-      menuToggle.setAttribute('aria-expanded', String(!open));
+      const open = mobileDrawer.hidden;
+      mobileDrawer.hidden = !open;
+      menuToggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
     });
-    mobileNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileNav.hidden = true;
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
+    mobileDrawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeDrawer));
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileDrawer.hidden) closeDrawer();
     });
   }
 
-  /* Configuration constants (French 2026 installed TTC market rates) */
-  const STRUCTURES = {
-    pergola: {
-      code: 'PERGOLA BIOCLIMATIQUE',
-      label: 'Pergola bioclimatique lames orientables',
-      baseFrame: 5200,
-      sqmFrame: 310,
-      sqmRoof: 320,
-      installBase: 1950,
-      installPerSqm: 55
+  /* --------------------------------------------------------------------------
+     3. Configuration State & Pricing
+     -------------------------------------------------------------------------- */
+  const RAL_FINISHES = {
+    '7016': {
+      code: 'RAL 7016',
+      name: 'RAL 7016 Anthracite',
+      color: 0x363c42,
+      metalness: 0.48,
+      roughness: 0.36,
+      fbHex: '#3B424B',
+      delta: 0
     },
-    veranda: {
-      code: 'VÉRANDA EXTENSION RE2020',
-      label: 'Véranda extension isolée RE2020',
-      baseFrame: 12800,
-      sqmFrame: 690,
-      sqmRoof: 620,
-      installBase: 3900,
-      installPerSqm: 110
+    '9016': {
+      code: 'RAL 9016',
+      name: 'RAL 9016 Blanc pur',
+      color: 0xe6e8e5,
+      metalness: 0.25,
+      roughness: 0.28,
+      fbHex: '#E0E3E0',
+      delta: 0
     },
-    poolhouse: {
-      code: 'POOL HOUSE & CARPORT SOLAIRE',
-      label: 'Pool house & carport photovoltaïque',
-      baseFrame: 9600,
-      sqmFrame: 460,
-      sqmRoof: 490,
-      installBase: 2950,
-      installPerSqm: 85
-    }
-  };
-
-  const RAL_PALETTE = {
-    anthracite: {
-      label: 'Gris Anthracite RAL 7016',
-      main: '#2E3339',
-      light: '#454C55',
-      dark: '#1F2328',
-      stroke: '#15181B',
-      louverFill: '#4B525C'
+    '2100': {
+      code: 'NOIR 2100',
+      name: 'Noir Sablé 2100',
+      color: 0x1d2024,
+      metalness: 0.56,
+      roughness: 0.44,
+      fbHex: '#20242A',
+      delta: 450
     },
     bronze: {
-      label: 'Bronze Champagne Anodisé',
-      main: '#9A7B4F',
-      light: '#B59668',
-      dark: '#755B37',
-      stroke: '#564226',
-      louverFill: '#AF9063'
-    },
-    blanc: {
-      label: 'Blanc Mat RAL 9016',
-      main: '#EFEFE9',
-      light: '#FFFFFF',
-      dark: '#D4D3CB',
-      stroke: '#8D8C84',
-      louverFill: '#E5E4DC'
-    },
-    noir: {
-      label: 'Noir Sablé RAL 2100',
-      main: '#1F2022',
-      light: '#35373B',
-      dark: '#121315',
-      stroke: '#0B0C0D',
-      louverFill: '#3A3C41'
+      code: 'BRONZE',
+      name: 'Bronze Architectural',
+      color: 0x5c4938,
+      metalness: 0.62,
+      roughness: 0.34,
+      fbHex: '#5C4938',
+      delta: 750
     }
   };
 
-  /* DOM references */
-  const widthSlider = document.getElementById('widthSlider');
-  const depthSlider = document.getElementById('depthSlider');
-  const louverSlider = document.getElementById('louverAngle');
-  const widthOut = document.getElementById('widthOut');
-  const depthOut = document.getElementById('depthOut');
-  const louverOut = document.getElementById('louverAngleOut');
-  const sunControlWrap = document.getElementById('sunControlWrap');
+  const state = {
+    angle: 45,
+    width: 5.0,
+    depth: 3.5,
+    ral: '7016',
+    led: false,
+    zip: false,
+    autoRotate: false
+  };
 
-  const optZip = document.getElementById('optZip');
-  const optGlass = document.getElementById('optGlass');
-  const optLed = document.getElementById('optLed');
-  const optSensor = document.getElementById('optSensor');
+  const formatEuro = (val) => `${Math.round(val / 50) * 50}`.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + ' €';
 
-  const bpCode = document.getElementById('bpCode');
-  const bpTitle = document.getElementById('bpTitle');
-  const bpRalDot = document.getElementById('bpRalDot');
-  const bpRalLabel = document.getElementById('bpRalLabel');
-  const bpPermitNote = document.getElementById('bpPermitNote');
-  const svgCanvasWrap = document.getElementById('svgCanvasWrap');
-
-  const quoteRange = document.getElementById('quoteRange');
-  const quoteSub = document.getElementById('quoteSub');
-  const lineStructure = document.getElementById('lineStructure');
-  const lineRoof = document.getElementById('lineRoof');
-  const lineOptions = document.getElementById('lineOptions');
-  const lineInstall = document.getElementById('lineInstall');
-  const quoteSpecsRecap = document.getElementById('quoteSpecsRecap');
-  const printDateEl = document.getElementById('printDate');
-
-  function formatEuro(amount) {
-    const rounded = Math.round(amount / 100) * 100;
-    return new Intl.NumberFormat('fr-FR').format(rounded) + ' €';
+  function computePricing() {
+    const area = state.width * state.depth;
+    const ral = RAL_FINISHES[state.ral];
+    let base = 4600 + area * 685 + ral.delta;
+    if (state.width >= 6.5) base += 1200; // reinforced beam section
+    if (state.led) base += 1450;
+    if (state.zip) base += 3200;
+    const min = Math.round(base);
+    const max = Math.round(base * 1.10);
+    return { area, min, max };
   }
 
-  function formatFrNumber(num, decimals) {
-    return num.toFixed(decimals).replace('.', ',');
+  /* --------------------------------------------------------------------------
+     4. Procedural Architectural Wood/Stone Terrace Texture
+     -------------------------------------------------------------------------- */
+  function createTerraceTexture() {
+    const THREE = window.THREE;
+    if (!THREE) return null;
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 512;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+
+    ctx.fillStyle = '#c8c3b8';
+    ctx.fillRect(0, 0, 512, 512);
+
+    // Large architectural porcelain/stone tiles
+    const step = 128;
+    for (let y = 0; y < 512; y += step) {
+      for (let x = 0; x < 512; x += step) {
+        const shade = ((x + y) / step) % 2 === 0 ? '#cbc6bb' : '#c3beb3';
+        ctx.fillStyle = shade;
+        ctx.fillRect(x + 2, y + 2, step - 4, step - 4);
+      }
+    }
+    ctx.strokeStyle = 'rgba(40, 44, 52, 0.26)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i <= 512; i += step) {
+      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 512); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(512, i); ctx.stroke();
+    }
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(3, 2.5);
+    return tex;
   }
 
-  function getRadio(name, fallback) {
-    const el = document.querySelector(`input[name="${name}"]:checked`);
-    return el ? el.value : fallback;
-  }
+  /* --------------------------------------------------------------------------
+     5. Three.js Interactive 3D Bioclimatic Pergola Studio (14 Rotating Louvers)
+     -------------------------------------------------------------------------- */
+  const pergolaStudio = (() => {
+    const canvas = document.getElementById('pergola-canvas');
+    const stage = document.getElementById('pergola-stage');
+    const fallback = document.getElementById('webgl-fallback');
+    const THREE = window.THREE;
 
-  function getState() {
-    return {
-      structure: getRadio('structureType', 'pergola'),
-      width: parseFloat(widthSlider.value),
-      depth: parseFloat(depthSlider.value),
-      mount: getRadio('mountType', 'adossee'),
-      ral: getRadio('ralColor', 'anthracite'),
-      louverAngle: parseInt(louverSlider.value, 10),
-      zip: optZip.checked,
-      glass: optGlass.checked,
-      led: optLed.checked,
-      sensor: optSensor.checked
+    if (!canvas || !stage || !THREE) {
+      if (fallback) fallback.hidden = false;
+      return { rebuild: () => {}, updateMaterial: () => {}, resetCamera: () => {}, zoom: () => {} };
+    }
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+    } catch (_err) {
+      if (fallback) fallback.hidden = false;
+      return { rebuild: () => {}, updateMaterial: () => {}, resetCamera: () => {}, zoom: () => {} };
+    }
+
+    if (!renderer || !renderer.getContext()) {
+      if (fallback) fallback.hidden = false;
+      return { rebuild: () => {}, updateMaterial: () => {}, resetCamera: () => {}, zoom: () => {} };
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x141923);
+    scene.fog = new THREE.Fog(0x141923, 18, 42);
+
+    const camera = new THREE.PerspectiveCamera(35, 16 / 10, 0.1, 100);
+
+    const orbit = {
+      theta: 0.82,
+      phi: 1.08,
+      radius: 12.2,
+      targetTheta: 0.82,
+      targetPhi: 1.08,
+      targetRadius: 12.2,
+      dragging: false,
+      lastX: 0,
+      lastY: 0
     };
+
+    // Lighting rig (Solar directional casts crisp dynamic shadows through all 14 louvers!)
+    const hemiLight = new THREE.HemisphereLight(0xeef5fc, 0x262c36, 0.72);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight(0xfff1d6, 1.85);
+    sunLight.position.set(7.5, 12.5, 6.2);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.width = 2048;
+    sunLight.shadow.mapSize.height = 2048;
+    sunLight.shadow.camera.near = 2;
+    sunLight.shadow.camera.far = 32;
+    sunLight.shadow.camera.left = -9;
+    sunLight.shadow.camera.right = 9;
+    sunLight.shadow.camera.top = 9;
+    sunLight.shadow.camera.bottom = -9;
+    sunLight.shadow.bias = -0.0006;
+    scene.add(sunLight);
+
+    const rimLight = new THREE.DirectionalLight(0x88a8cc, 0.32);
+    rimLight.position.set(-8, 5, -7);
+    scene.add(rimLight);
+
+    // Subtle dark studio ground plane
+    const studioFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(54, 54),
+      new THREE.MeshStandardMaterial({ color: 0x0f131a, roughness: 0.94, metalness: 0.05 })
+    );
+    studioFloor.rotation.x = -Math.PI / 2;
+    studioFloor.position.y = -0.18;
+    studioFloor.receiveShadow = true;
+    scene.add(studioFloor);
+
+    const terraceTex = createTerraceTexture();
+
+    // Shared aluminum material updated live by RAL selector
+    const initRal = RAL_FINISHES[state.ral];
+    const aluMat = new THREE.MeshStandardMaterial({
+      color: initRal.color,
+      metalness: initRal.metalness,
+      roughness: initRal.roughness
+    });
+
+    const ledStripMat = new THREE.MeshStandardMaterial({
+      color: 0xffefc9,
+      emissive: 0xffc46b,
+      emissiveIntensity: 0,
+      roughness: 0.25
+    });
+
+    const zipFabricMat = new THREE.MeshStandardMaterial({
+      color: 0x2b3037,
+      transparent: true,
+      opacity: 0.72,
+      roughness: 0.88,
+      metalness: 0.04,
+      side: THREE.DoubleSide
+    });
+
+    const pergolaGroup = new THREE.Group();
+    scene.add(pergolaGroup);
+
+    let louvers = [];
+    let zipScreens = [];
+    let ledLights = [];
+    let currentAngleRad = (state.angle * Math.PI) / 180;
+    let currentZipProgress = 0;
+    let currentNightBlend = 0;
+
+    const LOUVER_COUNT = 14;
+    const HEIGHT = 2.65;
+    const POST_SIZE = 0.16;
+    const BEAM_H = 0.24;
+    const BEAM_T = 0.14;
+
+    function clearGroup() {
+      while (pergolaGroup.children.length > 0) {
+        const obj = pergolaGroup.children[0];
+        pergolaGroup.remove(obj);
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material && obj.material !== aluMat && obj.material !== ledStripMat && obj.material !== zipFabricMat) {
+          if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose());
+          else obj.material.dispose();
+        }
+      }
+      ledLights.forEach((l) => scene.remove(l));
+      ledLights = [];
+      louvers = [];
+      zipScreens = [];
+    }
+
+    function buildPergola() {
+      clearGroup();
+
+      const W = state.width; // X axis (3.0 -> 7.0)
+      const D = state.depth; // Z axis (3.0 -> 5.0)
+
+      // Architectural terrace deck (receives crisp dynamic shadows from the 14 blades!)
+      const deckW = W + 2.4;
+      const deckD = D + 2.2;
+      const deckMat = new THREE.MeshStandardMaterial({
+        color: 0xd6d1c6,
+        map: terraceTex,
+        roughness: 0.84,
+        metalness: 0.03
+      });
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(deckW, 0.18, deckD), deckMat);
+      deck.position.set(0, -0.09, 0.15);
+      deck.receiveShadow = true;
+      pergolaGroup.add(deck);
+
+      // Subtle architectural villa backdrop wall behind North side (-Z)
+      const wallMat = new THREE.MeshStandardMaterial({ color: 0xe3dfd6, roughness: 0.9, metalness: 0.02 });
+      const backWall = new THREE.Mesh(new THREE.BoxGeometry(deckW + 1.2, 3.45, 0.26), wallMat);
+      backWall.position.set(0, 1.72, -D / 2 - 0.58);
+      backWall.receiveShadow = true;
+      pergolaGroup.add(backWall);
+
+      // Minimalist sliding glass window accent on backdrop wall
+      const glassMat = new THREE.MeshStandardMaterial({
+        color: 0x162230,
+        roughness: 0.12,
+        metalness: 0.65
+      });
+      const glassPane = new THREE.Mesh(new THREE.BoxGeometry(Math.min(W * 0.72, 4.2), 2.35, 0.06), glassMat);
+      glassPane.position.set(0, 1.22, -D / 2 - 0.43);
+      pergolaGroup.add(glassPane);
+
+      // Minimalist outdoor table + chairs under pergola to show scale & shadow interplay
+      const tableMat = new THREE.MeshStandardMaterial({ color: 0x8a6547, roughness: 0.75 });
+      const metalLegMat = new THREE.MeshStandardMaterial({ color: 0x20252b, roughness: 0.45, metalness: 0.5 });
+      const tableTop = new THREE.Mesh(new THREE.BoxGeometry(Math.min(2.1, W * 0.48), 0.06, 0.95), tableMat);
+      tableTop.position.set(0, 0.74, 0.05);
+      tableTop.castShadow = true;
+      tableTop.receiveShadow = true;
+      pergolaGroup.add(tableTop);
+
+      [-0.85, 0.85].forEach((lx) => {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.72, 0.78), metalLegMat);
+        leg.position.set(lx * Math.min(1, W / 4.2), 0.36, 0.05);
+        leg.castShadow = true;
+        pergolaGroup.add(leg);
+      });
+
+      // 4 Extruded Aluminum Posts (150x150mm)
+      const postX = W / 2 - POST_SIZE / 2;
+      const postZ = D / 2 - POST_SIZE / 2;
+      const postCoords = [
+        [-postX, -postZ],
+        [postX, -postZ],
+        [-postX, postZ],
+        [postX, postZ]
+      ];
+      postCoords.forEach(([px, pz]) => {
+        const post = new THREE.Mesh(new THREE.BoxGeometry(POST_SIZE, HEIGHT, POST_SIZE), aluMat);
+        post.position.set(px, HEIGHT / 2, pz);
+        post.castShadow = true;
+        post.receiveShadow = true;
+        pergolaGroup.add(post);
+
+        // Base mounting plate
+        const plate = new THREE.Mesh(new THREE.BoxGeometry(POST_SIZE + 0.06, 0.025, POST_SIZE + 0.06), aluMat);
+        plate.position.set(px, 0.012, pz);
+        pergolaGroup.add(plate);
+      });
+
+      // 4 Perimeter Fascia Beams
+      const beamY = HEIGHT - BEAM_H / 2;
+      const frontBeam = new THREE.Mesh(new THREE.BoxGeometry(W, BEAM_H, BEAM_T), aluMat);
+      frontBeam.position.set(0, beamY, D / 2 - BEAM_T / 2);
+      frontBeam.castShadow = true;
+      frontBeam.receiveShadow = true;
+      pergolaGroup.add(frontBeam);
+
+      const backBeam = new THREE.Mesh(new THREE.BoxGeometry(W, BEAM_H, BEAM_T), aluMat);
+      backBeam.position.set(0, beamY, -D / 2 + BEAM_T / 2);
+      backBeam.castShadow = true;
+      backBeam.receiveShadow = true;
+      pergolaGroup.add(backBeam);
+
+      const leftBeam = new THREE.Mesh(new THREE.BoxGeometry(BEAM_T, BEAM_H, D - BEAM_T * 2), aluMat);
+      leftBeam.position.set(-W / 2 + BEAM_T / 2, beamY, 0);
+      leftBeam.castShadow = true;
+      leftBeam.receiveShadow = true;
+      pergolaGroup.add(leftBeam);
+
+      const rightBeam = new THREE.Mesh(new THREE.BoxGeometry(BEAM_T, BEAM_H, D - BEAM_T * 2), aluMat);
+      rightBeam.position.set(W / 2 - BEAM_T / 2, beamY, 0);
+      rightBeam.castShadow = true;
+      rightBeam.receiveShadow = true;
+      pergolaGroup.add(rightBeam);
+
+      // 14 Individual Rotating Bioclimatic Aluminum Louvers spanning along X (depth) or Z
+      // Spanning along X (width) distributed cleanly along Z (depth) OR spanning along Z distributed along X.
+      // Distributing 14 blades along X (width) so each blade runs along Z (depth) looks ultra-clean and scales smoothly!
+      const innerW = W - BEAM_T * 2;
+      const innerD = D - BEAM_T * 2 - 0.04;
+      const pitch = innerW / LOUVER_COUNT;
+      const bladeChord = pitch * 0.96; // overlaps/seals cleanly at 0°!
+      const bladeThick = 0.036;
+      const louverY = HEIGHT - 0.095;
+
+      const bladeGeo = new THREE.BoxGeometry(bladeChord, bladeThick, innerD);
+      for (let i = 0; i < LOUVER_COUNT; i++) {
+        const bx = -innerW / 2 + (i + 0.5) * pitch;
+        const blade = new THREE.Mesh(bladeGeo, aluMat);
+        blade.position.set(bx, louverY, 0);
+        blade.rotation.z = currentAngleRad;
+        blade.castShadow = true;
+        blade.receiveShadow = true;
+        pergolaGroup.add(blade);
+        louvers.push(blade);
+      }
+
+      // Perimeter LED strips tucked inside the inner beam lip
+      const ledY = HEIGHT - BEAM_H + 0.03;
+      const ledFront = new THREE.Mesh(new THREE.BoxGeometry(innerW, 0.025, 0.025), ledStripMat);
+      ledFront.position.set(0, ledY, D / 2 - BEAM_T - 0.01);
+      pergolaGroup.add(ledFront);
+
+      const ledBack = new THREE.Mesh(new THREE.BoxGeometry(innerW, 0.025, 0.025), ledStripMat);
+      ledBack.position.set(0, ledY, -D / 2 + BEAM_T + 0.01);
+      pergolaGroup.add(ledBack);
+
+      const ledLeft = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.025, innerD), ledStripMat);
+      ledLeft.position.set(-W / 2 + BEAM_T + 0.01, ledY, 0);
+      pergolaGroup.add(ledLeft);
+
+      const ledRight = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.025, innerD), ledStripMat);
+      ledRight.position.set(W / 2 - BEAM_T - 0.01, ledY, 0);
+      pergolaGroup.add(ledRight);
+
+      // Real warm perimeter PointLights for evening mode
+      const lightOffsets = [
+        [-W * 0.28, 0],
+        [W * 0.28, 0]
+      ];
+      lightOffsets.forEach(([lx, lz]) => {
+        const pt = new THREE.PointLight(0xffbe6b, 0, 9.5, 1.5);
+        pt.position.set(lx, HEIGHT - 0.28, lz);
+        scene.add(pt);
+        ledLights.push(pt);
+      });
+
+      // Animated Zip Side Screens (West & East/Front-Right sides)
+      const screenMaxH = HEIGHT - BEAM_H - 0.05;
+      // West screen (along Z at -W/2)
+      const westZip = new THREE.Mesh(new THREE.PlaneGeometry(D - POST_SIZE * 2, screenMaxH), zipFabricMat);
+      westZip.rotation.y = Math.PI / 2;
+      westZip.position.set(-W / 2 + POST_SIZE / 2, HEIGHT - BEAM_H, 0);
+      pergolaGroup.add(westZip);
+
+      // Front-right / East screen (along Z at +W/2)
+      const eastZip = new THREE.Mesh(new THREE.PlaneGeometry(D - POST_SIZE * 2, screenMaxH), zipFabricMat);
+      eastZip.rotation.y = -Math.PI / 2;
+      eastZip.position.set(W / 2 - POST_SIZE / 2, HEIGHT - BEAM_H, 0);
+      pergolaGroup.add(eastZip);
+
+      // Bottom weighted aluminum bar for each Zip screen
+      const westBar = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.05, D - POST_SIZE * 2), aluMat);
+      westBar.position.set(-W / 2 + POST_SIZE / 2, HEIGHT - BEAM_H, 0);
+      pergolaGroup.add(westBar);
+
+      const eastBar = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.05, D - POST_SIZE * 2), aluMat);
+      eastBar.position.set(W / 2 - POST_SIZE / 2, HEIGHT - BEAM_H, 0);
+      pergolaGroup.add(eastBar);
+
+      zipScreens = [
+        { mesh: westZip, bar: westBar, maxH: screenMaxH },
+        { mesh: eastZip, bar: eastBar, maxH: screenMaxH }
+      ];
+
+      applyZipProgress(currentZipProgress);
+    }
+
+    function applyZipProgress(p) {
+      const clamped = Math.max(0.001, Math.min(1, p));
+      const topY = HEIGHT - BEAM_H;
+      zipScreens.forEach(({ mesh, bar, maxH }) => {
+        const drop = maxH * clamped;
+        mesh.scale.y = clamped;
+        mesh.position.y = topY - drop / 2;
+        mesh.visible = p > 0.015;
+        bar.position.y = topY - drop;
+        bar.visible = p > 0.015;
+      });
+    }
+
+    function applyEveningMode(t) {
+      const dayBg = new THREE.Color(0x141a24);
+      const nightBg = new THREE.Color(0x07090f);
+      const cur = dayBg.lerp(nightBg, t);
+      scene.background = cur;
+      scene.fog.color.copy(cur);
+
+      // Also adjust solar transmission slightly with louver openness during day
+      const openFactor = Math.sin(Math.min(Math.PI, currentAngleRad));
+      sunLight.intensity = (1.65 + openFactor * 0.45) * (1 - t) + 0.14 * t;
+      sunLight.color.setHex(t > 0.5 ? 0x6f8db8 : 0xfff1d6);
+      hemiLight.intensity = 0.72 * (1 - t) + 0.2 * t;
+      rimLight.intensity = 0.32 * (1 - t) + 0.14 * t;
+
+      ledStripMat.emissiveIntensity = 3.2 * t;
+      ledLights.forEach((l) => {
+        l.intensity = 2.6 * t;
+      });
+    }
+
+    function updateMaterial() {
+      const r = RAL_FINISHES[state.ral];
+      aluMat.color.setHex(r.color);
+      aluMat.metalness = r.metalness;
+      aluMat.roughness = r.roughness;
+    }
+
+    function resize() {
+      const rect = stage.getBoundingClientRect();
+      const w = Math.max(1, Math.floor(rect.width));
+      const h = Math.max(1, Math.floor(rect.height));
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    }
+
+    buildPergola();
+    applyEveningMode(0);
+    resize();
+
+    const resizeObs = typeof ResizeObserver === 'function' ? new ResizeObserver(resize) : null;
+    if (resizeObs) resizeObs.observe(stage);
+    else window.addEventListener('resize', resize);
+
+    // Drag to orbit
+    const stageHint = document.getElementById('stage-hint');
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      orbit.dragging = true;
+      orbit.lastX = e.clientX;
+      orbit.lastY = e.clientY;
+      stage.setPointerCapture(e.pointerId);
+      if (stageHint) stageHint.classList.add('is-faded');
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+      if (!orbit.dragging) return;
+      const dx = e.clientX - orbit.lastX;
+      const dy = e.clientY - orbit.lastY;
+      orbit.lastX = e.clientX;
+      orbit.lastY = e.clientY;
+      orbit.targetTheta -= dx * 0.0075;
+      orbit.targetPhi = Math.max(0.32, Math.min(1.42, orbit.targetPhi - dy * 0.006));
+    });
+
+    const endDrag = () => { orbit.dragging = false; };
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      if (state.autoRotate && !orbit.dragging && !prefersReducedMotion) {
+        orbit.targetTheta += 0.0022;
+      }
+
+      orbit.theta += (orbit.targetTheta - orbit.theta) * 0.08;
+      orbit.phi += (orbit.targetPhi - orbit.phi) * 0.08;
+      orbit.radius += (orbit.targetRadius - orbit.radius) * 0.08;
+
+      camera.position.set(
+        orbit.radius * Math.sin(orbit.phi) * Math.cos(orbit.theta),
+        orbit.radius * Math.cos(orbit.phi) + 0.9,
+        orbit.radius * Math.sin(orbit.phi) * Math.sin(orbit.theta)
+      );
+      camera.lookAt(0, 1.15, 0);
+
+      // Smooth louver rotation for all 14 blades
+      const targetRad = (state.angle * Math.PI) / 180;
+      if (Math.abs(currentAngleRad - targetRad) > 0.001) {
+        currentAngleRad += (targetRad - currentAngleRad) * 0.14;
+        for (let i = 0; i < louvers.length; i++) {
+          louvers[i].rotation.z = currentAngleRad;
+        }
+        applyEveningMode(currentNightBlend);
+      }
+
+      // Smooth Zip screen deployment
+      const targetZip = state.zip ? 0.88 : 0;
+      if (Math.abs(currentZipProgress - targetZip) > 0.002) {
+        currentZipProgress += (targetZip - currentZipProgress) * 0.1;
+        applyZipProgress(currentZipProgress);
+      }
+
+      // Smooth Evening LED transition
+      const targetNight = state.led ? 1 : 0;
+      if (Math.abs(currentNightBlend - targetNight) > 0.002) {
+        currentNightBlend += (targetNight - currentNightBlend) * 0.09;
+        applyEveningMode(currentNightBlend);
+      }
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    return {
+      rebuild: buildPergola,
+      updateMaterial,
+      resetCamera: () => {
+        orbit.targetTheta = 0.82;
+        orbit.targetPhi = 1.08;
+        orbit.targetRadius = 12.2;
+      },
+      zoom: (delta) => {
+        orbit.targetRadius = Math.max(7.2, Math.min(18.5, orbit.targetRadius + delta));
+      }
+    };
+  })();
+
+  /* --------------------------------------------------------------------------
+     6. Synchronize UI, Telemetry, Fallback SVG & A4 Technical Datasheet
+     -------------------------------------------------------------------------- */
+  function describeAngle(deg) {
+    if (deg <= 5) return 'Fermé étanche · Pluie';
+    if (deg <= 55) return `Ombrage modulé · ${deg}°`;
+    if (deg <= 100) return `Ventilation naturelle · ${deg}°`;
+    return `Soleil maximal · ${deg}°`;
   }
 
-  /* Architectural Isometric SVG Generator (updates in real time) */
-  function renderArchitecturalSVG(state) {
-    const pal = RAL_PALETTE[state.ral];
-    const area = state.width * state.depth;
+  function syncUI() {
+    const ral = RAL_FINISHES[state.ral];
+    const p = computePricing();
+    const wStr = state.width.toFixed(1).replace('.', ',');
+    const dStr = state.depth.toFixed(1).replace('.', ',');
+    const areaStr = p.area.toFixed(2).replace('.', ',');
 
-    /* Isometric projection helper: x = width (0..W), y = depth (0..D), z = height (0..H) */
-    const H = 2.6;
-    const scale = 37;
-    const cosA = 0.87;
-    const sinA = 0.36;
-    const cosB = 0.78;
-    const sinB = 0.42;
+    const setText = (id, txt) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    };
 
-    /* Compute bounding box to center dynamically inside 680x390 viewBox */
-    function rawProj(x, y, z) {
-      return {
-        px: x * cosA * scale - y * cosB * scale,
-        py: x * sinA * scale + y * sinB * scale - z * scale
-      };
-    }
+    setText('val-angle', `${state.angle}°`);
+    setText('val-width', `${wStr} m`);
+    setText('val-depth', `${dStr} m`);
+    setText('val-surface', `${areaStr} m²`);
+    setText('val-ral-name', ral.name);
+    setText('val-price', `${formatEuro(p.min)} – ${formatEuro(p.max)}`);
 
-    const corners = [
-      rawProj(0, 0, 0),
-      rawProj(state.width, 0, 0),
-      rawProj(0, state.depth, 0),
-      rawProj(state.width, state.depth, 0),
-      rawProj(0, 0, H),
-      rawProj(state.width, state.depth, H)
-    ];
+    setText('tele-angle', `LAMES ${state.angle}°`);
+    setText('tele-area', `${p.area.toFixed(1).replace('.', ',')} m²`);
+    setText('tele-ral', ral.code);
 
-    const minX = Math.min(...corners.map((c) => c.px));
-    const maxX = Math.max(...corners.map((c) => c.px));
-    const minY = Math.min(...corners.map((c) => c.py));
-    const maxY = Math.max(...corners.map((c) => c.py));
+    const sunDot = document.getElementById('sun-dot');
+    if (sunDot) sunDot.classList.toggle('is-night', state.led);
+    setText('hud-mode-text', state.led ? `Mode Soirée LED 3000K · ${state.angle}°` : describeAngle(state.angle));
 
-    const offsetX = 340 - (minX + maxX) / 2 + (state.mount === 'adossee' ? 10 : 0);
-    const offsetY = 198 - (minY + maxY) / 2;
+    setText(
+      'stage-struct-note',
+      state.width >= 6.5
+        ? '4 POTEAUX · POUTRE RENFORCÉE GRANDE PORTÉE'
+        : '4 POTEAUX · PORTÉE LIBRE SANS RENFORT'
+    );
 
-    function pt(x, y, z) {
-      const r = rawProj(x, y, z);
-      return [Number((r.px + offsetX).toFixed(1)), Number((r.py + offsetY).toFixed(1))];
-    }
+    // Sync angle preset active states
+    document.querySelectorAll('[data-angle]').forEach((btn) => {
+      btn.classList.toggle('is-active', Number(btn.dataset.angle) === state.angle);
+    });
 
-    function poly(points) {
-      return points.map((p) => p.join(',')).join(' ');
-    }
+    // Fallback SVG color sync
+    const fbFrame = document.getElementById('fb-frame');
+    if (fbFrame) fbFrame.setAttribute('stroke', ral.fbHex);
 
-    const W = state.width;
-    const D = state.depth;
+    // Options text
+    const opts = [];
+    if (state.led) opts.push('LED périmétrique 3000K');
+    if (state.zip) opts.push('2 Stores Zip motorisés');
+    const optsStr = opts.length ? opts.join(' · ') : 'Motorisation Somfy IO standard';
 
-    /* Ground slab (slightly larger than footprint) */
-    const pad = 0.45;
-    const slab = [
-      pt(-pad, -pad, 0),
-      pt(W + pad, -pad, 0),
-      pt(W + pad, D + pad, 0),
-      pt(-pad, D + pad, 0)
-    ];
+    // Contact summary sync
+    setText(
+      'contact-config-line',
+      `${wStr} × ${dStr} m (${areaStr} m²) · Lames ${state.angle}° · ${ral.name}${opts.length ? ' · ' + optsStr : ''}`
+    );
+    setText('contact-config-price', `${formatEuro(p.min)} – ${formatEuro(p.max)} TTC posée`);
 
-    /* Ground footprint shadow */
-    const shadowShift = state.structure === 'pergola'
-      ? Math.max(0.08, Math.min(0.6, (state.louverAngle / 120) * 0.55))
-      : 0.35;
-    const shadowOpacity = state.structure === 'pergola'
-      ? (0.16 - (state.louverAngle / 120) * 0.08).toFixed(2)
-      : '0.16';
-    const shadowPoly = [
-      pt(0.1, 0.1, 0),
-      pt(W + shadowShift, 0.1, 0),
-      pt(W + shadowShift, D + shadowShift * 0.6, 0),
-      pt(0.1, D + shadowShift * 0.6, 0)
-    ];
-
-    /* Back house facade wall when pose is "adossee" */
-    let facadeMarkup = '';
-    if (state.mount === 'adossee') {
-      const wallH = H + 0.95;
-      const wallExt = 0.85;
-      const wallPts = [
-        pt(-wallExt, 0, 0),
-        pt(W + wallExt, 0, 0),
-        pt(W + wallExt, 0, wallH),
-        pt(-wallExt, 0, wallH)
-      ];
-      const wallTopPts = [
-        pt(-wallExt, 0, wallH),
-        pt(W + wallExt, 0, wallH),
-        pt(W + wallExt, -0.35, wallH),
-        pt(-wallExt, -0.35, wallH)
-      ];
-      /* Architectural window bay on house facade */
-      const winX1 = Math.max(0.4, W * 0.18);
-      const winX2 = Math.min(W - 0.4, W * 0.78);
-      const winPts = [
-        pt(winX1, 0, 0.08),
-        pt(winX2, 0, 0.08),
-        pt(winX2, 0, 2.15),
-        pt(winX1, 0, 2.15)
-      ];
-      const winMid1 = pt((winX1 + winX2) / 2, 0, 0.08);
-      const winMid2 = pt((winX1 + winX2) / 2, 0, 2.15);
-
-      facadeMarkup = `
-        <polygon points="${poly(wallPts)}" fill="#EAE8E1" stroke="#B7B4AA" stroke-width="1"/>
-        <polygon points="${poly(wallTopPts)}" fill="#DCDAD2" stroke="#B7B4AA" stroke-width="0.9"/>
-        <polygon points="${poly(winPts)}" fill="#D6DEE3" fill-opacity="0.65" stroke="#8C979E" stroke-width="1"/>
-        <line x1="${winMid1[0]}" y1="${winMid1[1]}" x2="${winMid2[0]}" y2="${winMid2[1]}" stroke="#8C979E" stroke-width="1"/>
-      `;
-    }
-
-    /* Posts builder */
-    function drawPost(x, y) {
-      const w = 0.14;
-      const leftFace = [pt(x, y, 0), pt(x, y + w, 0), pt(x, y + w, H), pt(x, y, H)];
-      const frontFace = [pt(x, y + w, 0), pt(x + w, y + w, 0), pt(x + w, y + w, H), pt(x, y + w, H)];
-      const rightFace = [pt(x + w, y, 0), pt(x + w, y + w, 0), pt(x + w, y + w, H), pt(x + w, y, H)];
-      return `
-        <polygon points="${poly(leftFace)}" fill="${pal.dark}" stroke="${pal.stroke}" stroke-width="0.8"/>
-        <polygon points="${poly(frontFace)}" fill="${pal.main}" stroke="${pal.stroke}" stroke-width="0.8"/>
-        <polygon points="${poly(rightFace)}" fill="${pal.light}" stroke="${pal.stroke}" stroke-width="0.7"/>
-      `;
-    }
-
-    /* Back posts (only if ilot) + intermediate post if width > 6m and ilot */
-    let backPostsMarkup = '';
-    if (state.mount === 'ilot') {
-      backPostsMarkup += drawPost(0, 0);
-      backPostsMarkup += drawPost(W - 0.14, 0);
-    }
-
-    /* Poolhouse enclosed technical storage module on right back corner */
-    let poolhouseBoxMarkup = '';
-    if (state.structure === 'poolhouse') {
-      const boxW = Math.min(1.8, W * 0.34);
-      const bx0 = W - boxW;
-      const frontWall = [pt(bx0, D - 0.15, 0), pt(W - 0.08, D - 0.15, 0), pt(W - 0.08, D - 0.15, H - 0.18), pt(bx0, D - 0.15, H - 0.18)];
-      const sideWall = [pt(bx0, 0.08, 0), pt(bx0, D - 0.15, 0), pt(bx0, D - 0.15, H - 0.18), pt(bx0, 0.08, H - 0.18)];
-      let slats = '';
-      for (let s = 1; s < 8; s++) {
-        const sx = bx0 + (boxW * s) / 8;
-        const a = pt(sx, D - 0.15, 0.05);
-        const b = pt(sx, D - 0.15, H - 0.22);
-        slats += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#8C6E45" stroke-width="0.9" stroke-opacity="0.75"/>`;
-      }
-      poolhouseBoxMarkup = `
-        <polygon points="${poly(sideWall)}" fill="#C4A882" fill-opacity="0.82" stroke="${pal.stroke}" stroke-width="0.9"/>
-        <polygon points="${poly(frontWall)}" fill="#B2936B" fill-opacity="0.9" stroke="${pal.stroke}" stroke-width="0.9"/>
-        ${slats}
-      `;
-    }
-
-    /* Glass sliding walls (for Veranda always, or Pergola/Poolhouse when optGlass enabled) */
-    let enclosureMarkup = '';
-    if (state.structure === 'veranda' || state.glass) {
-      const frontGlass = [pt(0.14, D - 0.06, 0.04), pt(W - 0.14, D - 0.06, 0.04), pt(W - 0.14, D - 0.06, H - 0.2), pt(0.14, D - 0.06, H - 0.2)];
-      const leftGlass = [pt(0.06, 0.14, 0.04), pt(0.06, D - 0.14, 0.04), pt(0.06, D - 0.14, H - 0.2), pt(0.06, 0.14, H - 0.2)];
-      const panelCount = Math.max(2, Math.round(W / 1.6));
-      let mullions = '';
-      for (let i = 1; i < panelCount; i++) {
-        const mx = (W * i) / panelCount;
-        const m1 = pt(mx, D - 0.06, 0.04);
-        const m2 = pt(mx, D - 0.06, H - 0.2);
-        mullions += `<line x1="${m1[0]}" y1="${m1[1]}" x2="${m2[0]}" y2="${m2[1]}" stroke="${pal.main}" stroke-width="1.4"/>`;
-      }
-      const glint1 = pt(W * 0.22, D - 0.06, 0.5);
-      const glint2 = pt(W * 0.34, D - 0.06, 1.9);
-      enclosureMarkup += `
-        <polygon points="${poly(leftGlass)}" fill="#BFD5DF" fill-opacity="0.34" stroke="${pal.main}" stroke-width="1"/>
-        <polygon points="${poly(frontGlass)}" fill="#C6DCE6" fill-opacity="0.38" stroke="${pal.main}" stroke-width="1.1"/>
-        ${mullions}
-        <line x1="${glint1[0]}" y1="${glint1[1]}" x2="${glint2[0]}" y2="${glint2[1]}" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.65"/>
-      `;
-    }
-
-    /* ZIP Screens on left & front upper half when enabled */
-    if (state.zip) {
-      const zipDrop = H * 0.54;
-      const frontZip = [pt(0.14, D - 0.03, H - 0.22), pt(W - 0.14, D - 0.03, H - 0.22), pt(W - 0.14, D - 0.03, H - zipDrop), pt(0.14, D - 0.03, H - zipDrop)];
-      const leftZip = [pt(0.03, 0.14, H - 0.22), pt(0.03, D - 0.14, H - 0.22), pt(0.03, D - 0.14, H - zipDrop), pt(0.03, 0.14, H - zipDrop)];
-      enclosureMarkup += `
-        <polygon points="${poly(leftZip)}" fill="${pal.dark}" fill-opacity="0.28" stroke="${pal.main}" stroke-width="0.8" stroke-dasharray="3 2"/>
-        <polygon points="${poly(frontZip)}" fill="${pal.dark}" fill-opacity="0.32" stroke="${pal.main}" stroke-width="0.9"/>
-      `;
-    }
-
-    /* Front posts */
-    const frontPostsMarkup = drawPost(0, D - 0.14) + drawPost(W - 0.14, D - 0.14);
-
-    /* Roof Fascia Beam (perimeter frame) */
-    const beamH = 0.22;
-    const zBot = H - beamH;
-    const zTop = H;
-
-    const beamFront = [pt(0, D, zBot), pt(W, D, zBot), pt(W, D, zTop), pt(0, D, zTop)];
-    const beamLeft = [pt(0, 0, zBot), pt(0, D, zBot), pt(0, D, zTop), pt(0, 0, zTop)];
-    const beamRight = [pt(W, 0, zBot), pt(W, D, zBot), pt(W, D, zTop), pt(W, 0, zTop)];
-    const roofDeck = [pt(0.12, 0.12, zTop - 0.03), pt(W - 0.12, 0.12, zTop - 0.03), pt(W - 0.12, D - 0.12, zTop - 0.03), pt(0.12, D - 0.12, zTop - 0.03)];
-
-    /* Roof Infill based on structure type */
-    let roofInfill = '';
-    if (state.structure === 'pergola') {
-      const louverCount = Math.max(8, Math.round(W * 3.1));
-      const tiltFactor = Math.cos((state.louverAngle * Math.PI) / 180);
-      const bladeWidth = ((W - 0.28) / louverCount) * Math.max(0.28, Math.abs(tiltFactor) * 0.86);
-
-      for (let i = 0; i < louverCount; i++) {
-        const lx = 0.14 + (i * (W - 0.28)) / louverCount;
-        const blade = [
-          pt(lx, 0.12, zTop - 0.02),
-          pt(lx + bladeWidth, 0.12, zTop - 0.02),
-          pt(lx + bladeWidth, D - 0.12, zTop - 0.02),
-          pt(lx, D - 0.12, zTop - 0.02)
-        ];
-        roofInfill += `<polygon points="${poly(blade)}" fill="${pal.louverFill}" stroke="${pal.stroke}" stroke-width="0.65"/>`;
-      }
-    } else if (state.structure === 'veranda') {
-      /* Insulated roof + central glazed skylight + rafters */
-      roofInfill += `<polygon points="${poly(roofDeck)}" fill="#DCE6EB" fill-opacity="0.82" stroke="${pal.stroke}" stroke-width="0.9"/>`;
-      const rafters = Math.max(4, Math.round(W * 1.15));
-      for (let r = 1; r < rafters; r++) {
-        const rx = (W * r) / rafters;
-        const a = pt(rx, 0.12, zTop - 0.01);
-        const b = pt(rx, D - 0.12, zTop - 0.01);
-        roofInfill += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${pal.main}" stroke-width="1.6"/>`;
-      }
-    } else {
-      /* Solar photovoltaic panels grid */
-      roofInfill += `<polygon points="${poly(roofDeck)}" fill="#23303E" stroke="${pal.stroke}" stroke-width="0.9"/>`;
-      const cols = Math.max(3, Math.round(W * 0.9));
-      const rows = Math.max(2, Math.round(D * 0.65));
-      for (let c = 1; c < cols; c++) {
-        const cx = 0.14 + ((W - 0.28) * c) / cols;
-        const p1 = pt(cx, 0.14, zTop - 0.01);
-        const p2 = pt(cx, D - 0.14, zTop - 0.01);
-        roofInfill += `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="#8EA5B8" stroke-width="0.9" stroke-opacity="0.7"/>`;
-      }
-      for (let r = 1; r < rows; r++) {
-        const ry = 0.14 + ((D - 0.28) * r) / rows;
-        const p1 = pt(0.14, ry, zTop - 0.01);
-        const p2 = pt(W - 0.14, ry, zTop - 0.01);
-        roofInfill += `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="#8EA5B8" stroke-width="0.9" stroke-opacity="0.7"/>`;
-      }
-    }
-
-    /* Warm LED perimeter strip under front & side fascia */
-    let ledMarkup = '';
-    if (state.led) {
-      const l1 = pt(0.14, D - 0.04, zBot + 0.02);
-      const l2 = pt(W - 0.14, D - 0.04, zBot + 0.02);
-      const l3 = pt(0.04, 0.14, zBot + 0.02);
-      const l4 = pt(0.04, D - 0.14, zBot + 0.02);
-      ledMarkup = `
-        <line x1="${l1[0]}" y1="${l1[1]}" x2="${l2[0]}" y2="${l2[1]}" stroke="#F2C879" stroke-width="2.6" stroke-linecap="round"/>
-        <line x1="${l3[0]}" y1="${l3[1]}" x2="${l4[0]}" y2="${l4[1]}" stroke="#F2C879" stroke-width="2.2" stroke-linecap="round"/>
-      `;
-    }
-
-    /* Rain/Wind sensor mast on top front corner */
-    let sensorMarkup = '';
-    if (state.sensor) {
-      const sBase = pt(W - 0.2, 0.15, zTop);
-      const sTop = pt(W - 0.2, 0.15, zTop + 0.34);
-      sensorMarkup = `
-        <line x1="${sBase[0]}" y1="${sBase[1]}" x2="${sTop[0]}" y2="${sTop[1]}" stroke="#A48252" stroke-width="1.6"/>
-        <circle cx="${sTop[0]}" cy="${sTop[1]}" r="4.2" fill="#A48252" stroke="#1B1E22" stroke-width="0.9"/>
-      `;
-    }
-
-    /* Architectural Dimension Lines (Width L, Depth P, Height H) */
-    const dimW1 = pt(0, D + 0.72, 0);
-    const dimW2 = pt(W, D + 0.72, 0);
-    const dimWmid = [(dimW1[0] + dimW2[0]) / 2, (dimW1[1] + dimW2[1]) / 2 + 16];
-
-    const dimD1 = pt(-0.72, 0, 0);
-    const dimD2 = pt(-0.72, D, 0);
-    const dimDmid = [(dimD1[0] + dimD2[0]) / 2 - 22, (dimD1[1] + dimD2[1]) / 2 + 12];
-
-    const dimH1 = pt(W + 0.55, D, 0);
-    const dimH2 = pt(W + 0.55, D, H);
-    const dimHmid = [dimH1[0] + 10, (dimH1[1] + dimH2[1]) / 2 + 4];
-
-    svgCanvasWrap.innerHTML = `
-      <svg viewBox="0 0 680 390" xmlns="http://www.w3.org/2000/svg" role="presentation">
-        <defs>
-          <marker id="tick" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M1,7 L7,1" stroke="#585D63" stroke-width="1.4"/>
-          </marker>
-        </defs>
-
-        <!-- Ground Terrace Slab -->
-        <polygon points="${poly(slab)}" fill="#ECEAE3" stroke="#C7C4BA" stroke-width="1"/>
-        <!-- Cast Shadow -->
-        <polygon points="${poly(shadowPoly)}" fill="#1B1E22" fill-opacity="${shadowOpacity}"/>
-
-        ${facadeMarkup}
-        ${backPostsMarkup}
-        ${poolhouseBoxMarkup}
-        ${enclosureMarkup}
-        ${frontPostsMarkup}
-
-        <!-- Perimeter Aluminum Fascia & Roof -->
-        <polygon points="${poly(beamLeft)}" fill="${pal.dark}" stroke="${pal.stroke}" stroke-width="0.9"/>
-        <polygon points="${poly(beamRight)}" fill="${pal.light}" stroke="${pal.stroke}" stroke-width="0.9"/>
-        ${roofInfill}
-        <polygon points="${poly(beamFront)}" fill="${pal.main}" stroke="${pal.stroke}" stroke-width="1"/>
-        ${ledMarkup}
-        ${sensorMarkup}
-
-        <!-- Width Dimension Line -->
-        <line x1="${dimW1[0]}" y1="${dimW1[1]}" x2="${dimW2[0]}" y2="${dimW2[1]}" stroke="#585D63" stroke-width="1" marker-start="url(#tick)" marker-end="url(#tick)"/>
-        <text x="${dimWmid[0]}" y="${dimWmid[1]}" text-anchor="middle" fill="#1B1E22" font-family="Outfit, sans-serif" font-size="12" font-weight="500">
-          L = ${formatFrNumber(W, 2)} m
-        </text>
-
-        <!-- Depth Dimension Line -->
-        <line x1="${dimD1[0]}" y1="${dimD1[1]}" x2="${dimD2[0]}" y2="${dimD2[1]}" stroke="#585D63" stroke-width="1" marker-start="url(#tick)" marker-end="url(#tick)"/>
-        <text x="${dimDmid[0]}" y="${dimDmid[1]}" text-anchor="middle" fill="#1B1E22" font-family="Outfit, sans-serif" font-size="12" font-weight="500">
-          P = ${formatFrNumber(D, 2)} m
-        </text>
-
-        <!-- Height Dimension Line -->
-        <line x1="${dimH1[0]}" y1="${dimH1[1]}" x2="${dimH2[0]}" y2="${dimH2[1]}" stroke="#585D63" stroke-width="1" marker-start="url(#tick)" marker-end="url(#tick)"/>
-        <text x="${dimHmid[0]}" y="${dimHmid[1]}" text-anchor="start" fill="#585D63" font-family="Outfit, sans-serif" font-size="11">
-          H = 2,60 m
-        </text>
-
-        <!-- Surface Architectural Tag -->
-        <g transform="translate(18, 20)">
-          <rect x="0" y="0" width="128" height="44" fill="#FFFFFF" fill-opacity="0.92" stroke="#1B1E22" stroke-opacity="0.2"/>
-          <text x="10" y="17" fill="#86683E" font-family="Outfit, sans-serif" font-size="9" font-weight="600" letter-spacing="1.2">EMPRISE AU SOL</text>
-          <text x="10" y="34" fill="#1B1E22" font-family="Outfit, sans-serif" font-size="15" font-weight="600">${formatFrNumber(area, 1)} m²</text>
-        </g>
-      </svg>
-    `;
+    // A4 Print Sheet sync
+    setText('pt-date', new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' }));
+    setText('pt-dims', `${wStr} m × ${dStr} m (${areaStr} m²)`);
+    setText('pt-angle', `${state.angle}° (course totale 0°–135°)`);
+    setText('pt-ral', `${ral.name} — Qualicoat Classe 2`);
+    setText('pt-opts', optsStr);
+    setText('pt-price', `${formatEuro(p.min)} – ${formatEuro(p.max)} TTC`);
   }
 
-  /* Pricing & UI Update */
-  function updateConfigurator() {
-    const state = getState();
-    const cfg = STRUCTURES[state.structure];
-    const pal = RAL_PALETTE[state.ral];
-    const area = state.width * state.depth;
+  // Bind sliders
+  const angleInput = document.getElementById('ctrl-angle');
+  const widthInput = document.getElementById('ctrl-width');
+  const depthInput = document.getElementById('ctrl-depth');
 
-    widthOut.textContent = `${formatFrNumber(state.width, 1)} m`;
-    depthOut.textContent = `${formatFrNumber(state.depth, 1)} m`;
-
-    /* Louver slider only shown for pergola */
-    sunControlWrap.style.display = state.structure === 'pergola' ? 'flex' : 'none';
-    const angleLabel = state.louverAngle === 0
-      ? '0° (Fermé étanche)'
-      : state.louverAngle <= 45
-        ? `${state.louverAngle}° (Mi-ombre)`
-        : state.louverAngle <= 90
-          ? `${state.louverAngle}° (Ventilation haute)`
-          : `${state.louverAngle}° (Plein soleil)`;
-    louverOut.textContent = angleLabel;
-
-    /* Blueprint header & regulatory note */
-    const poseLabel = state.mount === 'adossee' ? 'Pose adossée' : 'Pose en îlot';
-    bpCode.textContent = `PLAN ARCHITECTURAL · ${cfg.code}`;
-    bpTitle.textContent = `${formatFrNumber(state.width, 2)} m × ${formatFrNumber(state.depth, 2)} m — ${formatFrNumber(area, 1)} m² · ${poseLabel}`;
-    bpRalDot.style.background = pal.main;
-    bpRalLabel.textContent = pal.label;
-
-    let permitText = '';
-    if (area <= 5) {
-      permitText = `Surface ${formatFrNumber(area, 1)} m² · Aucune démarche (hors secteur protégé)`;
-    } else if (area <= 20) {
-      permitText = `Surface ${formatFrNumber(area, 1)} m² · Déclaration Préalable en mairie`;
-    } else {
-      permitText = `Surface ${formatFrNumber(area, 1)} m² · DP (zone U PLU ≤ 40 m²) ou Permis de Construire`;
-    }
-    bpPermitNote.textContent = permitText;
-
-    /* Cost calculation (TTC installed FR 2026) */
-    const mountAddon = state.mount === 'ilot' ? 1150 : 0;
-    const structureCost = cfg.baseFrame + area * cfg.sqmFrame + mountAddon;
-    const roofCost = area * cfg.sqmRoof;
-
-    let optionsCost = 0;
-    const optList = [];
-    if (state.zip) {
-      optionsCost += 2450;
-      optList.push('Stores ZIP motorisés');
-    }
-    if (state.glass) {
-      optionsCost += 4200;
-      optList.push('Parois vitrées coulissantes');
-    }
-    if (state.led) {
-      optionsCost += 1150;
-      optList.push('Bandeaux LED');
-    }
-    if (state.sensor) {
-      optionsCost += 680;
-      optList.push('Capteur pluie/vent');
-    }
-
-    const installCost = cfg.installBase + area * cfg.installPerSqm;
-    const midTotal = structureCost + roofCost + optionsCost + installCost;
-    const lowTotal = midTotal * 0.93;
-    const highTotal = midTotal * 1.07;
-
-    quoteRange.textContent = `${formatEuro(lowTotal)} – ${formatEuro(highTotal)}`;
-    quoteSub.textContent = `${cfg.label} (${formatFrNumber(area, 1)} m²) · Pose Qualibat incluse`;
-
-    lineStructure.textContent = formatEuro(structureCost);
-    lineRoof.textContent = formatEuro(roofCost);
-    lineOptions.textContent = optionsCost > 0 ? formatEuro(optionsCost) : '0 €';
-    lineInstall.textContent = formatEuro(installCost);
-
-    const optText = optList.length ? optList.join(', ') : 'Aucune option complémentaire';
-    quoteSpecsRecap.textContent = `${poseLabel} · ${pal.label} · Options : ${optText}.`;
-
-    renderArchitecturalSVG(state);
+  if (angleInput) {
+    angleInput.addEventListener('input', () => {
+      state.angle = Number(angleInput.value);
+      syncUI();
+    });
   }
 
-  /* Bind events */
-  [widthSlider, depthSlider, louverSlider].forEach((el) => {
-    el.addEventListener('input', updateConfigurator);
-  });
-  [optZip, optGlass, optLed, optSensor].forEach((el) => {
-    el.addEventListener('change', updateConfigurator);
-  });
-  document.querySelectorAll('input[name="structureType"], input[name="mountType"], input[name="ralColor"]').forEach((radio) => {
-    radio.addEventListener('change', updateConfigurator);
-  });
-
-  /* Quick structure buttons from Ranges section */
-  document.querySelectorAll('.select-structure-btn').forEach((btn) => {
+  document.querySelectorAll('[data-angle]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const target = btn.dataset.structure;
-      const radio = document.querySelector(`input[name="structureType"][value="${target}"]`);
-      if (radio) {
-        radio.checked = true;
-        updateConfigurator();
-        document.getElementById('configurateur').scrollIntoView({ behavior: 'smooth' });
-      }
+      state.angle = Number(btn.dataset.angle);
+      if (angleInput) angleInput.value = String(state.angle);
+      syncUI();
     });
   });
 
-  /* Print export */
-  function triggerPrint() {
-    if (printDateEl) {
-      printDateEl.textContent = new Date().toLocaleDateString('fr-FR', {
-        day: '2-digit',
-        month: 'long',
-        year: 'numeric'
-      });
-    }
-    window.print();
+  if (widthInput) {
+    widthInput.addEventListener('input', () => {
+      state.width = Number(widthInput.value);
+      pergolaStudio.rebuild();
+      syncUI();
+    });
   }
 
-  document.getElementById('printConfigBtn').addEventListener('click', triggerPrint);
-  const printAfterBtn = document.getElementById('printAfterStudyBtn');
-  if (printAfterBtn) printAfterBtn.addEventListener('click', triggerPrint);
+  if (depthInput) {
+    depthInput.addEventListener('input', () => {
+      state.depth = Number(depthInput.value);
+      pergolaStudio.rebuild();
+      syncUI();
+    });
+  }
 
-  /* Sun study request form */
-  const studyForm = document.getElementById('studyForm');
-  const studyError = document.getElementById('studyError');
-  const studySuccess = document.getElementById('studySuccess');
-  const studySuccessText = document.getElementById('studySuccessText');
-
-  studyForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const orientation = document.getElementById('sunOrientation').value;
-    const city = document.getElementById('studyCity').value.trim();
-    const name = document.getElementById('studyName').value.trim();
-    const phone = document.getElementById('studyPhone').value.trim();
-    const email = document.getElementById('studyEmail').value.trim();
-
-    if (!city || !name || !phone || !email || !email.includes('@')) {
-      studyError.textContent = 'Merci de compléter la commune, votre nom, votre téléphone et une adresse email valide.';
-      studyError.hidden = false;
-      return;
-    }
-
-    studyError.hidden = true;
-    const ref = 'AC-2026-' + String(Math.floor(1000 + Math.random() * 9000));
-    const state = getState();
-    studySuccessText.textContent =
-      `Dossier ${ref} enregistré pour ${name} à ${city} (façade ${orientation}, structure ${formatFrNumber(state.width, 1)} × ${formatFrNumber(state.depth, 1)} m). Notre chargé d’affaires de Pérols vous rappelle sous 24 h au ${phone} pour vous remettre votre simulation d’ensoleillement et planifier le métré.`;
-    studyForm.hidden = true;
-    studySuccess.hidden = false;
+  // Bind RAL buttons
+  document.querySelectorAll('[data-ral]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.ral = btn.dataset.ral;
+      document.querySelectorAll('[data-ral]').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      pergolaStudio.updateMaterial();
+      syncUI();
+    });
   });
 
-  updateConfigurator();
+  // Bind LED & Zip toggles
+  const optLed = document.getElementById('opt-led');
+  const optZip = document.getElementById('opt-zip');
+  if (optLed) {
+    optLed.addEventListener('change', () => {
+      state.led = optLed.checked;
+      syncUI();
+    });
+  }
+  if (optZip) {
+    optZip.addEventListener('change', () => {
+      state.zip = optZip.checked;
+      syncUI();
+    });
+  }
+
+  // HUD Camera controls
+  const btnAuto = document.getElementById('btn-autorotate');
+  if (btnAuto) {
+    btnAuto.addEventListener('click', () => {
+      state.autoRotate = !state.autoRotate;
+      btnAuto.setAttribute('aria-pressed', String(state.autoRotate));
+    });
+  }
+  const btnZoomIn = document.getElementById('btn-zoom-in');
+  const btnZoomOut = document.getElementById('btn-zoom-out');
+  const btnReset = document.getElementById('btn-reset-cam');
+  if (btnZoomIn) btnZoomIn.addEventListener('click', () => pergolaStudio.zoom(-1.8));
+  if (btnZoomOut) btnZoomOut.addEventListener('click', () => pergolaStudio.zoom(1.8));
+  if (btnReset) btnReset.addEventListener('click', () => pergolaStudio.resetCamera());
+
+  const btnPrint = document.getElementById('btn-print-spec');
+  if (btnPrint) {
+    btnPrint.addEventListener('click', () => {
+      syncUI();
+      window.print();
+    });
+  }
+
+  syncUI();
+
+  /* --------------------------------------------------------------------------
+     7. Contact Form Validation
+     -------------------------------------------------------------------------- */
+  const techForm = document.getElementById('tech-form');
+  const techFeedback = document.getElementById('tech-feedback');
+  if (techForm && techFeedback) {
+    techForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = techForm.elements.name.value.trim();
+      const phone = techForm.elements.phone.value.trim();
+      const email = techForm.elements.email.value.trim();
+      const city = techForm.elements.city.value.trim();
+      if (!name || !phone || !email || !city) {
+        techFeedback.textContent = 'Merci de renseigner votre nom, téléphone, e-mail et commune.';
+        return;
+      }
+      techFeedback.textContent = `Demande de métré enregistrée pour ${city} (pergola ${state.width.toFixed(1).replace('.', ',')} × ${state.depth.toFixed(1).replace('.', ',')} m). Réponse sous 48h ouvrées.`;
+      techForm.reset();
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     8. Subtle GSAP Motion (Safe Visibility)
+     -------------------------------------------------------------------------- */
+  if (!prefersReducedMotion && window.gsap && window.ScrollTrigger) {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    window.gsap.utils.toArray('.protocol-grid li, .tech-table tr, .diptych-main, .diptych-detail').forEach((el) => {
+      window.gsap.from(el, {
+        y: 18,
+        opacity: 0,
+        duration: 0.65,
+        ease: 'power2.out',
+        immediateRender: false,
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 92%',
+          once: true
+        }
+      });
+    });
+  }
 })();

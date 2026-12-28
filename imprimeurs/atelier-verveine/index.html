@@ -4,436 +4,468 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Atelier Verveine — Coiffure Végétale &amp; Head Spa · Quartier Carmes, Toulouse</title>
-  <meta name="description" content="Salon de coiffure végétale et Head Spa japonais au 28 rue des Filatiers, quartier des Carmes à Toulouse. Coloration 100 % plantes bio, soins à l'argile blanche, réservation en ligne.">
+  <title>Atelier Verveine — Head Spa Japonais &amp; Coiffure Végétale · Aix-en-Provence</title>
+  <meta name="description" content="Sanctuaire de soin capillaire botanique à Aix-en-Provence : Head Spa japonais en cabine privée, coloration 100 % végétale, coupe sur mesure et cartes cadeaux.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
+  <!-- Floating Hub Return Link (?from=hub only) -->
+  <a href="../../index.html?niche=imprimeurs" class="hub-return" id="hubReturn" hidden aria-label="Retour au portfolio">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    <span>Retour au catalogue</span>
+  </a>
 
-  <header class="site-header" id="top">
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Atelier Verveine, retour en haut">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 21V5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-            <path d="M12 15C7.5 14.5 5 11.2 5.5 7C9.6 7 12 10 12 15Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M12 12C16 11.5 18.5 8.5 18 4.5C14.3 4.8 12 7.5 12 12Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">Atelier Verveine</span>
-          <span class="brand-sub">Coiffure Végétale &amp; Head Spa · Toulouse</span>
-        </span>
+      <a href="#top" class="brand" aria-label="Atelier Verveine Accueil">
+        <span class="brand-name">Atelier Verveine</span>
+        <span class="brand-sub">Aix-en-Provence</span>
       </a>
 
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
-        <a href="#rituels">Rituels &amp; Tarifs</a>
-        <a href="#reservation">Réserver</a>
-        <a href="#philosophie">Philosophie</a>
-        <a href="#avis">Avis</a>
-        <a href="#salon">Le Salon</a>
-        <a href="#reservation" class="nav-cta">Prendre rendez-vous</a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#sanctuaire">La Maison</a>
+        <a href="#rituels">Carte des Rituels</a>
+        <a href="#carte-cadeau">Carte Cadeau</a>
+        <a href="#adresse">Accès</a>
       </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-bark" id="openBookingHeader">Réserver un rituel</button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="contenu-principal">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">28 rue des Filatiers · Quartier des Carmes, Toulouse</p>
-          <h1>Le soin du cheveu au rythme des plantes et de l'eau tiède.</h1>
-          <p class="hero-lead">
-            À l'abri de l'agitation du centre-ville, Atelier Verveine conjugue coupes sur mesure,
-            colorations 100 % végétales composées sur place et rituels Head Spa japonais pour apaiser
-            le cuir chevelu et redonner sa matière vivante à votre chevelure.
-          </p>
-          <div class="hero-actions">
-            <a href="#reservation" class="btn btn-primary">Réserver un créneau</a>
-            <a href="#rituels" class="btn btn-secondary">Parcourir la carte des rituels</a>
-          </div>
-          <dl class="hero-notes">
-            <div>
-              <dt>Formules pures</dt>
-              <dd>0 % ammoniaque · 0 % PPD</dd>
-            </div>
-            <div>
-              <dt>Circuit court</dt>
-              <dd>Plantes &amp; hydrolats d'Occitanie</dd>
-            </div>
-            <div>
-              <dt>Avis clientes</dt>
-              <dd>4,9 / 5 · 189 avis vérifiés</dd>
-            </div>
-          </dl>
-        </div>
-
-        <figure class="hero-media">
-          <img src="../../assets/img/n3_atelier_verveine_hero.jpg" alt="Intérieur lumineux et végétal du salon Atelier Verveine rue des Filatiers à Toulouse" width="900" height="675">
-          <figcaption>Quatre fauteuils seulement, eau filtrée adoucie et infusions de verveine du Lauragais.</figcaption>
-        </figure>
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="mobile-drawer-head">
+        <span class="brand-name">Atelier Verveine</span>
+        <button type="button" class="icon-btn" id="closeMobileMenu" aria-label="Fermer le menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
-    </section>
+      <nav class="mobile-nav" aria-label="Navigation mobile">
+        <a href="#sanctuaire" class="mobile-nav-link">La Maison</a>
+        <a href="#rituels" class="mobile-nav-link">Carte des Rituels</a>
+        <a href="#carte-cadeau" class="mobile-nav-link">Carte Cadeau sur mesure</a>
+        <a href="#adresse" class="mobile-nav-link">Adresse &amp; Horaires</a>
+      </nav>
+      <div class="mobile-drawer-foot">
+        <button type="button" class="btn btn-light btn-full" id="openBookingMobile">Réserver un rituel</button>
+        <p>14 Rue Émeric David · 13100 Aix-en-Provence</p>
+      </div>
+    </div>
+  </div>
 
-    <!-- Menu des Rituels & Tarifs -->
-    <section class="section-rituals" id="rituels" aria-labelledby="rituels-titre">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Menu des rituels &amp; Tarifs transparents</p>
-            <h2 id="rituels-titre">Chaque soin est formulé à la minute selon la nature de votre cheveu.</h2>
-          </div>
-          <p class="section-intro">
-            Durée exacte, plantes actives utilisées et tarif tout compris : sélectionnez un rituel pour consulter les créneaux disponibles avec Camille ou Inès.
-          </p>
-        </div>
+  <main id="top">
+    <!-- Serene Parallax Hero -->
+    <section class="hero" aria-label="Présentation Atelier Verveine">
+      <div class="hero-media">
+        <img src="../../assets/img/n3_atelier_verveine_hero.jpg" alt="Sanctuaire botanique Atelier Verveine à Aix-en-Provence" class="hero-img" id="heroImg">
+        <div class="hero-scrim"></div>
+      </div>
 
-        <div class="ritual-tabs" role="tablist" aria-label="Catégories de rituels">
-          <button class="ritual-tab is-active" type="button" role="tab" aria-selected="true" data-category="coupes">Coupes &amp; Soins</button>
-          <button class="ritual-tab" type="button" role="tab" aria-selected="false" data-category="coloration">Coloration 100 % Végétale</button>
-          <button class="ritual-tab" type="button" role="tab" aria-selected="false" data-category="headspa">Head Spa Japonais</button>
-          <button class="ritual-tab" type="button" role="tab" aria-selected="false" data-category="mariee">Forfaits Mariée</button>
-        </div>
-
-        <div class="rituals-list" id="rituals-list" role="tabpanel" aria-live="polite">
-          <!-- Peuplé en JS -->
+      <div class="container hero-content">
+        <p class="hero-location">Quartier Mazarin · Aix-en-Provence — Cabines individuelles sur rendez-vous</p>
+        <h1 class="hero-title">Le soin du cuir chevelu et la coloration végétale, pensés comme une parenthèse silencieuse.</h1>
+        <p class="hero-lead">Head Spa japonais sous bruine tiède, pigments de plantes bio préparés minute et coupes respectueuses de la matière vivante.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-light" id="openBookingHero">Prendre rendez-vous</button>
+          <a href="#rituels" class="btn btn-ghost-light">Consulter la carte des rituels</a>
         </div>
       </div>
     </section>
 
-    <!-- Réservation de créneau en ligne -->
-    <section class="section-booking" id="reservation" aria-labelledby="reservation-titre">
+    <!-- Calm Architectural Sanctuary & Gallery -->
+    <section class="section sanctuary-section" id="sanctuaire">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Réservation en ligne directe</p>
-            <h2 id="reservation-titre">Choisissez votre rituel, votre praticienne et votre créneau.</h2>
+        <div class="sanctuary-intro reveal-up">
+          <h2>Un lieu calme où chaque soin commence par une écoute du cuir chevelu.</h2>
+          <div class="sanctuary-prose">
+            <p>À l'abri du rythme urbain, deux pas derrière le Cours Mirabeau, Atelier Verveine accueille un nombre limité de clientes et clients chaque jour. Pas de musique saturée ni d'ammoniaque : des infusions de plantes de Provence, de l'eau filtrée et du temps accordé sans hâte.</p>
+            <dl class="apothecary-notes">
+              <div>
+                <dt>Verveine &amp; Romarin bio</dt>
+                <dd>Hydrolats distillés dans le Luberon pour apaiser et oxygéner la fibre.</dd>
+              </div>
+              <div>
+                <dt>Pigments 100 % végétaux</dt>
+                <dd>Henné neutre, indigo, garance et camomille broyés sur pierre, zéro oxydant.</dd>
+              </div>
+              <div>
+                <dt>Hydrothérapie japonaise</dt>
+                <dd>Cascade d'eau tiède, vapeur douce et acupression crânienne en cabine isolée.</dd>
+              </div>
+            </dl>
           </div>
-          <p class="section-intro">
-            Confirmation immédiate sans acompte en ligne. Modification ou annulation simple jusqu'à 24 heures avant votre venue.
-          </p>
         </div>
 
-        <div class="booking-shell">
-          <form id="verveine-booking-form" class="booking-steps" novalidate>
-            <!-- Étape 1 : Prestation -->
-            <div class="step-block">
-              <div class="step-head">
-                <span class="step-num">01</span>
-                <h3>Votre rituel</h3>
+        <div class="sanctuary-gallery">
+          <figure class="gallery-plate reveal-up">
+            <img src="../../assets/img/gal_spa_cabine.jpg" alt="Cabine de Head Spa japonais en pierre claire et bois naturel" loading="lazy">
+            <figcaption>
+              <span>Cabine Head Spa privée</span>
+              <span>Lit allongé, vapeur botanique &amp; fontaine d'eau tiède</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-plate reveal-up">
+            <img src="../../assets/img/gal_spa_botanique.jpg" alt="Herboristerie capillaire, huiles végétales pressées à froid et poudres de plantes" loading="lazy">
+            <figcaption>
+              <span>Comptoir d'herboristerie</span>
+              <span>Cataplasmes d'argile blanche, camélia et plantes tinctoriales</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Ritual Menu -->
+    <section class="section rituals-section" id="rituels">
+      <div class="container">
+        <div class="rituals-head reveal-up">
+          <div>
+            <h2>Carte des rituels</h2>
+            <p>Chaque prestation inclut un diagnostic personnalisé du cuir chevelu, une infusion de verveine fraîche et le séchage naturel ou coiffé.</p>
+          </div>
+          <div class="ritual-tabs" role="tablist" aria-label="Catégories de rituels">
+            <button type="button" class="ritual-tab is-active" role="tab" aria-selected="true" data-cat="headspa">Head Spa Japonais</button>
+            <button type="button" class="ritual-tab" role="tab" aria-selected="false" data-cat="coloration">Coloration Végétale</button>
+            <button type="button" class="ritual-tab" role="tab" aria-selected="false" data-cat="coupe">Coupe &amp; Soin</button>
+          </div>
+        </div>
+
+        <div class="ritual-ledger" id="ritualLedger" role="tabpanel" aria-live="polite">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Custom Gift Card Designer -->
+    <section class="section gift-section" id="carte-cadeau">
+      <div class="container">
+        <div class="gift-intro reveal-up">
+          <h2>Offrir un moment hors du temps</h2>
+          <p>Composez votre carte cadeau sur mesure et visualisez immédiatement son rendu sur papier coton. Disponible en pochette scellée à la cire en boutique ou en version numérique immédiate.</p>
+        </div>
+
+        <div class="gift-workspace">
+          <!-- Left: Designer Controls -->
+          <form class="gift-controls" id="giftCardForm" novalidate>
+            <div class="gift-mode-switch" role="group" aria-label="Type de carte cadeau">
+              <button type="button" class="gift-mode-btn is-active" data-gift-mode="ritual">Offrir un rituel</button>
+              <button type="button" class="gift-mode-btn" data-gift-mode="amount">Montant libre</button>
+            </div>
+
+            <div class="field" id="giftRitualField">
+              <label for="giftRitualSelect">Rituel offert</label>
+              <select id="giftRitualSelect">
+                <!-- Populated dynamically from rituals -->
+              </select>
+            </div>
+
+            <div class="field" id="giftAmountField" hidden>
+              <label for="giftCustomAmount">Montant de l'invitation (€)</label>
+              <div class="amount-pills" id="giftAmountPills">
+                <button type="button" class="amount-pill" data-amount="80">80 €</button>
+                <button type="button" class="amount-pill is-selected" data-amount="120">120 €</button>
+                <button type="button" class="amount-pill" data-amount="160">160 €</button>
+                <button type="button" class="amount-pill" data-amount="220">220 €</button>
+              </div>
+              <input type="number" id="giftCustomAmount" min="40" max="600" step="5" value="120" placeholder="Autre montant en euros">
+            </div>
+
+            <div class="field-row-2">
+              <div class="field">
+                <label for="giftRecipient">Pour (prénom du destinataire)</label>
+                <input type="text" id="giftRecipient" maxlength="40" placeholder="Élise">
               </div>
               <div class="field">
-                <label for="booking-ritual-select">Prestation sélectionnée</label>
-                <select id="booking-ritual-select" name="ritualId"></select>
+                <label for="giftSender">De la part de</label>
+                <input type="text" id="giftSender" maxlength="40" placeholder="Claire &amp; Thomas">
               </div>
-              <p class="selected-ritual-meta" id="selected-ritual-meta"></p>
             </div>
 
-            <!-- Étape 2 : Coiffeuse -->
-            <div class="step-block">
-              <div class="step-head">
-                <span class="step-num">02</span>
-                <h3>Votre coiffeuse</h3>
+            <div class="field">
+              <div class="label-split">
+                <label for="giftMessage">Mot personnel</label>
+                <span class="char-counter" id="giftCharCount">0 / 140</span>
               </div>
-              <div class="stylist-grid" id="stylist-grid" role="radiogroup" aria-label="Choix de la coiffeuse">
-                <button type="button" class="stylist-card is-active" data-stylist="camille" role="radio" aria-checked="true">
-                  <strong>Camille</strong>
-                  <span>Fondatrice · Coloration végétale &amp; coupes sur mesure</span>
+              <textarea id="giftMessage" rows="3" maxlength="140" placeholder="Une heure de calme absolu rien que pour toi, au cœur d'Aix."></textarea>
+            </div>
+
+            <div class="field">
+              <label>Teinte du papier coton</label>
+              <div class="paper-swatches" role="radiogroup" aria-label="Finition papier de la carte cadeau">
+                <button type="button" class="paper-swatch is-selected" data-theme="travertine">
+                  <span class="swatch-dot swatch-travertine"></span>Travertin
                 </button>
-                <button type="button" class="stylist-card" data-stylist="ines" role="radio" aria-checked="false">
-                  <strong>Inès</strong>
-                  <span>Experte Head Spa japonais &amp; soins botaniques</span>
+                <button type="button" class="paper-swatch" data-theme="bark">
+                  <span class="swatch-dot swatch-bark"></span>Écorce Olive
                 </button>
-                <button type="button" class="stylist-card" data-stylist="any" role="radio" aria-checked="false">
-                  <strong>Sans préférence</strong>
-                  <span>Affiche tous les créneaux disponibles du salon</span>
+                <button type="button" class="paper-swatch" data-theme="clay">
+                  <span class="swatch-dot swatch-clay"></span>Argile Sèche
                 </button>
               </div>
             </div>
 
-            <!-- Étape 3 : Jour & Créneau -->
-            <div class="step-block">
-              <div class="step-head">
-                <span class="step-num">03</span>
-                <h3>Jour &amp; créneau disponible</h3>
-              </div>
-              <div class="day-picker" id="day-picker" role="radiogroup" aria-label="Choix du jour">
-                <!-- Généré en JS -->
-              </div>
-              <div class="slot-picker" id="slot-picker" role="radiogroup" aria-label="Choix du créneau horaire">
-                <!-- Généré en JS -->
-              </div>
+            <div class="gift-actions-row">
+              <button type="submit" class="btn btn-bark">Réserver cette carte cadeau</button>
+              <button type="button" class="btn btn-outline-bark" id="printGiftBtn">Imprimer l'aperçu</button>
             </div>
 
-            <!-- Étape 4 : Coordonnées -->
-            <div class="step-block">
-              <div class="step-head">
-                <span class="step-num">04</span>
-                <h3>Vos coordonnées</h3>
-              </div>
-              <div class="field-row">
-                <div class="field">
-                  <label for="guest-name">Prénom &amp; Nom</label>
-                  <input type="text" id="guest-name" name="guestName" placeholder="Ex. Clara Delmas" required autocomplete="name">
-                </div>
-                <div class="field">
-                  <label for="guest-phone">Téléphone mobile</label>
-                  <input type="tel" id="guest-phone" name="guestPhone" placeholder="06 78 12 45 90" required autocomplete="tel">
-                </div>
-              </div>
-              <div class="field-row" style="margin-top: 0.9rem;">
-                <div class="field">
-                  <label for="guest-email">Email</label>
-                  <input type="email" id="guest-email" name="guestEmail" placeholder="clara.delmas@exemple.fr" required autocomplete="email">
-                </div>
-                <div class="field">
-                  <label for="guest-note">Note facultative (cheveux bouclés, 1re coloration végétale…)</label>
-                  <input type="text" id="guest-note" name="guestNote" placeholder="Ex. Première coloration aux plantes, cuir chevelu sensible">
-                </div>
-              </div>
+            <div class="gift-confirmation" id="giftConfirmation" hidden aria-live="polite">
+              <p><strong>Invitation enregistrée (<span id="giftConfirmCode">VRV-0000</span>).</strong> Vous pouvez la retirer en pochette coton au 14 Rue Émeric David ou la recevoir par email dès validation.</p>
             </div>
-
-            <p class="form-error" id="booking-error" role="alert" hidden></p>
-
-            <button type="submit" class="btn btn-primary btn-full">Confirmer mon rendez-vous</button>
           </form>
 
-          <!-- Récapitulatif / Confirmation -->
-          <aside class="booking-summary" aria-live="polite">
-            <div id="summary-live">
-              <p class="eyebrow">Récapitulatif en cours</p>
-              <h3 id="sum-ritual-name">Coupe Signature &amp; Soin Argile Blanche</h3>
-              <p class="summary-plants" id="sum-plants"></p>
+          <!-- Right: Live Printable Luxury Card Preview -->
+          <div class="gift-preview-column">
+            <div class="luxury-card theme-travertine" id="luxuryGiftCard">
+              <div class="card-border-frame">
+                <div class="card-top">
+                  <div>
+                    <span class="card-brand">Atelier Verveine</span>
+                    <span class="card-city">Aix-en-Provence · Head Spa &amp; Botanique</span>
+                  </div>
+                  <svg class="botanical-mark" width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                    <path d="M18 32 C18 22, 18 12, 18 4"/>
+                    <path d="M18 22 C11 21, 7 16, 8 10 C14 10, 17 15, 18 22 Z"/>
+                    <path d="M18 16 C25 15, 29 10, 28 4 C22 4, 19 9, 18 16 Z"/>
+                    <path d="M18 26 C24 25, 28 21, 27 16 C22 17, 19 21, 18 26 Z"/>
+                  </svg>
+                </div>
 
-              <dl class="summary-dl">
-                <div>
-                  <dt>Durée prévue</dt>
-                  <dd id="sum-duration">1h00</dd>
+                <div class="card-body">
+                  <p class="card-invitation-label">Invitation pour</p>
+                  <p class="card-recipient" id="previewRecipient">Élise</p>
+                  <p class="card-offer" id="previewOffer">Rituel Signature Verveine · 75 min — 115 €</p>
+                  <p class="card-message" id="previewMessage">« Une heure de calme absolu rien que pour toi, au cœur d'Aix. »</p>
                 </div>
-                <div>
-                  <dt>Praticienne</dt>
-                  <dd id="sum-stylist">Camille</dd>
-                </div>
-                <div>
-                  <dt>Date &amp; heure</dt>
-                  <dd id="sum-when">Sélectionnez un créneau</dd>
-                </div>
-                <div>
-                  <dt>Tarif salon</dt>
-                  <dd id="sum-price" class="summary-price">64 €</dd>
-                </div>
-              </dl>
 
-              <p class="summary-note">
-                Diagnostic personnalisé offert au début de chaque séance autour d'une tisane bio de verveine citronnée. Règlement sur place après le soin.
-              </p>
-            </div>
-
-            <div id="summary-confirmed" class="confirmation-view" hidden>
-              <p class="eyebrow">Rendez-vous confirmé</p>
-              <h3>Nous avons hâte de vous accueillir aux Carmes.</h3>
-              <div class="conf-ref-box">
-                <span>Numéro de réservation</span>
-                <strong id="conf-code">VERV-31-0000</strong>
+                <div class="card-footer">
+                  <div class="card-from">
+                    <span>De la part de</span>
+                    <strong id="previewSender">Claire &amp; Thomas</strong>
+                  </div>
+                  <div class="card-meta">
+                    <span id="previewCode">N° VRV-4821</span>
+                    <span id="previewValidity">Valable 12 mois</span>
+                  </div>
+                </div>
               </div>
-              <dl class="summary-dl">
-                <div>
-                  <dt>Rituel</dt>
-                  <dd id="conf-ritual"></dd>
-                </div>
-                <div>
-                  <dt>Praticienne</dt>
-                  <dd id="conf-stylist"></dd>
-                </div>
-                <div>
-                  <dt>Date &amp; horaire</dt>
-                  <dd id="conf-when"></dd>
-                </div>
-                <div>
-                  <dt>Durée &amp; tarif</dt>
-                  <dd id="conf-price"></dd>
-                </div>
-                <div>
-                  <dt>Réservé pour</dt>
-                  <dd id="conf-guest"></dd>
-                </div>
-              </dl>
-              <p class="summary-note">
-                Un rappel par SMS vous sera adressé la veille. Adresse : 28 rue des Filatiers, 31000 Toulouse (Métro Carmes, Ligne B).
-              </p>
-              <button type="button" class="btn btn-secondary btn-full" id="book-another-btn">Prendre un autre rendez-vous</button>
             </div>
-          </aside>
+            <p class="gift-preview-caption">Aperçu fidèle à la carte imprimée sur papier coton 350 g/m² · 14 Rue Émeric David.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Philosophie Maison & Herbier -->
-    <section class="section-philosophy" id="philosophie" aria-labelledby="philo-titre">
-      <div class="container">
-        <div class="section-head">
+    <!-- Address & Deep Olive Bark Sanctuary Band -->
+    <section class="section address-section" id="adresse">
+      <div class="container address-grid">
+        <div class="reveal-up">
+          <h2>Nous trouver à Aix-en-Provence</h2>
+          <p class="address-street">14 Rue Émeric David · 13100 Aix-en-Provence</p>
+          <p class="address-desc">À trois minutes à pied du Cours Mirabeau et du parking Carnot. L'atelier reçoit exclusivement sur rendez-vous afin de préserver la quiétude de chaque cabine.</p>
+          <button type="button" class="btn btn-light" id="openBookingFooter">Réserver un créneau</button>
+        </div>
+
+        <dl class="address-ledger reveal-up">
           <div>
-            <p class="eyebrow">Philosophie maison &amp; Herbier</p>
-            <h2 id="philo-titre">Zéro chimie agressive, des plantes vivantes et un circuit court en Occitanie.</h2>
+            <dt>Horaires d'ouverture</dt>
+            <dd>Mardi au Samedi · 09h30 – 19h00</dd>
           </div>
-          <p class="section-intro">
-            Contrairement aux colorations d'oxydation qui ouvrent et fragilisent la fibre, nos cataplasmes de plantes gainent le cheveu, respectent le microbiome du cuir chevelu et se patinent naturellement.
-          </p>
-        </div>
-
-        <div class="pillars-grid">
-          <article class="pillar">
-            <h3>0 % ammoniaque, 0 % résorcine, 0 % PPD</h3>
-            <p>Nos soins conviennent aux cuirs chevelus réactifs, aux femmes enceintes ou allaitantes, ainsi qu'en accompagnement post-traitement.</p>
-          </article>
-          <article class="pillar">
-            <h3>Sourcing Occitanie &amp; agriculture biologique</h3>
-            <p>Hydrolats de verveine et romarin distillés dans le Lauragais, argile blanche du Velay et poudres tinctoriales certifiées Cosmos Organic.</p>
-          </article>
-          <article class="pillar">
-            <h3>Un lieu calme, pensé pour déconnecter</h3>
-            <p>Quatre fauteuils espacés, bac Head Spa allongé dans une alcôve dédiée, serviettes en coton biologique et zéro odeur chimique dans l'air.</p>
-          </article>
-        </div>
-
-        <div class="herbarium">
-          <p class="herbarium-title">L'herbier de notre bar à plantes</p>
-          <div class="herbarium-grid">
-            <div class="herb-item">
-              <strong>Henné neutre (Cassia)</strong>
-              <span>Gaine la fibre sans colorer, apporte volume, densité et brillance miroir.</span>
-            </div>
-            <div class="herb-item">
-              <strong>Indigo pur &amp; Katam</strong>
-              <span>Nuances châtains profonds, bruns froids et couverture lumineuse des cheveux blancs.</span>
-            </div>
-            <div class="herb-item">
-              <strong>Camomille matricaire &amp; Curcuma</strong>
-              <span>Réveille les reflets blonds dorés et apaise durablement les cuirs chevelus sensibles.</span>
-            </div>
-            <div class="herb-item">
-              <strong>Argile blanche &amp; Verveine bio</strong>
-              <span>Détoxifie en douceur les résidus de silicones et rééquilibre la production de sébum.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Avis Clientes -->
-    <section class="section-reviews" id="avis" aria-labelledby="avis-titre">
-      <div class="container">
-        <div class="reviews-header">
           <div>
-            <p class="eyebrow">Avis clientes vérifiés</p>
-            <h2 id="avis-titre">Celles qui ont poussé la porte de la rue des Filatiers.</h2>
+            <dt>Fermeture</dt>
+            <dd>Dimanche &amp; Lundi</dd>
           </div>
-          <div class="rating-box">
-            <strong>4,9<span>/5</span></strong>
-            <div>
-              <div class="stars" aria-label="Note de 4,9 sur 5">
-                <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.3 5 17l1-5.6-4.1-4 5.6-.8L10 1.5z"/></svg>
-                <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.3 5 17l1-5.6-4.1-4 5.6-.8L10 1.5z"/></svg>
-                <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.3 5 17l1-5.6-4.1-4 5.6-.8L10 1.5z"/></svg>
-                <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.3 5 17l1-5.6-4.1-4 5.6-.8L10 1.5z"/></svg>
-                <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.3 5 17l1-5.6-4.1-4 5.6-.8L10 1.5z"/></svg>
-              </div>
-              <span>189 avis Google · Toulouse</span>
-            </div>
+          <div>
+            <dt>Téléphone</dt>
+            <dd>04 42 38 71 09</dd>
           </div>
-        </div>
-
-        <div class="reviews-grid">
-          <article class="review-card">
-            <p class="review-quote">« Je suis passée au végétal avec Camille il y a un an et mes cheveux n'ont jamais été aussi épais ni lumineux. Aucun effet racine brutal, une odeur d'herbes tièdes très agréable et un vrai calme dans le salon. »</p>
-            <footer>
-              <strong>Amélie R.</strong>
-              <span>Coloration 100 % Végétale · Avis Google</span>
-            </footer>
-          </article>
-          <article class="review-card">
-            <p class="review-quote">« Le Head Spa japonais d'1h15 avec Inès est une parenthèse hors du temps. Diagnostic au microscope, massage crânien profond, brume vapeur et argile blanche : je suis ressortie l'esprit léger et le cuir chevelu apaisé. »</p>
-            <footer>
-              <strong>Margaux C.</strong>
-              <span>Head Spa Japonais · Avis Google</span>
-            </footer>
-          </article>
-          <article class="review-card">
-            <p class="review-quote">« Camille a réalisé mon chignon bohème de mariée après un essai très à l'écoute. Tout a tenu jusqu'au bout de la nuit sans laque figée, avec un résultat naturel exactement fidèle à ce que je souhaitais. »</p>
-            <footer>
-              <strong>Lucie B.</strong>
-              <span>Forfait Mariée · Avis Google</span>
-            </footer>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Salon, Horaires & Accès Métro Carmes -->
-    <section class="section-salon" id="salon" aria-labelledby="salon-titre">
-      <div class="container salon-grid">
-        <div>
-          <p class="eyebrow">Venir au salon · Quartier des Carmes</p>
-          <h2 id="salon-titre">À deux minutes du métro Carmes, au cœur de la rue des Filatiers.</h2>
-          <p class="salon-address">
-            <strong>Atelier Verveine</strong><br>
-            28 rue des Filatiers, 31000 Toulouse
-          </p>
-          <ul class="access-list">
-            <li>
-              <strong>Métro</strong>
-              <span>Ligne B arrêt « Carmes » à 2 minutes à pied, ou Ligne A arrêt « Esquirol » à 5 minutes.</span>
-            </li>
-            <li>
-              <strong>Stationnement &amp; Vélo</strong>
-              <span>Parking Indigo Place des Carmes à 180 mètres · Station VélôToulouse n° 25 rue Pharaon.</span>
-            </li>
-          </ul>
-          <div class="contact-links">
-            <a href="tel:+33561258419" class="btn btn-primary">05 61 25 84 19</a>
-            <a href="mailto:bonjour@atelier-verveine.fr" class="btn btn-secondary">bonjour@atelier-verveine.fr</a>
+          <div>
+            <dt>Courriel</dt>
+            <dd><a href="mailto:bonjour@atelier-verveine.fr">bonjour@atelier-verveine.fr</a></dd>
           </div>
-        </div>
-
-        <div class="hours-card">
-          <h3>Horaires d'ouverture</h3>
-          <dl class="hours-list">
-            <div><dt>Mardi</dt><dd>09h30 – 19h00</dd></div>
-            <div><dt>Mercredi</dt><dd>09h30 – 19h00</dd></div>
-            <div><dt>Jeudi</dt><dd>09h30 – 20h00 (nocturne)</dd></div>
-            <div><dt>Vendredi</dt><dd>09h30 – 19h00</dd></div>
-            <div><dt>Samedi</dt><dd>09h00 – 17h30</dd></div>
-            <div><dt>Dimanche &amp; Lundi</dt><dd>Fermé</dd></div>
-          </dl>
-          <p class="hours-note">Le salon reçoit sur rendez-vous afin de préserver la tranquillité de chaque séance Head Spa.</p>
-        </div>
+        </dl>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>
-        <p class="footer-brand">Atelier Verveine — Toulouse</p>
-        <p class="footer-meta">Coiffure Végétale &amp; Head Spa · 28 rue des Filatiers, Quartier Carmes, 31000 Toulouse</p>
+      <span class="footer-brand">Atelier Verveine · Aix-en-Provence</span>
+      <div class="footer-links">
+        <a href="#sanctuaire">La Maison</a>
+        <a href="#rituels">Rituels</a>
+        <a href="#carte-cadeau">Carte Cadeau</a>
+        <a href="#adresse">Accès</a>
       </div>
-      <div class="footer-right">
-        <p class="footer-meta">0 % ammoniaque · Plantes tinctoriales certifiées bio · Circuit court Occitanie</p>
-        <p class="footer-meta">© Atelier Verveine · Site vitrine démonstrateur</p>
-      </div>
+      <p class="footer-legal">Site vitrine de démonstration · Soins botaniques</p>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <!-- 3-Step Live Booking Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="bookingBackdrop" hidden></div>
+  <aside class="booking-drawer" id="bookingDrawer" role="dialog" aria-modal="true" aria-labelledby="bookingDrawerTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h3 id="bookingDrawerTitle">Réserver un rituel</h3>
+        <p class="drawer-step-caption" id="drawerStepCaption">Étape 1 sur 3 — Choix du soin</p>
+      </div>
+      <button type="button" class="icon-btn" id="closeBookingDrawer" aria-label="Fermer la réservation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Step Progress Hairline -->
+    <div class="step-progress" aria-hidden="true">
+      <div class="step-segment is-active" data-seg="1"></div>
+      <div class="step-segment" data-seg="2"></div>
+      <div class="step-segment" data-seg="3"></div>
+    </div>
+
+    <div class="drawer-body">
+      <!-- STEP 1: Ritual Selection -->
+      <div class="booking-step" id="bookingStep1">
+        <div class="drawer-cat-filter" id="drawerCatFilter">
+          <button type="button" class="mini-tab is-active" data-drawer-cat="headspa">Head Spa</button>
+          <button type="button" class="mini-tab" data-drawer-cat="coloration">Coloration</button>
+          <button type="button" class="mini-tab" data-drawer-cat="coupe">Coupe &amp; Soin</button>
+        </div>
+
+        <div class="drawer-ritual-list" id="drawerRitualList">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="drawer-footer-bar">
+          <div class="selected-ritual-recap">
+            <span id="step1SelectedName">Sélectionnez un rituel</span>
+            <strong id="step1SelectedMeta">—</strong>
+          </div>
+          <button type="button" class="btn btn-bark" id="toStep2Btn" disabled>Continuer</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Practitioner + Interactive Date Calendar + Time Slots -->
+      <div class="booking-step" id="bookingStep2" hidden>
+        <div class="step2-block">
+          <p class="block-label">Praticienne souhaitée</p>
+          <div class="practitioner-grid" id="practitionerGrid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="step2-block">
+          <div class="cal-header">
+            <p class="block-label" id="calMonthLabel">Calendrier des disponibilités</p>
+            <div class="cal-nav">
+              <button type="button" class="cal-nav-btn" id="calPrevWeek" aria-label="Semaine précédente">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button type="button" class="cal-nav-btn" id="calNextWeek" aria-label="Semaine suivante">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="calendar-strip" id="calendarGrid" role="grid" aria-label="Choix de la date">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="step2-block">
+          <p class="block-label">Créneaux disponibles</p>
+          <div class="time-slots-grid" id="timeSlotsGrid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="drawer-footer-bar">
+          <button type="button" class="btn btn-outline-bark" id="backToStep1Btn">Retour</button>
+          <button type="button" class="btn btn-bark" id="toStep3Btn" disabled>Confirmer le créneau</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Client Details & Confirmation + .ics -->
+      <div class="booking-step" id="bookingStep3" hidden>
+        <div class="booking-recap-card" id="step3RecapBox">
+          <strong id="recapRitual">—</strong>
+          <span id="recapPractitionerDate">—</span>
+          <span id="recapPriceDuration">—</span>
+        </div>
+
+        <form id="bookingDetailsForm" novalidate>
+          <div class="field-row-2">
+            <div class="field">
+              <label for="bkFirstName">Prénom *</label>
+              <input type="text" id="bkFirstName" required placeholder="Camille" autocomplete="given-name">
+            </div>
+            <div class="field">
+              <label for="bkLastName">Nom *</label>
+              <input type="text" id="bkLastName" required placeholder="Rousseau" autocomplete="family-name">
+            </div>
+          </div>
+          <div class="field">
+            <label for="bkEmail">Adresse email *</label>
+            <input type="email" id="bkEmail" required placeholder="camille.rousseau@exemple.fr" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="bkPhone">Téléphone mobile *</label>
+            <input type="tel" id="bkPhone" required placeholder="06 24 55 18 90" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="bkNote">Sensibilité du cuir chevelu ou souhait particulier (optionnel)</label>
+            <input type="text" id="bkNote" placeholder="Ex. cuir chevelu sensible, grossesse, préférence sans parfum...">
+          </div>
+
+          <p class="form-error" id="bkFormError" role="alert" hidden></p>
+
+          <div class="drawer-footer-bar">
+            <button type="button" class="btn btn-outline-bark" id="backToStep2Btn">Retour</button>
+            <button type="submit" class="btn btn-bark">Valider le rendez-vous</button>
+          </div>
+        </form>
+
+        <!-- Confirmed State -->
+        <div class="booking-confirmed-panel" id="bookingConfirmedPanel" hidden>
+          <div class="confirmed-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Rendez-vous confirmé · <strong id="confirmedRef">AV-0000</strong></span>
+          </div>
+
+          <h4>Nous avons hâte de vous accueillir</h4>
+          <p class="confirmed-intro">Votre cabine privée vous attend au 14 Rue Émeric David, Aix-en-Provence. Merci d'arriver 5 minutes avant l'heure pour votre infusion d'accueil.</p>
+
+          <dl class="confirmed-summary">
+            <div><dt>Rituel</dt><dd id="confRitual">—</dd></div>
+            <div><dt>Praticienne</dt><dd id="confPractitioner">—</dd></div>
+            <div><dt>Date &amp; heure</dt><dd id="confDateTime">—</dd></div>
+            <div><dt>Durée &amp; tarif</dt><dd id="confPrice">—</dd></div>
+            <div><dt>Invitée</dt><dd id="confClient">—</dd></div>
+          </dl>
+
+          <div class="confirmed-actions">
+            <button type="button" class="btn btn-bark btn-full" id="downloadSpaIcsBtn">Télécharger le rappel (.ics)</button>
+            <button type="button" class="btn btn-outline-bark btn-full" id="finishBookingBtn">Fermer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

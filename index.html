@@ -4,55 +4,74 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Portfolio Privé — Démonstrations Web &amp; Micro-Apps Métiers</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <title>Atelier Digital — Sélection Privée · 15 Démonstrations Métiers</title>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="hub.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <div>
-          <span class="brand-name" id="brand-name">Atelier Digital — Sélection Privée</span>
-          <span class="brand-sub" id="brand-sub">15 démonstrations métiers interactives · Accès sur lien direct</span>
-        </div>
-      </div>
+      <a href="index.html" class="brand" id="brand-link">
+        <span class="brand-name" id="brand-name">Atelier Digital<span class="brand-dot" aria-hidden="true"></span></span>
+        <span class="brand-sub" id="brand-sub">Sélection privée · 15 réalisations interactives</span>
+      </a>
       <div class="topbar-actions" id="topbar-actions">
-        <a href="prospection/crm.html" class="btn-outline" id="crm-link">CRM 100 Prospects</a>
-        <button type="button" class="btn-outline" id="copy-niche-link-btn" hidden>Copier le lien vitrine de cette niche</button>
-        <a href="index.html" class="btn-outline" id="view-all-link" hidden>Voir les 5 niches</a>
+        <a href="prospection/crm.html" class="btn-ghost" id="crm-link" hidden>CRM 100 Prospects</a>
+        <button type="button" class="btn-ghost" id="copy-niche-link-btn" hidden>Copier le lien vitrine</button>
+        <a href="index.html" class="btn-ghost" id="view-all-link" hidden>Voir les 5 spécialités</a>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <p class="eyebrow" id="hero-eyebrow">PORTFOLIO PRIVÉ · 5 SPÉCIALITÉS MÉTIERS</p>
-      <h1 id="hero-title">Des sites métiers qui convertissent, livrés en quelques jours.</h1>
-      <p class="hero-lead" id="hero-lead">
-        Chaque démonstration ci-dessous est entièrement interactive : simulateurs de devis en temps réel, configurateurs de menus, portails séminaires avec RSVP et passe QR, ou catalogues conformes Qualiopi V10.
-      </p>
-
-      <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filtrer par spécialité">
-        <button type="button" class="filter-tab is-active" data-niche="all" role="tab" aria-selected="true">Toutes les niches (15)</button>
-        <button type="button" class="filter-tab" data-niche="seminaires" role="tab" aria-selected="false">1. Séminaires B2B (3)</button>
-        <button type="button" class="filter-tab" data-niche="qualiopi" role="tab" aria-selected="false">2. Qualiopi V10 (3)</button>
-        <button type="button" class="filter-tab" data-niche="imprimeurs" role="tab" aria-selected="false">3. Imprimeurs MB (3)</button>
-        <button type="button" class="filter-tab" data-niche="artisans" role="tab" aria-selected="false">4. Piscines &amp; Paysage (3)</button>
-        <button type="button" class="filter-tab" data-niche="traiteurs" role="tab" aria-selected="false">5. Traiteurs &amp; Domaines (3)</button>
+  <section class="hero-stage">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title">Des expériences métiers sur-mesure, conçues pour convertir.</h1>
+        <p class="hero-lead" id="hero-lead">
+          Quinze démonstrations interactives articulées autour de cinq secteurs clés : configurateurs 3D temps réel, portails séminaires à compte à rebours live, comparateurs avant/après et catalogues conformes Qualiopi V10.
+        </p>
       </div>
-    </section>
+      <div class="hero-meta" id="hero-meta">
+        <div class="metric-row">
+          <span class="metric-val">15</span>
+          <span class="metric-lbl">Identités visuelles distinctes</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-val">05</span>
+          <span class="metric-lbl">Spécialités métiers auditées</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-val">100%</span>
+          <span class="metric-lbl">Modules interactifs natifs</span>
+        </div>
+      </div>
+    </div>
 
-    <div id="sections-root" class="niche-sections"></div>
+    <div class="container filter-wrap" id="filter-wrap">
+      <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filtrer par spécialité">
+        <button type="button" class="filter-tab is-active" data-niche="all" role="tab" aria-selected="true">Toutes les spécialités <span class="tab-count">15</span></button>
+        <button type="button" class="filter-tab" data-niche="seminaires" role="tab" aria-selected="false">Séminaires B2B <span class="tab-count">03</span></button>
+        <button type="button" class="filter-tab" data-niche="qualiopi" role="tab" aria-selected="false">Qualiopi V10 <span class="tab-count">03</span></button>
+        <button type="button" class="filter-tab" data-niche="imprimeurs" role="tab" aria-selected="false">Commerces &amp; Print <span class="tab-count">03</span></button>
+        <button type="button" class="filter-tab" data-niche="artisans" role="tab" aria-selected="false">Piscines &amp; Paysage <span class="tab-count">03</span></button>
+        <button type="button" class="filter-tab" data-niche="traiteurs" role="tab" aria-selected="false">Traiteurs &amp; Domaines <span class="tab-count">03</span></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="stage-bridge" aria-hidden="true"></div>
+
+  <main class="catalog-surface">
+    <div class="container">
+      <div id="sections-root" class="niche-sections"></div>
+    </div>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p>Démonstrations privées non indexées (<code>noindex, nofollow</code>) — conçues pour présentation client &amp; partenaire.</p>
-      <p id="footer-hint">Astuce : utilise <code>?niche=artisans</code> (ou <code>seminaires</code>, <code>qualiopi</code>, <code>imprimeurs</code>, <code>traiteurs</code>) pour envoyer une vitrine dédiée à un seul métier.</p>
+      <p>Accès privé non indexé (<code>noindex, nofollow</code>) — conçu pour présentation directe aux clients et partenaires.</p>
+      <p id="footer-hint">Lien vitrine isolée par métier : <code>?niche=seminaires</code> · <code>qualiopi</code> · <code>imprimeurs</code> · <code>artisans</code> · <code>traiteurs</code></p>
     </div>
   </footer>
 

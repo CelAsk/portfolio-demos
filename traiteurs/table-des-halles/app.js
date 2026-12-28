@@ -1,599 +1,432 @@
-(() => {
+/* ==========================================================================
+   TABLE DES HALLES — Live B2B Corporate Event Order Builder & Motion
+   ========================================================================== */
+
+(function () {
   'use strict';
 
-  /* =========================================================================
-     HUB RETURN BUTTON (ONLY IF ?from=hub)
-     ========================================================================= */
+  /* ---------- 1. Hub Back Link Visibility ---------- */
   const params = new URLSearchParams(window.location.search);
-  if (params.get('from') === 'hub') {
-    const backLink = document.createElement('a');
-    backLink.href = '../../index.html?niche=traiteurs';
-    backLink.className = 'hub-back-btn no-print';
-    backLink.textContent = '← Retour au portfolio';
-    document.body.appendChild(backLink);
+  const hubLink = document.getElementById('hub-back-link');
+  if (hubLink && params.get('from') === 'hub') {
+    hubLink.hidden = false;
   }
 
-  /* =========================================================================
-     MOBILE NAV
-     ========================================================================= */
-  const navToggle = document.getElementById('navToggle');
-  const mobileNav = document.getElementById('mobileNav');
-  if (navToggle && mobileNav) {
-    navToggle.addEventListener('click', () => {
-      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
-      navToggle.setAttribute('aria-expanded', String(!expanded));
-      mobileNav.hidden = expanded;
-    });
-    mobileNav.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => {
-        navToggle.setAttribute('aria-expanded', 'false');
-        mobileNav.hidden = true;
-      });
+  /* ---------- 2. Mobile Drawer ---------- */
+  const menuToggle = document.getElementById('menu-toggle');
+  const drawerClose = document.getElementById('drawer-close');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+
+  function setDrawer(open) {
+    if (!mobileDrawer || !menuToggle) return;
+    mobileDrawer.classList.toggle('is-open', open);
+    mobileDrawer.setAttribute('aria-hidden', String(!open));
+    menuToggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  if (menuToggle) menuToggle.addEventListener('click', () => setDrawer(true));
+  if (drawerClose) drawerClose.addEventListener('click', () => setDrawer(false));
+  if (mobileDrawer) {
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setDrawer(false));
     });
   }
 
-  /* =========================================================================
-     CATALOGUE CORPORATE INTERACTIF
-     ========================================================================= */
-  const CATALOGUE = {
-    'petits-dejeuners': [
-      {
-        title: 'Accueil Café de Spécialité',
-        price: '12 €',
-        unit: 'HT / pers.',
-        desc: 'Pour lancements de réunions dès 7h30 en salle de conseil.',
-        items: [
-          'Mini-viennoiseries pur beurre AOP (2 pièces)',
-          'Café de spécialité torréfié à Paris & thés Dammann',
-          'Jus d’orange pressé minute & eau filtrée'
-        ],
-        tags: ['Min. 10 pers.', 'Végétarien', 'Livraison dès 7h30'],
-        formatKey: 'petitdej'
-      },
-      {
-        title: 'Petit-Déjeuner des Halles',
-        price: '16 €',
-        unit: 'HT / pers.',
-        desc: 'Notre formule matinale complète, équilibrée et généreuse.',
-        items: [
-          'Viennoiseries artisanales & brioche feuilletée',
-          'Salade de fruits frais de saison taillés à l’aube',
-          'Yaourt fermier granola maison, café & jus pressés'
-        ],
-        tags: ['Min. 10 pers.', 'Best-seller matin', 'Option végane'],
-        formatKey: 'petitdej'
-      },
-      {
-        title: 'Brunch de Direction Salé & Sucré',
-        price: '24 €',
-        unit: 'HT / pers.',
-        desc: 'Format renforcé pour conseils d’administration et assemblées matinales.',
-        items: [
-          'Brioches salées saumon fumé, comté 18 mois & avocat',
-          'Choux praliné, financiers noisette & fruits découpés',
-          'Café de spécialité, thés bio & jus pressés à froid'
-        ],
-        tags: ['Min. 15 pers.', 'Sans porc possible', 'Porcelaine incluse'],
-        formatKey: 'petitdej'
-      }
-    ],
-    plateaux: [
-      {
-        title: 'Le Plateau Bistrot',
-        price: '29 €',
-        unit: 'HT / pers.',
-        desc: 'Les grands classiques du marché parisiens servis froids ou à réchauffer.',
-        items: [
-          'Poireaux vinaigrette aux noisettes torréfiées',
-          'Suprême de volaille fermière, jus réduit & légumes glacés',
-          'Saint-Nectaire fermier & tartelette chocolat noir'
-        ],
-        tags: ['Min. 10 pers.', 'Coffret porcelaine', 'Pain au levain inclus'],
-        formatKey: 'plateau'
-      },
-      {
-        title: 'Le Plateau Végétal de Saison',
-        price: '29 €',
-        unit: 'HT / pers.',
-        desc: '100 % végétarien (déclinable végan & sans gluten) sans aucun compromis gourmand.',
-        items: [
-          'Velouté froid de petits pois, menthe & burrata',
-          'Tarte fine potimarron rôti, châtaignes & herbes fraîches',
-          'Comté affiné & pavlova aux agrumes'
-        ],
-        tags: ['Végétarien', 'Option sans gluten', 'Zéro plastique'],
-        formatKey: 'plateau'
-      },
-      {
-        title: 'Le Plateau Direction',
-        price: '36 €',
-        unit: 'HT / pers.',
-        desc: 'Produits nobles pour déjeuners clients et comités exécutifs.',
-        items: [
-          'Carpaccio de Saint-Jacques, huile de mandarine & radis',
-          'Quasi de veau basse température ou cabillaud nacré',
-          'Brie de Meaux truffé & Paris-Brest praliné maison'
-        ],
-        tags: ['Min. 10 pers.', 'Assiettes porcelaine', 'Menu nominatif'],
-        formatKey: 'plateau'
-      }
-    ],
-    cocktails: [
-      {
-        title: 'Cocktail Déjeunatoire 12 pièces',
-        price: '28 €',
-        unit: 'HT / pers.',
-        desc: 'Format agile pour vernissages, pauses déjeuner courtes et inaugurations.',
-        items: [
-          '9 pièces salées froides (navettes, tartelettes, brochettes)',
-          '3 mignardises pâtissières de saison',
-          'Dressé sur plateaux ardoise & porcelaine prêts à poser'
-        ],
-        tags: ['Min. 15 pers.', '30 % végétarien', 'Installation rapide'],
-        formatKey: 'cocktail12'
-      },
-      {
-        title: 'Cocktail Déjeunatoire 18 pièces',
-        price: '39 €',
-        unit: 'HT / pers.',
-        desc: 'Équivalent d’un déjeuner complet debout, plébiscité par nos clients parisiens.',
-        items: [
-          '10 pièces salées froides + 3 pièces chaudes ou cassolettes',
-          '5 pièces sucrées (choux vanille, tartelettes citron, financiers)',
-          'Étiquettes allergènes et serviettes incluses'
-        ],
-        tags: ['Best-seller B2B', 'Équivalent repas', '15 à 300 pers.'],
-        formatKey: 'cocktail18'
-      },
-      {
-        title: 'Cocktail Dînatoire 24 pièces',
-        price: '52 €',
-        unit: 'HT / pers.',
-        desc: 'Pour soirées clients, vœux annuels et remises de prix.',
-        items: [
-          '14 pièces salées signature + 4 cassolettes chaudes',
-          '6 créations sucrées haute pâtisserie',
-          'Recommandé avec maître d’hôtel et forfait vins/champagne'
-        ],
-        tags: ['Soirée prestige', 'Chaud & froid', 'Maître d’hôtel conseillé'],
-        formatKey: 'cocktail24'
-      }
-    ],
-    seminaire: [
-      {
-        title: 'Journée d’Étude Essentielle',
-        price: '56 €',
-        unit: 'HT / pers.',
-        desc: 'Toute la restauration d’une journée de travail en une seule livraison coordonnée.',
-        items: [
-          'Accueil café & viennoiseries à 8h30',
-          'Plateaux-repas de saison livrés à 12h15',
-          'Pause sucrée de 16h (cookies, fruits, café & thés)'
-        ],
-        tags: ['Min. 15 pers.', '1 facture unique', '2 créneaux livraison'],
-        formatKey: 'seminaire'
-      },
-      {
-        title: 'Journée Séminaire Complète',
-        price: '64 €',
-        unit: 'HT / pers.',
-        desc: 'Accueil matinal, pause gourmande, cocktail déjeunatoire 18 pièces et goûter.',
-        items: [
-          'Petit-déjeuner des Halles + pause café mi-matinée',
-          'Cocktail déjeunatoire 18 pièces (salé & sucré)',
-          'Pause après-midi pâtissière & jus pressés'
-        ],
-        tags: ['Best-seller séminaire', '15 à 300 pers.', 'Zéro déchet'],
-        formatKey: 'seminaire'
-      },
-      {
-        title: 'Séminaire + Afterwork Dirigeants',
-        price: '84 €',
-        unit: 'HT / pers.',
-        desc: 'Enchaînez journée d’étude et verre de clôture sans changer de prestataire.',
-        items: [
-          'Journée Séminaire Complète (matin, déjeuner, pause)',
-          'Planches fromages affinés & pièces salées à 18h30',
-          'Accompagnement vins bio ou champagne en option'
-        ],
-        tags: ['Min. 20 pers.', 'Service continu', 'Maître d’hôtel dispo'],
-        formatKey: 'seminaire'
-      }
-    ]
-  };
+  /* ---------- 3. Live B2B Corporate Order Builder ---------- */
+  const productRows = Array.from(document.querySelectorAll('.product-row'));
+  const deliveryZoneSelect = document.getElementById('delivery-zone');
+  const deliveryDateInput = document.getElementById('delivery-date');
+  const slotBtns = document.querySelectorAll('#slot-pills .slot-btn');
 
-  let activeCat = 'petits-dejeuners';
-  const catalogueGrid = document.getElementById('catalogueGrid');
-  const catalogueTabs = document.getElementById('catalogueTabs');
+  const companyInput = document.getElementById('b2b-company');
+  const contactInput = document.getElementById('b2b-contact');
+  const poInput = document.getElementById('b2b-po');
 
-  function renderCatalogue() {
-    const list = CATALOGUE[activeCat] || [];
-    catalogueGrid.innerHTML = list
-      .map(
-        (item) => `
-        <article class="cat-card">
-          <div>
-            <div class="cat-card-top">
-              <h3>${item.title}</h3>
-              <span class="cat-price">${item.price} <small>${item.unit}</small></span>
-            </div>
-            <p class="cat-desc">${item.desc}</p>
-            <ul class="cat-items">
-              ${item.items.map((li) => `<li>${li}</li>`).join('')}
-            </ul>
-          </div>
-          <div class="cat-card-footer">
-            <div class="cat-tags">
-              ${item.tags.map((t) => `<span class="cat-tag">${t}</span>`).join('')}
-            </div>
-            <button type="button" class="cat-select-btn" data-select-format="${item.formatKey}">
-              Sélectionner dans le pré-devis
-            </button>
-          </div>
-        </article>`
-      )
-      .join('');
+  // Output references
+  const headerTotalHt = document.getElementById('header-total-ht');
+  const quoteDateNow = document.getElementById('quote-date-now');
+  const outZone = document.getElementById('out-zone');
+  const outSlot = document.getElementById('out-slot');
+  const outCompanyRow = document.getElementById('out-company-row');
+  const outCompany = document.getElementById('out-company');
+  const outContactRow = document.getElementById('out-contact-row');
+  const outContact = document.getElementById('out-contact');
+
+  const outTotalPortions = document.getElementById('out-total-portions');
+  const outPerPerson = document.getElementById('out-per-person');
+  const quoteTbody = document.getElementById('quote-tbody');
+  const emptyOrderMsg = document.getElementById('empty-order-msg');
+
+  const outSubHt = document.getElementById('out-sub-ht');
+  const outDeliveryHt = document.getElementById('out-delivery-ht');
+  const outTotalHt = document.getElementById('out-total-ht');
+  const outTva = document.getElementById('out-tva');
+  const outTotalTtc = document.getElementById('out-total-ttc');
+
+  // Sticky bar references
+  const stickyBar = document.getElementById('sticky-bar');
+  const stickyQty = document.getElementById('sticky-qty');
+  const stickyPp = document.getElementById('sticky-pp');
+  const stickyHt = document.getElementById('sticky-ht');
+  const stickyTtc = document.getElementById('sticky-ttc');
+
+  let selectedSlot = '11h30 — 12h30';
+  let currentTotalPortions = 0;
+  let hasModifiedOrder = false;
+  let isBuilderInView = false;
+
+  const builderSection = document.getElementById('commande');
+
+  function updateStickyBarVisibility() {
+    if (!stickyBar) return;
+    const pastHero = window.scrollY > 420;
+    const shouldShow = currentTotalPortions > 0 && (pastHero || isBuilderInView || hasModifiedOrder);
+    stickyBar.classList.toggle('is-hidden', !shouldShow);
   }
 
-  catalogueTabs.addEventListener('click', (e) => {
-    const btn = e.target.closest('.cat-tab');
-    if (!btn) return;
-    activeCat = btn.dataset.cat;
-    catalogueTabs.querySelectorAll('.cat-tab').forEach((t) => {
-      const active = t === btn;
-      t.classList.toggle('is-active', active);
-      t.setAttribute('aria-selected', String(active));
-    });
-    renderCatalogue();
-  });
+  if (builderSection && typeof window.IntersectionObserver === 'function') {
+    const builderObserver = new window.IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          isBuilderInView = entry.isIntersecting;
+        });
+        updateStickyBarVisibility();
+      },
+      { threshold: 0.05 }
+    );
+    builderObserver.observe(builderSection);
+  }
+  window.addEventListener('scroll', updateStickyBarVisibility, { passive: true });
 
-  /* =========================================================================
-     CONFIGURATEUR & PRO-FORMA ACHATS
-     ========================================================================= */
-  const FORMATS = {
-    petitdej: { label: 'Petit-Déjeuner des Halles', priceHT: 16, vat: 0.10 },
-    plateau: { label: 'Plateaux-Repas de Saison', priceHT: 32, vat: 0.10 },
-    cocktail12: { label: 'Cocktail Déjeunatoire 12 pièces', priceHT: 28, vat: 0.10 },
-    cocktail18: { label: 'Cocktail Déjeunatoire 18 pièces', priceHT: 39, vat: 0.10 },
-    cocktail24: { label: 'Cocktail Dînatoire 24 pièces', priceHT: 52, vat: 0.10 },
-    seminaire: { label: 'Journée Séminaire Complète', priceHT: 64, vat: 0.10 }
-  };
+  // Default date to +3 days
+  if (deliveryDateInput) {
+    const d = new Date();
+    d.setDate(d.getDate() + 3);
+    deliveryDateInput.value = d.toISOString().slice(0, 10);
+  }
 
-  const DRINKS = {
-    cafe: { label: 'Café de spécialité & thés Dammann', priceHT: 5.5, vat: 0.10 },
-    jus: { label: 'Jus pressés & eaux micro-filtrées', priceHT: 6.0, vat: 0.10 },
-    vins: { label: 'Sélection Vins de Propriété', priceHT: 11.0, vat: 0.20 },
-    champagne: { label: 'Champagne de Vigneron Brut', priceHT: 18.0, vat: 0.20 }
-  };
+  if (quoteDateNow) {
+    quoteDateNow.textContent = new Intl.DateTimeFormat('fr-FR', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    }).format(new Date());
+  }
 
-  const ZONES = {
-    paris: { label: 'Livraison Paris intra-muros', priceHT: 35, freeAboveHT: 800 },
-    defense: { label: 'Livraison La Défense / 92 Nord', priceHT: 55, freeAboveHT: null },
-    idf: { label: 'Livraison Première Couronne & IDF', priceHT: 85, freeAboveHT: null }
-  };
-
-  const state = {
-    count: 45,
-    format: 'cocktail18',
-    drinks: new Set(['cafe', 'jus']),
-    extras: new Set(['porcelaine']),
-    zone: 'paris',
-    company: '',
-    date: '2027-02-18',
-    slot: '11h45 – 12h15',
-    dietary: ''
-  };
-
-  const headcountNumber = document.getElementById('headcountNumber');
-  const headcountRange = document.getElementById('headcountRange');
-  const quickCounts = document.getElementById('quickCounts');
-  const maitreDetailText = document.getElementById('maitreDetailText');
-  const maitrePriceText = document.getElementById('maitrePriceText');
-  const parisCostLabel = document.getElementById('parisCostLabel');
-
-  const proformaRefEl = document.getElementById('proformaRef');
-  const metaCompanyEl = document.getElementById('metaCompany');
-  const metaCountEl = document.getElementById('metaCount');
-  const metaScheduleEl = document.getElementById('metaSchedule');
-  const metaDietaryEl = document.getElementById('metaDietary');
-  const proformaLinesEl = document.getElementById('proformaLines');
-  const sumHTEl = document.getElementById('sumHT');
-  const sumTVA10El = document.getElementById('sumTVA10');
-  const sumTVA20El = document.getElementById('sumTVA20');
-  const rowTVA20 = document.getElementById('rowTVA20');
-  const sumTTCEl = document.getElementById('sumTTC');
-  const unitCostDisplayEl = document.getElementById('unitCostDisplay');
-  const actionFeedbackEl = document.getElementById('actionFeedback');
-
-  const fmtEUR = (n) =>
-    new Intl.NumberFormat('fr-FR', {
+  function formatEuro(val) {
+    return new Intl.NumberFormat('fr-FR', {
       style: 'currency',
       currency: 'EUR',
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
-    }).format(n);
-
-  function formatShortDate(iso) {
-    if (!iso) return 'Date à définir';
-    const [y, m, d] = iso.split('-').map(Number);
-    return new Intl.DateTimeFormat('fr-FR', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric'
-    }).format(new Date(y, m - 1, d));
+    }).format(val);
   }
 
-  let latestComputed = null;
-
-  function computeAndRender() {
-    const n = state.count;
-    const fmt = FORMATS[state.format];
-
-    // Maître d'hôtel scaling: 1 per 40 guests, 260 € HT each (4h)
-    const staffCount = Math.max(1, Math.ceil(n / 40));
-    const staffCostHT = staffCount * 260;
-    maitreDetailText.textContent = `${staffCount} maître${staffCount > 1 ? 's' : ''} d'hôtel dédié${staffCount > 1 ? 's' : ''} (vacation 4h, mise en place & débarrassage) · TVA 20 %`;
-    maitrePriceText.textContent = `+${staffCostHT} € HT`;
-
-    const lines = [];
-    lines.push({
-      label: fmt.label,
-      detail: `${fmtEUR(fmt.priceHT)} HT × ${n} pers.`,
-      vat: fmt.vat,
-      amountHT: fmt.priceHT * n
-    });
-
-    ['cafe', 'jus', 'vins', 'champagne'].forEach((key) => {
-      if (!state.drinks.has(key)) return;
-      const d = DRINKS[key];
-      lines.push({
-        label: d.label,
-        detail: `${fmtEUR(d.priceHT)} HT × ${n} pers.`,
-        vat: d.vat,
-        amountHT: d.priceHT * n
-      });
-    });
-
-    if (state.extras.has('porcelaine')) {
-      lines.push({
-        label: 'Vaisselle porcelaine zéro-déchet & reprise J+1',
-        detail: `${fmtEUR(4.5)} HT × ${n} pers.`,
-        vat: 0.20,
-        amountHT: 4.5 * n
-      });
-    }
-
-    if (state.extras.has('maitre')) {
-      lines.push({
-        label: `Maître${staffCount > 1 ? 's' : ''} d'hôtel & dressage sur site`,
-        detail: `${staffCount} × vacation 4h`,
-        vat: 0.20,
-        amountHT: staffCostHT
-      });
-    }
-
-    const subtotalBeforeDelivery = lines.reduce((acc, l) => acc + l.amountHT, 0);
-    const zoneObj = ZONES[state.zone];
-    const parisFree = subtotalBeforeDelivery >= ZONES.paris.freeAboveHT;
-    parisCostLabel.textContent = parisFree
-      ? 'Offerte (seuil 800 € HT atteint)'
-      : '35 € HT (offert dès 800 € HT)';
-
-    const deliveryCostHT =
-      state.zone === 'paris' && parisFree ? 0 : zoneObj.priceHT;
-
-    lines.push({
-      label: zoneObj.label,
-      detail: deliveryCostHT === 0 ? 'Franco de port Paris appliqué' : 'Véhicule électrique réfrigéré',
-      vat: 0.20,
-      amountHT: deliveryCostHT
-    });
-
-    let totalHT = 0;
-    let tva10 = 0;
-    let tva20 = 0;
-
-    lines.forEach((l) => {
-      totalHT += l.amountHT;
-      if (l.vat === 0.10) tva10 += l.amountHT * 0.10;
-      else tva20 += l.amountHT * 0.20;
-    });
-
-    const totalTTC = totalHT + tva10 + tva20;
-    const refCode = `TH-${(state.date || '2027-02-18').replace(/-/g, '').slice(2, 6)}-${String(n).padStart(3, '0')}`;
-
-    latestComputed = { refCode, lines, totalHT, tva10, tva20, totalTTC };
-
-    proformaRefEl.textContent = refCode;
-    metaCompanyEl.textContent = state.company.trim() || 'Entreprise (à préciser)';
-    metaCountEl.textContent = `${n} collaborateurs`;
-    metaScheduleEl.textContent = `${formatShortDate(state.date)} · ${state.slot}`;
-    metaDietaryEl.textContent = state.dietary.trim() || 'Standard (adaptable J−1)';
-
-    proformaLinesEl.innerHTML = lines
-      .map(
-        (l) => `
-        <tr>
-          <td>
-            ${l.label}
-            <span class="line-detail">${l.detail}</span>
-          </td>
-          <td class="num">${Math.round(l.vat * 100)} %</td>
-          <td class="num">${l.amountHT === 0 ? 'Offert' : fmtEUR(l.amountHT)}</td>
-        </tr>`
-      )
-      .join('');
-
-    sumHTEl.textContent = fmtEUR(totalHT);
-    sumTVA10El.textContent = fmtEUR(tva10);
-    sumTVA20El.textContent = fmtEUR(tva20);
-    rowTVA20.style.display = tva20 > 0 ? 'flex' : 'none';
-    sumTTCEl.textContent = fmtEUR(totalTTC);
-    unitCostDisplayEl.textContent = `${fmtEUR(totalHT / n)} HT · ${fmtEUR(totalTTC / n)} TTC`;
+  function clampQty(raw) {
+    const n = parseInt(raw, 10);
+    if (Number.isNaN(n) || n < 0) return 0;
+    return Math.min(n, 500);
   }
 
-  function setCount(val) {
-    const clamped = Math.max(10, Math.min(300, Math.round(val)));
-    state.count = clamped;
-    headcountNumber.value = String(clamped);
-    headcountRange.value = String(clamped);
-    quickCounts.querySelectorAll('.count-chip').forEach((chip) => {
-      chip.classList.toggle('is-active', Number(chip.dataset.count) === clamped);
+  function computeOrder() {
+    let subHt = 0;
+    let totalPortions = 0;
+    const activeLines = [];
+
+    productRows.forEach((row) => {
+      const input = row.querySelector('.qty-input');
+      const qty = clampQty(input ? input.value : 0);
+      if (input && String(qty) !== input.value) {
+        input.value = String(qty);
+      }
+
+      row.classList.toggle('has-qty', qty > 0);
+
+      if (qty > 0) {
+        const name = row.dataset.name;
+        const unit = Number(row.dataset.price || 0);
+        const lineHt = qty * unit;
+        subHt += lineHt;
+        totalPortions += qty;
+        activeLines.push({ name, qty, unit, lineHt });
+      }
     });
-    computeAndRender();
+
+    // Delivery calculation
+    let deliveryFee = 0;
+    let zoneLabel = "Lyon Presqu'île & Part-Dieu";
+    let freeDelivery = false;
+
+    if (deliveryZoneSelect) {
+      const opt = deliveryZoneSelect.options[deliveryZoneSelect.selectedIndex];
+      const baseFee = Number(opt.value || 0);
+      const freeThreshold = Number(opt.dataset.freeOver || 0);
+      zoneLabel = opt.dataset.label || opt.textContent;
+
+      if (totalPortions === 0 || baseFee === 0) {
+        deliveryFee = 0;
+      } else if (freeThreshold > 0 && subHt >= freeThreshold) {
+        deliveryFee = 0;
+        freeDelivery = true;
+      } else {
+        deliveryFee = baseFee;
+      }
+    }
+
+    const totalHt = subHt + deliveryFee;
+    const tva10 = totalHt * 0.10;
+    const totalTtc = totalHt + tva10;
+    const perPersonHt = totalPortions > 0 ? totalHt / totalPortions : 0;
+
+    // Render table
+    if (quoteTbody && emptyOrderMsg) {
+      if (activeLines.length === 0) {
+        quoteTbody.innerHTML = '';
+        emptyOrderMsg.hidden = false;
+      } else {
+        emptyOrderMsg.hidden = true;
+        quoteTbody.innerHTML = activeLines
+          .map(
+            (l) => `
+            <tr>
+              <td>${l.name}</td>
+              <td class="num">${l.qty}</td>
+              <td class="num">${formatEuro(l.lineHt)}</td>
+            </tr>`
+          )
+          .join('');
+      }
+    }
+
+    // Metadata
+    if (outZone) outZone.textContent = zoneLabel;
+    if (outSlot) {
+      const dateStr = deliveryDateInput && deliveryDateInput.value
+        ? new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: 'short' }).format(new Date(deliveryDateInput.value + 'T12:00:00'))
+        : '';
+      outSlot.textContent = dateStr ? `${dateStr} · ${selectedSlot}` : selectedSlot;
+    }
+
+    const compVal = companyInput ? companyInput.value.trim() : '';
+    const contactVal = [contactInput ? contactInput.value.trim() : '', poInput ? poInput.value.trim() : '']
+      .filter(Boolean)
+      .join(' · ');
+
+    if (outCompanyRow && outCompany) {
+      outCompanyRow.hidden = !compVal;
+      outCompany.textContent = compVal;
+    }
+    if (outContactRow && outContact) {
+      outContactRow.hidden = !contactVal;
+      outContact.textContent = contactVal;
+    }
+
+    // Figures
+    if (outTotalPortions) {
+      outTotalPortions.textContent =
+        totalPortions > 0 ? `${totalPortions} portions au total` : 'Aucune sélection';
+    }
+    if (outPerPerson) outPerPerson.textContent = `${formatEuro(perPersonHt)} HT`;
+    if (outSubHt) outSubHt.textContent = formatEuro(subHt);
+    if (outDeliveryHt) {
+      if (totalPortions === 0) {
+        outDeliveryHt.textContent = '0,00 €';
+      } else if (deliveryFee === 0) {
+        outDeliveryHt.textContent = freeDelivery ? 'Offert (seuil atteint)' : 'Offert';
+      } else {
+        outDeliveryHt.textContent = formatEuro(deliveryFee);
+      }
+    }
+    if (outTotalHt) outTotalHt.textContent = formatEuro(totalHt);
+    if (outTva) outTva.textContent = formatEuro(tva10);
+    if (outTotalTtc) outTotalTtc.textContent = formatEuro(totalTtc);
+    if (headerTotalHt) headerTotalHt.textContent = `${Math.round(totalHt)} € HT`;
+
+    // Sticky bar update
+    currentTotalPortions = totalPortions;
+    updateStickyBarVisibility();
+    if (stickyQty) stickyQty.textContent = `${totalPortions} portions`;
+    if (stickyPp) stickyPp.textContent = `${formatEuro(perPersonHt)} HT / pers.`;
+    if (stickyHt) stickyHt.textContent = `${formatEuro(totalHt)} HT`;
+    if (stickyTtc) stickyTtc.textContent = `${formatEuro(totalTtc)} TTC`;
   }
 
-  headcountRange.addEventListener('input', () => setCount(Number(headcountRange.value)));
-  headcountNumber.addEventListener('input', () => {
-    const v = Number(headcountNumber.value);
-    if (!Number.isNaN(v) && v >= 10 && v <= 300) {
-      state.count = v;
-      headcountRange.value = String(v);
-      quickCounts.querySelectorAll('.count-chip').forEach((chip) => {
-        chip.classList.toggle('is-active', Number(chip.dataset.count) === v);
+  // Bind steppers & quick-add buttons
+  productRows.forEach((row) => {
+    const input = row.querySelector('.qty-input');
+    const minVal = Number(row.dataset.min || 1);
+
+    row.querySelectorAll('.step-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const current = clampQty(input.value);
+        if (btn.dataset.action === 'inc') {
+          input.value = String(current === 0 ? minVal : Math.min(current + 5, 500));
+        } else {
+          const next = current - 5;
+          input.value = String(next < minVal ? 0 : next);
+        }
+        hasModifiedOrder = true;
+        computeOrder();
       });
-      computeAndRender();
+    });
+
+    row.querySelectorAll('.q-add').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const add = Number(btn.dataset.add || 10);
+        const current = clampQty(input.value);
+        input.value = String(Math.min(current + add, 500));
+        hasModifiedOrder = true;
+        computeOrder();
+      });
+    });
+
+    if (input) {
+      input.addEventListener('input', () => {
+        hasModifiedOrder = true;
+        computeOrder();
+      });
     }
   });
-  headcountNumber.addEventListener('blur', () => setCount(Number(headcountNumber.value) || 10));
 
-  quickCounts.addEventListener('click', (e) => {
-    const chip = e.target.closest('.count-chip');
-    if (!chip) return;
-    setCount(Number(chip.dataset.count));
+  // Scenario presets
+  const PRESETS = {
+    comex: { comex: 18, coffret: 18, cocktail: 0, atelier: 0 },
+    cocktail: { comex: 0, coffret: 0, cocktail: 60, atelier: 30 }
+  };
+
+  document.querySelectorAll('.preset-chip[data-preset]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const cfg = PRESETS[chip.dataset.preset];
+      if (!cfg) return;
+      productRows.forEach((row) => {
+        const input = row.querySelector('.qty-input');
+        const id = row.dataset.id;
+        if (input && Object.prototype.hasOwnProperty.call(cfg, id)) {
+          input.value = String(cfg[id]);
+        }
+      });
+      hasModifiedOrder = true;
+      computeOrder();
+    });
   });
 
-  function selectFormat(key) {
-    if (!FORMATS[key]) return;
-    state.format = key;
-    document.querySelectorAll('input[name="format"]').forEach((r) => {
-      r.checked = r.value === key;
-      r.closest('.format-option').classList.toggle('is-selected', r.checked);
+  const resetBtn = document.getElementById('btn-reset-order');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      productRows.forEach((row) => {
+        const input = row.querySelector('.qty-input');
+        if (input) input.value = '0';
+      });
+      hasModifiedOrder = true;
+      computeOrder();
     });
-    computeAndRender();
   }
 
-  document.querySelectorAll('input[name="format"]').forEach((radio) => {
-    radio.addEventListener('change', () => selectFormat(radio.value));
-  });
+  // Delivery zone, date, slots, company meta
+  if (deliveryZoneSelect) deliveryZoneSelect.addEventListener('change', computeOrder);
+  if (deliveryDateInput) deliveryDateInput.addEventListener('change', computeOrder);
 
-  catalogueGrid.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-select-format]');
-    if (!btn) return;
-    selectFormat(btn.dataset.selectFormat);
-    document.getElementById('configurateur').scrollIntoView({ behavior: 'smooth' });
-  });
-
-  document.querySelectorAll('input[name="drink"]').forEach((cb) => {
-    cb.addEventListener('change', () => {
-      if (cb.checked) state.drinks.add(cb.value);
-      else state.drinks.delete(cb.value);
-      cb.closest('.check-option').classList.toggle('is-checked', cb.checked);
-      computeAndRender();
+  slotBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedSlot = btn.dataset.slot;
+      slotBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      computeOrder();
     });
   });
 
-  document.querySelectorAll('input[name="extra"]').forEach((cb) => {
-    cb.addEventListener('change', () => {
-      if (cb.checked) state.extras.add(cb.value);
-      else state.extras.delete(cb.value);
-      cb.closest('.check-option').classList.toggle('is-checked', cb.checked);
-      computeAndRender();
-    });
+  [companyInput, contactInput, poInput].forEach((el) => {
+    if (el) el.addEventListener('input', computeOrder);
   });
 
-  document.querySelectorAll('input[name="zone"]').forEach((radio) => {
-    radio.addEventListener('change', () => {
-      state.zone = radio.value;
-      document.querySelectorAll('#zoneGroup .zone-card').forEach((card) => {
-        card.classList.toggle('is-selected', card.querySelector('input').checked);
+  // Print Express B2B Quote A4
+  const printBtns = [
+    document.getElementById('btn-print-quote'),
+    document.getElementById('sticky-print-btn')
+  ];
+  printBtns.forEach((btn) => {
+    if (btn) {
+      btn.addEventListener('click', () => {
+        window.print();
       });
-      computeAndRender();
-    });
-  });
-
-  document.getElementById('companyName').addEventListener('input', (e) => {
-    state.company = e.target.value;
-    computeAndRender();
-  });
-
-  document.getElementById('eventDateB2B').addEventListener('change', (e) => {
-    state.date = e.target.value;
-    computeAndRender();
-  });
-
-  document.getElementById('eventSlot').addEventListener('change', (e) => {
-    state.slot = e.target.value;
-    computeAndRender();
-  });
-
-  document.getElementById('dietaryNotes').addEventListener('input', (e) => {
-    state.dietary = e.target.value;
-    computeAndRender();
-  });
-
-  // Actions Pro-Forma
-  document.getElementById('printProformaBtn').addEventListener('click', () => {
-    window.print();
-  });
-
-  document.getElementById('copySummaryBtn').addEventListener('click', () => {
-    if (!latestComputed) return;
-    const { refCode, lines, totalHT, tva10, tva20, totalTTC } = latestComputed;
-    const textLines = [
-      `PRÉ-DEVIS LA TABLE DES HALLES (${refCode})`,
-      `Client : ${state.company.trim() || 'À préciser'} | Effectif : ${state.count} pers.`,
-      `Date : ${formatShortDate(state.date)} (${state.slot})`,
-      '---',
-      ...lines.map((l) => `- ${l.label} (${l.detail}) : ${l.amountHT === 0 ? 'Offert' : fmtEUR(l.amountHT)} HT [TVA ${Math.round(l.vat * 100)}%]`),
-      '---',
-      `Total HT : ${fmtEUR(totalHT)}`,
-      `TVA 10 % : ${fmtEUR(tva10)} | TVA 20 % : ${fmtEUR(tva20)}`,
-      `Total TTC : ${fmtEUR(totalTTC)} (${fmtEUR(totalTTC / state.count)} TTC / pers.)`
-    ].join('\n');
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(textLines).then(() => {
-        actionFeedbackEl.textContent = 'Récapitulatif copié dans le presse-papiers — prêt à coller dans un e-mail ou Teams/Slack.';
-      }).catch(() => {
-        actionFeedbackEl.textContent = 'Copie directe indisponible sur ce navigateur : utilisez le bouton Imprimer / PDF.';
-      });
-    } else {
-      actionFeedbackEl.textContent = 'Copie directe indisponible : utilisez le bouton Imprimer / Exporter PDF Achats.';
     }
   });
 
-  document.getElementById('requestOrderBtn').addEventListener('click', () => {
-    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => {
-      const el = document.getElementById('contactName');
-      if (el) el.focus();
-    }, 500);
-  });
+  // Pre-order validation message
+  const validateBtn = document.getElementById('btn-validate-order');
+  const quoteConfirm = document.getElementById('quote-confirm');
+  if (validateBtn && quoteConfirm) {
+    validateBtn.addEventListener('click', () => {
+      const totalPortions = productRows.reduce((sum, row) => {
+        const input = row.querySelector('.qty-input');
+        return sum + clampQty(input ? input.value : 0);
+      }, 0);
 
-  // Formulaire de confirmation B2B
-  const b2bConfirmForm = document.getElementById('b2bConfirmForm');
-  const b2bFormStatus = document.getElementById('b2bFormStatus');
+      quoteConfirm.hidden = false;
+      if (totalPortions === 0) {
+        quoteConfirm.textContent = 'Ajoutez au moins une gamme pour réserver un créneau de livraison.';
+        return;
+      }
+      const refNum = Math.floor(1000 + Math.random() * 9000);
+      quoteConfirm.textContent = `Option enregistrée sous la référence TDH-2027-${refNum} (${totalPortions} portions, créneau ${selectedSlot}). Notre bureau B2B Lyon Presqu’île confirme votre bon de commande sous 2 heures.`;
+    });
+  }
 
-  b2bConfirmForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('contactName').value.trim();
-    const email = document.getElementById('contactEmail').value.trim();
-    const phone = document.getElementById('contactPhone').value.trim();
+  computeOrder();
 
-    if (!name || !email || !email.includes('@') || !phone) {
-      b2bFormStatus.className = 'form-msg is-err';
-      b2bFormStatus.textContent = 'Merci de renseigner votre nom, votre e-mail professionnel et votre téléphone.';
-      return;
+  /* ---------- 4. Lenis Smooth Scroll & GSAP Motion ---------- */
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  window.addEventListener('load', () => {
+    if (prefersReduced) return;
+
+    if (typeof window.Lenis === 'function') {
+      const lenis = new window.Lenis({
+        duration: 1.05,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true
+      });
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+
+      if (window.gsap && window.ScrollTrigger) {
+        lenis.on('scroll', window.ScrollTrigger.update);
+      }
     }
 
-    const ref = latestComputed ? latestComputed.refCode : 'TH-2027';
-    b2bFormStatus.className = 'form-msg is-ok';
-    b2bFormStatus.textContent = `Demande enregistrée (${ref}) pour ${name}. Un chargé de compte entreprises vous confirme la disponibilité du créneau sous 2 heures ouvrées.`;
-    b2bConfirmForm.reset();
-  });
+    if (window.gsap && window.ScrollTrigger) {
+      window.gsap.registerPlugin(window.ScrollTrigger);
 
-  // Init
-  renderCatalogue();
-  computeAndRender();
+      window.gsap.from('.hero-main-block > *', {
+        y: 20,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'opacity,transform'
+      });
+
+      document.querySelectorAll('.reveal-item').forEach((el) => {
+        window.gsap.fromTo(
+          el,
+          { y: 24, opacity: 0.92 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: 'power2.out',
+            clearProps: 'opacity,transform',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 88%',
+              once: true
+            }
+          }
+        );
+      });
+    }
+  });
 })();

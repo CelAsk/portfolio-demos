@@ -4,485 +4,472 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Atelier Clairière — Pergolas Bioclimatiques, Vérandas Aluminium &amp; Pool Houses à Montpellier</title>
-  <meta name="description" content="Fabrication française sur-mesure de pergolas bioclimatiques, vérandas RE2020 et pool houses dans l'Hérault et le Gard. Configurateur architectural temps réel avec estimation TTC posée.">
+  <title>Verrières du Sud — Pergolas Bioclimatiques Aluminium · Montpellier &amp; Occitanie</title>
+  <meta name="description" content="Conception et fabrication de pergolas bioclimatiques en aluminium extrudé sur mesure en Occitanie. Configurateur 3D temps réel avec orientation des lames 0°–135°.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Atelier Clairière, accueil">
-        <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="3" y="4" width="26" height="24" stroke="#1B1E22" stroke-width="1.5"/>
-          <line x1="3" y1="11" x2="29" y2="11" stroke="#A48252" stroke-width="1.5"/>
-          <line x1="11" y1="4" x2="11" y2="11" stroke="#1B1E22" stroke-width="1.2"/>
-          <line x1="21" y1="4" x2="21" y2="11" stroke="#1B1E22" stroke-width="1.2"/>
-        </svg>
-        <span class="brand-text">
-          <span class="brand-name">Atelier Clairière</span>
-          <span class="brand-sub">Montpellier · Hérault &amp; Gard</span>
-        </span>
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <!-- Retour Hub Portfolio (visible uniquement via ?from=hub) -->
+  <a id="hub-return" class="hub-return" href="../../index.html?niche=artisans" hidden>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    <span>Retour au catalogue</span>
+  </a>
+
+  <!-- Header Architectural Collant -->
+  <header class="site-header" id="site-header">
+    <div class="header-bar">
+      <a href="#top" class="brand" aria-label="Verrières du Sud — Accueil">
+        <span class="brand-code">VDS<span class="brand-dot" aria-hidden="true"></span></span>
+        <span class="brand-full">Verrières du Sud · Montpellier</span>
       </a>
 
       <nav class="main-nav" aria-label="Navigation principale">
-        <a href="#gammes">Nos gammes</a>
-        <a href="#configurateur">Configurateur</a>
-        <a href="#realisations">Réalisations</a>
-        <a href="#savoir-faire">Fabrication</a>
+        <a href="#configurateur-3d">Configurateur 3D</a>
+        <a href="#architecture">Détails Alu</a>
+        <a href="#specifications">Normes &amp; Vent</a>
+        <a href="#protocole">Pose 48h</a>
       </nav>
 
-      <div class="header-actions">
-        <a href="tel:+33467154290" class="header-phone">04 67 15 42 90</a>
-        <a href="#configurateur" class="btn btn-primary btn-sm">Configurer mon projet</a>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <div class="header-right">
+        <a href="#contact" class="header-cta">Étude technique</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-drawer">
           <span></span>
           <span></span>
         </button>
       </div>
     </div>
-
-    <div class="mobile-nav" id="mobileNav" hidden>
-      <div class="container mobile-nav-inner">
-        <a href="#gammes">Nos gammes</a>
-        <a href="#configurateur">Configurateur interactif</a>
-        <a href="#realisations">Réalisations</a>
-        <a href="#savoir-faire">Fabrication française</a>
-        <a href="tel:+33467154290" class="mobile-phone">04 67 15 42 90</a>
-      </div>
-    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Fabrication française sur-mesure · Certifié Qualibat · Thermolaquage Qualicoat</p>
-          <h1>Prolonger l’architecture par l’aluminium et la lumière maîtrisée.</h1>
-          <p class="hero-lead">
-            À Montpellier, dans l’Hérault et le Gard, Atelier Clairière conçoit, usine et installe des pergolas bioclimatiques, vérandas isolées RE2020 et pool houses sur-mesure pensés pour l’ensoleillement méditerranéen.
-          </p>
-          <div class="hero-cta">
-            <a href="#configurateur" class="btn btn-primary">Lancer le configurateur</a>
-            <a href="#gammes" class="btn btn-outline">Découvrir nos structures</a>
-          </div>
-        </div>
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <nav class="mobile-nav" aria-label="Navigation mobile">
+      <a href="#configurateur-3d">Configurateur 3D</a>
+      <a href="#architecture">Ingénierie &amp; Détails</a>
+      <a href="#specifications">Spécifications Alu</a>
+      <a href="#protocole">Protocole de pose</a>
+      <a href="#contact">Demander une étude</a>
+    </nav>
+    <div class="mobile-meta">
+      <p>ZA Garosud · 118 Rue de la Marbrerie — 34070 Montpellier</p>
+      <p>04 67 82 31 09 · bureau@verrieres-du-sud.fr</p>
+    </div>
+  </div>
 
-        <figure class="hero-media">
-          <img
-            src="../../assets/img/n4_verrieres_sud_hero.jpg"
-            alt="Pergola bioclimatique en aluminium bronze champagne adossée à une villa contemporaine près de Montpellier"
-            width="1200"
-            height="800"
-          >
-          <figcaption>
-            <span>Villa Castelnau-le-Lez — Hérault</span>
-            <span>Pergola 6,0 × 4,0 m · Bronze Champagne</span>
-          </figcaption>
-        </figure>
+  <main id="main">
+    <!-- 1. HERO ARCHITECTURAL CONTRASTÉ -->
+    <section class="hero" id="top">
+      <div class="hero-media" aria-hidden="true">
+        <img src="../../assets/img/n4_verrieres_sud_hero.jpg" alt="Pergola bioclimatique en aluminium anthracite sur terrasse architecturale contemporaine" loading="eager">
+        <div class="hero-scrim"></div>
       </div>
 
-      <div class="container">
-        <dl class="specs-strip">
-          <div>
-            <dt>Tenue au vent</dt>
-            <dd>Testée jusqu’à 180 km/h (Mistral &amp; Tramontane)</dd>
-          </div>
-          <div>
-            <dt>Qualicoat Marine</dt>
-            <dd>Thermolaquage classe 2 résistant au littoral</dd>
-          </div>
-          <div>
-            <dt>Pose intégrée</dt>
-            <dd>Nos équipes salariées Qualibat, sans sous-traitance</dd>
-          </div>
-          <div>
-            <dt>Garantie 10 ans</dt>
-            <dd>Structure aluminium, laquage et motorisation Somfy</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="section section-stone" id="gammes">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Architectures aluminium</p>
-          <h2>Trois réponses sur-mesure au climat du Sud</h2>
+      <div class="hero-content container">
+        <div class="hero-meta-mono">
+          <span>EN AW-6060 T6</span>
+          <span>/</span>
+          <span>QUALICOAT CLASSE 2</span>
+          <span>/</span>
+          <span>MONTPELLIER · OCCITANIE</span>
         </div>
 
-        <div class="ranges-grid">
-          <article class="range-item">
-            <span class="range-code">01 · Bioclimatique</span>
-            <h3>Pergola à lames orientables</h3>
-            <p>
-              Lames aluminium double paroi motorisées de 0 à 135°, étanchéité par joints EPDM et évacuation invisible des eaux pluviales dans les poteaux. Régule naturellement la chaleur de la façade.
-            </p>
-            <ul class="range-specs">
-              <li>Portée sans poteau intermédiaire jusqu’à 7 m</li>
-              <li>Stores ZIP anti-vent et parois vitrées en option</li>
-            </ul>
-            <button type="button" class="range-link select-structure-btn" data-structure="pergola">Configurer une pergola →</button>
-          </article>
+        <h1 class="hero-title">Maîtriser le soleil au degré près.</h1>
 
-          <article class="range-item">
-            <span class="range-code">02 · Extension habitable</span>
-            <h3>Véranda isolée RE2020</h3>
-            <p>
-              Profilés à rupture de pont thermique intégrale, toiture panneau sandwich acoustique ou puits de lumière vitré à contrôle solaire, et coulissants grand format haute performance.
-            </p>
-            <ul class="range-specs">
-              <li>Confort 4 saisons · Uw ≤ 1,3 W/m².K</li>
-              <li>Volets roulants intégrés dans le chéneau</li>
-            </ul>
-            <button type="button" class="range-link select-structure-btn" data-structure="veranda">Configurer une véranda →</button>
-          </article>
+        <p class="hero-lead">Pergolas bioclimatiques en aluminium extrudé, usinées sur mesure dans notre atelier montpelliérain. Lames orientables 0° à 135°, drainage invisible dans les poteaux et résistance vent 190 km/h.</p>
 
-          <article class="range-item">
-            <span class="range-code">03 · Énergie &amp; Jardin</span>
-            <h3>Pool house &amp; carport solaire</h3>
-            <p>
-              Structure architecturale en aluminium combinant espace détente ou stationnement, local technique fermé en lames claire-voie et toiture photovoltaïque bifaciale en autoconsommation.
-            </p>
-            <ul class="range-specs">
-              <li>Puissance solaire 3 à 6 kWc intégrée au cadre</li>
-              <li>Borne de recharge IRVE &amp; éclairage intégré</li>
-            </ul>
-            <button type="button" class="range-link select-structure-btn" data-structure="poolhouse">Configurer un pool house →</button>
-          </article>
+        <div class="hero-actions">
+          <a href="#configurateur-3d" class="btn btn-brass">Configurer ma pergola en 3D</a>
+          <a href="#specifications" class="btn btn-ghost">Consulter la fiche technique</a>
+        </div>
+      </div>
+
+      <div class="hero-strip">
+        <div class="container strip-grid">
+          <div class="strip-cell">
+            <span class="mono-label">SECTION POTEAUX</span>
+            <strong class="mono-val">150 × 150 mm</strong>
+          </div>
+          <div class="strip-cell">
+            <span class="mono-label">ORIENTATION LAMES</span>
+            <strong class="mono-val">0° — 135°</strong>
+          </div>
+          <div class="strip-cell">
+            <span class="mono-label">TENUE AU VENT</span>
+            <strong class="mono-val">190 km/h · Cl. 6</strong>
+          </div>
+          <div class="strip-cell">
+            <span class="mono-label">FABRICATION</span>
+            <strong class="mono-val">100 % Occitanie</strong>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-configurator" id="configurateur">
+    <!-- 2. CONFIGURATEUR 3D PERGOLA BIOCLIMATIQUE (THREE.JS) -->
+    <section class="section section-graphite" id="configurateur-3d">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Configurateur architectural interactif · Tarifs 2026</p>
-          <h2>Dimensionnez votre structure et visualisez votre schéma coté</h2>
-          <p class="section-intro">
-            Ajustez la typologie, les dimensions, la teinte RAL et les équipements pour générer en direct votre plan architectural, votre estimation TTC posée et demander une étude d’ensoleillement gratuite.
-          </p>
+        <div class="studio-top">
+          <div>
+            <h2 class="section-title section-title-light">Studio 3D — Pergola bioclimatique sur mesure</h2>
+            <p class="studio-desc">Faites pivoter la structure en 3D, orientez les 14 lames aluminium en temps réel pour observer la projection des ombres sur la terrasse, ajustez les cotes au décimètre et testez le mode soirée LED.</p>
+          </div>
+          <div class="studio-telemetry">
+            <span class="tele-item" id="tele-angle">LAMES 45°</span>
+            <span class="tele-sep">|</span>
+            <span class="tele-item" id="tele-area">17,5 m²</span>
+            <span class="tele-sep">|</span>
+            <span class="tele-item" id="tele-ral">RAL 7016</span>
+          </div>
         </div>
 
         <div class="config-layout">
-          <!-- Left: Dynamic SVG Blueprint + Controls -->
-          <div class="config-stage">
-            <div class="blueprint-frame" id="blueprintFrame">
-              <div class="blueprint-header">
-                <div>
-                  <span class="bp-code" id="bpCode">PLAN ARCHITECTURAL · PERGOLA BIOCLIMATIQUE</span>
-                  <strong class="bp-title" id="bpTitle">5,00 m × 3,50 m — 17,5 m² · Pose adossée</strong>
+          <!-- Scène WebGL 3D -->
+          <div class="stage-wrap">
+            <div class="canvas-box" id="pergola-stage">
+              <canvas id="pergola-canvas" aria-label="Modèle 3D interactif de pergola bioclimatique aluminium"></canvas>
+
+              <!-- Fallback architectural SVG si WebGL indisponible -->
+              <div class="webgl-fallback" id="webgl-fallback" hidden>
+                <svg viewBox="0 0 640 400" class="fallback-svg" role="img" aria-label="Vue axonométrique de la pergola bioclimatique">
+                  <rect width="640" height="400" fill="#12161E"/>
+                  <polygon points="85,295 320,210 555,295 320,375" fill="#2A2F38" stroke="#3E4652" stroke-width="1.5"/>
+                  <g id="fb-frame" stroke="#48505A" stroke-width="5" fill="none">
+                    <line x1="155" y1="275" x2="155" y2="125"/>
+                    <line x1="485" y1="275" x2="485" y2="125"/>
+                    <line x1="320" y1="215" x2="320" y2="75"/>
+                    <line x1="320" y1="340" x2="320" y2="185"/>
+                    <polygon points="155,125 320,75 485,125 320,185" fill="#3B424B" fill-opacity="0.35"/>
+                  </g>
+                  <text x="320" y="388" text-anchor="middle" fill="#9BA6B4" font-family="JetBrains Mono, monospace" font-size="12" id="fb-label">APERÇU TECHNIQUE 2D SYNCHRONISÉ</text>
+                </svg>
+              </div>
+
+              <!-- HUD Haut -->
+              <div class="hud-top">
+                <div class="hud-pill" id="hud-sun-status">
+                  <span class="sun-dot" id="sun-dot"></span>
+                  <span id="hud-mode-text">Ombrage modulé · 45°</span>
                 </div>
-                <div class="bp-badges">
-                  <span class="bp-ral-chip" id="bpRalChip">
-                    <i class="ral-dot" id="bpRalDot"></i>
-                    <span id="bpRalLabel">Gris Anthracite RAL 7016</span>
-                  </span>
+                <div class="hud-actions">
+                  <button type="button" class="hud-btn" id="btn-autorotate" aria-pressed="false" title="Rotation orbitale automatique">Orbite</button>
+                  <button type="button" class="hud-btn" id="btn-zoom-in" aria-label="Rapprocher">+</button>
+                  <button type="button" class="hud-btn" id="btn-zoom-out" aria-label="Éloigner">−</button>
+                  <button type="button" class="hud-btn" id="btn-reset-cam">Vue 3/4</button>
                 </div>
               </div>
 
-              <div class="svg-canvas-wrap" id="svgCanvasWrap" role="img" aria-label="Schéma architectural dynamique de votre structure aluminium"></div>
-
-              <div class="blueprint-footer">
-                <div class="sun-control" id="sunControlWrap">
-                  <label for="louverAngle">Orientation des lames / soleil : <strong id="louverAngleOut">45° (Mi-ombre)</strong></label>
-                  <input type="range" id="louverAngle" min="0" max="120" step="15" value="45">
-                </div>
-                <span class="bp-scale-note" id="bpPermitNote">Surface 17,5 m² · Déclaration Préalable en mairie</span>
+              <!-- Hint Manipulation -->
+              <div class="hud-hint" id="stage-hint">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 9l-3 3 3 3"/><path d="M9 5l3-3 3 3"/><path d="M15 19l-3 3-3-3"/><path d="M19 9l3 3-3 3"/><path d="M2 12h20"/><path d="M12 2v20"/></svg>
+                <span>Glisser pour pivoter en 3D</span>
               </div>
             </div>
 
-            <!-- Configuration Controls -->
-            <div class="controls-panel no-print">
-              <!-- Structure -->
-              <div class="ctrl-section">
-                <span class="ctrl-label">1. Type de structure</span>
-                <div class="struct-grid">
-                  <label class="choice-tile">
-                    <input type="radio" name="structureType" value="pergola" checked>
-                    <span>
-                      <strong>Pergola bioclimatique</strong>
-                      <small>Lames orientables motorisées</small>
-                    </span>
-                  </label>
-                  <label class="choice-tile">
-                    <input type="radio" name="structureType" value="veranda">
-                    <span>
-                      <strong>Véranda RE2020</strong>
-                      <small>Extension isolée 4 saisons</small>
-                    </span>
-                  </label>
-                  <label class="choice-tile">
-                    <input type="radio" name="structureType" value="poolhouse">
-                    <span>
-                      <strong>Pool house / Carport solaire</strong>
-                      <small>Toiture PV &amp; module fermé</small>
-                    </span>
-                  </label>
-                </div>
-              </div>
-
-              <!-- Dimensions -->
-              <div class="ctrl-section ctrl-dims">
-                <div class="slider-group">
-                  <div class="slider-head">
-                    <label for="widthSlider">2. Largeur (façade)</label>
-                    <output id="widthOut" for="widthSlider">5,0 m</output>
-                  </div>
-                  <input type="range" id="widthSlider" min="3" max="7" step="0.5" value="5">
-                  <div class="slider-marks"><span>3,0 m</span><span>5,0 m</span><span>7,0 m</span></div>
-                </div>
-
-                <div class="slider-group">
-                  <div class="slider-head">
-                    <label for="depthSlider">Profondeur (avancée)</label>
-                    <output id="depthOut" for="depthSlider">3,5 m</output>
-                  </div>
-                  <input type="range" id="depthSlider" min="2.5" max="5" step="0.5" value="3.5">
-                  <div class="slider-marks"><span>2,5 m</span><span>3,5 m</span><span>5,0 m</span></div>
-                </div>
-              </div>
-
-              <!-- Pose & RAL -->
-              <div class="ctrl-section ctrl-split">
-                <div>
-                  <span class="ctrl-label">3. Implantation</span>
-                  <div class="pose-grid">
-                    <label class="choice-tile">
-                      <input type="radio" name="mountType" value="adossee" checked>
-                      <span>
-                        <strong>Pose adossée</strong>
-                        <small>Fixation murale + 2 poteaux</small>
-                      </span>
-                    </label>
-                    <label class="choice-tile">
-                      <input type="radio" name="mountType" value="ilot">
-                      <span>
-                        <strong>Pose en îlot</strong>
-                        <small>Autoportante 4 poteaux</small>
-                      </span>
-                    </label>
-                  </div>
-                </div>
-
-                <div>
-                  <span class="ctrl-label">4. Teinte aluminium RAL</span>
-                  <div class="ral-grid">
-                    <label class="ral-option">
-                      <input type="radio" name="ralColor" value="anthracite" checked>
-                      <span>
-                        <i class="ral-swatch" style="background:#2E3339;"></i>
-                        <em>Gris 7016</em>
-                      </span>
-                    </label>
-                    <label class="ral-option">
-                      <input type="radio" name="ralColor" value="bronze">
-                      <span>
-                        <i class="ral-swatch" style="background:#9A7B4F;"></i>
-                        <em>Bronze Champagne</em>
-                      </span>
-                    </label>
-                    <label class="ral-option">
-                      <input type="radio" name="ralColor" value="blanc">
-                      <span>
-                        <i class="ral-swatch" style="background:#EFEFE9; border:1px solid #C8C6BE;"></i>
-                        <em>Blanc Mat 9016</em>
-                      </span>
-                    </label>
-                    <label class="ral-option">
-                      <input type="radio" name="ralColor" value="noir">
-                      <span>
-                        <i class="ral-swatch" style="background:#1B1C1E;"></i>
-                        <em>Noir Sablé 2100</em>
-                      </span>
-                    </label>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Options -->
-              <div class="ctrl-section">
-                <span class="ctrl-label">5. Équipements &amp; fermetures</span>
-                <div class="options-grid">
-                  <label class="opt-check">
-                    <input type="checkbox" id="optZip" checked>
-                    <span>
-                      <strong>Stores ZIP motorisés</strong>
-                      <small>Toile micro-perforée anti-chaleur (+ 2 450 €)</small>
-                    </span>
-                  </label>
-                  <label class="opt-check">
-                    <input type="checkbox" id="optGlass">
-                    <span>
-                      <strong>Parois vitrées coulissantes</strong>
-                      <small>Verre trempé 10 mm sans montant (+ 4 200 €)</small>
-                    </span>
-                  </label>
-                  <label class="opt-check">
-                    <input type="checkbox" id="optLed" checked>
-                    <span>
-                      <strong>Bandeaux LED intégrés</strong>
-                      <small>Périmétrique dimmable 3000K (+ 1 150 €)</small>
-                    </span>
-                  </label>
-                  <label class="opt-check">
-                    <input type="checkbox" id="optSensor" checked>
-                    <span>
-                      <strong>Capteur pluie &amp; vent</strong>
-                      <small>Fermeture automatique des lames (+ 680 €)</small>
-                    </span>
-                  </label>
-                </div>
-              </div>
+            <div class="stage-bar">
+              <span class="mono-caption">14 LAMES ORIENTABLES MOTORISÉES SOMFY IO</span>
+              <span class="mono-caption" id="stage-struct-note">4 POTEAUX · PORTÉE LIBRE SANS RENFORT</span>
             </div>
           </div>
 
-          <!-- Right: Sticky Quote & Sun Study Request -->
-          <aside class="config-sidebar">
-            <div class="quote-box">
-              <div class="quote-top">
-                <p class="quote-kicker">Estimation TTC posée · 2026</p>
-                <strong class="quote-range" id="quoteRange">16 900 € – 19 800 €</strong>
-                <p class="quote-sub" id="quoteSub">Structure 17,5 m² · Fabrication &amp; pose Qualibat comprises</p>
+          <!-- Panneau de Contrôle Industriel -->
+          <aside class="control-deck" aria-label="Paramètres 3D de la pergola">
+            <!-- Orientation des lames 0 -> 135° -->
+            <div class="deck-group deck-group-brass">
+              <div class="deck-row">
+                <label for="ctrl-angle" class="deck-label">Orientation des lames</label>
+                <span class="mono-readout" id="val-angle">45°</span>
               </div>
-
-              <dl class="quote-breakdown">
-                <div>
-                  <dt>Structure aluminium &amp; laquage</dt>
-                  <dd id="lineStructure">—</dd>
-                </div>
-                <div>
-                  <dt>Toiture, lames ou vitrage</dt>
-                  <dd id="lineRoof">—</dd>
-                </div>
-                <div>
-                  <dt>Options &amp; domotique</dt>
-                  <dd id="lineOptions">—</dd>
-                </div>
-                <div>
-                  <dt>Pose équipe intégrée &amp; décennale</dt>
-                  <dd id="lineInstall">—</dd>
-                </div>
-              </dl>
-
-              <p class="quote-specs-recap" id="quoteSpecsRecap"></p>
-
-              <button type="button" class="btn btn-outline btn-full no-print" id="printConfigBtn">
-                Exporter la fiche technique imprimable
-              </button>
-
-              <hr class="quote-sep no-print">
-
-              <form class="study-form no-print" id="studyForm" novalidate>
-                <h3>Étude d’ensoleillement gratuite</h3>
-                <p class="study-desc">
-                  Recevez une simulation d’ombrage adaptée à l’orientation de votre façade et un devis ferme après métré laser.
-                </p>
-
-                <div class="study-row">
-                  <div class="study-field">
-                    <label for="sunOrientation">Orientation façade</label>
-                    <select id="sunOrientation">
-                      <option value="Plein Sud">Plein Sud</option>
-                      <option value="Sud-Ouest">Sud-Ouest</option>
-                      <option value="Sud-Est">Sud-Est</option>
-                      <option value="Ouest">Ouest</option>
-                      <option value="Est">Est</option>
-                    </select>
-                  </div>
-                  <div class="study-field">
-                    <label for="studyCity">Commune (34 / 30) *</label>
-                    <input type="text" id="studyCity" placeholder="Ex. Castelnau, Uzès..." required>
-                  </div>
-                </div>
-
-                <div class="study-field">
-                  <label for="studyName">Nom &amp; Prénom *</label>
-                  <input type="text" id="studyName" placeholder="Ex. Marc &amp; Hélène Vidal" required>
-                </div>
-
-                <div class="study-row">
-                  <div class="study-field">
-                    <label for="studyPhone">Téléphone *</label>
-                    <input type="tel" id="studyPhone" placeholder="06 00 00 00 00" required>
-                  </div>
-                  <div class="study-field">
-                    <label for="studyEmail">Email *</label>
-                    <input type="email" id="studyEmail" placeholder="nom@domaine.fr" required>
-                  </div>
-                </div>
-
-                <p class="form-error" id="studyError" role="alert" hidden></p>
-                <button type="submit" class="btn btn-primary btn-full">Demander mon étude d’ensoleillement</button>
-              </form>
-
-              <div class="study-success" id="studySuccess" hidden>
-                <h4>Étude d’ensoleillement programmée</h4>
-                <p id="studySuccessText"></p>
-                <button type="button" class="btn btn-outline btn-sm no-print" id="printAfterStudyBtn">Imprimer ma fiche</button>
+              <input type="range" id="ctrl-angle" min="0" max="135" step="1" value="45">
+              <div class="angle-presets">
+                <button type="button" class="preset-btn" data-angle="0">0° Étanche</button>
+                <button type="button" class="preset-btn is-active" data-angle="45">45° Brise-soleil</button>
+                <button type="button" class="preset-btn" data-angle="90">90° Zénithal</button>
+                <button type="button" class="preset-btn" data-angle="135">135° Soleil max</button>
               </div>
+            </div>
 
-              <p class="print-legal">
-                Fiche configurée le <span id="printDate"></span> — Estimation indicative TTC posée (TVA 20 % ou 10 % selon résidence &gt; 2 ans et nature de l’ouvrage). Atelier Clairière — 95 Rue Georges Méliès, 34470 Pérols / Montpellier — Certifié Qualibat RGE — 04 67 15 42 90.
-              </p>
+            <!-- Dimensions Largeur & Avancée -->
+            <div class="deck-group">
+              <div class="deck-row">
+                <label for="ctrl-width" class="deck-label">Largeur (façade)</label>
+                <span class="mono-readout" id="val-width">5,0 m</span>
+              </div>
+              <input type="range" id="ctrl-width" min="3.0" max="7.0" step="0.5" value="5.0">
+
+              <div class="deck-row" style="margin-top: 1rem;">
+                <label for="ctrl-depth" class="deck-label">Avancée (profondeur)</label>
+                <span class="mono-readout" id="val-depth">3,5 m</span>
+              </div>
+              <input type="range" id="ctrl-depth" min="3.0" max="5.0" step="0.5" value="3.5">
+
+              <div class="dims-footer">
+                <span>Surface couverte</span>
+                <strong class="mono-readout" id="val-surface">17,50 m²</strong>
+              </div>
+            </div>
+
+            <!-- Teinte RAL -->
+            <div class="deck-group">
+              <div class="deck-row">
+                <span class="deck-label">Finition aluminium thermolaqué</span>
+                <span class="mono-small" id="val-ral-name">RAL 7016 Anthracite</span>
+              </div>
+              <div class="ral-grid" role="radiogroup" aria-label="Teinte RAL aluminium">
+                <button type="button" class="ral-btn is-active" data-ral="7016" aria-pressed="true">
+                  <span class="ral-chip" style="background:#383E42;"></span>
+                  <span><strong>RAL 7016</strong><small>Anthracite</small></span>
+                </button>
+                <button type="button" class="ral-btn" data-ral="9016" aria-pressed="false">
+                  <span class="ral-chip" style="background:#ECEEEB;"></span>
+                  <span><strong>RAL 9016</strong><small>Blanc pur</small></span>
+                </button>
+                <button type="button" class="ral-btn" data-ral="2100" aria-pressed="false">
+                  <span class="ral-chip" style="background:#1E2124;"></span>
+                  <span><strong>Noir 2100</strong><small>Sablé fin</small></span>
+                </button>
+                <button type="button" class="ral-btn" data-ral="bronze" aria-pressed="false">
+                  <span class="ral-chip" style="background:#564536;"></span>
+                  <span><strong>Bronze</strong><small>Architectural</small></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Options 3D animées -->
+            <div class="deck-group">
+              <span class="deck-label" style="display:block; margin-bottom:0.7rem;">Équipements intégrés (animés en 3D)</span>
+              <div class="opt-stack">
+                <label class="opt-toggle">
+                  <span class="opt-info">
+                    <span class="opt-title">Éclairage LED périmétrique (Mode Soirée)</span>
+                    <span class="opt-meta">Bandeau 3000K dimmable · + 1 450 €</span>
+                  </span>
+                  <input type="checkbox" id="opt-led">
+                  <span class="switch" aria-hidden="true"></span>
+                </label>
+
+                <label class="opt-toggle">
+                  <span class="opt-info">
+                    <span class="opt-title">Stores Zip latéraux motorisés (2 façades)</span>
+                    <span class="opt-meta">Toile micro-perforée Soltis · + 3 200 €</span>
+                  </span>
+                  <input type="checkbox" id="opt-zip">
+                  <span class="switch" aria-hidden="true"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Budget Posé & Impression A4 -->
+            <div class="price-deck">
+              <div class="price-head">
+                <span>ESTIMATION POSÉE TTC</span>
+                <span id="val-leadtime">Délai : 6 sem.</span>
+              </div>
+              <div class="price-figure" id="val-price">16 900 € – 18 600 €</div>
+              <p class="price-note">Fabrication atelier, motorisation Somfy IO, capteur pluie/vent et pose complète en Occitanie inclus (TVA 20 %).</p>
+              <div class="price-actions">
+                <button type="button" class="btn btn-brass" id="btn-print-spec">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  <span>Imprimer la fiche technique A4</span>
+                </button>
+                <a href="#contact" class="btn btn-line-light">Demander un métré laser</a>
+              </div>
             </div>
           </aside>
         </div>
       </div>
     </section>
 
-    <section class="section section-stone" id="realisations">
+    <!-- 3. DÉTAILS D'INGÉNIERIE (CADRE ANODISÉ + FEUILLE BLANCHE) -->
+    <section class="section section-silver" id="architecture">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Chantiers livrés · Hérault &amp; Gard</p>
-          <h2>L’intégration architecturale comme signature</h2>
-        </div>
+        <div class="sheet-white">
+          <div class="sheet-head">
+            <h2 class="section-title">Précision d'assemblage, zéro vis apparente</h2>
+            <p class="sheet-lead">Chaque profilé est extrudé en aluminium première fusion 6060-T6 puis thermolaqué Qualicoat Classe 2 pour résister aux embruns méditerranéens et aux UV intenses du littoral.</p>
+          </div>
 
-        <div class="gallery-grid">
-          <figure class="gallery-item">
-            <img src="../../assets/img/n4_verrieres_sud_hero.jpg" alt="Pergola bioclimatique bronze champagne à Castelnau-le-Lez" loading="lazy">
-            <figcaption>
-              <strong>Castelnau-le-Lez (34)</strong>
-              <span>Pergola bioclimatique 6 × 4 m · Bronze Champagne · Stores ZIP intégrés</span>
-            </figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <img src="../../assets/img/gal_pool_couloir.jpg" alt="Aménagement pool house contemporain en bord de couloir de nage à Lattes" loading="lazy">
-            <figcaption>
-              <strong>Lattes — Port Ariane (34)</strong>
-              <span>Pool house aluminium &amp; pergola îlot 5,5 × 3,5 m · Gris Anthracite 7016</span>
-            </figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <img src="../../assets/img/n4_azur_mineral_hero.jpg" alt="Terrasse et abri architectural en pierre et aluminium à Uzès" loading="lazy">
-            <figcaption>
-              <strong>Uzès (30)</strong>
-              <span>Véranda extension RE2020 6,5 × 4 m · Noir Sablé · Contrôle solaire</span>
-            </figcaption>
-          </figure>
+          <div class="diptych-grid">
+            <figure class="diptych-main">
+              <img src="../../assets/img/gal_pergola_moderne.jpg" alt="Pergola bioclimatique moderne adossée à une villa contemporaine" loading="lazy">
+              <figcaption>
+                <span>Villa Castelnau-le-Lez · 6,0 × 4,0 m · RAL 7016 Anthracite</span>
+                <span class="mono-cap">POSE AUTOPORTÉE</span>
+              </figcaption>
+            </figure>
+
+            <div class="diptych-side">
+              <figure class="diptych-detail">
+                <img src="../../assets/img/gal_pergola_lames.jpg" alt="Gros plan sur des lames orientables en aluminium thermolaqué" loading="lazy">
+                <figcaption>
+                  <span>Lames double paroi 210 mm à joint EPDM</span>
+                  <span class="mono-cap">ÉTANCHÉITÉ 170 MM/H</span>
+                </figcaption>
+              </figure>
+
+              <dl class="detail-points">
+                <div>
+                  <dt>Drainage pluvial intégré</dt>
+                  <dd>Les chéneaux périphériques collectent les eaux de pluie et les évacuent silencieusement à l'intérieur des poteaux porteurs.</dd>
+                </div>
+                <div>
+                  <dt>Motorisation 24V dissimulée</dt>
+                  <dd>Vérin linéaire haute poussée logé dans la poutre latérale, pilotable par télécommande murale, application Tahoma et capteur vent.</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="savoir-faire">
+    <!-- 4. SPÉCIFICATIONS TECHNIQUES -->
+    <section class="section section-white" id="specifications">
       <div class="container">
-        <div class="craft-grid">
-          <div>
-            <p class="eyebrow">Exigence industrielle &amp; artisanale</p>
-            <h2>Usiné sur-mesure en France, posé au millimètre par nos techniciens</h2>
+        <div class="spec-split">
+          <div class="spec-intro">
+            <h2 class="section-title">Cahier des charges &amp; performances certifiées</h2>
+            <p class="spec-copy">Nos structures sont dimensionnées selon les Eurocodes 9 pour les zones vent fort (Mistral, Tramontane) et les terrasses exposées du littoral héraultais et gardois.</p>
           </div>
-          <div class="craft-points">
-            <div>
-              <h3>Métré laser &amp; dossiers mairie</h3>
-              <p>Nous prenons en charge les relevés 3D de votre façade et préparons l’ensemble des pièces graphiques pour votre déclaration préalable de travaux.</p>
+
+          <div class="spec-table-wrap">
+            <table class="tech-table">
+              <tbody>
+                <tr>
+                  <th>Alliage aluminium</th>
+                  <td class="mono-cell">EN AW-6060 T6 · Épaisseur paroi 3,2 mm</td>
+                </tr>
+                <tr>
+                  <th>Traitement de surface</th>
+                  <td class="mono-cell">Qualicoat Classe 2 &amp; Qualimarine (littoral)</td>
+                </tr>
+                <tr>
+                  <th>Section poteaux / poutres</th>
+                  <td class="mono-cell">150 × 150 mm / Bandeau 240 × 150 mm</td>
+                </tr>
+                <tr>
+                  <th>Résistance au vent</th>
+                  <td class="mono-cell">Classe 6 (EN 13561) · Testé 190 km/h lames fermées</td>
+                </tr>
+                <tr>
+                  <th>Charge neige admissible</th>
+                  <td class="mono-cell">180 kg / m² sur portée 4,0 m</td>
+                </tr>
+                <tr>
+                  <th>Étanchéité pluviale</th>
+                  <td class="mono-cell">170 mm / h · Joints EPDM inter-lames</td>
+                </tr>
+                <tr>
+                  <th>Garanties atelier</th>
+                  <td class="mono-cell">10 ans structure &amp; laquage · 5 ans motorisation</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROTOCOLE DE POSE CHRONOLOGIQUE -->
+    <section class="section section-graphite" id="protocole">
+      <div class="container">
+        <h2 class="section-title section-title-light">De la prise de cotes à la mise en service</h2>
+
+        <ol class="protocol-grid">
+          <li>
+            <span class="proto-step">01</span>
+            <h3>Métré laser &amp; étude d'ensoleillement</h3>
+            <p>Relevé millimétrique de votre façade, contrôle des dalles ou plots béton et validation de l'orientation des lames selon la course du soleil.</p>
+          </li>
+          <li>
+            <span class="proto-step">02</span>
+            <h3>Plans d'exécution &amp; usinage CNC</h3>
+            <p>Découpe numérique, usinage des réservations invisibles et thermolaquage à la teinte RAL choisie dans notre atelier de Montpellier.</p>
+          </li>
+          <li>
+            <span class="proto-step">03</span>
+            <h3>Installation complète en 48 heures</h3>
+            <p>Pose par nos propres techniciens salariés, scellement chimique inox A4, réglage de planéité et raccordement électrique protégé.</p>
+          </li>
+          <li>
+            <span class="proto-step">04</span>
+            <h3>Paramétrage domotique &amp; PV de réception</h3>
+            <p>Programmation des scénarios soleil/pluie/soirée LED, test d'étanchéité et remise du carnet de garantie décennale.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT & MÉTRÉ LASER -->
+    <section class="section section-silver" id="contact">
+      <div class="container">
+        <div class="contact-sheet">
+          <div class="contact-left">
+            <h2 class="section-title">Demander un métré laser gratuit</h2>
+            <p class="contact-desc">Intervention sur l'Hérault, le Gard, l'Aude et les Bouches-du-Rhône Ouest. Réponse chiffrée sous 48h ouvrées avec plans 2D d'implantation.</p>
+
+            <div class="attached-config">
+              <div class="attached-head">
+                <span class="mono-small">CONFIGURATION 3D TRANSMISE</span>
+                <a href="#configurateur-3d">Modifier</a>
+              </div>
+              <p class="attached-spec" id="contact-config-line">5,0 × 3,5 m (17,50 m²) · Lames 45° · RAL 7016 Anthracite</p>
+              <strong class="attached-price" id="contact-config-price">16 900 € – 18 600 € TTC posée</strong>
             </div>
-            <div>
-              <h3>Aluminium bas carbone &amp; recyclable</h3>
-              <p>Nos profilés extrudés en France intègrent jusqu’à 75 % d’aluminium recyclé et bénéficient d’un laquage label Qualimarine adapté à l’air salin du littoral héraultais.</p>
+
+            <div class="showroom-info">
+              <p><strong>Atelier &amp; Showroom Verrières du Sud</strong></p>
+              <p>ZA Garosud · 118 Rue de la Marbrerie — 34070 Montpellier</p>
+              <p class="mono-small">04 67 82 31 09 · bureau@verrieres-du-sud.fr</p>
             </div>
           </div>
+
+          <form class="tech-form" id="tech-form" novalidate>
+            <div class="form-2">
+              <div class="field">
+                <label for="c-name">Nom et prénom</label>
+                <input id="c-name" name="name" type="text" required placeholder="Julien &amp; Sophie Arnaud">
+              </div>
+              <div class="field">
+                <label for="c-phone">Téléphone</label>
+                <input id="c-phone" name="phone" type="tel" required placeholder="06 78 21 04 55">
+              </div>
+            </div>
+
+            <div class="form-2">
+              <div class="field">
+                <label for="c-email">Adresse e-mail</label>
+                <input id="c-email" name="email" type="email" required placeholder="nom@domaine.fr">
+              </div>
+              <div class="field">
+                <label for="c-city">Commune</label>
+                <input id="c-city" name="city" type="text" required placeholder="Montpellier, Nîmes, Sète...">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="c-mount">Type d'implantation</label>
+              <select id="c-mount" name="mount">
+                <option value="Adossée à la façade">Adossée à la façade (2 poteaux avant)</option>
+                <option value="Autoportée îlot 4 poteaux">Autoportée en îlot (4 poteaux)</option>
+                <option value="Entre murs">Entre murs existants</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="c-msg">Précisions (nature du sol, exposition, délais)</label>
+              <textarea id="c-msg" name="msg" rows="3" placeholder="Dalle béton carrelée plein sud, arrivée électrique disponible..."></textarea>
+            </div>
+
+            <div class="form-submit-row">
+              <button type="submit" class="btn btn-graphite">Envoyer ma demande technique</button>
+              <p class="form-feedback" id="tech-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -491,35 +478,58 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <p class="footer-brand">Atelier Clairière</p>
-        <p class="footer-copy">
-          Pergolas bioclimatiques, vérandas aluminium RE2020 et pool houses sur-mesure.<br>
-          Montpellier, Sète, Lunel, Nîmes et Uzès.
-        </p>
+        <span class="brand-code">VDS<span class="brand-dot" aria-hidden="true"></span></span>
+        <p class="footer-tagline">Verrières du Sud — Pergolas bioclimatiques aluminium · Montpellier</p>
       </div>
-      <div>
-        <p class="footer-heading">Showroom &amp; Bureau technique</p>
-        <p class="footer-copy">
-          95 Rue Georges Méliès<br>
-          34470 Pérols — Montpellier Sud<br>
-          Du lundi au samedi, 9h30 – 18h30
-        </p>
+      <div class="footer-links">
+        <a href="#configurateur-3d">Studio 3D</a>
+        <a href="#architecture">Ingénierie</a>
+        <a href="#specifications">Normes</a>
+        <a href="#contact">Métré laser</a>
       </div>
-      <div>
-        <p class="footer-heading">Contact &amp; Certifications</p>
-        <p class="footer-copy">
-          Tél. 04 67 15 42 90<br>
-          projets@atelier-clairiere.fr<br>
-          Qualibat RGE · Qualicoat Classe 2
-        </p>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <span>© 2026 Atelier Clairière — Tous droits réservés</span>
-      <span>Site vitrine de démonstration · Chiffrage indicatif</span>
+      <p class="footer-legal">© 2026 Verrières du Sud SAS — Qualicoat Classe 2 · Garantie décennale — Site de démonstration.</p>
     </div>
   </footer>
 
+  <!-- Fiche Technique A4 (visible uniquement à l'impression) -->
+  <section class="print-tech-sheet" id="print-tech-sheet" aria-hidden="true">
+    <div class="pt-head">
+      <div>
+        <h1>VERRIÈRES DU SUD — FICHE TECHNIQUE 3D</h1>
+        <p>ZA Garosud · 118 Rue de la Marbrerie, 34070 Montpellier · 04 67 82 31 09</p>
+      </div>
+      <div class="pt-date" id="pt-date"></div>
+    </div>
+    <hr>
+    <div class="pt-grid">
+      <div>
+        <h2>Configuration pergola bioclimatique</h2>
+        <table class="pt-table">
+          <tbody>
+            <tr><th>Dimensions hors-tout</th><td id="pt-dims">5,0 m × 3,5 m (17,50 m²)</td></tr>
+            <tr><th>Angle d'orientation testé</th><td id="pt-angle">45° (course totale 0°–135°)</td></tr>
+            <tr><th>Finition thermolaquage</th><td id="pt-ral">RAL 7016 Anthracite — Qualicoat Cl. 2</td></tr>
+            <tr><th>Structure porteuse</th><td>Aluminium extrudé EN AW-6060 T6 · Poteaux 150×150 mm</td></tr>
+            <tr><th>Lames orientables</th><td>14 lames double paroi · Joint EPDM · Somfy IO 24V</td></tr>
+            <tr><th>Équipements intégrés</th><td id="pt-opts">Configuration standard motorisée</td></tr>
+            <tr><th>Classe vent certifiée</th><td>Classe 6 (EN 13561) · 190 km/h</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pt-budget">
+        <h2>Budget posé indicatif TTC</h2>
+        <div class="pt-price" id="pt-price">16 900 € – 18 600 € TTC</div>
+        <p>Comprend la fabrication sur mesure en atelier, la motorisation Somfy IO, le capteur pluie/vent, la livraison et la pose par nos équipes en Occitanie. Délai moyen : 6 semaines après métré laser.</p>
+        <p><strong>Contact bureau d'études :</strong> bureau@verrieres-du-sud.fr</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

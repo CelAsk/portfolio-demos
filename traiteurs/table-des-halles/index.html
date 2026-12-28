@@ -4,498 +4,580 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>La Table des Halles — Traiteur Corporate, Cocktails &amp; Plateaux-Repas à Paris</title>
-  <meta name="description" content="Traiteur d'entreprise à Paris et première couronne dès 7h30. Petits-déjeuners, plateaux-repas en porcelaine, cocktails 12 à 24 pièces et pré-devis instantané pour services achats.">
+  <title>Table des Halles — Traiteur Corporate &amp; Bistronomie · Lyon Presqu'île</title>
+  <meta name="description" content="Traiteur d'entreprise à Lyon Presqu'île. Petit-déjeuner COMEX, coffrets repas chef, cocktails 18 pièces et ateliers huîtres & fromages affinés livrés en camion réfrigéré.">
+
+  <!-- Fonts: Syne + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="La Table des Halles — Accueil">
-        <span class="brand-name">La Table des Halles</span>
-        <span class="brand-sub">Traiteur Corporate · Paris &amp; IDF</span>
+  <!-- Floating Back to Hub Pill (visible only with ?from=hub) -->
+  <a id="hub-back-link" class="hub-back-link" href="../../index.html?niche=traiteurs" hidden>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M19 12H5"></path>
+      <path d="M12 19l-7-7 7-7"></path>
+    </svg>
+    <span>Retour au portfolio</span>
+  </a>
+
+  <!-- Architectural Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-bar">
+      <a href="#top" class="brand" aria-label="Table des Halles — Accueil">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-title">Table des Halles</span>
+        <span class="brand-loc">Lyon 2e</span>
       </a>
 
       <nav class="main-nav" aria-label="Navigation principale">
-        <a href="#catalogue">Catalogue</a>
-        <a href="#configurateur">Pré-Devis Instantané</a>
-        <a href="#engagements">Engagements RSE</a>
-        <a href="#contact">Service Entreprises</a>
+        <a href="#esprit">Bistronomie</a>
+        <a href="#commande">Carte &amp; Commande B2B</a>
+        <a href="#livraison">Zones Lyon</a>
+        <a href="#engagements">Zéro Plastique</a>
       </nav>
 
-      <div class="header-actions">
-        <a href="tel:+33142684410" class="header-phone">01 42 68 44 10</a>
-        <a href="#configurateur" class="btn btn-bordeaux btn-sm">Pré-devis 60 sec</a>
-        <button class="nav-toggle" id="navToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav">
+      <div class="header-right">
+        <a href="#commande" class="header-cart-btn" id="header-cart-btn">
+          <span>Devis B2B</span>
+          <strong class="num" id="header-total-ht">0 € HT</strong>
+        </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Ouvrir la navigation" aria-expanded="false" aria-controls="mobile-drawer">
           <span></span>
           <span></span>
         </button>
       </div>
     </div>
-
-    <div class="mobile-nav" id="mobileNav" hidden>
-      <a href="#catalogue">Catalogue Corporate</a>
-      <a href="#configurateur">Configurateur &amp; Pré-Devis</a>
-      <a href="#engagements">Zéro-Déchet &amp; Facturation</a>
-      <a href="#contact">Service Entreprises · 01 42 68 44 10</a>
-    </div>
   </header>
 
-  <main>
-    <!-- HERO SPLIT ÉDITORIAL 2 COLONNES -->
-    <section class="hero-split" aria-label="Présentation La Table des Halles">
-      <div class="container hero-split-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Paris &amp; Première Couronne · Livraison dès 7h30</p>
-          <h1 class="hero-title">La table parisienne des comités de direction et <em>réceptions d'entreprise.</em></h1>
-          <p class="hero-lead">Cuisine de marché façonnée à l'aube, plateaux-repas servis en porcelaine zéro-déchet et cocktails d'affaires de 10 à 300 convives. Établissez votre pré-devis HT &amp; TTC ventilé en une minute pour validation directe par votre service achats.</p>
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="mobile-drawer-head">
+        <span class="brand-title">Table des Halles</span>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Fermer la navigation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-nav" aria-label="Navigation mobile">
+        <a href="#esprit">Bistronomie Lyonnaise</a>
+        <a href="#commande">Constructeur de Commande</a>
+        <a href="#livraison">Livraison Lyon &amp; Créneaux</a>
+        <a href="#engagements">Vaisselle Consignée</a>
+      </nav>
+      <div class="mobile-drawer-foot">
+        <p>18 rue du Président Édouard Herriot, 69002 Lyon</p>
+        <p>04 72 41 18 90 — b2b@tabledeshalles-lyon.fr</p>
+      </div>
+    </div>
+  </div>
 
-          <div class="hero-actions">
-            <a href="#configurateur" class="btn btn-bordeaux">Établir mon pré-devis instantané</a>
-            <a href="#catalogue" class="btn btn-outline">Consulter la carte de saison</a>
-          </div>
+  <main id="top">
 
-          <dl class="hero-sla">
-            <div class="sla-item">
-              <dt>Commande jusqu'à J−1 14h</dt>
-              <dd>Ajustement des effectifs possible jusqu'à 16h la veille</dd>
-            </div>
-            <div class="sla-item">
-              <dt>Livraison ponctuelle dès 7h30</dt>
-              <dd>Flotte électrique réfrigérée Paris, La Défense &amp; 92/93/94</dd>
-            </div>
-            <div class="sla-item">
-              <dt>Facturation B2B simplifiée</dt>
-              <dd>Bon de commande, Chorus Pro &amp; règlement 30 jours fin de mois</dd>
-            </div>
-          </dl>
+    <!-- 1. Architectural 50/50 Split Hero (crafted for portrait 732x1100 photo) -->
+    <section class="split-hero" aria-label="Présentation">
+      <div class="split-hero-left">
+        <div class="hero-top-tag">
+          <span class="ochre-dot" aria-hidden="true"></span>
+          <span>Lyon Presqu'île · Part-Dieu · Confluence</span>
         </div>
 
-        <figure class="hero-portrait">
-          <div class="portrait-frame">
-            <img src="../../assets/img/n5_table_halles_hero.jpg" alt="Dressage culinaire bistrot-chic de La Table des Halles pour une réception corporate à Paris" width="732" height="1100">
+        <div class="hero-main-block">
+          <h1 class="hero-title">La table lyonnaise, livrée en salle de direction.</h1>
+          <p class="hero-lead">
+            Traiteur corporate de saison adossé aux producteurs des Halles. Commandez vos petits-déjeuners COMEX, coffrets repas en porcelaine consignée et cocktails d'entreprise jusqu'à J-1 14h.
+          </p>
+          <div class="hero-actions">
+            <a href="#commande" class="btn-burgundy">Composer ma commande B2B</a>
+            <a href="#livraison" class="btn-ink-outline">Tarifs &amp; zones de livraison</a>
           </div>
-          <figcaption class="portrait-caption">
-            <span class="caption-label">Carte Automne–Hiver · Paris Ier</span>
-            <span>Pièces cocktail dressées sur grès émaillé, produits frais de Rungis.</span>
+        </div>
+
+        <div class="hero-spec-grid">
+          <div class="hero-spec-cell">
+            <span class="spec-figure num">J-1 · 14h</span>
+            <span class="spec-desc">Validation express avant livraison</span>
+          </div>
+          <div class="hero-spec-cell">
+            <span class="spec-figure num">100 %</span>
+            <span class="spec-desc">Vaisselle porcelaine consignée</span>
+          </div>
+          <div class="hero-spec-cell">
+            <span class="spec-figure num">Chorus</span>
+            <span class="spec-desc">Facturation pro &amp; paiement 30j</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-hero-right">
+        <figure class="hero-portrait-stage">
+          <div class="hero-portrait-frame">
+            <img src="../../assets/img/n5_table_halles_hero.jpg" alt="Dressage bistronomique Table des Halles Lyon" id="hero-portrait-img">
+          </div>
+          <figcaption class="portrait-poster-bar">
+            <span>Carte Marché · Presqu'île</span>
+            <span class="num">07h30 — 20h00</span>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- BANDEAU CONFIANCE -->
-    <div class="trust-strip" aria-label="Chiffres clés">
-      <div class="container trust-grid">
-        <div><strong>10 à 300</strong><span>collaborateurs servis</span></div>
-        <div><strong>100 %</strong><span>vaisselle porcelaine réemployable</span></div>
-        <div><strong>&lt; 2 heures</strong><span>confirmation de créneau</span></div>
-        <div><strong>TVA ventilée</strong><span>10 % &amp; 20 % sur chaque pré-devis</span></div>
-      </div>
-    </div>
-
-    <!-- CATALOGUE CORPORATE -->
-    <section class="section catalogue-section" id="catalogue">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">Catalogue de Saison · Entreprises</p>
-            <h2 class="section-title">Quatre formats calibrés pour le rythme de vos journées.</h2>
+    <!-- 2. Horizontal Feature Band (gal_catering_cocktail.jpg + Deep Burgundy Manifesto) -->
+    <section class="feature-band" id="esprit">
+      <div class="feature-band-grid">
+        <div class="feature-photo-col reveal-item">
+          <div class="landscape-frame">
+            <img src="../../assets/img/gal_catering_table2.jpg" alt="Assiettes bistronomiques, verrines florales et dressage de saison Table des Halles" loading="lazy">
           </div>
-          <p class="section-intro">Fini les brochures PDF illisibles sur mobile : comparez nos formats, consultez la composition exacte et basculez d'un clic dans le configurateur de pré-devis.</p>
         </div>
 
-        <div class="cat-tabs" id="catalogueTabs" role="tablist" aria-label="Catégories du catalogue corporate">
-          <button type="button" class="cat-tab is-active" role="tab" aria-selected="true" data-cat="petits-dejeuners">Petits-Déjeuners</button>
-          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="plateaux">Plateaux-Repas de Saison</button>
-          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="cocktails">Cocktails Déjeunatoires</button>
-          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="seminaire">Journée Séminaire</button>
-        </div>
-
-        <div class="catalogue-grid" id="catalogueGrid" aria-live="polite">
-          <!-- Injecté par app.js -->
+        <div class="feature-copy-col reveal-item">
+          <h2 class="band-title">Cuisine de marché, discipline logistique.</h2>
+          <p class="band-text">
+            Pas de plateaux industriels sous film plastique. Chaque matin dès 4h30, nos cuisiniers travaillent les arrivages des Monts du Lyonnais, les volailles de Bresse, les fromages affinés de la Mère Richard et les pains au levain cuits sur pierre.
+          </p>
+          <div class="band-ledger">
+            <div class="band-ledger-row">
+              <strong>Sourcing direct</strong>
+              <span>14 artisans et maraîchers du Rhône et de l'Ain</span>
+            </div>
+            <div class="band-ledger-row">
+              <strong>Mise en scène prête à servir</strong>
+              <span>Livré sur ardoises et contenants porcelaine repris à H+4</span>
+            </div>
+            <div class="band-ledger-row">
+              <strong>Flotte électrique réfrigérée</strong>
+              <span>Respect strict de la chaîne du froid en ZFE lyonnaise</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CONFIGURATEUR CORPORATE INSTANTANÉ -->
-    <section class="section config-section" id="configurateur">
+    <!-- 3. Live B2B Corporate Event Order Builder -->
+    <section class="builder-section" id="commande">
       <div class="container">
-        <div class="section-header">
+        <div class="builder-head reveal-item">
           <div>
-            <p class="eyebrow">Configurateur &amp; Pré-Devis Corporate</p>
-            <h2 class="section-title">Chiffrez votre prestation et exportez votre pro-forma Achats.</h2>
+            <h2 class="section-title">Constructeur de Commande Corporate</h2>
+            <p class="section-sub">
+              Ajustez vos quantités par gamme, sélectionnez votre secteur de livraison à Lyon et générez immédiatement votre devis B2B imprimable au format A4.
+            </p>
           </div>
-          <p class="section-intro">Sélectionnez votre effectif, vos boissons et votre zone de livraison. Les taux de TVA légaux (10 % restauration &amp; sans alcool, 20 % vins, champagne &amp; service) sont ventilés automatiquement.</p>
+          <div class="builder-quick-bar">
+            <button type="button" class="preset-chip" data-preset="comex">Scénario COMEX · 18 pers.</button>
+            <button type="button" class="preset-chip" data-preset="cocktail">Cocktail Soirée · 60 pers.</button>
+            <button type="button" class="preset-chip is-clear" id="btn-reset-order">Vider la commande</button>
+          </div>
         </div>
 
-        <div class="config-layout">
-          <!-- COLONNE CONTROLES -->
-          <div class="config-form">
+        <div class="builder-layout">
+          <!-- Left Column: 4 Ranges + Delivery & Time Slot -->
+          <div class="builder-main">
 
-            <!-- 1. EFFECTIF -->
-            <fieldset class="config-card">
-              <legend class="config-legend"><span class="step-tag">01</span> Nombre de collaborateurs</legend>
-              <div class="headcount-top">
-                <div class="quick-counts" id="quickCounts">
-                  <button type="button" class="count-chip" data-count="15">15</button>
-                  <button type="button" class="count-chip" data-count="30">30</button>
-                  <button type="button" class="count-chip is-active" data-count="45">45</button>
-                  <button type="button" class="count-chip" data-count="80">80</button>
-                  <button type="button" class="count-chip" data-count="150">150</button>
-                  <button type="button" class="count-chip" data-count="250">250</button>
+            <!-- Range Catalog -->
+            <div class="catalog-list" id="catalog-list">
+
+              <!-- Range 1: Petit-Déjeuner COMEX -->
+              <article class="product-row" data-id="comex" data-name="Petit-Déjeuner COMEX" data-price="16.5" data-min="10">
+                <div class="product-info">
+                  <div class="product-top-line">
+                    <h3>Petit-Déjeuner COMEX</h3>
+                    <span class="product-min">Min. 10 pers.</span>
+                  </div>
+                  <p class="product-desc">
+                    Mini-viennoiseries beurre AOP, brioche feuilletée à la praline rose de Lyon, brochettes de fruits de saison, jus pressés à froid et thermos de café de spécialité torréfié à la Croix-Rousse.
+                  </p>
+                  <div class="product-meta-tags">
+                    <span>Livraison dès 07h30</span>
+                    <span>Option lait d'avoine incluse</span>
+                  </div>
                 </div>
-                <div class="headcount-input-wrap">
-                  <label for="headcountNumber" class="sr-only">Nombre exact de collaborateurs</label>
-                  <input type="number" id="headcountNumber" class="num-input" min="10" max="300" step="1" value="45">
-                  <span>pers.</span>
+                <div class="product-controls">
+                  <div class="unit-price num">16,50 € <span>HT / pers.</span></div>
+                  <div class="stepper" role="group" aria-label="Quantité Petit-Déjeuner COMEX">
+                    <button type="button" class="step-btn" data-action="dec" aria-label="Diminuer la quantité">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"></path></svg>
+                    </button>
+                    <input type="number" class="qty-input num" min="0" max="500" value="15" aria-label="Nombre de personnes pour Petit-Déjeuner COMEX">
+                    <button type="button" class="step-btn" data-action="inc" aria-label="Augmenter la quantité">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"></path></svg>
+                    </button>
+                  </div>
+                  <div class="quick-adds">
+                    <button type="button" class="q-add" data-add="10">+10</button>
+                    <button type="button" class="q-add" data-add="25">+25</button>
+                  </div>
                 </div>
-              </div>
-              <input type="range" id="headcountRange" class="range-slider" min="10" max="300" step="5" value="45" aria-label="Curseur nombre de collaborateurs">
-              <div class="range-marks" aria-hidden="true">
-                <span>10</span><span>75</span><span>150</span><span>225</span><span>300</span>
-              </div>
-            </fieldset>
+              </article>
 
-            <!-- 2. FORMAT -->
-            <fieldset class="config-card">
-              <legend class="config-legend"><span class="step-tag">02</span> Format de prestation</legend>
-              <div class="format-grid" id="formatGroup">
-                <label class="format-option">
-                  <input type="radio" name="format" value="petitdej">
-                  <span class="format-title">Petit-Déjeuner des Halles</span>
-                  <span class="format-meta">Viennoiseries, brioche, fruits frais</span>
-                  <span class="format-price">16 € HT / pers.</span>
-                </label>
-                <label class="format-option">
-                  <input type="radio" name="format" value="plateau">
-                  <span class="format-title">Plateaux-Repas de Saison</span>
-                  <span class="format-meta">Entrée, plat, fromage, dessert</span>
-                  <span class="format-price">32 € HT / pers.</span>
-                </label>
-                <label class="format-option">
-                  <input type="radio" name="format" value="cocktail12">
-                  <span class="format-title">Cocktail 12 pièces</span>
-                  <span class="format-meta">9 salées + 3 sucrées · Format léger</span>
-                  <span class="format-price">28 € HT / pers.</span>
-                </label>
-                <label class="format-option is-selected">
-                  <input type="radio" name="format" value="cocktail18" checked>
-                  <span class="format-title">Cocktail Déjeunatoire 18 pièces</span>
-                  <span class="format-meta">13 salées + 5 sucrées · Best-seller</span>
-                  <span class="format-price">39 € HT / pers.</span>
-                </label>
-                <label class="format-option">
-                  <input type="radio" name="format" value="cocktail24">
-                  <span class="format-title">Cocktail Dînatoire 24 pièces</span>
-                  <span class="format-meta">18 salées dont chaudes + 6 sucrées</span>
-                  <span class="format-price">52 € HT / pers.</span>
-                </label>
-                <label class="format-option">
-                  <input type="radio" name="format" value="seminaire">
-                  <span class="format-title">Journée Séminaire Complète</span>
-                  <span class="format-meta">Accueil + pauses + déjeuner complet</span>
-                  <span class="format-price">64 € HT / pers.</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <!-- 3. BOISSONS -->
-            <fieldset class="config-card">
-              <legend class="config-legend"><span class="step-tag">03</span> Forfaits boissons</legend>
-              <div class="check-grid">
-                <label class="check-option is-checked">
-                  <input type="checkbox" name="drink" value="cafe" checked>
-                  <div class="check-text">
-                    <strong>Café de spécialité &amp; thés Dammann Frères</strong>
-                    <span>Thermos isothermes, lait d'avoine &amp; entier, sucre non raffiné · TVA 10 %</span>
+              <!-- Range 2: Coffrets Repas Chef -->
+              <article class="product-row" data-id="coffret" data-name="Coffrets Repas Chef" data-price="29" data-min="8">
+                <div class="product-info">
+                  <div class="product-top-line">
+                    <h3>Coffrets Repas Chef</h3>
+                    <span class="product-min">Min. 8 pers.</span>
                   </div>
-                  <span class="check-price">+5,50 € HT/p.</span>
-                </label>
-
-                <label class="check-option is-checked">
-                  <input type="checkbox" name="drink" value="jus" checked>
-                  <div class="check-text">
-                    <strong>Jus pressés à froid &amp; eaux micro-filtrées</strong>
-                    <span>Orange sanguine, pomme-gingembre, eau plate &amp; pétillante en verre · TVA 10 %</span>
+                  <p class="product-desc">
+                    Entrée du marché, plat bistronomique froid ou tiède en cassolette porcelaine consignée (volaille fermière au vin jaune ou déclinaison végétale), Saint-Marcellin affiné, tartelette citron-basilic et pain au levain.
+                  </p>
+                  <div class="product-meta-tags">
+                    <span>Couverts inox &amp; serviette coton</span>
+                    <span>Déclinaison végétarienne au choix</span>
                   </div>
-                  <span class="check-price">+6,00 € HT/p.</span>
-                </label>
-
-                <label class="check-option">
-                  <input type="checkbox" name="drink" value="vins">
-                  <div class="check-text">
-                    <strong>Sélection Vins de Propriété (blanc &amp; rouge)</strong>
-                    <span>1 bouteille pour 3 personnes · Sancerre &amp; Saint-Émilion bio · TVA 20 %</span>
-                  </div>
-                  <span class="check-price">+11,00 € HT/p.</span>
-                </label>
-
-                <label class="check-option">
-                  <input type="checkbox" name="drink" value="champagne">
-                  <div class="check-text">
-                    <strong>Champagne de Vigneron Brut Réserve</strong>
-                    <span>1 bouteille pour 4 personnes · Servi frais avec flûtes · TVA 20 %</span>
-                  </div>
-                  <span class="check-price">+18,00 € HT/p.</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <!-- 4. LOGISTIQUE & OPTIONS RSE -->
-            <fieldset class="config-card">
-              <legend class="config-legend"><span class="step-tag">04</span> Logistique, arts de la table &amp; livraison</legend>
-              <div class="check-grid">
-                <label class="check-option is-checked">
-                  <input type="checkbox" name="extra" value="porcelaine" checked>
-                  <div class="check-text">
-                    <strong>Vaisselle porcelaine zéro-déchet &amp; reprise J+1</strong>
-                    <span>Assiettes, verres, couverts inox et serviettes tissu — récupération sale incluse · TVA 20 %</span>
-                  </div>
-                  <span class="check-price">+4,50 € HT/p.</span>
-                </label>
-
-                <label class="check-option">
-                  <input type="checkbox" name="extra" value="maitre">
-                  <div class="check-text">
-                    <strong>Maître d'hôtel &amp; dressage sur site</strong>
-                    <span id="maitreDetailText">1 maître d'hôtel dédié (vacation 4h, mise en place &amp; débarrassage) · TVA 20 %</span>
-                  </div>
-                  <span class="check-price" id="maitrePriceText">+260 € HT</span>
-                </label>
-              </div>
-
-              <div class="zone-group">
-                <span class="field-label">Zone de livraison (véhicule réfrigéré)</span>
-                <div class="zone-grid" id="zoneGroup">
-                  <label class="zone-card is-selected">
-                    <input type="radio" name="zone" value="paris" checked>
-                    <span class="zone-name">Paris intra-muros</span>
-                    <span class="zone-cost" id="parisCostLabel">35 € HT (offert dès 800 € HT)</span>
-                  </label>
-                  <label class="zone-card">
-                    <input type="radio" name="zone" value="defense">
-                    <span class="zone-name">La Défense · 92 Nord</span>
-                    <span class="zone-cost">55 € HT</span>
-                  </label>
-                  <label class="zone-card">
-                    <input type="radio" name="zone" value="idf">
-                    <span class="zone-name">Première couronne &amp; IDF</span>
-                    <span class="zone-cost">85 € HT</span>
-                  </label>
                 </div>
-              </div>
-            </fieldset>
+                <div class="product-controls">
+                  <div class="unit-price num">29,00 € <span>HT / pers.</span></div>
+                  <div class="stepper" role="group" aria-label="Quantité Coffrets Repas Chef">
+                    <button type="button" class="step-btn" data-action="dec" aria-label="Diminuer la quantité">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"></path></svg>
+                    </button>
+                    <input type="number" class="qty-input num" min="0" max="500" value="15" aria-label="Nombre de personnes pour Coffrets Repas Chef">
+                    <button type="button" class="step-btn" data-action="inc" aria-label="Augmenter la quantité">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"></path></svg>
+                    </button>
+                  </div>
+                  <div class="quick-adds">
+                    <button type="button" class="q-add" data-add="10">+10</button>
+                    <button type="button" class="q-add" data-add="25">+25</button>
+                  </div>
+                </div>
+              </article>
 
-            <!-- 5. INFOS BON DE COMMANDE (POUR EXPORT ACHATS) -->
-            <fieldset class="config-card">
-              <legend class="config-legend"><span class="step-tag">05</span> Références pour votre document Achats <span class="optional-note">(facultatif)</span></legend>
-              <div class="b2b-fields">
+              <!-- Range 3: Cocktail 18 pièces -->
+              <article class="product-row" data-id="cocktail" data-name="Cocktail 18 pièces" data-price="38" data-min="15">
+                <div class="product-info">
+                  <div class="product-top-line">
+                    <h3>Cocktail 18 pièces</h3>
+                    <span class="product-min">Min. 15 pers.</span>
+                  </div>
+                  <p class="product-desc">
+                    10 pièces salées froides (pâté-croûte maison médaillé, gravelax de truite, tartelettes saisonnières), 4 pièces chaudes à passer, 4 mignardises pâtissières dressées sur plateaux d'ardoise.
+                  </p>
+                  <div class="product-meta-tags">
+                    <span>Déjeuner debout ou Afterwork</span>
+                    <span>Dressage prêt à poser</span>
+                  </div>
+                </div>
+                <div class="product-controls">
+                  <div class="unit-price num">38,00 € <span>HT / pers.</span></div>
+                  <div class="stepper" role="group" aria-label="Quantité Cocktail 18 pièces">
+                    <button type="button" class="step-btn" data-action="dec" aria-label="Diminuer la quantité">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"></path></svg>
+                    </button>
+                    <input type="number" class="qty-input num" min="0" max="500" value="0" aria-label="Nombre de personnes pour Cocktail 18 pièces">
+                    <button type="button" class="step-btn" data-action="inc" aria-label="Augmenter la quantité">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"></path></svg>
+                    </button>
+                  </div>
+                  <div class="quick-adds">
+                    <button type="button" class="q-add" data-add="15">+15</button>
+                    <button type="button" class="q-add" data-add="30">+30</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Range 4: Atelier Huîtres & Fromages Affinés -->
+              <article class="product-row" data-id="atelier" data-name="Atelier Huîtres & Fromages Affinés" data-price="24" data-min="20">
+                <div class="product-info">
+                  <div class="product-top-line">
+                    <h3>Atelier Huîtres &amp; Fromages Affinés</h3>
+                    <span class="product-min">Min. 20 pers.</span>
+                  </div>
+                  <p class="product-desc">
+                    Banc d'huîtres Fines de Claire n°3 ouvertes minute sur lit de glace pilée (beurre aux algues, pain de seigle) et grand plateau de 6 fromages affinés des Halles avec confitures de figues et noix du Dauphiné.
+                  </p>
+                  <div class="product-meta-tags">
+                    <span>Écailler sur place en option</span>
+                    <span>Affinage Halles Paul Bocuse</span>
+                  </div>
+                </div>
+                <div class="product-controls">
+                  <div class="unit-price num">24,00 € <span>HT / pers.</span></div>
+                  <div class="stepper" role="group" aria-label="Quantité Atelier Huîtres et Fromages Affinés">
+                    <button type="button" class="step-btn" data-action="dec" aria-label="Diminuer la quantité">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"></path></svg>
+                    </button>
+                    <input type="number" class="qty-input num" min="0" max="500" value="0" aria-label="Nombre de personnes pour Atelier Huîtres et Fromages">
+                    <button type="button" class="step-btn" data-action="inc" aria-label="Augmenter la quantité">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"></path></svg>
+                    </button>
+                  </div>
+                  <div class="quick-adds">
+                    <button type="button" class="q-add" data-add="20">+20</button>
+                    <button type="button" class="q-add" data-add="40">+40</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Delivery Zone & Time-Slot Selector -->
+            <div class="logistics-box" id="livraison">
+              <h3 class="logistics-title">Livraison Lyon &amp; Créneau Horaire</h3>
+              <div class="logistics-grid">
                 <div class="field-group">
-                  <label for="companyName" class="field-label">Société / Organisation</label>
-                  <input type="text" id="companyName" class="text-input" placeholder="Ex. Cabinet Lefèvre &amp; Associés">
-                </div>
-                <div class="field-group">
-                  <label for="eventDateB2B" class="field-label">Date de prestation</label>
-                  <input type="date" id="eventDateB2B" class="text-input" value="2027-02-18">
-                </div>
-                <div class="field-group">
-                  <label for="eventSlot" class="field-label">Créneau de livraison souhaité</label>
-                  <select id="eventSlot" class="text-input">
-                    <option value="08h00 – 08h30">08h00 – 08h30 (Accueil matinal)</option>
-                    <option value="11h45 – 12h15" selected>11h45 – 12h15 (Déjeuner)</option>
-                    <option value="15h30 – 16h00">15h30 – 16h00 (Pause après-midi)</option>
-                    <option value="18h00 – 18h30">18h00 – 18h30 (Cocktail soir)</option>
+                  <label for="delivery-zone">Secteur de livraison (camion réfrigéré)</label>
+                  <select id="delivery-zone">
+                    <option value="28" data-free-over="400" data-label="Lyon Presqu'île & Part-Dieu (1er, 2e, 3e, 6e)">Lyon Presqu'île &amp; Part-Dieu — 28 € HT (offert dès 400 €)</option>
+                    <option value="35" data-free-over="750" data-label="Confluence, Gerland, Croix-Rousse & Vaise (4e, 5e, 7e, 9e)">Confluence, Gerland, Vaise &amp; 4e/5e/7e — 35 € HT</option>
+                    <option value="48" data-free-over="1200" data-label="Villeurbanne, Caluire, Écully & Tassin">Villeurbanne, Caluire, Écully &amp; Tassin — 48 € HT</option>
+                    <option value="65" data-free-over="1800" data-label="Grand Lyon Est, Techlid & Portes des Alpes">Grand Lyon, Techlid &amp; Portes des Alpes — 65 € HT</option>
+                    <option value="0" data-free-over="0" data-label="Retrait Laboratoire — 18 rue Édouard Herriot (69002)">Retrait direct au laboratoire (Lyon 2e) — Offert</option>
                   </select>
                 </div>
+
                 <div class="field-group">
-                  <label for="dietaryNotes" class="field-label">Régimes particuliers</label>
-                  <input type="text" id="dietaryNotes" class="text-input" placeholder="Ex. 6 végétariens, 2 sans gluten">
+                  <label for="delivery-date">Date souhaitée</label>
+                  <input type="date" id="delivery-date">
                 </div>
               </div>
-            </fieldset>
+
+              <div class="slot-group">
+                <span class="slot-label">Créneau de livraison garanti (± 15 min)</span>
+                <div class="slot-pills" id="slot-pills" role="radiogroup" aria-label="Créneau de livraison">
+                  <button type="button" class="slot-btn" data-slot="07h30 — 08h30">07h30 — 08h30</button>
+                  <button type="button" class="slot-btn is-active" data-slot="11h30 — 12h30">11h30 — 12h30</button>
+                  <button type="button" class="slot-btn" data-slot="17h30 — 18h30">17h30 — 18h30</button>
+                  <button type="button" class="slot-btn" data-slot="19h00 — 20h00">19h00 — 20h00</button>
+                </div>
+              </div>
+
+              <!-- B2B Company Info for Express Quote -->
+              <div class="company-meta">
+                <span class="slot-label">Coordonnées entreprise pour le devis A4 (optionnel)</span>
+                <div class="company-grid">
+                  <input type="text" id="b2b-company" placeholder="Raison sociale / Société">
+                  <input type="text" id="b2b-contact" placeholder="Interlocuteur & email pro">
+                  <input type="text" id="b2b-po" placeholder="Ex. BC-2027 / Service">
+                </div>
+              </div>
+            </div>
           </div>
 
-          <!-- COLONNE DROITE : PRO-FORMA ACHATS -->
-          <aside class="proforma-sheet" id="proformaSheet" aria-label="Pré-devis corporate pro-forma">
-            <div class="proforma-top">
+          <!-- Right Column: Real-Time B2B Express Quote Sheet -->
+          <aside class="quote-sheet" id="quote-sheet" aria-live="polite">
+            <div class="quote-top">
               <div>
-                <span class="proforma-brand">La Table des Halles</span>
-                <span class="proforma-doc">Pré-Devis Pro-Forma · B2B</span>
+                <div class="quote-brand">TABLE DES HALLES · LYON</div>
+                <h3 class="quote-heading">Devis Express B2B</h3>
               </div>
-              <div class="proforma-ref-block">
-                <strong id="proformaRef">TH-2027-4501</strong>
-                <span>Validité : 15 jours</span>
+              <div class="quote-ref num">
+                <span id="quote-ref-id">TDH-2027-084</span>
+                <span id="quote-date-now"></span>
               </div>
             </div>
 
-            <div class="proforma-client-meta">
-              <div><span>Client</span><strong id="metaCompany">Entreprise (à préciser)</strong></div>
-              <div><span>Effectif</span><strong id="metaCount">45 collaborateurs</strong></div>
-              <div><span>Date &amp; heure</span><strong id="metaSchedule">18 févr. 2027 · 11h45 – 12h15</strong></div>
-              <div><span>Régimes</span><strong id="metaDietary">Standard (adaptable J−1)</strong></div>
+            <div class="quote-meta-block">
+              <div class="q-meta">
+                <span>Secteur</span>
+                <strong id="out-zone">Lyon Presqu'île &amp; Part-Dieu</strong>
+              </div>
+              <div class="q-meta">
+                <span>Livraison</span>
+                <strong id="out-slot">11h30 — 12h30</strong>
+              </div>
+              <div class="q-meta" id="out-company-row" hidden>
+                <span>Société</span>
+                <strong id="out-company"></strong>
+              </div>
+              <div class="q-meta" id="out-contact-row" hidden>
+                <span>Référence</span>
+                <strong id="out-contact"></strong>
+              </div>
             </div>
 
-            <table class="proforma-table" aria-label="Ventilation HT et TVA">
-              <thead>
-                <tr>
-                  <th scope="col">Désignation</th>
-                  <th scope="col" class="num">TVA</th>
-                  <th scope="col" class="num">Total HT</th>
-                </tr>
-              </thead>
-              <tbody id="proformaLines">
-                <!-- Injecté par app.js -->
-              </tbody>
-            </table>
+            <!-- Key Per-Person Metric -->
+            <div class="per-person-banner">
+              <div>
+                <span class="pp-label">Coût moyen par convive</span>
+                <span class="pp-count num" id="out-total-portions">30 portions au total</span>
+              </div>
+              <div class="pp-price num" id="out-per-person">22,75 € HT</div>
+            </div>
 
-            <div class="proforma-totals">
-              <div class="ptotal-row">
-                <span>Total Net HT</span>
-                <strong class="num" id="sumHT">0,00 €</strong>
+            <!-- Itemized Lines -->
+            <div class="quote-lines-wrap">
+              <table class="quote-table">
+                <thead>
+                  <tr>
+                    <th>Gamme</th>
+                    <th class="num">Qté</th>
+                    <th class="num">Total HT</th>
+                  </tr>
+                </thead>
+                <tbody id="quote-tbody">
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+              <p class="empty-msg" id="empty-order-msg" hidden>
+                Sélectionnez au moins une gamme ci-contre pour calculer votre devis B2B en direct.
+              </p>
+            </div>
+
+            <!-- Tax & Totals (HT / TVA 10% / TTC) -->
+            <div class="quote-totals">
+              <div class="q-tot-row">
+                <span>Sous-total prestations HT</span>
+                <span class="num" id="out-sub-ht">682,50 €</span>
               </div>
-              <div class="ptotal-row ptotal-muted">
-                <span>TVA 10 % (Restauration &amp; sans alcool)</span>
-                <span class="num" id="sumTVA10">0,00 €</span>
+              <div class="q-tot-row">
+                <span>Livraison réfrigérée HT</span>
+                <span class="num" id="out-delivery-ht">Offert</span>
               </div>
-              <div class="ptotal-row ptotal-muted" id="rowTVA20">
-                <span>TVA 20 % (Alcool, matériel, service, livraison)</span>
-                <span class="num" id="sumTVA20">0,00 €</span>
+              <div class="q-tot-row is-bold">
+                <span>Total Hors Taxes (HT)</span>
+                <span class="num" id="out-total-ht">682,50 €</span>
               </div>
-              <div class="ptotal-row ptotal-ttc">
+              <div class="q-tot-row is-muted">
+                <span>TVA Restauration (10 %)</span>
+                <span class="num" id="out-tva">68,25 €</span>
+              </div>
+              <div class="q-tot-row is-grand">
                 <span>Total TTC</span>
-                <strong class="num" id="sumTTC">0,00 €</strong>
-              </div>
-              <div class="unit-cost-strip">
-                <span>Coût par collaborateur</span>
-                <strong id="unitCostDisplay">0,00 € HT · 0,00 € TTC</strong>
+                <span class="num" id="out-total-ttc">750,75 €</span>
               </div>
             </div>
 
-            <div class="proforma-actions no-print">
-              <button type="button" class="btn btn-bordeaux btn-full" id="printProformaBtn">
-                Imprimer / Exporter PDF Achats
+            <div class="quote-actions no-print">
+              <button type="button" class="btn-burgundy full-w" id="btn-print-quote">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                <span>Imprimer le devis express A4</span>
               </button>
-              <button type="button" class="btn btn-outline btn-full" id="copySummaryBtn">
-                Copier le récapitulatif texte (Mail / Slack)
-              </button>
-              <button type="button" class="btn btn-dark btn-full" id="requestOrderBtn">
-                Demander confirmation du créneau (&lt; 2h)
+              <button type="button" class="btn-ink-outline full-w" id="btn-validate-order">
+                Bloquer ce créneau (pré-commande)
               </button>
             </div>
 
-            <p class="action-feedback no-print" id="actionFeedback" role="status" aria-live="polite"></p>
+            <div class="quote-confirm" id="quote-confirm" role="status" hidden></div>
 
-            <div class="proforma-legal">
-              La Table des Halles SAS — 28 Rue Montorgueil, 75001 Paris · SIRET 842 910 412 00028 · TVA FR49 842910412 · Facturation Chorus Pro &amp; virement 30j FDM.
-            </div>
+            <p class="quote-legal">
+              Vaisselle porcelaine consignée incluse sans caution pour les comptes entreprises ouverts. Reprise organisée dans vos locaux à H+4 ou le lendemain matin.
+            </p>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- ENGAGEMENTS & GALERIE -->
-    <section class="section engagements-section no-print" id="engagements">
+    <!-- 4. Commitments Band (Deep Burgundy Wine) -->
+    <section class="commitments-band" id="engagements">
       <div class="container">
-        <div class="engagements-grid">
-          <div class="engagements-media">
-            <img src="../../assets/img/gal_catering_cocktail.jpg" alt="Cocktail déjeunatoire préparé par La Table des Halles" width="1000" height="668" loading="lazy">
-            <div class="engagements-submedia">
-              <img src="../../assets/img/gal_catering_buffet.jpg" alt="Dressage buffet corporate zéro-déchet en porcelaine" width="659" height="1100" loading="lazy">
-              <div class="rse-card">
-                <span class="eyebrow">Engagement RSE</span>
-                <h3>Zéro plastique à usage unique depuis 2022.</h3>
-                <p>Nos plateaux-repas et buffets sont livrés en porcelaine blanche, verre et coffrets en bois réutilisables. Notre coursier électrique reprend la vaisselle sale le lendemain matin, sans manipulation pour vos équipes.</p>
+        <div class="commitments-grid reveal-item">
+          <div class="commit-intro">
+            <h2>Zéro plastique jetable, du laboratoire à votre salle de réunion.</h2>
+            <p>
+              Chaque commande B2B est livrée dans des caisses isothermes réemployables avec couverts inox, verrines en verre et assiettes en porcelaine blanche. Un seul passage retour suffit à libérer vos équipes.
+            </p>
+          </div>
+
+          <div class="commit-list">
+            <div class="commit-row">
+              <div class="commit-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="1" y="3" width="15" height="13"></rect>
+                  <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                  <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                  <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                </svg>
+              </div>
+              <div>
+                <h3>Tournées électriques ZFE Lyon</h3>
+                <p>Livraison silencieuse en Presqu'île, Part-Dieu et Confluence avec suivi horodaté par SMS au contact d'accueil.</p>
+              </div>
+            </div>
+
+            <div class="commit-row">
+              <div class="commit-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+              </div>
+              <div>
+                <h3>Facturation entreprise &amp; Chorus Pro</h3>
+                <p>Ouverture de compte B2B immédiate, devis au format PDF/A4 et récapitulatif mensuel consolidé pour vos services généraux.</p>
+              </div>
+            </div>
+
+            <div class="commit-row">
+              <div class="commit-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3>Ajustement des effectifs à J-1</h3>
+                <p>Modifiez le nombre de convives jusqu'à la veille 14h sans pénalité, y compris les régimes végétariens ou sans gluten.</p>
               </div>
             </div>
           </div>
-
-          <div class="engagements-copy">
-            <p class="eyebrow">Pensé pour les Office Managers</p>
-            <h2 class="section-title">Fiabilité logistique, cuisine de bistrot exigeante.</h2>
-            <p class="body-text">Organiser un conseil d'administration ou un séminaire de 150 personnes ne devrait jamais ressembler à un parcours administratif. Nous avons supprimé les frictions habituelles du traiteur corporate.</p>
-
-            <div class="pillar-list">
-              <article class="pillar-item">
-                <h3>Approvisionnement Rungis à 4h30</h3>
-                <p>Poissons de ligne, légumes d'Île-de-France et fromages affinés livrés chaque matin dans notre laboratoire de Clichy.</p>
-              </article>
-              <article class="pillar-item">
-                <h3>Étiquetage allergènes &amp; régimes clair</h3>
-                <p>Chaque plateau et chaque pièce cocktail porte un chevalet discret précisant les allergènes majeurs et les options végétales.</p>
-              </article>
-              <article class="pillar-item">
-                <h3>Un seul interlocuteur dédié</h3>
-                <p>De l'édition du devis à la reprise de la vaisselle, votre chargé de compte reste joignable sur ligne directe dès 7h00.</p>
-              </article>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT / CONFIRMATION RAPIDE -->
-    <section class="section contact-section no-print" id="contact">
-      <div class="container contact-grid">
-        <div>
-          <p class="eyebrow eyebrow-brass">Service Entreprises · Réponse sous 2 heures</p>
-          <h2 class="section-title section-title-light">Bloquez votre date ou demandez une dégustation bureau.</h2>
-          <p class="contact-lead">Votre pré-devis configuré ci-dessus est automatiquement transmis avec votre message. Pour les comptes récurrents (comités hebdomadaires, séminaires trimestriels), nous ouvrons un compte facturation mensuelle sous 24h.</p>
-          <div class="contact-coords">
-            <div><span>Ligne directe entreprises</span><strong>01 42 68 44 10</strong></div>
-            <div><span>E-mail commandes</span><strong>entreprises@latabledeshalles-paris.fr</strong></div>
-            <div><span>Comptoir</span><strong>28 Rue Montorgueil, 75001 Paris</strong></div>
-          </div>
-        </div>
-
-        <form class="b2b-form" id="b2bConfirmForm" novalidate>
-          <div class="form-grid-2">
-            <div class="field-group">
-              <label for="contactName" class="field-label">Nom &amp; Prénom *</label>
-              <input type="text" id="contactName" class="text-input" placeholder="Sophie Marchand" required>
-            </div>
-            <div class="field-group">
-              <label for="contactEmail" class="field-label">E-mail professionnel *</label>
-              <input type="email" id="contactEmail" class="text-input" placeholder="s.marchand@entreprise.fr" required>
-            </div>
-          </div>
-          <div class="form-grid-2">
-            <div class="field-group">
-              <label for="contactPhone" class="field-label">Téléphone direct *</label>
-              <input type="tel" id="contactPhone" class="text-input" placeholder="01 53 00 00 00" required>
-            </div>
-            <div class="field-group">
-              <label for="contactAddress" class="field-label">Adresse de livraison (code postal)</label>
-              <input type="text" id="contactAddress" class="text-input" placeholder="Ex. 42 Avenue George V, 75008 Paris">
-            </div>
-          </div>
-          <div class="field-group">
-            <label for="contactMsg" class="field-label">Précisions accès / badge / bon de commande</label>
-            <textarea id="contactMsg" class="text-input" rows="3" placeholder="Étage, code livraison, numéro de PO interne si déjà émis..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-bordeaux btn-full">Envoyer la demande avec mon pré-devis</button>
-          <p class="form-msg" id="b2bFormStatus" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
   </main>
 
-  <footer class="site-footer no-print">
-    <div class="container footer-inner">
-      <div>
-        <span class="footer-brand">La Table des Halles</span>
-        <p>Traiteur corporate, cocktails d'entreprise &amp; plateaux-repas en porcelaine — Paris &amp; Île-de-France.</p>
+  <!-- Sticky Bottom Summary Bar (revealed on scroll into #commande or quantity change) -->
+  <div class="sticky-bar is-hidden no-print" id="sticky-bar" aria-live="polite">
+    <div class="sticky-bar-inner">
+      <div class="sticky-metrics">
+        <span class="sticky-pill num" id="sticky-qty">30 portions</span>
+        <span class="sticky-sep" aria-hidden="true">|</span>
+        <span class="sticky-pp num" id="sticky-pp">22,75 € HT / pers.</span>
       </div>
-      <div class="footer-meta">
-        <span>28 Rue Montorgueil, 75001 Paris · Laboratoire Clichy (92)</span>
-        <span>© 2027 La Table des Halles — Site démonstration</span>
+      <div class="sticky-totals">
+        <div class="sticky-price-stack">
+          <span class="num" id="sticky-ht">682,50 € HT</span>
+          <strong class="num" id="sticky-ttc">750,75 € TTC</strong>
+        </div>
+        <a href="#quote-sheet" class="sticky-cta">Voir le devis</a>
+        <button type="button" class="sticky-print-btn" id="sticky-print-btn" aria-label="Imprimer le devis express A4">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">Table des Halles</div>
+          <p class="footer-addr">18 rue du Président Édouard Herriot, 69002 Lyon — Presqu'île</p>
+        </div>
+        <div class="footer-contact">
+          <a href="tel:+33472411890" class="num">04 72 41 18 90</a>
+          <a href="mailto:b2b@tabledeshalles-lyon.fr">b2b@tabledeshalles-lyon.fr</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Table des Halles Lyon — Démonstration B2B</span>
+        <span>Du lundi au vendredi · Commandes jusqu'à J-1 14h</span>
       </div>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <!-- Verified CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

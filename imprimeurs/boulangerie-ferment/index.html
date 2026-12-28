@@ -4,434 +4,483 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Maison Ferment — Boulangerie au Levain &amp; Pâtisserie Boulangère · Annecy</title>
-  <meta name="description" content="Boulangerie artisanale au levain naturel et pâtisserie boulangère au 14 rue Sainte-Claire, Vieille Ville d'Annecy. Farines bio de Savoie sur meule de pierre, pré-commande et retrait boutique.">
+  <title>Ferment — Boulangerie au Levain & Farines Anciennes · Lyon Croix-Rousse</title>
+  <meta name="description" content="Boulangerie artisanale à la Croix-Rousse : pains au levain naturel sur meule de pierre, trois fournées quotidiennes et commande Click & Collect.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
+  <!-- Floating Hub Return Link (?from=hub only) -->
+  <a href="../../index.html?niche=imprimeurs" class="hub-return" id="hubReturn" hidden aria-label="Retour au portfolio">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    <span>Retour au catalogue</span>
+  </a>
 
-  <header class="site-header" id="top">
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Maison Ferment, retour en haut de page">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M14 3V25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-            <path d="M14 8C10.5 8 8.5 5.8 8.5 3.5C11.3 3.5 14 5.2 14 8Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-            <path d="M14 13C10 13 7.5 10.6 7.5 8C10.8 8 14 9.8 14 13Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-            <path d="M14 18C10 18 7.5 15.6 7.5 13C10.8 13 14 14.8 14 18Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-            <path d="M14 10.5C17.5 10.5 19.8 8.2 19.8 5.8C16.8 5.8 14 7.6 14 10.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-            <path d="M14 15.5C17.8 15.5 20.5 13.1 20.5 10.5C17.2 10.5 14 12.3 14 15.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">Maison Ferment</span>
-          <span class="brand-sub">Boulangerie au levain · Annecy</span>
-        </span>
+      <a href="#top" class="brand" aria-label="Ferment Accueil">
+        <span class="brand-wordmark">FERMENT</span>
+        <span class="brand-place">Croix-Rousse · Lyon IV</span>
       </a>
 
-      <div class="open-status" id="header-open-status" aria-live="polite">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span class="status-label">Chargement des horaires</span>
-      </div>
-
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
-        <a href="#carte-fournil">Le Fournil</a>
-        <a href="#fournees-speciales">Fournées</a>
-        <a href="#precommande">Pré-commander</a>
-        <a href="#boutique">Boutique &amp; Accès</a>
-        <a href="#precommande" class="nav-cta">
-          Retrait boutique
-          <span class="cart-badge" id="nav-cart-count" hidden>0</span>
-        </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#fournees">Fournées</a>
+        <a href="#fournil">Le Fournil</a>
+        <a href="#click-collect">Click &amp; Collect</a>
+        <a href="#boutique">La Boutique</a>
       </nav>
+
+      <div class="header-actions">
+        <button type="button" class="tray-trigger" id="openTrayBtn" aria-label="Ouvrir mon plateau Click & Collect">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="tray-trigger-label">Plateau</span>
+          <span class="tray-count" id="headerTrayCount">0</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="contenu-principal">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="mobile-drawer-top">
+        <span class="brand-wordmark">FERMENT</span>
+        <button type="button" class="drawer-close" id="closeMobileMenu" aria-label="Fermer le menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <nav class="mobile-nav" aria-label="Navigation mobile">
+        <a href="#fournees" class="mobile-nav-link">Fournées du jour</a>
+        <a href="#fournil" class="mobile-nav-link">Le Fournil &amp; Meunerie</a>
+        <a href="#click-collect" class="mobile-nav-link">Click &amp; Collect</a>
+        <a href="#boutique" class="mobile-nav-link">La Boutique &amp; Horaires</a>
+      </nav>
+      <div class="mobile-drawer-foot">
+        <p>42 Grande Rue de la Croix-Rousse<br>69004 Lyon</p>
+        <p>Mar–Sam 07h00–19h30 · Dim 07h30–13h30</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero 100vh -->
+    <section class="hero" aria-label="Présentation Boulangerie Ferment">
+      <div class="hero-media">
+        <img src="../../assets/img/n3_boulangerie_ferment_hero.jpg" alt="Pains au levain naturel fraîchement sortis du four sur pierre chez Ferment" class="hero-img" id="heroImg">
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
         <div class="hero-copy">
-          <p class="eyebrow">14 rue Sainte-Claire · Vieille Ville d'Annecy</p>
-          <h1>Le pain de garde, façonné à la main et fermenté au levain naturel.</h1>
-          <p class="hero-lead">
-            Chaque matin dès 4 heures, nous pétrissons des farines biologiques de Savoie moulues sur pierre,
-            des beurres de baratte AOP et des fruits de saison. Des mies alvéolées, des croûtes caramélisées
-            et des pâtisseries boulangères pensées pour être partagées.
-          </p>
-          <div class="hero-actions">
-            <a href="#precommande" class="btn btn-primary">Pré-commander mon retrait</a>
-            <a href="#carte-fournil" class="btn btn-secondary">Découvrir la carte du fournil</a>
+          <p class="hero-dateline">45° 46' N · Lyon Croix-Rousse / Levain depuis 2018</p>
+          <h1 class="hero-title">Le pain de fermentation lente, cuit sur pierre trois fois par jour.</h1>
+          <p class="hero-lead">Blés anciens moulus sur meule dans l'Ain, levain liquide naturel et 28 heures de maturation avant la sole brûlante.</p>
+          <div class="hero-cta-row">
+            <a href="#click-collect" class="btn btn-sienna">Composer mon plateau</a>
+            <a href="#fournil" class="btn btn-outline-light">Lire le cahier du fournil</a>
           </div>
-          <dl class="hero-facts">
-            <div>
-              <dt>Fermentation lente</dt>
-              <dd>24h à 36h sur levain liquide</dd>
-            </div>
-            <div>
-              <dt>Farines locales</dt>
-              <dd>Moulin sur pierre · Haute-Savoie</dd>
-            </div>
-            <div>
-              <dt>Avis Google</dt>
-              <dd>4,9 / 5 · 318 avis</dd>
-            </div>
-          </dl>
         </div>
 
-        <figure class="hero-media">
-          <img src="../../assets/img/n3_boulangerie_ferment_hero.jpg" alt="Artisan boulanger de Maison Ferment farinant des pains au levain naturel sur tour en bois" width="900" height="675">
-          <figcaption>Première fournée du matin, sortie de sole en pierre à 7h00.</figcaption>
-        </figure>
+        <!-- Live Fournée Status Countdown -->
+        <aside class="fournee-panel" id="fournees" aria-live="polite">
+          <div class="fournee-panel-head">
+            <span class="live-indicator" id="fourneeStatusDot"></span>
+            <span class="fournee-state" id="fourneeStateLabel">Prochaine sortie du four</span>
+            <span class="fournee-clock" id="liveSystemClock">--:--</span>
+          </div>
+
+          <div class="fournee-timer-wrap">
+            <div class="fournee-countdown" id="fourneeCountdown">
+              <div class="time-unit">
+                <span class="time-val" id="cdHours">00</span>
+                <span class="time-label">heures</span>
+              </div>
+              <span class="time-sep" aria-hidden="true">:</span>
+              <div class="time-unit">
+                <span class="time-val" id="cdMinutes">00</span>
+                <span class="time-label">min</span>
+              </div>
+              <span class="time-sep" aria-hidden="true">:</span>
+              <div class="time-unit">
+                <span class="time-val" id="cdSeconds">00</span>
+                <span class="time-label">sec</span>
+              </div>
+            </div>
+            <p class="fournee-next-note" id="fourneeNextNote">Chargement de la prochaine fournée...</p>
+          </div>
+
+          <div class="fournee-schedule" role="list" aria-label="Horaires des trois fournées quotidiennes">
+            <div class="fournee-slot" data-slot-hour="7" data-slot-min="0" role="listitem">
+              <span class="slot-time">07h00</span>
+              <span class="slot-items">Campagne, Tourte de seigle, Viennoiseries</span>
+            </div>
+            <div class="fournee-slot" data-slot-hour="11" data-slot-min="30" role="listitem">
+              <span class="slot-time">11h30</span>
+              <span class="slot-items">Petit épeautre, Focaccia romarin, Sandwiches</span>
+            </div>
+            <div class="fournee-slot" data-slot-hour="16" data-slot-min="30" role="listitem">
+              <span class="slot-time">16h30</span>
+              <span class="slot-items">Miche de partage, Baguettes de tradition chaudes</span>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- Savoir-faire & Galerie -->
-    <section class="craft-band" aria-labelledby="savoir-faire-titre">
-      <div class="container craft-grid">
-        <div class="craft-editorial">
-          <p class="eyebrow">Notre démarche boulangère</p>
-          <h2 id="savoir-faire-titre">Peu d'ingrédients, du temps long, et des producteurs que l'on connaît par leur prénom.</h2>
-          <p>
-            Nos blés anciens et seigles biologiques proviennent du moulin familial de la vallée des Usses,
-            à trente kilomètres d'Annecy. Nous n'utilisons aucun améliorant, ni levure industrielle dans nos pains de garde :
-            seul notre levain naturel entretenu depuis l'ouverture développe les arômes lactiques et assure une conservation de quatre à cinq jours.
-          </p>
-          <ul class="craft-list">
-            <li>
-              <strong>Farines sur meule de pierre</strong>
-              <span>Blé T80, grand épeautre, seigle intégral et khorasan certifiés AB.</span>
-            </li>
-            <li>
-              <strong>Beurre de baratte AOP Charentes-Poitou</strong>
-              <span>Feuilletage inversé sur trois jours pour des viennoiseries légères et croustillantes.</span>
-            </li>
-            <li>
-              <strong>Cuisson sur sole tout au long de la journée</strong>
-              <span>Fournées chaudes à 7h00, 10h30 et 16h30 pour le retour de promenade au lac.</span>
-            </li>
-          </ul>
+    <!-- Editorial Manifesto & Flour Ledger -->
+    <section class="section manifesto-section">
+      <div class="container manifesto-grid">
+        <div class="manifesto-lead reveal-up">
+          <h2>Un pain vivant se juge à sa mie alvéolée, à sa croûte caramélisée et à sa garde au troisième jour.</h2>
+          <p class="manifesto-sub">Nous refusons les améliorants, les pâtes congelées et les fermentations hâtives. Chaque miche porte la signature de la météo du plateau et de la récolte de nos meuniers partenaires.</p>
         </div>
-        <div class="craft-photos">
-          <figure class="photo-tall">
-            <img src="../../assets/img/gal_bakery_pains.jpg" alt="Assortiment de pains au levain naturel à croûte dorée et farinée" loading="lazy" width="600" height="750">
-            <figcaption>Tourtes de campagne et bâtards aux graines torréfiées.</figcaption>
+
+        <dl class="craft-ledger reveal-up">
+          <div class="ledger-row">
+            <dt>Meunerie sur pierre</dt>
+            <dd>Farines T65, T80 et seigle intégral écrasés sur meule de granit au Moulin de la Veyle (Ain), blés paysans biologiques.</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Fermentation 28 heures</dt>
+            <dd>Pointage lent en bac suivi d'un apprêt à 6 °C. Le gluten se prédigère naturellement et les arômes lactiques se déploient.</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Levain mère 2018</dt>
+            <dd>Nourri matin et soir à l'eau filtrée et au seigle biologique. Zéro levure de boulanger dans nos tourtes et miches.</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Cuisson sur sole</dt>
+            <dd>Enfournement direct sur dalle réfractaire à 245 °C avec buée généreuse pour une croûte fine, sonore et ambrée.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Dark Oven Craft Story Band -->
+    <section class="section oven-band" id="fournil">
+      <div class="container">
+        <div class="oven-header reveal-up">
+          <h2>Dans la chaleur du fournil</h2>
+          <p>Du premier rafraîchi à l'aube jusqu'à la sortie des miches de fin d'après-midi, la boutique suit le rythme exact du four.</p>
+        </div>
+
+        <div class="oven-spread">
+          <figure class="oven-photo-tall reveal-up">
+            <img src="../../assets/img/gal_bakery_pains.jpg" alt="Pains de campagne scarifiés et farinés avant et après cuisson" loading="lazy">
+            <figcaption>
+              <span>Scarification à la lame courbe</span>
+              <span>Miche de campagne 850 g · T80 sur meule</span>
+            </figcaption>
           </figure>
-          <figure class="photo-wide">
-            <img src="../../assets/img/gal_bakery_vitrine.jpg" alt="Comptoir et vitrine de viennoiseries et pains frais chez Maison Ferment" loading="lazy" width="600" height="450">
-            <figcaption>Le comptoir rue Sainte-Claire, sous les arcades historiques.</figcaption>
-          </figure>
+
+          <div class="oven-right-col">
+            <figure class="oven-photo-wide reveal-up">
+              <img src="../../assets/img/gal_bakery_vitrine.jpg" alt="Comptoir et vitrine de viennoiseries feuilletées au beurre AOP" loading="lazy">
+              <figcaption>
+                <span>Feuilletage beurre de baratte AOP</span>
+                <span>Croissants, roulés cardamome et brioches feuilletées</span>
+              </figcaption>
+            </figure>
+
+            <ol class="oven-chronology reveal-up" aria-label="Chronologie d'une journée au fournil">
+              <li>
+                <span class="chrono-hour">03h30</span>
+                <div>
+                  <h3>Pétrissage doux &amp; chauffe du four</h3>
+                  <p>Autolyse des farines de meule et mise en température progressive de la sole réfractaire.</p>
+                </div>
+              </li>
+              <li>
+                <span class="chrono-hour">07h00</span>
+                <div>
+                  <h3>Première fournée &amp; viennoiseries</h3>
+                  <p>Sortie des campagnes, tourtes de seigle, pains au chocolat et brioches dorées pour l'ouverture.</p>
+                </div>
+              </li>
+              <li>
+                <span class="chrono-hour">11h30</span>
+                <div>
+                  <h3>Fournée de midi &amp; focaccias</h3>
+                  <p>Petit épeautre de Haute-Provence, focaccias à l'huile d'olive et garnitures de saison.</p>
+                </div>
+              </li>
+              <li>
+                <span class="chrono-hour">16h30</span>
+                <div>
+                  <h3>Fournée du soir</h3>
+                  <p>Baguettes de tradition encore crépitantes et grandes miches de partage pour le dîner.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Carte du Fournil -->
-    <section class="section-menu" id="carte-fournil" aria-labelledby="carte-titre">
+    <!-- Click & Collect Tactile Tray Builder -->
+    <section class="section shop-section" id="click-collect">
       <div class="container">
-        <div class="section-head">
+        <div class="shop-intro reveal-up">
           <div>
-            <p class="eyebrow">La carte du fournil</p>
-            <h2 id="carte-titre">Cuit chaque matin sur sole de pierre.</h2>
+            <h2>Click &amp; Collect du fournil</h2>
+            <p>Réservez vos pains et viennoiseries avant la rupture de fin de journée. Règlement sur place au comptoir, sans file d'attente.</p>
           </div>
-          <p class="section-intro">
-            Cliquez sur une catégorie pour parcourir la vitrine du jour. Chaque produit peut être ajouté directement à votre panier de pré-commande pour un retrait sans attente.
-          </p>
-        </div>
-
-        <div class="menu-tabs" role="tablist" aria-label="Catégories de la carte du fournil">
-          <button class="menu-tab is-active" type="button" role="tab" aria-selected="true" data-category="pains">Pains au levain naturel</button>
-          <button class="menu-tab" type="button" role="tab" aria-selected="false" data-category="viennoiseries">Viennoiseries pur beurre AOP</button>
-          <button class="menu-tab" type="button" role="tab" aria-selected="false" data-category="patisseries">Pâtisseries boulangères</button>
-          <button class="menu-tab" type="button" role="tab" aria-selected="false" data-category="dejeuner">Déjeuner</button>
-        </div>
-
-        <div class="menu-grid" id="menu-grid" role="tabpanel" aria-live="polite">
-          <!-- Peuplé en JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Agenda des fournées spéciales -->
-    <section class="section-schedule" id="fournees-speciales" aria-labelledby="agenda-titre">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Agenda du four</p>
-            <h2 id="agenda-titre">Les fournées spéciales de la semaine.</h2>
+          <div class="shop-meta-note">
+            <span>Tranchage à la demande sur tous les pains</span>
+            <span>Retrait garanti pendant 2h sur votre créneau</span>
           </div>
-          <p class="section-intro">
-            En plus de nos pains quotidiens, le fournil décline chaque jour des recettes de saison et des pétrissages éphémères.
-          </p>
         </div>
 
-        <div class="day-strip" id="day-strip" role="tablist" aria-label="Jours de la semaine">
-          <!-- Boutons générés en JS -->
-        </div>
-
-        <div class="schedule-panel" id="schedule-panel" aria-live="polite">
-          <!-- Contenu du jour généré en JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Module Pré-commande Retrait Boutique -->
-    <section class="section-order" id="precommande" aria-labelledby="precommande-titre">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Click &amp; Collect Artisanal</p>
-            <h2 id="precommande-titre">Pré-commander votre retrait en boutique.</h2>
-          </div>
-          <p class="section-intro">
-            Réservez vos tourtes, tartes à partager ou plateaux petit-déjeuner pour votre entreprise. Règlement sur place lors du retrait rue Sainte-Claire.
-          </p>
-        </div>
-
-        <div class="order-layout">
-          <div class="order-catalog">
-            <div class="order-group">
-              <h3>Pains &amp; Tartes à réserver</h3>
-              <div class="order-list" id="order-quick-list">
-                <!-- Généré en JS -->
-              </div>
+        <div class="shop-layout">
+          <!-- Left: Menu Catalogue -->
+          <div class="menu-column">
+            <div class="menu-tabs" role="tablist" aria-label="Catégories de la carte">
+              <button type="button" class="menu-tab is-active" role="tab" aria-selected="true" data-category="pains">Pains au levain</button>
+              <button type="button" class="menu-tab" role="tab" aria-selected="false" data-category="viennoiseries">Viennoiseries</button>
+              <button type="button" class="menu-tab" role="tab" aria-selected="false" data-category="formules">Formules déj</button>
             </div>
 
-            <div class="order-group">
-              <h3>Plateaux Petit-Déjeuner Entreprise &amp; Réunions</h3>
-              <p class="order-group-note">Préparés le matin même sur boîte kraft recyclable. Facture avec TVA fournie au retrait.</p>
-              <div class="order-list" id="order-pro-list">
-                <!-- Généré en JS -->
-              </div>
+            <div class="menu-list" id="menuList" role="tabpanel" aria-live="polite">
+              <!-- Populated dynamically by app.js -->
             </div>
           </div>
 
-          <aside class="order-summary-card" aria-labelledby="panier-titre">
-            <div id="order-form-view">
-              <div class="summary-header">
-                <h3 id="panier-titre">Votre panier de retrait</h3>
-                <button type="button" class="text-btn" id="clear-cart-btn">Vider</button>
+          <!-- Right: Sticky Desktop Tray Builder -->
+          <aside class="tray-sidebar" aria-label="Votre plateau Click & Collect">
+            <div class="tray-card" id="desktopTrayMount">
+              <div class="tray-card-head">
+                <h3>Votre plateau</h3>
+                <span class="tray-badge" id="sidebarTrayCount">0 article</span>
               </div>
 
-              <div class="cart-items" id="cart-items" aria-live="polite">
-                <p class="cart-empty">Aucun article sélectionné pour le moment. Choisissez vos produits dans la carte ou ci-contre.</p>
+              <div class="tray-items" id="sidebarTrayItems">
+                <!-- Populated dynamically -->
               </div>
 
-              <div class="cart-total-row">
-                <span>Total estimé (règlement boutique)</span>
-                <strong id="cart-total">0,00 €</strong>
+              <div class="tray-summary" id="sidebarTraySummary">
+                <div class="tray-total-row">
+                  <span>Total estimé (TTC)</span>
+                  <strong id="sidebarTrayTotal">0,00 €</strong>
+                </div>
+                <p class="tray-pay-note">Paiement en boutique au retrait (CB, espèces, titres-restaurant).</p>
+                <button type="button" class="btn btn-sienna btn-full" id="proceedCheckoutBtn" disabled>Choisir le créneau de retrait</button>
               </div>
-
-              <form id="preorder-form" class="preorder-form" novalidate>
-                <div class="form-row">
-                  <div class="field">
-                    <label for="pickup-day">Jour de retrait</label>
-                    <select id="pickup-day" name="pickupDay" required></select>
-                  </div>
-                  <div class="field">
-                    <label for="pickup-slot">Créneau horaire</label>
-                    <select id="pickup-slot" name="pickupSlot" required></select>
-                  </div>
-                </div>
-
-                <div class="form-row">
-                  <div class="field">
-                    <label for="customer-name">Prénom &amp; Nom</label>
-                    <input type="text" id="customer-name" name="customerName" placeholder="Ex. Claire Tissot" required autocomplete="name">
-                  </div>
-                  <div class="field">
-                    <label for="customer-phone">Téléphone</label>
-                    <input type="tel" id="customer-phone" name="customerPhone" placeholder="06 12 34 56 78" required autocomplete="tel">
-                  </div>
-                </div>
-
-                <div class="field">
-                  <label for="customer-note">Précision facultative (tranchage, facture entreprise…)</label>
-                  <input type="text" id="customer-note" name="customerNote" placeholder="Ex. Tourte tranchée épaisse, facture au nom de…">
-                </div>
-
-                <p class="form-error" id="preorder-error" role="alert" hidden></p>
-
-                <button type="submit" class="btn btn-primary btn-full">Confirmer la pré-commande</button>
-              </form>
-            </div>
-
-            <div id="order-confirmation-view" class="order-confirmation" hidden>
-              <p class="eyebrow">Pré-commande enregistrée</p>
-              <h3>Merci, votre fournée est réservée.</h3>
-              <div class="receipt-number">
-                <span>Numéro de retrait</span>
-                <strong id="conf-order-id">MF-0000</strong>
-              </div>
-              <dl class="receipt-details">
-                <div>
-                  <dt>Au nom de</dt>
-                  <dd id="conf-name"></dd>
-                </div>
-                <div>
-                  <dt>Retrait prévu</dt>
-                  <dd id="conf-when"></dd>
-                </div>
-                <div>
-                  <dt>Lieu</dt>
-                  <dd>14 rue Sainte-Claire, Annecy (file dédiée retrait)</dd>
-                </div>
-              </dl>
-              <ul class="receipt-items" id="conf-items"></ul>
-              <div class="cart-total-row">
-                <span>Montant à régler sur place</span>
-                <strong id="conf-total"></strong>
-              </div>
-              <p class="receipt-note">Un SMS de confirmation a été préparé pour votre retrait. En cas d'imprévu, appelez le fournil au 04 50 19 42 88.</p>
-              <button type="button" class="btn btn-secondary btn-full" id="new-order-btn">Effectuer une nouvelle pré-commande</button>
             </div>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- Avis Google -->
-    <section class="section-reviews" aria-labelledby="avis-titre">
-      <div class="container">
-        <div class="reviews-header">
-          <div>
-            <p class="eyebrow">Avis Google vérifiés</p>
-            <h2 id="avis-titre">Adoptée par les habitants de la Vieille Ville.</h2>
-          </div>
-          <div class="rating-summary">
-            <div class="rating-score">4,9<span>/5</span></div>
+    <!-- La Boutique & Local Access -->
+    <section class="section boutique-section" id="boutique">
+      <div class="container boutique-grid">
+        <div class="boutique-details reveal-up">
+          <h2>Passer à la boulangerie</h2>
+          <p class="boutique-address">42 Grande Rue de la Croix-Rousse, 69004 Lyon</p>
+          <p class="boutique-access">Métro C — Arrêt Croix-Rousse (à 3 minutes à pied). Stationnement vélo devant la vitrine.</p>
+
+          <dl class="hours-ledger">
             <div>
-              <div class="stars" aria-label="Note de 4,9 sur 5">
-                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.3 5 17l1-5.6-4.1-4 5.6-.8L10 1.5z"/></svg>
-                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.3 5 17l1-5.6-4.1-4 5.6-.8L10 1.5z"/></svg>
-                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.3 5 17l1-5.6-4.1-4 5.6-.8L10 1.5z"/></svg>
-                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.3 5 17l1-5.6-4.1-4 5.6-.8L10 1.5z"/></svg>
-                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.3 5 17l1-5.6-4.1-4 5.6-.8L10 1.5z"/></svg>
-              </div>
-              <p class="rating-count">318 avis sur Google</p>
+              <dt>Mardi au Samedi</dt>
+              <dd>07h00 — 19h30</dd>
             </div>
-          </div>
-        </div>
-
-        <div class="reviews-grid">
-          <article class="review-item">
-            <p class="review-quote">« La tourte de campagne tient facilement quatre jours dans un torchon sans durcir, avec un vrai goût de blé légèrement acidulé. Et leur flan à la vanille du week-end vaut largement le détour sous les arcades. »</p>
-            <footer>
-              <strong>Pauline M.</strong>
-              <span>Avis Google · il y a 2 semaines</span>
-            </footer>
-          </article>
-          <article class="review-item">
-            <p class="review-quote">« Nous commandons régulièrement deux plateaux petit-déjeuner pour nos réunions d'équipe à Annecy. Tout est encore tiède à 8h15, les croissants au beurre AOP ont un feuilletage remarquable et l'accueil est toujours attentif. »</p>
-            <footer>
-              <strong>Sébastien D.</strong>
-              <span>Avis Google · il y a 1 mois</span>
-            </footer>
-          </article>
-          <article class="review-item">
-            <p class="review-quote">« Le pain seigle et noix du mercredi est devenu notre rituel avec une tomme de montagne. Une boulangerie sincère où l'on voit les boulangers travailler derrière la verrière. »</p>
-            <footer>
-              <strong>Hélène &amp; Marc V.</strong>
-              <span>Avis Google · il y a 1 mois</span>
-            </footer>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Boutique, Horaires & Accès -->
-    <section class="section-info" id="boutique" aria-labelledby="boutique-titre">
-      <div class="container info-grid">
-        <div class="info-hours">
-          <p class="eyebrow">Horaires du fournil</p>
-          <h2 id="boutique-titre">Nous trouver sous les arcades Sainte-Claire.</h2>
-          <div class="status-banner" id="info-open-banner" aria-live="polite"></div>
-
-          <dl class="hours-table" id="hours-table">
-            <div data-day="1">
-              <dt>Lundi</dt>
-              <dd>Fermé (repos du levain)</dd>
-            </div>
-            <div data-day="2">
-              <dt>Mardi</dt>
-              <dd>07h00 – 19h30</dd>
-            </div>
-            <div data-day="3">
-              <dt>Mercredi</dt>
-              <dd>07h00 – 19h30</dd>
-            </div>
-            <div data-day="4">
-              <dt>Jeudi</dt>
-              <dd>07h00 – 19h30</dd>
-            </div>
-            <div data-day="5">
-              <dt>Vendredi</dt>
-              <dd>07h00 – 19h30</dd>
-            </div>
-            <div data-day="6">
-              <dt>Samedi</dt>
-              <dd>07h00 – 19h30</dd>
-            </div>
-            <div data-day="0">
+            <div>
               <dt>Dimanche</dt>
-              <dd>07h30 – 13h30</dd>
+              <dd>07h30 — 13h30</dd>
+            </div>
+            <div>
+              <dt>Lundi</dt>
+              <dd>Repos du levain (fermé)</dd>
+            </div>
+            <div>
+              <dt>Commandes restaurateurs</dt>
+              <dd><a href="mailto:fournil@ferment-lyon.fr">fournil@ferment-lyon.fr</a> · 04 78 29 41 18</dd>
             </div>
           </dl>
         </div>
 
-        <div class="info-access">
-          <div class="access-card">
-            <h3>Accès Vieille Ville d'Annecy</h3>
-            <p class="access-address">
-              <strong>Maison Ferment</strong><br>
-              14 rue Sainte-Claire<br>
-              74000 Annecy
-            </p>
-            <ul class="access-list">
-              <li>
-                <strong>À pied</strong>
-                <span>Au cœur de la rue piétonne Sainte-Claire, à 80 mètres de la Porte Sainte-Claire et du marché du mardi, vendredi et dimanche.</span>
-              </li>
-              <li>
-                <strong>Stationnement</strong>
-                <span>Parking couvert Sainte-Claire à 2 minutes à pied (30 min offertes en matinée) et Parking du Château à 4 minutes.</span>
-              </li>
-              <li>
-                <strong>À vélo &amp; bus</strong>
-                <span>Arceaux vélos place Sainte-Claire. Lignes Sibra 1, 2 et 15 arrêt « Aléry » ou « Hôtel de Ville ».</span>
-              </li>
-            </ul>
-            <div class="contact-links">
-              <a href="tel:+33450194288" class="btn btn-primary">04 50 19 42 88</a>
-              <a href="mailto:bonjour@maison-ferment-annecy.fr" class="btn btn-secondary">bonjour@maison-ferment-annecy.fr</a>
-            </div>
-          </div>
+        <div class="boutique-map-frame reveal-up" aria-label="Plan stylisé du quartier Croix-Rousse">
+          <svg viewBox="0 0 520 380" class="plateau-map" role="img" aria-label="Plan de situation 42 Grande Rue de la Croix-Rousse">
+            <rect width="520" height="380" fill="#F6F2EB"/>
+            <!-- Subtle urban grid -->
+            <g stroke="#D9D0C3" stroke-width="1">
+              <line x1="0" y1="75" x2="520" y2="75"/>
+              <line x1="0" y1="165" x2="520" y2="165"/>
+              <line x1="0" y1="260" x2="520" y2="260"/>
+              <line x1="0" y1="335" x2="520" y2="335"/>
+              <line x1="95" y1="0" x2="95" y2="380"/>
+              <line x1="210" y1="0" x2="210" y2="380"/>
+              <line x1="345" y1="0" x2="345" y2="380"/>
+              <line x1="445" y1="0" x2="445" y2="380"/>
+            </g>
+            <!-- Boulevard de la Croix-Rousse -->
+            <path d="M0 285 Q 250 270 520 295" fill="none" stroke="#1F1712" stroke-width="3" stroke-opacity="0.22"/>
+            <!-- Grande Rue -->
+            <path d="M255 0 L 262 380" fill="none" stroke="#1F1712" stroke-width="4.5" stroke-opacity="0.72"/>
+            <!-- Place de la Croix-Rousse -->
+            <circle cx="260" cy="279" r="24" fill="#ECE6DA" stroke="#1F1712" stroke-width="1.5"/>
+            <text x="260" y="283" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" font-weight="600" fill="#1F1712">M · C</text>
+            <!-- Street labels -->
+            <text x="275" y="55" font-family="DM Sans, sans-serif" font-size="10" letter-spacing="1.2" fill="#5E5148">GRANDE RUE DE LA CROIX-ROUSSE</text>
+            <text x="24" y="272" font-family="DM Sans, sans-serif" font-size="10" letter-spacing="1" fill="#5E5148">BD DE LA CROIX-ROUSSE</text>
+            <text x="355" y="155" font-family="DM Sans, sans-serif" font-size="10" fill="#5E5148">Rue de Belfort</text>
+            <text x="108" y="155" font-family="DM Sans, sans-serif" font-size="10" fill="#5E5148">Rue du Mail</text>
+            <!-- Bakery Pin -->
+            <g transform="translate(259, 145)">
+              <circle cx="0" cy="0" r="18" fill="#A64B2A" fill-opacity="0.16"/>
+              <circle cx="0" cy="0" r="7" fill="#A64B2A" stroke="#F6F2EB" stroke-width="2"/>
+              <rect x="16" y="-20" width="146" height="40" fill="#1F1712"/>
+              <text x="26" y="-3" font-family="Cormorant Garamond, serif" font-size="15" font-weight="600" fill="#F6F2EB">FERMENT · N°42</text>
+              <text x="26" y="12" font-family="DM Sans, sans-serif" font-size="10" fill="#D7CFC4">Fournil &amp; Comptoir</text>
+            </g>
+          </svg>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <p class="footer-brand">Maison Ferment — Annecy</p>
-        <p class="footer-meta">Boulangerie artisanale au levain naturel · 14 rue Sainte-Claire, 74000 Annecy</p>
+        <span class="footer-brand">FERMENT</span>
+        <p class="footer-tagline">Boulangerie au levain naturel · Lyon Croix-Rousse</p>
       </div>
-      <div class="footer-right">
-        <p class="footer-meta">Farines biologiques de Savoie · Fabrication 100 % maison sur place</p>
-        <p class="footer-meta">© Maison Ferment · Site vitrine démonstrateur</p>
+      <div class="footer-links">
+        <a href="#fournees">Fournées</a>
+        <a href="#fournil">Le Fournil</a>
+        <a href="#click-collect">Click &amp; Collect</a>
+        <a href="#boutique">Horaires</a>
       </div>
+      <p class="footer-legal">Site vitrine de démonstration · Tarifs indicatifs TTC</p>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <!-- Mobile Floating Tray Bar -->
+  <div class="floating-tray-bar" id="floatingTrayBar" hidden>
+    <div class="floating-tray-info">
+      <strong id="floatingTrayCount">0 article</strong>
+      <span id="floatingTrayTotal">0,00 €</span>
+    </div>
+    <button type="button" class="btn btn-sienna" id="openTrayFromBar">Voir mon plateau</button>
+  </div>
+
+  <!-- Slide-Over Tray & Checkout Drawer -->
+  <div class="drawer-backdrop" id="trayBackdrop" hidden></div>
+  <aside class="tray-drawer" id="trayDrawer" role="dialog" aria-modal="true" aria-labelledby="trayDrawerTitle" aria-hidden="true">
+    <div class="tray-drawer-head">
+      <div>
+        <h3 id="trayDrawerTitle">Plateau Click &amp; Collect</h3>
+        <p class="drawer-subtitle">Retrait au 42 Grande Rue de la Croix-Rousse</p>
+      </div>
+      <button type="button" class="drawer-close" id="closeTrayDrawer" aria-label="Fermer le plateau">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- View 1: Cart + Slot + Customer Form -->
+    <div class="tray-drawer-body" id="drawerOrderView">
+      <div class="drawer-items-list" id="drawerTrayItems"></div>
+
+      <div class="drawer-divider"></div>
+
+      <form id="pickupOrderForm" class="pickup-form" novalidate>
+        <fieldset class="slot-fieldset">
+          <legend>Créneau de retrait souhaité</legend>
+          <div class="pickup-slots" id="pickupSlotsGrid">
+            <!-- Generated dynamically based on real clock -->
+          </div>
+          <p class="slot-helper" id="pickupDayHint"></p>
+        </fieldset>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="customerName">Votre prénom &amp; nom</label>
+            <input type="text" id="customerName" name="customerName" required placeholder="Camille Laurent" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="customerPhone">Téléphone mobile</label>
+            <input type="tel" id="customerPhone" name="customerPhone" required placeholder="06 12 34 56 78" autocomplete="tel">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="customerNote">Note pour le fournil (optionnel)</label>
+          <input type="text" id="customerNote" name="customerNote" placeholder="Ex. pain bien cuit, sac kraft séparé...">
+        </div>
+
+        <p class="form-error" id="pickupFormError" role="alert" hidden></p>
+
+        <div class="drawer-total-bar">
+          <div>
+            <span>Total à régler sur place</span>
+            <strong id="drawerTrayTotal">0,00 €</strong>
+          </div>
+          <button type="submit" class="btn btn-sienna" id="confirmOrderBtn">Confirmer la réservation</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- View 2: Instant Reservation Receipt -->
+    <div class="tray-drawer-body receipt-view" id="drawerReceiptView" hidden>
+      <div class="receipt-paper">
+        <div class="receipt-header">
+          <span class="receipt-brand">FERMENT · CROIX-ROUSSE</span>
+          <span class="receipt-ref" id="receiptRef">FRM-0000</span>
+        </div>
+
+        <p class="receipt-status">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Réservation enregistrée au comptoir</span>
+        </p>
+
+        <dl class="receipt-meta">
+          <div>
+            <dt>Au nom de</dt>
+            <dd id="receiptName">—</dd>
+          </div>
+          <div>
+            <dt>Retrait prévu</dt>
+            <dd id="receiptSlot">—</dd>
+          </div>
+          <div>
+            <dt>Téléphone</dt>
+            <dd id="receiptPhone">—</dd>
+          </div>
+        </dl>
+
+        <ul class="receipt-lines" id="receiptLines"></ul>
+
+        <div class="receipt-total-line">
+          <span>À régler en boutique</span>
+          <strong id="receiptTotal">0,00 €</strong>
+        </div>
+
+        <p class="receipt-note" id="receiptNote" hidden></p>
+        <p class="receipt-foot">Présentez ce numéro de retrait au comptoir Click &amp; Collect. Adresse : 42 Grande Rue de la Croix-Rousse, Lyon 4e.</p>
+      </div>
+
+      <div class="receipt-actions">
+        <button type="button" class="btn btn-outline-dark" id="printReceiptBtn">Imprimer le ticket</button>
+        <button type="button" class="btn btn-sienna" id="newOrderBtn">Nouvelle commande</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

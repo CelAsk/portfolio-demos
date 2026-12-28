@@ -4,600 +4,547 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Terres &amp; Bosquets — Architectes Paysagistes à Lyon, Monts d’Or &amp; Beaujolais</title>
-  <meta name="description" content="Conception paysagère 3D, maçonnerie pierre sèche, terrasses bois et jardins secs dans les Monts d'Or, à Lyon et dans le Beaujolais. Estimateur de budget jardin 2026.">
+  <title>Terres &amp; Bosquets — Architectes Paysagistes · Versailles &amp; Yvelines</title>
+  <meta name="description" content="Atelier d'architecture paysagère à Versailles. Conception et réalisation de jardins pérennes, comparateur Avant / Après, palette 4 saisons et simulateur paysager.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Terres &amp; Bosquets, accueil">
-        <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <path d="M5 25C10 17 17 12 27 7C25 18 19 25 9 26" stroke="#1E3A2B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M5 25L19 13" stroke="#A85838" stroke-width="1.3" stroke-linecap="round"/>
-        </svg>
-        <span class="brand-text">
-          <span class="brand-name">Terres &amp; Bosquets</span>
-          <span class="brand-sub">Lyon · Monts d’Or · Beaujolais</span>
-        </span>
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <!-- Retour Hub Portfolio (visible uniquement via ?from=hub) -->
+  <a id="hub-return" class="hub-return" href="../../index.html?niche=artisans" hidden>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    <span>Retour au catalogue</span>
+  </a>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="Terres et Bosquets — Accueil">
+        <span class="brand-mark">Terres &amp; Bosquets</span>
+        <span class="brand-city">Versailles · Yvelines</span>
       </a>
-
       <nav class="main-nav" aria-label="Navigation principale">
-        <a href="#etudes-de-cas">Études de cas</a>
-        <a href="#bureau-3d">Bureau d’étude 3D</a>
-        <a href="#estimateur">Estimateur jardin</a>
-        <a href="#engagements">Savoir-faire</a>
+        <a href="#avant-apres">Avant / Après</a>
+        <a href="#quatre-saisons">Quatre Saisons</a>
+        <a href="#methode">Atelier</a>
+        <a href="#simulateur">Simulateur</a>
+        <a href="#visite" class="nav-cta">Visite jardin</a>
       </nav>
-
-      <div class="header-actions">
-        <a href="tel:+33478471930" class="header-phone">04 78 47 19 30</a>
-        <a href="#estimateur" class="btn btn-primary btn-sm">Estimer mon jardin</a>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </div>
-
-    <div class="mobile-nav" id="mobileNav" hidden>
-      <div class="container mobile-nav-inner">
-        <a href="#etudes-de-cas">Études de cas</a>
-        <a href="#bureau-3d">Bureau d’étude 3D</a>
-        <a href="#estimateur">Estimateur jardin</a>
-        <a href="#engagements">Savoir-faire</a>
-        <a href="tel:+33478471930" class="mobile-phone">04 78 47 19 30</a>
-      </div>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-layout">
-        <div class="hero-content">
-          <p class="eyebrow">Architectes Paysagistes · Bureau d’étude 3D · Adhérent Unep</p>
-          <h1>Des jardins d’architecture, enracinés dans la pierre et le vivant.</h1>
-          <p class="hero-lead">
-            De Saint-Didier-au-Mont-d’Or aux coteaux du Beaujolais, Terres &amp; Bosquets dessine en 3D et réalise vos aménagements extérieurs : terrasses bois ou pierre dorée, murets pierre sèche et palettes botaniques sobres en eau.
-          </p>
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <nav class="mobile-nav" aria-label="Navigation mobile">
+      <a href="#avant-apres">Chantiers Avant / Après</a>
+      <a href="#quatre-saisons">Palette Quatre Saisons</a>
+      <a href="#methode">Méthode d'atelier</a>
+      <a href="#simulateur">Simulateur paysager</a>
+      <a href="#visite">Planifier une visite</a>
+    </nav>
+    <div class="mobile-meta">
+      <p>22, Rue de l'Orangerie — 78000 Versailles</p>
+      <p>01 39 51 44 18 · atelier@terres-et-bosquets.fr</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- 1. HERO ÉDITORIAL ASYMÉTRIQUE -->
+    <section class="hero" id="top">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-coords">
+            <span>Architectes paysagistes DPLG</span>
+            <span class="coord-dot" aria-hidden="true"></span>
+            <span>Versailles, Saint-Nom, Louveciennes</span>
+          </div>
+
+          <h1 class="hero-title">Dessiner des jardins qui mûrissent avec la maison.</h1>
+
+          <p class="hero-lead">Nous transformons des parcelles nues ou vieillissantes en paysages habités : pierre naturelle, strates arborées locales et floraisons mesurées sur les douze mois de l'année.</p>
+
           <div class="hero-actions">
-            <a href="#estimateur" class="btn btn-primary">Estimer mon aménagement</a>
-            <a href="#etudes-de-cas" class="btn btn-outline">Voir les études de cas</a>
+            <a href="#avant-apres" class="btn btn-slate">Comparer Avant / Après</a>
+            <a href="#simulateur" class="btn btn-outline">Estimer mon projet</a>
+          </div>
+
+          <dl class="hero-stats">
+            <div>
+              <dt>Jardins livrés</dt>
+              <dd>48</dd>
+            </div>
+            <div>
+              <dt>Garantie reprise</dt>
+              <dd>24 mois</dd>
+            </div>
+            <div>
+              <dt>Essences rustiques</dt>
+              <dd>100 %</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <img src="../../assets/img/n4_terres_bosquets_hero.jpg" alt="Jardin paysager contemporain avec allées minérales et massifs de vivaces" loading="eager">
+          <div class="hero-caption">
+            <span>Villa Saint-Nom-la-Bretèche · 950 m²</span>
+            <span>Livraison automne 2025</span>
           </div>
         </div>
-
-        <figure class="hero-figure">
-          <img
-            src="../../assets/img/n4_terres_bosquets_hero.jpg"
-            alt="Jardin paysager contemporain avec murets en pierre sèche, terrasse bois et plantations méditerranéennes"
-            width="1200"
-            height="800"
-          >
-          <figcaption>
-            <span>Domaine de Saint-Didier — Monts d’Or (650 m²)</span>
-            <span>Pierre dorée, ipé &amp; jardin sec</span>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="container">
-        <ul class="trust-strip">
-          <li><strong>Bureau d’étude intégré</strong><span>Plans masses, coupes altimétriques et rendus 3D photoréalistes</span></li>
-          <li><strong>Équipes internes qualifiées</strong><span>Maçons paysagistes, menuisiers terrasse et pépiniéristes</span></li>
-          <li><strong>Adhérent Unep</strong><span>Garantie de reprise végétale 1 an et décennale ouvrages</span></li>
-          <li><strong>Palettes climatiques</strong><span>Essences adaptées aux étés chauds du couloir rhodanien</span></li>
-        </ul>
       </div>
     </section>
 
-    <section class="section section-sand" id="etudes-de-cas">
+    <!-- 2. COMPARATEUR INTERACTIF AVANT / APRÈS -->
+    <section class="section section-stone" id="avant-apres">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Études de cas &amp; budgets transparents</p>
-          <h2>Trois jardins réalisés dans l’Ouest lyonnais et le Beaujolais</h2>
-          <p class="section-intro">
-            Parce qu’un projet paysager s’évalue à sa justesse constructive et à sa lisibilité financière, nous partageons les surfaces, essences végétales et budgets réels de trois chantiers livrés.
-          </p>
-        </div>
-
-        <div class="cases-list" id="casesList">
-          <!-- Case 1 -->
-          <article class="case-row">
-            <figure class="case-media">
-              <img src="../../assets/img/n4_terres_bosquets_hero.jpg" alt="Aménagement paysager en pierre sèche et terrasse bois dans les Monts d'Or" loading="lazy">
-            </figure>
-            <div class="case-body">
-              <div class="case-meta-top">
-                <span class="case-location">Monts d’Or · Saint-Didier</span>
-                <span class="case-surface">650 m² aménagés</span>
-              </div>
-              <h3>Terrasses en pierre dorée &amp; restanque sèche</h3>
-              <p class="case-summary">
-                Restructuration complète d’une parcelle en pente douce autour d’une maison de famille. Création de trois plateaux reliés par des murets en pierre sèche du Beaujolais, terrasse repas en ipé et massif sec structuré.
-              </p>
-              <dl class="case-facts">
-                <div>
-                  <dt>Essences végétales</dt>
-                  <dd>Quercus ilex (Chêne vert), Olea europaea, Stipa tenuissima, Lavandula angustifolia, Perovskia, Romarin rampant</dd>
-                </div>
-                <div>
-                  <dt>Ouvrages clés</dt>
-                  <dd>55 m² terrasse bois ipé · 22 ml murets pierre sèche · Arrosage goutte-à-goutte enterré · 18 points LED</dd>
-                </div>
-                <div>
-                  <dt>Budget total livré</dt>
-                  <dd class="case-budget">48 500 € TTC <small>(dont étude 3D, terrassement, maçonnerie et végétaux)</small></dd>
-                </div>
-              </dl>
-              <button type="button" class="btn-text load-preset-btn" data-preset="monts-dor">
-                Charger un projet similaire dans l’estimateur →
-              </button>
-            </div>
-          </article>
-
-          <!-- Case 2 -->
-          <article class="case-row case-row-reverse">
-            <figure class="case-media">
-              <img src="../../assets/img/gal_pool_jardin.jpg" alt="Jardin contemporain paysager autour d'une piscine à Écully" loading="lazy">
-            </figure>
-            <div class="case-body">
-              <div class="case-meta-top">
-                <span class="case-location">Écully · Ouest Lyonnais</span>
-                <span class="case-surface">400 m² aménagés</span>
-              </div>
-              <h3>Villa des Cèdres : écrin botanique contemporain</h3>
-              <p class="case-summary">
-                Mise en scène paysagère d’une villa récente pour adoucir les vis-à-vis et prolonger le séjour. Dallage grès cérame sur plots, haies libres persistantes, éclairage nocturne rasant et gazon de placage.
-              </p>
-              <dl class="case-facts">
-                <div>
-                  <dt>Essences végétales</dt>
-                  <dd>Acer palmatum (Érable du Japon), Pittosporum tobira, Muhlenbergia capillaris, Agapanthe, Osmanthus</dd>
-                </div>
-                <div>
-                  <dt>Ouvrages clés</dt>
-                  <dd>42 m² grès cérame grand format · Clôture architecturale · Arrosage automatique connecté · Éclairage LED</dd>
-                </div>
-                <div>
-                  <dt>Budget total livré</dt>
-                  <dd class="case-budget">34 200 € TTC <small>(durée chantier : 4 semaines)</small></dd>
-                </div>
-              </dl>
-              <button type="button" class="btn-text load-preset-btn" data-preset="ecully">
-                Charger un projet similaire dans l’estimateur →
-              </button>
-            </div>
-          </article>
-
-          <!-- Case 3 -->
-          <article class="case-row">
-            <figure class="case-media">
-              <img src="../../assets/img/gal_pool_naturelle.jpg" alt="Grand jardin paysager minéral et végétal à Villefranche-sur-Saône" loading="lazy">
-            </figure>
-            <div class="case-body">
-              <div class="case-meta-top">
-                <span class="case-location">Villefranche · Pierres Dorées</span>
-                <span class="case-surface">900 m² aménagés</span>
-              </div>
-              <h3>Clos des Pierres Dorées : jardin de réception &amp; cuisine d’été</h3>
-              <p class="case-summary">
-                Transformation d’un vaste terrain nu en jardin nourricier et minéral. Pavage pierre naturelle, cuisine d’été maçonnée avec espace brasero, prairie fleurie rustique et alignement de cyprès de Florence.
-              </p>
-              <dl class="case-facts">
-                <div>
-                  <dt>Essences végétales</dt>
-                  <dd>Cupressus sempervirens, Amelanchier lamarckii, Pennisetum, Sauge de Russie, Figuier, Thym serpolet</dd>
-                </div>
-                <div>
-                  <dt>Ouvrages clés</dt>
-                  <dd>70 m² pierre naturelle · 28 ml murets pierre sèche · Cuisine d’été équipée · Arrosage &amp; éclairage complets</dd>
-                </div>
-                <div>
-                  <dt>Budget total livré</dt>
-                  <dd class="case-budget">67 800 € TTC <small>(durée chantier : 7 semaines)</small></dd>
-                </div>
-              </dl>
-              <button type="button" class="btn-text load-preset-btn" data-preset="villefranche">
-                Charger un projet similaire dans l’estimateur →
-              </button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="bureau-3d">
-      <div class="container">
-        <div class="studio-grid">
+        <div class="section-header-row">
           <div>
-            <p class="eyebrow">Bureau d’étude paysager intégré</p>
-            <h2>Visualisez votre jardin au fil des saisons avant le premier coup de pelle</h2>
-            <p class="section-intro">
-              Chaque chantier débute par une mission d’architecture paysagère complète. Le coût de l’étude 3D est intégralement déduit lorsque nous réalisons les travaux.
-            </p>
+            <h2 class="section-title">De la terre nue au jardin composé</h2>
+            <p class="section-lead">Faites glisser le curseur — à la souris, au doigt ou avec les flèches du clavier — pour mesurer la métamorphose complète d'une parcelle après nos travaux de modelage, maçonnerie et plantation.</p>
           </div>
-          <ol class="studio-steps">
-            <li>
-              <span class="step-num">01</span>
-              <div>
-                <h3>Diagnostic sol &amp; topographie</h3>
-                <p>Relevé laser des niveaux, analyse de la terre végétale, exposition au vent du nord et gestion des eaux pluviales.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">02</span>
-              <div>
-                <h3>Plan masse &amp; modélisation 3D</h3>
-                <p>Perspectives réalistes jour/nuit, coupes techniques des murets et simulation de la croissance végétale à 5 ans.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">03</span>
-              <div>
-                <h3>Palette végétale &amp; chiffrage détaillé</h3>
-                <p>Sélection des sujets en pépinière régionale et devis transparent ventilé par lot (maçonnerie, terrasse, végétal).</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
 
-    <section class="section section-estimator" id="estimateur">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Estimateur d’aménagement de jardin · Tarifs 2026</p>
-          <h2>Composez votre projet et obtenez une ventilation budgétaire immédiate</h2>
-          <p class="section-intro">
-            Ajustez vos surfaces, matériaux et équipements pour situer précisément l’investissement global (TTC, fourniture et pose comprises par nos équipes).
-          </p>
+          <div class="case-switcher" role="tablist" aria-label="Sélectionner une étude de cas Avant Après">
+            <button type="button" class="case-tab is-active" role="tab" aria-selected="true" data-case="saint-nom">
+              <span class="case-tab-name">Villa Saint-Nom-la-Bretèche</span>
+              <span class="case-tab-meta">950 m² · 11 sem.</span>
+            </button>
+            <button type="button" class="case-tab" role="tab" aria-selected="false" data-case="louveciennes">
+              <span class="case-tab-name">Domaine de Louveciennes</span>
+              <span class="case-tab-meta">Jardin, terrasse bois &amp; bassin · 1 400 m²</span>
+            </button>
+          </div>
         </div>
 
-        <div class="estimator-grid">
-          <div class="estimator-controls">
-            <!-- Bloc 1 : Surfaces -->
-            <div class="control-block">
-              <h3>1. Surface globale &amp; terrasse</h3>
+        <div class="compare-layout">
+          <!-- Rideau Avant / Après -->
+          <div class="compare-stage">
+            <div class="compare-viewport" id="compare-viewport">
+              <!-- Image APRÈS (fond) -->
+              <img id="compare-after-img" class="compare-img" src="../../assets/img/n4_terres_bosquets_hero.jpg" alt="Jardin aménagé après travaux paysagers">
 
-              <div class="slider-field">
-                <div class="slider-top">
-                  <label for="gardenArea">Surface totale de jardin à aménager</label>
-                  <output id="gardenAreaOut" for="gardenArea">450 m²</output>
-                </div>
-                <input type="range" id="gardenArea" min="50" max="1500" step="25" value="450">
-                <div class="slider-ticks">
-                  <span>50 m²</span>
-                  <span>500 m²</span>
-                  <span>1 000 m²</span>
-                  <span>1 500 m²</span>
-                </div>
+              <!-- Image AVANT (calque découpé) -->
+              <div class="compare-before-layer" id="compare-before-layer">
+                <img id="compare-before-img" class="compare-img" src="../../assets/img/gal_jardin_avant.jpg" alt="Jardin en cours de rénovation avant aménagement paysager">
               </div>
 
-              <div class="slider-field">
-                <div class="slider-top">
-                  <label for="terraceArea">Surface de terrasse &amp; allées minérales</label>
-                  <output id="terraceAreaOut" for="terraceArea">45 m²</output>
-                </div>
-                <input type="range" id="terraceArea" min="0" max="120" step="5" value="45">
-                <div class="slider-ticks">
-                  <span>0 m²</span>
-                  <span>40 m²</span>
-                  <span>80 m²</span>
-                  <span>120 m²</span>
-                </div>
-              </div>
+              <!-- Étiquettes propres -->
+              <span class="compare-tag tag-before">Avant · Jardin en rénovation</span>
+              <span class="compare-tag tag-after" id="compare-after-tag">Après · Jardin livré</span>
 
-              <div class="segment-group">
-                <span class="segment-label">Revêtement de terrasse</span>
-                <div class="segment-grid">
-                  <label class="segment-option">
-                    <input type="radio" name="terraceMaterial" value="ipe" checked>
-                    <span>
-                      <strong>Bois Ipé</strong>
-                      <small>235 € / m² posé</small>
-                    </span>
-                  </label>
-                  <label class="segment-option">
-                    <input type="radio" name="terraceMaterial" value="gres">
-                    <span>
-                      <strong>Grès cérame</strong>
-                      <small>170 € / m² posé</small>
-                    </span>
-                  </label>
-                  <label class="segment-option">
-                    <input type="radio" name="terraceMaterial" value="pierre">
-                    <span>
-                      <strong>Pierre naturelle</strong>
-                      <small>220 € / m² posé</small>
-                    </span>
-                  </label>
+              <!-- Poignée glissable accessible clavier -->
+              <div
+                class="compare-divider"
+                id="compare-divider"
+                role="slider"
+                tabindex="0"
+                aria-label="Position du rideau de comparaison Avant / Après"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="50"
+              >
+                <div class="compare-line"></div>
+                <div class="compare-knob" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l-6-6 6-6"/><path d="M15 6l6 6-6 6"/></svg>
                 </div>
               </div>
             </div>
 
-            <!-- Bloc 2 : Maçonnerie -->
-            <div class="control-block">
-              <h3>2. Maçonnerie paysagère &amp; délimitations</h3>
-
-              <div class="slider-field">
-                <div class="slider-top">
-                  <label for="wallMeters">Murets en pierre sèche ou soutènement</label>
-                  <output id="wallMetersOut" for="wallMeters">14 ml</output>
-                </div>
-                <input type="range" id="wallMeters" min="0" max="40" step="2" value="14">
-                <div class="slider-ticks">
-                  <span>0 ml</span>
-                  <span>15 ml</span>
-                  <span>30 ml</span>
-                  <span>40 ml</span>
-                </div>
-              </div>
-
-              <label class="toggle-card">
-                <input type="checkbox" id="optFence">
-                <span class="toggle-text">
-                  <strong>Clôture paysagère &amp; brise-vue</strong>
-                  <span>Panneaux aluminium thermolaqué ou ganivelle châtaignier + portillon (forfait proportionnel à la parcelle).</span>
-                </span>
-                <span class="toggle-price" id="fencePriceHint">+ 4 600 €</span>
-              </label>
-            </div>
-
-            <!-- Bloc 3 : Végétal & Eau -->
-            <div class="control-block">
-              <h3>3. Strate végétale, pelouse &amp; arrosage</h3>
-
-              <div class="segment-group">
-                <span class="segment-label">Densité des massifs &amp; arbres sujets</span>
-                <div class="segment-grid">
-                  <label class="segment-option">
-                    <input type="radio" name="plantDensity" value="epure">
-                    <span>
-                      <strong>Épuré</strong>
-                      <small>Jeunes plants &amp; paillage</small>
-                    </span>
-                  </label>
-                  <label class="segment-option">
-                    <input type="radio" name="plantDensity" value="equilibre" checked>
-                    <span>
-                      <strong>Équilibré</strong>
-                      <small>Arbustes + 2 à 4 sujets</small>
-                    </span>
-                  </label>
-                  <label class="segment-option">
-                    <input type="radio" name="plantDensity" value="foisonnant">
-                    <span>
-                      <strong>Foisonnant</strong>
-                      <small>Sujets adultes matures</small>
-                    </span>
-                  </label>
-                </div>
-              </div>
-
-              <div class="toggle-stack">
-                <label class="toggle-card">
-                  <input type="checkbox" id="optLawn" checked>
-                  <span class="toggle-text">
-                    <strong>Gazon de placage ou prairie rustique</strong>
-                    <span>Préparation du sol, amendement organique et pose de rouleaux ou semis sec résistant.</span>
-                  </span>
-                  <span class="toggle-price" id="lawnPriceHint">+ 3 800 €</span>
-                </label>
-
-                <label class="toggle-card">
-                  <input type="checkbox" id="optIrrigation" checked>
-                  <span class="toggle-text">
-                    <strong>Arrosage automatique enterré piloté</strong>
-                    <span>Goutte-à-goutte massif + tuyères réglées avec sonde pluie pour économiser 40 % d’eau.</span>
-                  </span>
-                  <span class="toggle-price" id="irrigationPriceHint">+ 3 100 €</span>
-                </label>
-              </div>
-            </div>
-
-            <!-- Bloc 4 : Vie extérieure -->
-            <div class="control-block">
-              <h3>4. Éclairage nocturne &amp; espaces de réception</h3>
-
-              <label class="toggle-card">
-                <input type="checkbox" id="optLighting" checked>
-                <span class="toggle-text">
-                  <strong>Éclairage paysager LED basse tension (12V)</strong>
-                  <span>Mise en lumière des arbres remarquables, balisage des pas japonais et marches de terrasse.</span>
-                </span>
-                <span class="toggle-price">+ 2 600 €</span>
-              </label>
-
-              <div class="segment-group segment-mt">
-                <span class="segment-label">Cuisine d’été ou espace brasero</span>
-                <div class="segment-grid">
-                  <label class="segment-option">
-                    <input type="radio" name="outdoorLiving" value="none" checked>
-                    <span>
-                      <strong>Aucun</strong>
-                      <small>Inclus : 0 €</small>
-                    </span>
-                  </label>
-                  <label class="segment-option">
-                    <input type="radio" name="outdoorLiving" value="brasero">
-                    <span>
-                      <strong>Espace brasero</strong>
-                      <small>Banquette pierre &amp; gravier</small>
-                    </span>
-                  </label>
-                  <label class="segment-option">
-                    <input type="radio" name="outdoorLiving" value="cuisine">
-                    <span>
-                      <strong>Cuisine d’été</strong>
-                      <small>Plan béton, évier, plancha</small>
-                    </span>
-                  </label>
-                </div>
-              </div>
+            <div class="compare-hint-bar">
+              <span>Glisser horizontalement ou utiliser les touches ← / →</span>
+              <span class="compare-pct" id="compare-pct">50 % Avant · 50 % Après</span>
             </div>
           </div>
 
-          <!-- Sticky Live Budget + Booking -->
-          <aside class="estimator-sidebar">
-            <div class="budget-sheet" id="printableSheet">
-              <div class="sheet-head">
-                <p class="sheet-eyebrow">Estimation indicative TTC · 2026</p>
-                <strong class="budget-range" id="budgetRange">34 900 € – 41 200 €</strong>
-                <p class="budget-meta" id="budgetMeta">Jardin de 450 m² · Durée chantier estimée : 4 à 5 semaines</p>
+          <!-- Fiche technique du chantier sélectionné -->
+          <aside class="case-dossier" aria-live="polite">
+            <h3 class="dossier-title" id="case-title">Villa Saint-Nom-la-Bretèche</h3>
+            <p class="dossier-desc" id="case-desc">Parcelle de construction neuve livrée en terre de remblai compactée. Nous avons restructuré les niveaux par un muret en pierre calcaire, tracé une allée drainante et planté 420 sujets vivaces et arbustifs pour créer de l'intimité dès le premier printemps.</p>
+
+            <dl class="dossier-metrics">
+              <div>
+                <dt>Surface traitée</dt>
+                <dd id="case-surface">950 m²</dd>
               </div>
-
-              <!-- Proportion stacked bar -->
-              <div class="ratio-bar" aria-hidden="true">
-                <span class="ratio-seg seg-study" id="barStudy"></span>
-                <span class="ratio-seg seg-masonry" id="barMasonry"></span>
-                <span class="ratio-seg seg-terrace" id="barTerrace"></span>
-                <span class="ratio-seg seg-plants" id="barPlants"></span>
+              <div>
+                <dt>Durée chantier</dt>
+                <dd id="case-duration">11 semaines</dd>
               </div>
-
-              <dl class="ventilation-list">
-                <div class="vent-row">
-                  <dt><span class="dot dot-study"></span>Étude paysagère &amp; plans 3D</dt>
-                  <dd id="costStudy">2 200 €</dd>
-                </div>
-                <div class="vent-row">
-                  <dt><span class="dot dot-masonry"></span>Terrassement &amp; Maçonnerie</dt>
-                  <dd id="costMasonry">8 900 €</dd>
-                </div>
-                <div class="vent-row">
-                  <dt><span class="dot dot-terrace"></span>Terrasse &amp; Revêtements</dt>
-                  <dd id="costTerrace">10 600 €</dd>
-                </div>
-                <div class="vent-row">
-                  <dt><span class="dot dot-plants"></span>Végétal, Arrosage &amp; Éclairage</dt>
-                  <dd id="costPlants">14 400 €</dd>
-                </div>
-              </dl>
-
-              <p class="sheet-summary-text" id="sheetSummaryText"></p>
-
-              <div class="sheet-actions no-print">
-                <button type="button" class="btn btn-outline btn-full" id="printRecapBtn">Imprimer le récapitulatif A4</button>
+              <div>
+                <dt>Ouvrages minéraux</dt>
+                <dd id="case-mineral">Terrasse calcaire 65 m² &amp; pas japonais</dd>
               </div>
-
-              <hr class="sheet-divider no-print">
-
-              <!-- Prise de RDV visite sur site -->
-              <form class="visit-form no-print" id="visitForm" novalidate>
-                <h4>Réserver une visite sur site</h4>
-                <p class="visit-intro">Un architecte paysagiste se déplace sur votre parcelle (Lyon, Monts d’Or, Beaujolais) pour affiner cette estimation.</p>
-
-                <div class="visit-field">
-                  <label for="visitCity">Commune du jardin *</label>
-                  <input type="text" id="visitCity" placeholder="Ex. Champagne-au-Mont-d’Or, Écully..." required>
-                </div>
-                <div class="visit-field-row">
-                  <div class="visit-field">
-                    <label for="visitTerrain">Configuration</label>
-                    <select id="visitTerrain">
-                      <option value="Terrain neuf à créer">Terrain neuf à créer</option>
-                      <option value="Refonte de jardin existant">Refonte de jardin existant</option>
-                      <option value="Parcelle en pente / restanques">Parcelle en pente / restanques</option>
-                    </select>
-                  </div>
-                  <div class="visit-field">
-                    <label for="visitTiming">Période souhaitée</label>
-                    <select id="visitTiming">
-                      <option value="Printemps 2027">Printemps 2027</option>
-                      <option value="Automne 2027">Automne 2027</option>
-                      <option value="Dès que possible">Dès que possible</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="visit-field">
-                  <label for="visitName">Votre nom *</label>
-                  <input type="text" id="visitName" placeholder="Ex. Sophie &amp; Julien Laurent" required>
-                </div>
-                <div class="visit-field-row">
-                  <div class="visit-field">
-                    <label for="visitPhone">Téléphone *</label>
-                    <input type="tel" id="visitPhone" placeholder="06 00 00 00 00" required>
-                  </div>
-                  <div class="visit-field">
-                    <label for="visitEmail">Email *</label>
-                    <input type="email" id="visitEmail" placeholder="nom@domaine.fr" required>
-                  </div>
-                </div>
-
-                <p class="form-error" id="visitError" role="alert" hidden></p>
-                <button type="submit" class="btn btn-primary btn-full">Demander ma visite paysagère</button>
-              </form>
-
-              <div class="visit-success" id="visitSuccess" hidden>
-                <h4>Demande de rendez-vous confirmée</h4>
-                <p id="visitSuccessText"></p>
-                <button type="button" class="btn btn-outline btn-sm no-print" id="printAfterBookingBtn">Imprimer mon dossier</button>
+              <div>
+                <dt>Gestion de l'eau</dt>
+                <dd id="case-water">Cuve enterrée 5 000 L + goutte-à-goutte</dd>
               </div>
+            </dl>
 
-              <p class="print-only-footer">
-                Estimation indicative Terres &amp; Bosquets (TVA 20 % / 10 % selon travaux) établie le <span id="printDate"></span>. Agence : 18 Route de Limonest, 69370 Saint-Didier-au-Mont-d’Or — Tél. 04 78 47 19 30 — Adhérent Unep.
-              </p>
+            <div class="dossier-species">
+              <h4>Palette botanique implantée</h4>
+              <ul id="case-species-list">
+                <li><em>Carpinus betulus</em> — Charme en cépée architecturée</li>
+                <li><em>Hydrangea paniculata</em> — Hortensia paniculé blanc</li>
+                <li><em>Stipa tenuissima</em> — Cheveux d'ange dorés</li>
+                <li><em>Cornus kousa</em> — Cornouiller du Japon</li>
+                <li><em>Thymus serpyllum</em> — Thym serpolet couvre-sol</li>
+              </ul>
             </div>
           </aside>
         </div>
       </div>
     </section>
 
-    <section class="section section-sand" id="engagements">
+    <!-- 3. EXPLORATEUR BOTANIQUE 4 SAISONS -->
+    <section class="section section-botanical" id="quatre-saisons" data-season="printemps">
       <div class="container">
-        <div class="engagements-grid">
+        <div class="season-header">
           <div>
-            <p class="eyebrow">Écologie &amp; Pérennité</p>
-            <h2>Un jardin conçu pour s’embellir sans dépendre d’un arrosage intensif</h2>
+            <h2 class="section-title section-title-light">Un jardin pensé pour quatre saisons</h2>
+            <p class="season-lead">Un paysage réussi ne s'éteint pas en octobre. Explorez comment nos compositions évoluent mois après mois entre floraisons printanières, fraîcheur d'ombre, feuillages cuivrés et silhouettes hivernales.</p>
           </div>
-          <div class="engagements-cols">
-            <div>
-              <h3>Sols vivants &amp; paillages minéraux</h3>
-              <p>Décompactage mécanique respectueux de la microfaune, apport de compost local criblé et paillage pouzzolane ou ardoise pour conserver l’humidité estivale.</p>
+
+          <div class="season-tabs" role="tablist" aria-label="Saisons du jardin">
+            <button type="button" class="season-tab is-active" role="tab" aria-selected="true" data-season-btn="printemps">Printemps</button>
+            <button type="button" class="season-tab" role="tab" aria-selected="false" data-season-btn="ete">Été</button>
+            <button type="button" class="season-tab" role="tab" aria-selected="false" data-season-btn="automne">Automne</button>
+            <button type="button" class="season-tab" role="tab" aria-selected="false" data-season-btn="hiver">Hiver</button>
+          </div>
+        </div>
+
+        <div class="season-board" id="season-board" aria-live="polite">
+          <div class="season-ambiance">
+            <div class="season-month-bar">
+              <span id="season-months">Mars · Avril · Mai</span>
+              <span id="season-light">Lumière oblique claire · Sol humide</span>
             </div>
-            <div>
-              <h3>Pépinières de proximité</h3>
-              <p>Plus de 85 % de nos arbres, graminées et vivaces proviennent de producteurs d’Auvergne-Rhône-Alpes et de la vallée du Rhône, acclimatés aux gels hivernaux.</p>
+            <h3 class="season-headline" id="season-headline">Éveil des bulbes, jeunes pousses vert tendre et floraisons blanches.</h3>
+            <p class="season-story" id="season-story">Les cépées d'amélanchiers ouvrent la saison d'une nuée blanche avant même l'apparition des feuilles, relayées par les narcisses botaniques et les jeunes frondes de fougères sous couvert d'arbres.</p>
+
+            <div class="palette-strip" id="season-swatches" aria-label="Nuancier chromatique de la saison"></div>
+
+            <div class="season-care">
+              <span class="care-label">Geste d'entretien</span>
+              <p id="season-care-text">Taille légère des graminées sèches début mars, paillage organique en BRF de 6 cm pour retenir la fraîcheur printanière.</p>
             </div>
           </div>
+
+          <div class="season-species-panel">
+            <div class="species-panel-head">
+              <span>Essences phares de la saison</span>
+              <span id="season-temp">Rusticité zone 7b · Yvelines</span>
+            </div>
+            <div class="species-rows" id="season-species-rows"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MÉTHODE D'ATELIER & GALERIE -->
+    <section class="section section-paper" id="methode">
+      <div class="container">
+        <div class="method-grid">
+          <div class="method-left">
+            <h2 class="section-title">De la géologie du terrain à la maturité végétale</h2>
+            <p class="method-intro">Nous concevons et réalisons en interne, sans sous-traitance anonyme. Nos équipes de maçons paysagistes et jardiniers travaillent à partir des plans d'exécution dessinés à l'atelier de Versailles.</p>
+            <figure class="method-photo">
+              <img src="../../assets/img/gal_pool_jardin.jpg" alt="Jardin paysager, terrasse bois, muret en pierre sèche et intégration bassin au Domaine de Louveciennes" loading="lazy">
+              <figcaption>Jardin paysager, terrasse bois &amp; intégration bassin · Domaine de Louveciennes</figcaption>
+            </figure>
+          </div>
+
+          <div class="method-right">
+            <ol class="steps-list">
+              <li>
+                <span class="step-index">01</span>
+                <div>
+                  <h3>Diagnostic pédologique &amp; relevé</h3>
+                  <p>Analyse de la nature du sol (argilo-calcaire, limons des Yvelines), exposition au vent, vues à cadrer ou à filtrer et relevé altimétrique complet.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-index">02</span>
+                <div>
+                  <h3>Plan masse, coupes &amp; palette</h3>
+                  <p>Présentation en atelier du plan d'aménagement, des échantillons de pierres et bois, du calepinage d'éclairage nocturne et de la liste botanique détaillée.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-index">03</span>
+                <div>
+                  <h3>Maçonnerie paysagère &amp; plantations</h3>
+                  <p>Préparation profonde des sols, drainage, pose des terrasses et murets, installation de l'arrosage enterré puis plantation de sujets sélectionnés en pépinière.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-index">04</span>
+                <div>
+                  <h3>Suivi d'accompagnement 24 mois</h3>
+                  <p>Quatre visites saisonnières incluses durant les deux premières années pour ajuster l'arrosage, guider la reprise racinaire et former les charpentières.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SIMULATEUR D'AMÉNAGEMENT PAYSAGER -->
+    <section class="section section-stone" id="simulateur">
+      <div class="container">
+        <div class="sim-header">
+          <h2 class="section-title">Simulateur d'aménagement paysager</h2>
+          <p class="section-lead">Paramétrez la surface de votre parcelle et vos ouvrages clés pour obtenir un ordre de grandeur budgétaire transparent et imprimer votre étude A4.</p>
+        </div>
+
+        <div class="sim-grid">
+          <div class="sim-controls">
+            <!-- Surface -->
+            <div class="sim-block">
+              <div class="sim-label-row">
+                <label for="sim-area">Surface de jardin à aménager</label>
+                <strong id="sim-area-val">650 m²</strong>
+              </div>
+              <input type="range" id="sim-area" min="250" max="2500" step="50" value="650">
+              <div class="range-ticks">
+                <span>250 m²</span>
+                <span>1 000 m²</span>
+                <span>1 750 m²</span>
+                <span>2 500 m²</span>
+              </div>
+            </div>
+
+            <!-- Terrasse & Minéral -->
+            <div class="sim-block">
+              <span class="sim-block-title">Terrasse &amp; ouvrages minéraux</span>
+              <div class="sim-choices" role="radiogroup" aria-label="Terrasse et ouvrages minéraux">
+                <button type="button" class="sim-choice" data-terrace="none" aria-pressed="false">
+                  <span>Allées gravillonnées</span>
+                  <small>Stabilisé drainant</small>
+                </button>
+                <button type="button" class="sim-choice is-active" data-terrace="calcaire" aria-pressed="true">
+                  <span>Pierre calcaire 45 m²</span>
+                  <small>Bourgogne / Comblanchien</small>
+                </button>
+                <button type="button" class="sim-choice" data-terrace="mixte" aria-pressed="false">
+                  <span>Grès &amp; bois 85 m²</span>
+                  <small>Terrasse + pas japonais</small>
+                </button>
+              </div>
+            </div>
+
+            <!-- Densité Végétale -->
+            <div class="sim-block">
+              <span class="sim-block-title">Strate végétale &amp; massifs</span>
+              <div class="sim-choices" role="radiogroup" aria-label="Densité des plantations">
+                <button type="button" class="sim-choice" data-planting="vivaces" aria-pressed="false">
+                  <span>Massifs vivaces</span>
+                  <small>Jeunes sujets &amp; graminées</small>
+                </button>
+                <button type="button" class="sim-choice is-active" data-planting="equilibre" aria-pressed="true">
+                  <span>Cépées &amp; massifs</span>
+                  <small>Équilibre immédiat</small>
+                </button>
+                <button type="button" class="sim-choice" data-planting="mature" aria-pressed="false">
+                  <span>Sujets matures</span>
+                  <small>Arbres 4–5 m &amp; sous-bois</small>
+                </button>
+              </div>
+            </div>
+
+            <!-- Options techniques -->
+            <div class="sim-block">
+              <span class="sim-block-title">Équipements &amp; mise en scène</span>
+              <div class="sim-checks">
+                <label class="check-row">
+                  <input type="checkbox" id="sim-irrigation" checked>
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-label">Arrosage automatique enterré piloté (goutte-à-goutte &amp; pluviomètre)</span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" id="sim-lighting" checked>
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-label">Éclairage nocturne basse tension 2700K (bornes &amp; spots cépées)</span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" id="sim-wall">
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-label">Muret de soutènement en pierre sèche (12 ml)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Récapitulatif Chiffré -->
+          <aside class="sim-summary">
+            <div class="summary-top">
+              <span>Estimation indicative TTC</span>
+              <span id="sim-duration">Durée estimée : 7 à 9 sem.</span>
+            </div>
+            <div class="summary-total" id="sim-total">36 400 € – 41 900 €</div>
+
+            <dl class="summary-breakdown">
+              <div>
+                <dt>Préparation sols &amp; gazon rustique</dt>
+                <dd id="bd-soil">9 750 €</dd>
+              </div>
+              <div>
+                <dt>Terrasse &amp; cheminements minéraux</dt>
+                <dd id="bd-mineral">11 800 €</dd>
+              </div>
+              <div>
+                <dt>Végétaux, arbres &amp; plantations</dt>
+                <dd id="bd-plants">8 450 €</dd>
+              </div>
+              <div>
+                <dt>Arrosage, éclairage &amp; ouvrages</dt>
+                <dd id="bd-equip">6 400 €</dd>
+              </div>
+            </dl>
+
+            <p class="summary-disclaimer">Étude de conception DPLG incluse et déduite en cas de réalisation. TVA 10 % ou 20 % appliquée selon la nature des travaux (aménagement neuf vs propriété de plus de 2 ans).</p>
+
+            <div class="summary-actions">
+              <button type="button" class="btn btn-slate" id="btn-print-landscape">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <span>Imprimer mon étude A4</span>
+              </button>
+              <a href="#visite" class="btn btn-outline">Planifier une visite sur parcelle</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT / VISITE -->
+    <section class="section section-paper" id="visite">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-left">
+            <h2 class="section-title">Rencontrons-nous dans votre jardin</h2>
+            <p class="contact-lead">Nous nous déplaçons à Versailles, Saint-Nom-la-Bretèche, Louveciennes, Saint-Germain-en-Laye, Vallée de Chevreuse et Ouest parisien pour une première lecture du site.</p>
+
+            <div class="contact-recap">
+              <div class="recap-head">
+                <span>Simulation jointe</span>
+                <a href="#simulateur">Ajuster</a>
+              </div>
+              <p id="contact-sim-line">650 m² · Pierre calcaire 45 m² · Cépées &amp; massifs · Arrosage · Éclairage 2700K</p>
+              <strong id="contact-sim-budget">36 400 € – 41 900 € TTC</strong>
+            </div>
+
+            <div class="contact-address">
+              <p><strong>Atelier Terres &amp; Bosquets</strong></p>
+              <p>22, Rue de l'Orangerie — 78000 Versailles</p>
+              <p>01 39 51 44 18 · atelier@terres-et-bosquets.fr</p>
+            </div>
+          </div>
+
+          <form class="visit-form" id="visit-form" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="v-name">Nom et prénom</label>
+                <input id="v-name" name="name" type="text" required placeholder="Hélène &amp; Marc Valois">
+              </div>
+              <div class="field">
+                <label for="v-phone">Téléphone</label>
+                <input id="v-phone" name="phone" type="tel" required placeholder="06 45 12 88 90">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="v-email">Adresse e-mail</label>
+                <input id="v-email" name="email" type="email" required placeholder="nom@domaine.fr">
+              </div>
+              <div class="field">
+                <label for="v-city">Commune</label>
+                <input id="v-city" name="city" type="text" required placeholder="Versailles, Marly, Garches...">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="v-context">État actuel du terrain &amp; souhaits</label>
+              <textarea id="v-context" name="context" rows="3" placeholder="Jardin en fin de construction, vis-à-vis à filtrer, souhait d'un coin repas ombragé..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-slate">Demander une visite conseil</button>
+              <p class="form-status" id="visit-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
+    <div class="container footer-inner">
       <div>
-        <p class="footer-brand">Terres &amp; Bosquets</p>
-        <p class="footer-copy">
-          Architectes paysagistes &amp; entreprise d’aménagement extérieur.<br>
-          Lyon, Monts d’Or, Val de Saône, Ouest Lyonnais et Beaujolais.
-        </p>
+        <span class="brand-mark">Terres &amp; Bosquets</span>
+        <p class="footer-sub">Architectes paysagistes DPLG · Versailles &amp; Yvelines</p>
       </div>
-      <div>
-        <p class="footer-heading">Atelier &amp; Bureau d’étude</p>
-        <p class="footer-copy">
-          18 Route de Limonest<br>
-          69370 Saint-Didier-au-Mont-d’Or<br>
-          Accueil sur rendez-vous
-        </p>
+      <div class="footer-nav">
+        <a href="#avant-apres">Avant / Après</a>
+        <a href="#quatre-saisons">Quatre Saisons</a>
+        <a href="#methode">Atelier</a>
+        <a href="#simulateur">Simulateur</a>
       </div>
-      <div>
-        <p class="footer-heading">Contact &amp; Labels</p>
-        <p class="footer-copy">
-          Tél. 04 78 47 19 30<br>
-          atelier@terres-et-bosquets.fr<br>
-          Adhérent Unep · Garantie reprise végétaux
-        </p>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <span>© 2026 Terres &amp; Bosquets — Tous droits réservés</span>
-      <span>Site vitrine de démonstration · Chiffrage indicatif</span>
+      <p class="footer-copy">© 2026 Terres &amp; Bosquets — Site de démonstration.</p>
     </div>
   </footer>
 
+  <!-- Fiche A4 d'étude paysagère (visible uniquement à l'impression) -->
+  <section class="print-dossier" id="print-dossier" aria-hidden="true">
+    <div class="print-header">
+      <div>
+        <h1>Terres &amp; Bosquets</h1>
+        <p>Architectes Paysagistes DPLG — 22, Rue de l'Orangerie, 78000 Versailles</p>
+      </div>
+      <div class="print-meta">
+        <strong>PRÉ-ÉTUDE PAYSAGÈRE</strong>
+        <span id="pr-date"></span>
+      </div>
+    </div>
+    <hr>
+    <div class="print-body">
+      <div>
+        <h2>Paramètres du jardin</h2>
+        <table class="print-table">
+          <tbody>
+            <tr><th>Surface aménagée</th><td id="pr-area">650 m²</td></tr>
+            <tr><th>Terrasse &amp; minéral</th><td id="pr-terrace">Pierre calcaire 45 m²</td></tr>
+            <tr><th>Strate végétale</th><td id="pr-planting">Cépées &amp; massifs</td></tr>
+            <tr><th>Équipements retenus</th><td id="pr-options">Arrosage enterré · Éclairage 2700K</td></tr>
+            <tr><th>Durée indicative</th><td id="pr-duration">7 à 9 semaines</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="print-box">
+        <h2>Enveloppe budgétaire indicative</h2>
+        <div class="print-total" id="pr-total">36 400 € – 41 900 € TTC</div>
+        <ul class="print-list">
+          <li>Préparation sols &amp; gazon : <strong id="pr-soil">9 750 €</strong></li>
+          <li>Minéral &amp; terrasse : <strong id="pr-mineral">11 800 €</strong></li>
+          <li>Végétaux &amp; plantations : <strong id="pr-plants">8 450 €</strong></li>
+          <li>Équipements &amp; ouvrages : <strong id="pr-equip">6 400 €</strong></li>
+        </ul>
+        <p class="print-note">Garantie de reprise végétale 24 mois incluse. Contact : 01 39 51 44 18 · atelier@terres-et-bosquets.fr</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

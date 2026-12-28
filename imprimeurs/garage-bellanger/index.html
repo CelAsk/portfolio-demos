@@ -4,509 +4,627 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Carrosserie &amp; Mécanique Bellanger — Atelier Indépendant Toutes Marques · Saint-Avertin / Tours</title>
-  <meta name="description" content="Atelier indépendant mécanique et carrosserie toutes marques depuis 1998 à Saint-Avertin (ZA des Granges-Galand, Tours). Révision garantie constructeur préservée, peinture cabine, pare-brise ADAS, véhicule de courtoisie gratuit.">
+  <title>Atelier Bellanger — Mécanique de Précision &amp; Entretien Constructeur · Rennes</title>
+  <meta name="description" content="Atelier automobile indépendant à Rennes : entretien garantie constructeur préservée, diagnostic électronique, freinage, distribution et géométrie laser avec forfaits TTC transparents.">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
+  <!-- Floating Hub Return Link (?from=hub only) -->
+  <a href="../../index.html?niche=imprimeurs" class="hub-return" id="hubReturn" hidden aria-label="Retour au portfolio">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    <span>Retour au catalogue</span>
+  </a>
 
-  <header class="site-header" id="top">
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Carrosserie et Mécanique Bellanger, retour en haut">
-        <span class="brand-emblem" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2.5" y="2.5" width="19" height="19" rx="2" stroke="currentColor" stroke-width="1.8"/>
-            <path d="M7 15.5V8.5H12.2C13.7 8.5 14.7 9.2 14.7 10.4C14.7 11.2 14.2 11.8 13.4 12C14.4 12.2 15 12.9 15 13.9C15 15 14 15.5 12.4 15.5H7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-            <path d="M17 8.5V15.5" stroke="#B42318" stroke-width="2.2" stroke-linecap="square"/>
-          </svg>
-        </span>
+      <a href="#top" class="brand" aria-label="Atelier Bellanger Accueil">
+        <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-text">
           <span class="brand-name">BELLANGER</span>
-          <span class="brand-sub">Carrosserie &amp; Mécanique · Depuis 1998</span>
+          <span class="brand-loc">ATELIER AUTO · RENNES</span>
         </span>
       </a>
 
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
-        <a href="#prestations">Prestations &amp; Tarifs</a>
-        <a href="#rdv-atelier">Estimation &amp; RDV</a>
-        <a href="#assurances">Assurances</a>
-        <a href="#avis">Avis clients</a>
-        <a href="#atelier">Accès</a>
-        <a href="tel:+33247286415" class="nav-phone">02 47 28 64 15</a>
-        <a href="#rdv-atelier" class="nav-cta">Prendre RDV</a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#selecteur">Forfaits &amp; Zones</a>
+        <a href="#atelier">L'Atelier</a>
+        <a href="#reservation">Réservation Express</a>
+        <a href="#acces">Accès</a>
       </nav>
+
+      <div class="header-actions">
+        <a href="#reservation" class="header-rdv-btn" id="headerRdvLink">
+          <span>Mon RDV</span>
+          <span class="rdv-count" id="headerRdvCount">0</span>
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="contenu-principal">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
+  <!-- Mobile Menu Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="mobile-drawer-head">
+        <span class="brand-name">BELLANGER</span>
+        <button type="button" class="icon-close" id="closeMobileMenu" aria-label="Fermer le menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <nav class="mobile-nav" aria-label="Navigation mobile">
+        <a href="#selecteur" class="mobile-nav-link">Sélecteur de forfaits</a>
+        <a href="#atelier" class="mobile-nav-link">L'Atelier &amp; Équipements</a>
+        <a href="#reservation" class="mobile-nav-link">Réservation Express</a>
+        <a href="#acces" class="mobile-nav-link">Accès &amp; Horaires</a>
+      </nav>
+      <div class="mobile-drawer-foot">
+        <p class="mono">18 Rue des Veyettes · 35000 Rennes</p>
+        <p class="mono">02 99 51 84 20 · Lun–Ven 08h00–18h30</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero 100vh -->
+    <section class="hero" aria-label="Présentation Atelier Bellanger">
+      <div class="hero-media">
+        <img src="../../assets/img/gal_garage_studio.jpg" alt="Atelier automobile sombre haute précision Bellanger à Rennes" class="hero-img" id="heroImg">
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow">Atelier indépendant toutes marques · ZA des Granges-Galand, Saint-Avertin</p>
-          <h1>Mécanique de précision et carrosserie toutes marques, sans surprise sur la facture.</h1>
-          <p class="hero-lead">
-            Depuis 1998 aux portes de Tours, l'atelier familial Bellanger entretient et répare vos véhicules thermiques,
-            hybrides et électriques avec pièces d'origine, devis clair avant travaux et véhicule de courtoisie gratuit.
-          </p>
+          <div class="hero-spec-line mono">
+            <span class="status-dot"></span>
+            <span>RENNES SUD-EST / MULTI-MARQUES &amp; PRESTIGE / GARANTIE CONSTRUCTEUR PRÉSERVÉE</span>
+          </div>
+          <h1 class="hero-title">Mécanique de précision. Tarifs transparents avant chaque intervention.</h1>
+          <p class="hero-lead">Diagnostic électronique constructeur, entretien périodique, freinage haute performance et géométrie 3D dans un atelier pensé comme un laboratoire.</p>
           <div class="hero-actions">
-            <a href="#rdv-atelier" class="btn btn-primary">Estimer &amp; réserver un créneau</a>
-            <a href="#prestations" class="btn btn-secondary">Voir les tarifs transparents</a>
+            <a href="#selecteur" class="btn btn-crimson">Sélectionner une intervention</a>
+            <a href="#reservation" class="btn btn-steel">Réserver un créneau atelier</a>
           </div>
-          <dl class="hero-metrics">
-            <div>
-              <dt>Expérience</dt>
-              <dd>Depuis 1998 à Saint-Avertin</dd>
-            </div>
-            <div>
-              <dt>Garantie</dt>
-              <dd>Constructeur 100 % préservée</dd>
-            </div>
-            <div>
-              <dt>Satisfaction</dt>
-              <dd>4,8 / 5 · 204 avis vérifiés</dd>
-            </div>
-          </dl>
         </div>
 
-        <figure class="hero-media">
-          <img src="../../assets/img/n3_garage_bellanger_hero.jpg" alt="Atelier moderne Carrosserie et Mécanique Bellanger à Saint-Avertin, ponts élévateurs et zone carrosserie propre" width="900" height="640">
-          <figcaption>Atelier 650 m² · 4 ponts mécaniques, cabine peinture basse consommation &amp; banc de calibrage ADAS.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Bandeau Engagements -->
-    <section class="commitments" aria-label="Engagements de l'atelier">
-      <div class="container commitments-grid">
-        <div class="commitment-item">
-          <span class="commitment-num">01</span>
-          <div>
-            <strong>Devis écrit avant chaque intervention</strong>
-            <p>Aucune pièce remplacée sans votre accord préalable. Les pièces usées vous sont présentées sur demande.</p>
+        <div class="hero-telemetry">
+          <div class="telemetry-cell">
+            <span class="telemetry-val mono">100 %</span>
+            <span class="telemetry-label">Garantie constructeur préservée</span>
           </div>
-        </div>
-        <div class="commitment-item">
-          <span class="commitment-num">02</span>
-          <div>
-            <strong>Véhicule de courtoisie offert</strong>
-            <p>Flotte de 6 citadines récentes (boîte manuelle et automatique) prêtées gratuitement sur réservation.</p>
+          <div class="telemetry-cell">
+            <span class="telemetry-val mono">0 €</span>
+            <span class="telemetry-label">Véhicule de courtoisie sur RDV</span>
           </div>
-        </div>
-        <div class="commitment-item">
-          <span class="commitment-num">03</span>
-          <div>
-            <strong>Toutes marques, dont hybride &amp; électrique</strong>
-            <p>Techniciens habilités haute tension B2VL / BCL et valise de diagnostic multimarque mise à jour chaque trimestre.</p>
+          <div class="telemetry-cell">
+            <span class="telemetry-val mono">24 MOIS</span>
+            <span class="telemetry-label">Garantie pièces d'origine &amp; main-d'œuvre</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-val mono">4,9 / 5</span>
+            <span class="telemetry-label">Note vérifiée (340 automobilistes rennais)</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Prestations & Tarifs -->
-    <section class="section-services" id="prestations" aria-labelledby="prestations-titre">
+    <!-- Interactive Custom SVG Vehicle Maintenance Selector -->
+    <section class="section selector-section" id="selecteur">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal-up">
           <div>
-            <p class="eyebrow">Prestations &amp; Tarifs transparents</p>
-            <h2 id="prestations-titre">Des forfaits lisibles, pièces d'origine constructeur.</h2>
+            <h2>Sélecteur d'intervention véhicule</h2>
+            <p>Cliquez directement sur une zone technique du châssis pour afficher le forfait TTC exact, les pièces équipementier incluses et le temps d'immobilisation.</p>
           </div>
-          <p class="section-intro">
-            Cliquez sur une prestation pour pré-remplir votre estimation rapide et réserver votre créneau atelier.
-          </p>
+          <div class="selector-hint mono">5 ZONES INTERACTIVES · PRIX TTC CONSTRUCTEUR</div>
         </div>
 
-        <div class="services-grid">
-          <article class="service-card">
-            <div class="service-head">
-              <span class="service-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-5.6 5.6a2 2 0 1 0 2.8 2.8l5.6-5.6a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.8-2.8 2.3-2.3z"/></svg>
-              </span>
-              <span class="service-price">à partir de 149 € TTC</span>
-            </div>
-            <h3>Révision &amp; Entretien Constructeur</h3>
-            <p>Vidange huile homologuée, filtres d'origine, lecture calculateurs et 42 points de contrôle. Carnet tamponné : votre garantie constructeur est 100 % préservée.</p>
-            <button type="button" class="service-select-btn" data-service="revision">Estimer &amp; réserver →</button>
-          </article>
-
-          <article class="service-card">
-            <div class="service-head">
-              <span class="service-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l2-7h10l2 7"/><rect x="3" y="16" width="18" height="4" rx="1"/><circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
-              </span>
-              <span class="service-price">à partir de 220 € TTC</span>
-            </div>
-            <h3>Carrosserie &amp; Peinture Cabine</h3>
-            <p>Débosselage, redressage, réparation pare-chocs et mise en peinture en cabine ventilée. Teinte exacte par spectrophotomètre constructeur, gestion sinistre assurance.</p>
-            <button type="button" class="service-select-btn" data-service="carrosserie">Estimer &amp; réserver →</button>
-          </article>
-
-          <article class="service-card">
-            <div class="service-head">
-              <span class="service-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17L7 6h10l3 11H4z"/><path d="M9.5 11.5l2.5 2.5 3-4"/></svg>
-              </span>
-              <span class="service-price">0 € d'avance (bris de glace)</span>
-            </div>
-            <h3>Pare-brise &amp; Calibrage ADAS</h3>
-            <p>Réparation d'impact ou remplacement complet de vitrage avec recalibrage certifié des caméras de maintien dans la voie et freinage d'urgence (rapport fourni).</p>
-            <button type="button" class="service-select-btn" data-service="parebrise">Estimer &amp; réserver →</button>
-          </article>
-
-          <article class="service-card">
-            <div class="service-head">
-              <span class="service-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-              </span>
-              <span class="service-price">à partir de 129 € TTC</span>
-            </div>
-            <h3>Entretien Hybride &amp; Électrique</h3>
-            <p>Atelier habilité B2VL / BCL : diagnostic état de santé batterie (SOH), purge liquide de frein, circuit refroidissement onduleur, filtre habitacle et trains roulants.</p>
-            <button type="button" class="service-select-btn" data-service="electrique">Estimer &amp; réserver →</button>
-          </article>
-
-          <article class="service-card">
-            <div class="service-head">
-              <span class="service-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-              </span>
-              <span class="service-price">à partir de 89 € TTC</span>
-            </div>
-            <h3>Pré-contrôle &amp; Contrôle Technique</h3>
-            <p>Contrôle complet des organes de sécurité, réglage phares et antipollution, suivi du passage par nos soins auprès de notre centre partenaire de Saint-Avertin.</p>
-            <button type="button" class="service-select-btn" data-service="controle">Estimer &amp; réserver →</button>
-          </article>
-
-          <article class="service-card">
-            <div class="service-head">
-              <span class="service-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>
-              </span>
-              <span class="service-price">à partir de 115 € TTC</span>
-            </div>
-            <h3>Freinage, Pneus &amp; Géométrie</h3>
-            <p>Remplacement plaquettes et disques, montage et équilibrage pneumatiques toutes saisons, réglage parallélisme laser pour préserver vos pneus.</p>
-            <button type="button" class="service-select-btn" data-service="freinage">Estimer &amp; réserver →</button>
-          </article>
+        <!-- Zone Quick Tabs (synced with SVG) -->
+        <div class="zone-tabs" role="tablist" aria-label="Zones d'entretien du véhicule">
+          <button type="button" class="zone-tab is-active" role="tab" aria-selected="true" data-zone="freinage">
+            <span class="mono">Z1</span> Freinage
+          </button>
+          <button type="button" class="zone-tab" role="tab" aria-selected="false" data-zone="distribution">
+            <span class="mono">Z2</span> Distribution
+          </button>
+          <button type="button" class="zone-tab" role="tab" aria-selected="false" data-zone="revision">
+            <span class="mono">Z3</span> Révision Constructeur
+          </button>
+          <button type="button" class="zone-tab" role="tab" aria-selected="false" data-zone="geometrie">
+            <span class="mono">Z4</span> Géométrie &amp; Pneus
+          </button>
+          <button type="button" class="zone-tab" role="tab" aria-selected="false" data-zone="diagnostic">
+            <span class="mono">Z5</span> Diagnostic Électronique
+          </button>
         </div>
-      </div>
-    </section>
 
-    <!-- Outil interactif Prendre RDV & Estimation Rapide -->
-    <section class="section-booking" id="rdv-atelier" aria-labelledby="rdv-titre">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Outil atelier en ligne</p>
-            <h2 id="rdv-titre">Prendre RDV Atelier &amp; Estimation Rapide.</h2>
+        <div class="selector-workspace">
+          <!-- Left: Architectural Technical Car Blueprint SVG -->
+          <div class="blueprint-stage">
+            <div class="blueprint-topbar mono">
+              <span>VUE ORTHOGRAPHIQUE // CHÂSSIS BERLINE · SUV · COUPÉ</span>
+              <span id="blueprintActiveCode">ZONE ACTIVE : Z1 — FREINAGE</span>
+            </div>
+
+            <div class="blueprint-svg-wrap">
+              <svg viewBox="0 0 920 410" class="vehicle-blueprint" role="img" aria-label="Schéma technique interactif de véhicule avec 5 zones cliquables">
+                <defs>
+                  <pattern id="techGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(244,246,248,0.045)" stroke-width="1"/>
+                  </pattern>
+                  <filter id="crimsonGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="4" result="blur"/>
+                    <feMerge>
+                      <feMergeNode in="blur"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <!-- Decorative Grid, Datum & Chassis (non-interactive) -->
+                <g class="svg-decor-layer" pointer-events="none">
+                  <rect width="920" height="410" fill="url(#techGrid)"/>
+
+                  <!-- Ground Datum & Wheelbase Dimension Lines -->
+                  <line x1="56" y1="322" x2="864" y2="322" stroke="rgba(244,246,248,0.18)" stroke-width="1"/>
+                  <line x1="232" y1="336" x2="232" y2="366" stroke="rgba(244,246,248,0.22)" stroke-width="1"/>
+                  <line x1="686" y1="336" x2="686" y2="366" stroke="rgba(244,246,248,0.22)" stroke-width="1"/>
+                  <line x1="232" y1="354" x2="686" y2="354" stroke="rgba(244,246,248,0.22)" stroke-width="1" stroke-dasharray="4 4"/>
+                  <text x="459" y="349" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="rgba(244,246,248,0.45)">EMPATTEMENT 2 780 MM // CONTRÔLE LASER 3D</text>
+
+                  <!-- Base Vehicle Body Silhouette (Clean Fastback Architecture) -->
+                  <g class="car-chassis" fill="none" stroke="rgba(244,246,248,0.34)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Outer body shell -->
+                    <path d="M 102 268
+                             C 100 240, 108 214, 134 202
+                             L 228 186
+                             C 278 144, 342 106, 434 102
+                             L 552 102
+                             C 634 106, 704 144, 756 178
+                             L 814 192
+                             C 832 200, 838 220, 838 250
+                             L 832 276
+                             L 764 280
+                             C 758 228, 728 202, 686 202
+                             C 644 202, 614 228, 608 280
+                             L 310 280
+                             C 304 228, 274 202, 232 202
+                             C 190 202, 160 228, 154 280
+                             L 106 276 Z" fill="rgba(24,29,34,0.65)"/>
+
+                    <!-- Cabin Glass Greenhouse -->
+                    <path d="M 272 182
+                             C 316 146, 368 118, 438 116
+                             L 546 116
+                             C 612 120, 666 150, 706 180
+                             Z" stroke="rgba(244,246,248,0.24)" fill="rgba(244,246,248,0.03)"/>
+                    <!-- B-pillar & door seams -->
+                    <line x1="478" y1="116" x2="470" y2="274" stroke="rgba(244,246,248,0.18)"/>
+                    <path d="M 304 184 L 318 274" stroke="rgba(244,246,248,0.16)"/>
+                    <path d="M 624 184 L 606 274" stroke="rgba(244,246,248,0.16)"/>
+                    <!-- Beltline crease -->
+                    <path d="M 136 208 Q 470 186 812 198" stroke="rgba(244,246,248,0.2)"/>
+                    <!-- Headlight & Taillight signatures -->
+                    <path d="M 114 224 L 164 214 L 154 228 L 112 234 Z" stroke="rgba(244,246,248,0.5)"/>
+                    <path d="M 790 204 L 832 210 L 832 224 L 796 220 Z" stroke="rgba(217,43,43,0.65)"/>
+
+                    <!-- Front & Rear Tires -->
+                    <circle cx="232" cy="276" r="56" stroke="rgba(244,246,248,0.45)" stroke-width="2" fill="rgba(8,10,12,0.85)"/>
+                    <circle cx="232" cy="276" r="37" stroke="rgba(244,246,248,0.28)" stroke-width="1.2"/>
+                    <circle cx="686" cy="276" r="56" stroke="rgba(244,246,248,0.45)" stroke-width="2" fill="rgba(8,10,12,0.85)"/>
+                    <circle cx="686" cy="276" r="37" stroke="rgba(244,246,248,0.28)" stroke-width="1.2"/>
+                  </g>
+                </g>
+
+                <!-- Visual-Only Technical Zone Overlays & Callouts (non-interactive) -->
+                <g class="svg-visual-zones" pointer-events="none">
+                  <!-- ZONE 1: FREINAGE -->
+                  <g class="car-zone-visual is-active" data-zone-visual="freinage">
+                    <circle cx="232" cy="276" r="29" class="zone-stroke" stroke-width="2" stroke-dasharray="6 3"/>
+                    <path d="M 206 254 A 31 31 0 0 0 206 298 L 216 291 A 19 19 0 0 1 216 261 Z" class="zone-fill"/>
+                    <circle cx="686" cy="276" r="25" class="zone-stroke" stroke-width="2" stroke-dasharray="6 3"/>
+                    <path d="M 708 258 A 27 27 0 0 1 708 294 L 699 288 A 16 16 0 0 0 699 264 Z" class="zone-fill"/>
+                    <path d="M 232 246 L 266 232 L 652 232 L 686 250" class="zone-stroke" stroke-width="1.2" stroke-dasharray="3 4"/>
+                    <line x1="214" y1="260" x2="152" y2="112" class="zone-leader"/>
+                    <rect x="74" y="88" width="118" height="26" class="zone-tag-bg"/>
+                    <text x="133" y="105" text-anchor="middle" class="zone-tag-text">Z1 · FREINAGE</text>
+                  </g>
+
+                  <!-- ZONE 2: DISTRIBUTION -->
+                  <g class="car-zone-visual" data-zone-visual="distribution">
+                    <circle cx="174" cy="214" r="13" class="zone-stroke" stroke-width="1.8"/>
+                    <circle cx="210" cy="216" r="10" class="zone-stroke" stroke-width="1.8"/>
+                    <circle cx="190" cy="244" r="9" class="zone-stroke" stroke-width="1.8"/>
+                    <path d="M 164 205 L 216 208 L 199 250 L 181 250 Z" class="zone-fill-soft zone-stroke" stroke-width="1.5"/>
+                    <line x1="178" y1="198" x2="246" y2="70" class="zone-leader"/>
+                    <rect x="206" y="44" width="144" height="26" class="zone-tag-bg"/>
+                    <text x="278" y="61" text-anchor="middle" class="zone-tag-text">Z2 · DISTRIBUTION</text>
+                  </g>
+
+                  <!-- ZONE 3: RÉVISION CONSTRUCTEUR -->
+                  <g class="car-zone-visual" data-zone-visual="revision">
+                    <rect x="248" y="196" width="96" height="58" rx="3" class="zone-fill-soft zone-stroke" stroke-width="1.8"/>
+                    <line x1="264" y1="210" x2="328" y2="210" class="zone-stroke" stroke-width="1.4"/>
+                    <line x1="264" y1="224" x2="328" y2="224" class="zone-stroke" stroke-width="1.4"/>
+                    <line x1="264" y1="238" x2="310" y2="238" class="zone-stroke" stroke-width="1.4"/>
+                    <line x1="316" y1="196" x2="388" y2="70" class="zone-leader"/>
+                    <rect x="364" y="44" width="136" height="26" class="zone-tag-bg"/>
+                    <text x="432" y="61" text-anchor="middle" class="zone-tag-text">Z3 · RÉVISION</text>
+                  </g>
+
+                  <!-- ZONE 4: GÉOMÉTRIE & PNEUS -->
+                  <g class="car-zone-visual" data-zone-visual="geometrie">
+                    <path d="M 686 202 L 686 276" class="zone-stroke" stroke-width="2.2"/>
+                    <path d="M 676 218 L 696 226 L 676 234 L 696 242 L 676 250" class="zone-stroke" stroke-width="1.5"/>
+                    <line x1="622" y1="322" x2="750" y2="322" class="zone-stroke" stroke-width="2.5"/>
+                    <path d="M 656 276 L 716 276 M 686 246 L 686 306" class="zone-stroke" stroke-width="1.2" stroke-dasharray="3 3"/>
+                    <line x1="704" y1="260" x2="778" y2="122" class="zone-leader"/>
+                    <rect x="706" y="96" width="174" height="26" class="zone-tag-bg"/>
+                    <text x="793" y="113" text-anchor="middle" class="zone-tag-text">Z4 · GÉOMÉTRIE 3D</text>
+                  </g>
+
+                  <!-- ZONE 5: DIAGNOSTIC ÉLECTRONIQUE -->
+                  <g class="car-zone-visual" data-zone-visual="diagnostic">
+                    <rect x="444" y="156" width="84" height="44" rx="2" class="zone-fill-soft zone-stroke" stroke-width="1.8"/>
+                    <path d="M 456 178 L 470 178 L 478 166 L 488 190 L 496 174 L 516 174" class="zone-stroke" stroke-width="1.8"/>
+                    <path d="M 444 178 L 352 178 L 328 206" class="zone-stroke" stroke-width="1.2" stroke-dasharray="4 3"/>
+                    <path d="M 528 178 L 622 178 L 656 218" class="zone-stroke" stroke-width="1.2" stroke-dasharray="4 3"/>
+                    <line x1="510" y1="156" x2="578" y2="70" class="zone-leader"/>
+                    <rect x="520" y="44" width="166" height="26" class="zone-tag-bg"/>
+                    <text x="603" y="61" text-anchor="middle" class="zone-tag-text">Z5 · DIAGNOSTIC ECU</text>
+                  </g>
+                </g>
+
+                <!-- Dedicated Topmost Interactive Hit Layer (NEVER occluded) -->
+                <g class="svg-hit-layer">
+                  <g class="zone-hotspot is-active" data-zone="z1" role="button" tabindex="0" aria-label="Zone Z1 Freinage — disques, plaquettes et liquide">
+                    <circle cx="232" cy="276" r="36" fill="transparent" pointer-events="all" class="hotspot-hit"/>
+                    <circle cx="232" cy="276" r="22" class="pin-pulse" pointer-events="none"/>
+                    <circle cx="232" cy="276" r="15" class="pin-ring" pointer-events="none"/>
+                    <circle cx="232" cy="276" r="5" class="pin-core" pointer-events="none"/>
+                  </g>
+
+                  <g class="zone-hotspot" data-zone="z2" role="button" tabindex="0" aria-label="Zone Z2 Distribution — kit courroie ou chaîne et pompe à eau">
+                    <circle cx="174" cy="214" r="36" fill="transparent" pointer-events="all" class="hotspot-hit"/>
+                    <circle cx="174" cy="214" r="22" class="pin-pulse" pointer-events="none"/>
+                    <circle cx="174" cy="214" r="15" class="pin-ring" pointer-events="none"/>
+                    <circle cx="174" cy="214" r="5" class="pin-core" pointer-events="none"/>
+                  </g>
+
+                  <g class="zone-hotspot" data-zone="z3" role="button" tabindex="0" aria-label="Zone Z3 Révision Constructeur — vidange huile synthèse et filtres">
+                    <circle cx="296" cy="225" r="36" fill="transparent" pointer-events="all" class="hotspot-hit"/>
+                    <circle cx="296" cy="225" r="22" class="pin-pulse" pointer-events="none"/>
+                    <circle cx="296" cy="225" r="15" class="pin-ring" pointer-events="none"/>
+                    <circle cx="296" cy="225" r="5" class="pin-core" pointer-events="none"/>
+                  </g>
+
+                  <g class="zone-hotspot" data-zone="z4" role="button" tabindex="0" aria-label="Zone Z4 Géométrie et Pneus — parallélisme laser 3D et pneumatiques">
+                    <circle cx="686" cy="276" r="36" fill="transparent" pointer-events="all" class="hotspot-hit"/>
+                    <circle cx="686" cy="276" r="22" class="pin-pulse" pointer-events="none"/>
+                    <circle cx="686" cy="276" r="15" class="pin-ring" pointer-events="none"/>
+                    <circle cx="686" cy="276" r="5" class="pin-core" pointer-events="none"/>
+                  </g>
+
+                  <g class="zone-hotspot" data-zone="z5" role="button" tabindex="0" aria-label="Zone Z5 Diagnostic Électronique — lecture calculateurs OBD-II et capteurs ADAS">
+                    <circle cx="486" cy="178" r="36" fill="transparent" pointer-events="all" class="hotspot-hit"/>
+                    <circle cx="486" cy="178" r="22" class="pin-pulse" pointer-events="none"/>
+                    <circle cx="486" cy="178" r="15" class="pin-ring" pointer-events="none"/>
+                    <circle cx="486" cy="178" r="5" class="pin-core" pointer-events="none"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="blueprint-legend mono">
+              <span>CLIQUEZ SUR UN POINT CIBLE DU SCHÉMA OU SUR LES ONGLETS Z1–Z5</span>
+              <span>PIÈCES BOSCH · BREMBO · SKF · CASTROL</span>
+            </div>
           </div>
-          <p class="section-intro">
-            Obtenez immédiatement une fourchette tarifaire transparente, réservez votre véhicule de courtoisie gratuit et bloquez votre créneau de dépôt.
-          </p>
-        </div>
 
-        <div class="booking-grid">
-          <form id="atelier-form" class="booking-form" novalidate>
-            <div class="form-step">
-              <label class="step-label">1. Type d'intervention souhaité</label>
-              <div class="chip-group" id="service-chips" role="radiogroup" aria-label="Type d'intervention">
-                <!-- Peuplé en JS -->
+          <!-- Right: Live Transparent Forfait Panel -->
+          <aside class="forfait-panel" id="forfaitPanel" aria-live="polite">
+            <div class="forfait-top mono">
+              <span id="forfaitRef">REF. BLG-FR01</span>
+              <span class="forfait-warranty" id="forfaitWarranty">GARANTIE 24 MOIS</span>
+            </div>
+
+            <h3 class="forfait-title" id="forfaitTitle">Forfait Freinage Avant ou Arrière</h3>
+            <p class="forfait-desc" id="forfaitDesc">Remplacement des disques ventilés, plaquettes céramique faible poussière et contrôle du circuit hydraulique.</p>
+
+            <div class="forfait-metrics">
+              <div class="metric-box">
+                <span class="metric-label">Tarif forfaitaire TTC</span>
+                <strong class="metric-value mono" id="forfaitPrice">289 €</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Immobilisation atelier</span>
+                <strong class="metric-value mono" id="forfaitDuration">1h30</strong>
               </div>
             </div>
 
-            <div class="form-step">
-              <label class="step-label">2. Votre véhicule</label>
-              <div class="field-grid">
-                <div class="field">
-                  <label for="vehicle-input">Immatriculation ou Modèle</label>
-                  <input type="text" id="vehicle-input" name="vehicle" placeholder="Ex. GH-418-KT ou Peugeot 3008 2022" required>
-                </div>
-                <div class="field">
-                  <label for="powertrain-select">Motorisation</label>
-                  <select id="powertrain-select" name="powertrain">
-                    <option value="thermique">Essence / Diesel</option>
-                    <option value="hybride">Hybride / Hybride rechargeable</option>
-                    <option value="electrique">100 % Électrique</option>
-                  </select>
-                </div>
-              </div>
+            <div class="forfait-includes">
+              <p class="includes-heading mono">OPÉRATIONS &amp; PIÈCES INCLUSES</p>
+              <ul class="includes-list" id="forfaitChecklist">
+                <!-- Populated dynamically -->
+              </ul>
             </div>
 
-            <div class="form-step">
-              <label class="step-label">3. Besoin d'un véhicule de courtoisie gratuit ?</label>
-              <div class="toggle-group" role="radiogroup" aria-label="Véhicule de courtoisie gratuit">
-                <button type="button" class="toggle-option is-active" data-courtesy="oui" aria-pressed="true">
-                  <strong>Oui, avec plaisir</strong>
-                  <span>Prêt gratuit pendant la durée des travaux</span>
-                </button>
-                <button type="button" class="toggle-option" data-courtesy="non" aria-pressed="false">
-                  <strong>Non, merci</strong>
-                  <span>Je dépose et récupère mon véhicule</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="form-step">
-              <label class="step-label">4. Date, créneau de dépôt &amp; coordonnées</label>
-              <div class="field-grid">
-                <div class="field">
-                  <label for="rdv-date">Date souhaitée (lun. au ven.)</label>
-                  <select id="rdv-date" name="rdvDate" required></select>
-                </div>
-                <div class="field">
-                  <label for="rdv-slot">Créneau de dépôt</label>
-                  <select id="rdv-slot" name="rdvSlot" required>
-                    <option value="Matin · 08h00 – 12h00">Matin · 08h00 – 12h00</option>
-                    <option value="Après-midi · 14h00 – 17h30">Après-midi · 14h00 – 17h30</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="field-grid" style="margin-top: 0.9rem;">
-                <div class="field">
-                  <label for="client-name">Nom &amp; Prénom</label>
-                  <input type="text" id="client-name" name="clientName" placeholder="Ex. Nicolas Moreau" required autocomplete="name">
-                </div>
-                <div class="field">
-                  <label for="client-phone">Téléphone</label>
-                  <input type="tel" id="client-phone" name="clientPhone" placeholder="06 42 18 90 12" required autocomplete="tel">
-                </div>
-              </div>
-
-              <div class="field" style="margin-top: 0.9rem;">
-                <label for="client-notes">Précisions utiles (kilométrage, voyant, sinistre assurance…)</label>
-                <input type="text" id="client-notes" name="clientNotes" placeholder="Ex. 65 000 km, choc aile arrière droite, assuré MAIF">
-              </div>
-            </div>
-
-            <p class="form-error" id="booking-error" role="alert" hidden></p>
-
-            <button type="submit" class="btn btn-primary btn-full">Confirmer mon rendez-vous atelier</button>
-          </form>
-
-          <!-- Panneau Estimation en temps réel + Confirmation -->
-          <aside class="estimate-panel" aria-live="polite">
-            <div id="estimate-live-view">
-              <p class="eyebrow">Estimation indicative transparente</p>
-              <h3 id="est-title">Révision &amp; Entretien Constructeur</h3>
-              <div class="estimate-price-box">
-                <span class="estimate-price-label">Fourchette estimée</span>
-                <strong id="est-price">149 € – 245 € TTC</strong>
-              </div>
-
-              <dl class="estimate-meta">
-                <div>
-                  <dt>Immobilisation estimée</dt>
-                  <dd id="est-duration">Demi-journée (3h)</dd>
-                </div>
-                <div>
-                  <dt>Véhicule de courtoisie</dt>
-                  <dd id="est-courtesy">Inclus gratuitement (réservé)</dd>
-                </div>
-                <div>
-                  <dt>Motorisation</dt>
-                  <dd id="est-powertrain">Essence / Diesel</dd>
-                </div>
-              </dl>
-
-              <div class="estimate-includes">
-                <p class="includes-title">Inclus dans cette prise en charge</p>
-                <ul id="est-includes-list">
-                  <!-- Peuplé en JS -->
-                </ul>
-              </div>
-
-              <p class="estimate-disclaimer">
-                Tarif indicatif confirmé par devis écrit détaillé dès la réception du véhicule à l'atelier. Aucune intervention supplémentaire sans votre validation.
-              </p>
-            </div>
-
-            <div id="estimate-confirmed-view" class="confirmed-box" hidden>
-              <p class="eyebrow">Rendez-vous confirmé</p>
-              <h3>Votre créneau atelier est bloqué.</h3>
-              <div class="dossier-ref">
-                <span>Référence dossier</span>
-                <strong id="conf-ref">BEL-37-0000</strong>
-              </div>
-              <dl class="estimate-meta">
-                <div>
-                  <dt>Intervention</dt>
-                  <dd id="conf-service"></dd>
-                </div>
-                <div>
-                  <dt>Véhicule</dt>
-                  <dd id="conf-vehicle"></dd>
-                </div>
-                <div>
-                  <dt>Dépôt prévu</dt>
-                  <dd id="conf-when"></dd>
-                </div>
-                <div>
-                  <dt>Véhicule de courtoisie</dt>
-                  <dd id="conf-courtesy"></dd>
-                </div>
-                <div>
-                  <dt>Estimation annoncée</dt>
-                  <dd id="conf-price"></dd>
-                </div>
-                <div>
-                  <dt>Conducteur</dt>
-                  <dd id="conf-client"></dd>
-                </div>
-              </dl>
-              <p class="confirmed-reminder">
-                Merci de vous présenter 10 minutes avant votre créneau avec la carte grise (et votre permis de conduire pour le prêt du véhicule de courtoisie) au 18 rue des Artisans, ZA des Granges-Galand, Saint-Avertin.
-              </p>
-              <button type="button" class="btn btn-secondary btn-full" id="reset-booking-btn">Modifier ou prendre un autre RDV</button>
+            <div class="forfait-cta-stack">
+              <button type="button" class="btn btn-crimson btn-full" id="toggleZoneBookingBtn">
+                Ajouter au RDV
+              </button>
+              <a href="#reservation" class="forfait-jump-link" id="jumpToBookingLink" hidden>
+                Voir mes interventions sélectionnées (<span id="selectedOpsInlineCount">0</span>)
+              </a>
             </div>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- Assurances & Loi Hamon -->
-    <section class="section-insurance" id="assurances" aria-labelledby="assurances-titre">
-      <div class="container insurance-grid">
-        <div class="insurance-copy">
-          <p class="eyebrow">Sinistres carrosserie &amp; Bris de glace</p>
-          <h2 id="assurances-titre">Agréé toutes assurances : la Loi Hamon vous laisse libre choix du réparateur.</h2>
-          <p>
-            En cas d'accrochage, de rayure profonde ou d'impact pare-brise, vous n'êtes jamais obligé de vous rendre dans le garage suggéré par votre plateforme d'assurance.
-            L'article L211-5-1 du Code des assurances garantit votre droit de choisir Carrosserie Bellanger tout en conservant vos garanties.
-          </p>
-          <ul class="insurance-points">
-            <li><strong>Zéro avance de frais</strong> grâce à la cession de créance directe avec votre assureur.</li>
-            <li><strong>Gestion administrative complète</strong> : ouverture du dossier, accueil de l'expert photo ou terrain à l'atelier.</li>
-            <li><strong>Garantie peinture et carrosserie 5 ans</strong> sur nos réparations réalisées en cabine.</li>
-          </ul>
+    <!-- Workshop Showcase -->
+    <section class="section workshop-section" id="atelier">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <h2>Un atelier équipé au standard constructeur</h2>
+            <p>Quatre ponts électro-hydrauliques, banc de géométrie 3D à cibles optiques et valises de diagnostic officielles pour intervenir sans compromis sur thermiques, hybrides et électriques.</p>
+          </div>
+          <div class="selector-hint mono">RENNES · AGRÉÉ HABILITATION B2VL HYBRIDE &amp; ÉLECTRIQUE</div>
         </div>
 
-        <div class="insurers-panel">
-          <p class="insurers-title">Nous travaillons quotidiennement avec vos assureurs</p>
-          <ul class="insurers-grid" aria-label="Principaux assureurs pris en charge">
-            <li>MAIF</li>
-            <li>MACIF</li>
-            <li>AXA</li>
-            <li>Allianz</li>
-            <li>Matmut</li>
-            <li>Groupama</li>
-            <li>MAAF</li>
-            <li>GMF</li>
-            <li>Generali</li>
-            <li>Crédit Agricole Assurances</li>
-            <li>Pacifica</li>
-            <li>Direct Assurance</li>
-          </ul>
-          <p class="insurers-foot">Un doute sur votre franchise ou votre déclaration ? Appelez directement l'accueil carrosserie au <strong>02 47 28 64 15</strong>.</p>
+        <div class="workshop-gallery">
+          <figure class="workshop-frame reveal-up">
+            <img src="../../assets/img/n3_garage_bellanger_hero.jpg" alt="Poste de préparation mécanique et outillage calibré Atelier Bellanger" loading="lazy">
+            <figcaption>
+              <span>Postes mécaniques dédiés</span>
+              <span class="mono">SERRAGE DYNAMOMÉTRIQUE CERTIFIÉ</span>
+            </figcaption>
+          </figure>
+          <figure class="workshop-frame reveal-up">
+            <img src="../../assets/img/gal_garage_atelier.jpg" alt="Intervention sur véhicule sur pont élévateur dans l'atelier propre Bellanger" loading="lazy">
+            <figcaption>
+              <span>Contrôle visuel 38 points</span>
+              <span class="mono">RAPPORT PHOTO ENVOYÉ PAR SMS</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="standards-strip reveal-up">
+          <div class="standard-item">
+            <span class="standard-code mono">STD-01</span>
+            <h3>Zéro travaux sans accord écrit</h3>
+            <p>Si une pièce d'usure imprévue apparaît sur le pont, vous recevez une photo et un devis ferme par SMS avant toute action.</p>
+          </div>
+          <div class="standard-item">
+            <span class="standard-code mono">STD-02</span>
+            <h3>Pièces d'origine équipementier</h3>
+            <p>Exclusivement Brembo, Bosch, SKF, Mann-Filter et lubrifiants homologués constructeur, pour préserver votre carnet numérique.</p>
+          </div>
+          <div class="standard-item">
+            <span class="standard-code mono">STD-03</span>
+            <h3>Restitution à l'heure convenue</h3>
+            <p>Respect strict du créneau annoncé, essais routiers contrôlés et prêt gracieux d'une citadine récente durant l'intervention.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Avis clients -->
-    <section class="section-reviews" id="avis" aria-labelledby="avis-titre">
+    <!-- Express Workshop Booking Form -->
+    <section class="section booking-section" id="reservation">
       <div class="container">
-        <div class="reviews-header">
+        <div class="section-head reveal-up">
           <div>
-            <p class="eyebrow">Avis clients vérifiés</p>
-            <h2 id="avis-titre">La confiance des automobilistes tourangeaux depuis près de 30 ans.</h2>
+            <h2>Réservation atelier express</h2>
+            <p>Indiquez votre immatriculation ou modèle et votre date souhaitée. Votre créneau pont et votre véhicule de courtoisie sont confirmés immédiatement.</p>
           </div>
-          <div class="rating-pill">
-            <strong>4,8<span>/5</span></strong>
-            <div>
-              <div class="stars" aria-label="Note de 4,8 sur 5">
-                <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.3 5 17l1-5.6-4.1-4 5.6-.8L10 1.5z"/></svg>
-                <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.3 5 17l1-5.6-4.1-4 5.6-.8L10 1.5z"/></svg>
-                <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.3 5 17l1-5.6-4.1-4 5.6-.8L10 1.5z"/></svg>
-                <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.3 5 17l1-5.6-4.1-4 5.6-.8L10 1.5z"/></svg>
-                <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.3 5 17l1-5.6-4.1-4 5.6-.8L10 1.5z"/></svg>
+          <div class="selector-hint mono">DÉLAI MOYEN : SOUS 48 H OUVRÉES</div>
+        </div>
+
+        <div class="booking-grid">
+          <!-- Left: Live Intervention Summary -->
+          <aside class="booking-summary-panel">
+            <div class="summary-head">
+              <h3>Interventions retenues</h3>
+              <span class="mono" id="summaryOpsCount">0 FORFAIT</span>
+            </div>
+
+            <div class="selected-ops-list" id="selectedOpsList">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="quick-add-wrap">
+              <p class="quick-add-label mono">AJOUT RAPIDE</p>
+              <div class="quick-add-chips" id="quickAddChips">
+                <!-- Populated dynamically -->
               </div>
-              <span>204 avis vérifiés</span>
+            </div>
+
+            <div class="summary-totals">
+              <div class="summary-row">
+                <span>Durée estimée au pont</span>
+                <strong class="mono" id="summaryDuration">À définir</strong>
+              </div>
+              <div class="summary-row">
+                <span>Véhicule de courtoisie</span>
+                <strong class="mono" id="summaryCourtesyStatus">Non demandé</strong>
+              </div>
+              <div class="summary-row summary-row-total">
+                <span>Estimation forfaitaire TTC</span>
+                <strong class="mono" id="summaryTotalPrice">Sur devis</strong>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right: Express Booking Form / Confirmation Card -->
+          <div class="booking-form-panel">
+            <form id="workshopBookingForm" novalidate>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="plateInput">Immatriculation (format SIV)</label>
+                  <input type="text" id="plateInput" name="plate" class="mono uppercase-input" placeholder="GH-418-KP" maxlength="11">
+                </div>
+                <div class="field">
+                  <label for="modelInput">Marque, modèle &amp; motorisation</label>
+                  <input type="text" id="modelInput" name="model" placeholder="Peugeot 3008 1.5 BlueHDi (2021)">
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="dateInput">Date souhaitée de dépôt</label>
+                  <input type="date" id="dateInput" name="date" required class="mono">
+                </div>
+                <div class="field">
+                  <label>Heure de dépôt au comptoir</label>
+                  <div class="slot-pills" id="dropoffSlots" role="radiogroup" aria-label="Créneau de dépôt">
+                    <button type="button" class="slot-pill is-selected mono" data-time="08h00">08h00</button>
+                    <button type="button" class="slot-pill mono" data-time="09h30">09h30</button>
+                    <button type="button" class="slot-pill mono" data-time="11h00">11h00</button>
+                    <button type="button" class="slot-pill mono" data-time="14h00">14h00</button>
+                    <button type="button" class="slot-pill mono" data-time="16h00">16h00</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Free Courtesy Car Interactive Toggle -->
+              <div class="courtesy-toggle-box">
+                <div class="courtesy-copy">
+                  <strong>Réserver un véhicule de courtoisie gratuit</strong>
+                  <span>Citadine essence ou électrique récente mise à disposition dès le dépôt (0 € hors carburant).</span>
+                </div>
+                <label class="switch" aria-label="Activer le véhicule de courtoisie gratuit">
+                  <input type="checkbox" id="courtesyToggle">
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="clientName">Nom &amp; prénom *</label>
+                  <input type="text" id="clientName" name="clientName" required placeholder="Julien Mercier" autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="clientPhone">Téléphone mobile *</label>
+                  <input type="tel" id="clientPhone" name="clientPhone" required placeholder="06 42 18 90 33" autocomplete="tel">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="clientNotes">Symptôme ou précision (optionnel)</label>
+                <input type="text" id="clientNotes" name="clientNotes" placeholder="Ex. voyant révision allumé, légère vibration au freinage...">
+              </div>
+
+              <p class="form-error" id="bookingError" role="alert" hidden></p>
+
+              <button type="submit" class="btn btn-crimson btn-full">Confirmer le rendez-vous atelier</button>
+            </form>
+
+            <!-- Instant Booking Confirmation Summary -->
+            <div class="booking-confirmation" id="bookingConfirmation" hidden>
+              <div class="confirm-head mono">
+                <span class="confirm-badge">RDV ENREGISTRÉ</span>
+                <span id="confirmDossier">DOSSIER BLG-2026-0000</span>
+              </div>
+              <h3>Votre créneau atelier est réservé</h3>
+              <p class="confirm-lead">Un chef d'atelier vérifie la disponibilité exacte des pièces d'origine avec votre immatriculation et vous confirme par SMS sous 2 heures ouvrées.</p>
+
+              <dl class="confirm-specs">
+                <div>
+                  <dt>Véhicule</dt>
+                  <dd class="mono" id="confirmVehicle">—</dd>
+                </div>
+                <div>
+                  <dt>Dépôt atelier</dt>
+                  <dd class="mono" id="confirmDateTime">—</dd>
+                </div>
+                <div>
+                  <dt>Véhicule de courtoisie</dt>
+                  <dd id="confirmCourtesy">—</dd>
+                </div>
+                <div>
+                  <dt>Interventions</dt>
+                  <dd id="confirmOps">—</dd>
+                </div>
+                <div>
+                  <dt>Estimation TTC</dt>
+                  <dd class="mono" id="confirmPrice">—</dd>
+                </div>
+                <div>
+                  <dt>Contact</dt>
+                  <dd id="confirmClient">—</dd>
+                </div>
+              </dl>
+
+              <div class="confirm-actions">
+                <button type="button" class="btn btn-crimson" id="downloadIcsBtn">Ajouter à mon agenda (.ics)</button>
+                <button type="button" class="btn btn-steel" id="resetBookingBtn">Modifier ou nouveau RDV</button>
+              </div>
             </div>
           </div>
         </div>
-
-        <div class="reviews-grid">
-          <article class="review-card">
-            <p class="review-text">« Portière et aile arrière refaites suite à un accrochage sur le parking des Atlantes. Raccord de peinture gris métallisé totalement invisible, voiture rendue aspirée et prêt d'une citadine récente sans aucun frais. »</p>
-            <footer>
-              <strong>Thomas L. · Tours Sud</strong>
-              <span>Carrosserie &amp; Peinture · Avis vérifié</span>
-            </footer>
-          </article>
-          <article class="review-card">
-            <p class="review-text">« Révision des 60 000 km de ma Toyota Corolla Hybride. Moins cher que la concession, carnet complété dans les règles et explication claire de ce qui peut attendre encore 15 000 km. Honnêteté rare. »</p>
-            <footer>
-              <strong>Sandrine P. · Saint-Avertin</strong>
-              <span>Entretien Hybride · Avis vérifié</span>
-            </footer>
-          </article>
-          <article class="review-card">
-            <p class="review-text">« Remplacement de pare-brise avec calibrage de la caméra d'aide au maintien dans la voie effectué dans la journée, dossier transmis directement à la MACIF. Atelier d'une propreté exemplaire. »</p>
-            <footer>
-              <strong>Julien B. · Chambray-lès-Tours</strong>
-              <span>Pare-brise &amp; ADAS · Avis vérifié</span>
-            </footer>
-          </article>
-        </div>
       </div>
     </section>
 
-    <!-- Atelier & Accès -->
-    <section class="section-contact" id="atelier" aria-labelledby="atelier-titre">
-      <div class="container contact-grid">
+    <!-- Access & Coordinates -->
+    <section class="section access-section" id="acces">
+      <div class="container access-grid">
         <div>
-          <p class="eyebrow">Nous situer · Saint-Avertin / Tours</p>
-          <h2 id="atelier-titre">Accès direct depuis la rocade Sud, stationnement privé devant l'atelier.</h2>
-          <p class="contact-lead">
-            Situé dans la ZA des Granges-Galand à 2 minutes de la sortie Saint-Avertin et à 8 minutes du centre de Tours.
-            Parking client de 15 places, accueil chauffé avec café et Wi-Fi pour les interventions rapides.
-          </p>
-          <div class="contact-actions">
-            <a href="tel:+33247286415" class="btn btn-primary">Appeler l'atelier · 02 47 28 64 15</a>
-            <a href="mailto:atelier@carrosserie-bellanger.fr" class="btn btn-secondary">atelier@carrosserie-bellanger.fr</a>
-          </div>
+          <h2>Accès Atelier Rennes</h2>
+          <p class="access-addr">18 Rue des Veyettes · ZI Sud-Est · 35000 Rennes</p>
+          <p class="access-note">Accès direct rocade Sud sortie 2 (La Poterie). Parking privé client sécurisé devant la réception.</p>
         </div>
-
-        <div class="contact-box">
-          <div class="contact-block">
-            <h3>Adresse</h3>
-            <p>Carrosserie &amp; Mécanique Bellanger<br>18 rue des Artisans, ZA des Granges-Galand<br>37550 Saint-Avertin</p>
+        <dl class="access-ledger mono">
+          <div>
+            <dt>LUNDI — VENDREDI</dt>
+            <dd>08h00 – 12h30 / 13h45 – 18h30</dd>
           </div>
-          <div class="contact-block">
-            <h3>Horaires d'ouverture</h3>
-            <dl class="hours-list">
-              <div><dt>Lundi au Vendredi</dt><dd>08h00 – 12h00 · 13h45 – 18h00</dd></div>
-              <div><dt>Samedi matin</dt><dd>08h30 – 12h00 (retrait &amp; RDV uniquement)</dd></div>
-              <div><dt>Dimanche</dt><dd>Fermé</dd></div>
-            </dl>
+          <div>
+            <dt>SAMEDI MATIN</dt>
+            <dd>08h30 – 12h30 (sur RDV)</dd>
           </div>
-        </div>
+          <div>
+            <dt>LIGNE DIRECTE ATELIER</dt>
+            <dd>02 99 51 84 20</dd>
+          </div>
+          <div>
+            <dt>EMAIL RÉCEPTION</dt>
+            <dd><a href="mailto:atelier@bellanger-rennes.fr">atelier@bellanger-rennes.fr</a></dd>
+          </div>
+        </dl>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>
-        <p class="footer-brand">CARROSSERIE &amp; MÉCANIQUE BELLANGER</p>
-        <p class="footer-meta">Atelier indépendant toutes marques · ZA des Granges-Galand, 37550 Saint-Avertin</p>
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>ATELIER BELLANGER · RENNES</span>
       </div>
-      <div class="footer-right">
-        <p class="footer-meta">Habilitation Véhicules Hybrides &amp; Électriques B2VL / BCL · Libre choix réparateur Loi Hamon</p>
-        <p class="footer-meta">© Bellanger Automobile · Site vitrine démonstrateur</p>
+      <div class="footer-links">
+        <a href="#selecteur">Forfaits</a>
+        <a href="#atelier">Équipements</a>
+        <a href="#reservation">Réservation</a>
+        <a href="#acces">Accès</a>
       </div>
+      <p class="footer-legal mono">SITE VITRINE DE DÉMONSTRATION · TARIFS TTC INDICATIFS</p>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

@@ -1,587 +1,1085 @@
 (() => {
   'use strict';
 
-  /* Floating return to portfolio hub button (only if ?from=hub) */
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('from') === 'hub') {
-    const backLink = document.createElement('a');
-    backLink.href = '../../index.html?niche=artisans';
-    backLink.className = 'hub-back-btn';
-    backLink.textContent = '← Retour au portfolio';
-    document.body.appendChild(backLink);
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --------------------------------------------------------------------------
+     1. Hub Back Link (?from=hub)
+     -------------------------------------------------------------------------- */
+  const hubReturn = document.getElementById('hub-return');
+  if (hubReturn && new URLSearchParams(window.location.search).get('from') === 'hub') {
+    hubReturn.hidden = false;
   }
 
-  /* Mobile menu toggle */
-  const menuToggle = document.getElementById('menuToggle');
-  const mobileNav = document.getElementById('mobileNav');
-  if (menuToggle && mobileNav) {
+  /* --------------------------------------------------------------------------
+     2. Lenis Smooth Scroll + Sticky Header + Mobile Drawer
+     -------------------------------------------------------------------------- */
+  let lenis = null;
+  if (!prefersReducedMotion && typeof window.Lenis === 'function') {
+    lenis = new window.Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
+    const rafLenis = (time) => {
+      lenis.raf(time);
+      requestAnimationFrame(rafLenis);
+    };
+    requestAnimationFrame(rafLenis);
+  }
+
+  const header = document.getElementById('site-header');
+  const updateHeader = () => {
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 48);
+  };
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  if (menuToggle && mobileDrawer) {
+    const closeDrawer = () => {
+      mobileDrawer.hidden = true;
+      menuToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    };
     menuToggle.addEventListener('click', () => {
-      const isOpen = !mobileNav.hidden;
-      mobileNav.hidden = isOpen;
-      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+      const open = mobileDrawer.hidden;
+      mobileDrawer.hidden = !open;
+      menuToggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
     });
-    mobileNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileNav.hidden = true;
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileDrawer.hidden) closeDrawer();
     });
   }
 
-  /* Realizations data */
+  /* --------------------------------------------------------------------------
+     3. Configuration State & Pricing Engine
+     -------------------------------------------------------------------------- */
+  const DIMENSIONS = {
+    '8x4': {
+      label: '8 × 4 m',
+      length: 8.0,
+      width: 4.0,
+      depth: 1.45,
+      basePrice: 43500,
+      delay: '8 à 9 sem.'
+    },
+    '10x4': {
+      label: '10 × 4 m',
+      length: 10.0,
+      width: 4.0,
+      depth: 1.45,
+      basePrice: 48800,
+      delay: '9 à 11 sem.'
+    },
+    '12x3.5': {
+      label: '12 × 3,5 m Couloir',
+      length: 12.0,
+      width: 3.5,
+      depth: 1.45,
+      basePrice: 52400,
+      delay: '10 à 12 sem.'
+    }
+  };
+
+  const MEMBRANES = {
+    anthracite: {
+      label: 'Gris Anthracite',
+      basinColor: 0x263139,
+      stepColor: 0x32404a,
+      waterColor: 0x194e5e,
+      waterOpacity: 0.78,
+      fbColor: '#1C4B59',
+      priceDelta: 0
+    },
+    bali: {
+      label: 'Vert Bali',
+      basinColor: 0x214c47,
+      stepColor: 0x2e645e,
+      waterColor: 0x25746a,
+      waterOpacity: 0.76,
+      fbColor: '#297268',
+      priceDelta: 1200
+    },
+    sable: {
+      label: 'Sable Minéral',
+      basinColor: 0xb9aa8d,
+      stepColor: 0xc9bc9f,
+      waterColor: 0x4ca1a8,
+      waterOpacity: 0.72,
+      fbColor: '#569FA6',
+      priceDelta: 600
+    },
+    blanc: {
+      label: 'Blanc Pur',
+      basinColor: 0xdce4e8,
+      stepColor: 0xeaf0f3,
+      waterColor: 0x5ab7d2,
+      waterOpacity: 0.68,
+      fbColor: '#66BBD4',
+      priceDelta: 0
+    }
+  };
+
+  const COPINGS = {
+    travertin: {
+      label: 'Travertin adouci',
+      copingColor: 0xdcd3c1,
+      terraceColor: 0xcfc5b2,
+      roughness: 0.82,
+      pattern: 'stone',
+      fbTerrace: '#D5CCB8',
+      fbCoping: '#E3DBCA',
+      priceDelta: 0
+    },
+    'pierre-bleue': {
+      label: 'Pierre Bleue du Hainaut',
+      copingColor: 0x525d66,
+      terraceColor: 0x465059,
+      roughness: 0.72,
+      pattern: 'slate',
+      fbTerrace: '#4E5861',
+      fbCoping: '#606D77',
+      priceDelta: 2400
+    },
+    ipe: {
+      label: 'Bois Ipé massif',
+      copingColor: 0x7a5136,
+      terraceColor: 0x6b452d,
+      roughness: 0.76,
+      pattern: 'wood',
+      fbTerrace: '#6D4830',
+      fbCoping: '#865B3F',
+      priceDelta: 3100
+    }
+  };
+
+  const state = {
+    dim: '10x4',
+    membrane: 'anthracite',
+    coping: 'travertin',
+    shutter: true,
+    heatpump: false,
+    nightLed: false,
+    autoRotate: true
+  };
+
+  const formatEuro = (val) => `${Math.round(val / 100) * 100}`.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + ' €';
+
+  function computeEstimate() {
+    const d = DIMENSIONS[state.dim];
+    const m = MEMBRANES[state.membrane];
+    const c = COPINGS[state.coping];
+    let total = d.basePrice + m.priceDelta + c.priceDelta;
+    if (state.shutter) total += 9400;
+    if (state.heatpump) total += 4800;
+    if (state.nightLed) total += 2600;
+    const min = total;
+    const max = Math.round(total * 1.11);
+    const surface = d.length * d.width;
+    const volume = Math.round(surface * d.depth);
+    return { min, max, surface, volume, delay: d.delay };
+  }
+
+  /* --------------------------------------------------------------------------
+     4. Procedural Canvas Textures (Stone / Slate / Wood Ipé)
+     -------------------------------------------------------------------------- */
+  function createMaterialTexture(kind) {
+    const THREE = window.THREE;
+    if (!THREE) return null;
+    const canvas = document.createElement('canvas');
+    canvas.width = 256;
+    canvas.height = 256;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+
+    if (kind === 'wood') {
+      ctx.fillStyle = '#744c33';
+      ctx.fillRect(0, 0, 256, 256);
+      const planks = 8;
+      const ph = 256 / planks;
+      for (let i = 0; i < planks; i++) {
+        ctx.fillStyle = i % 2 === 0 ? '#7d5338' : '#6a442d';
+        ctx.fillRect(0, i * ph, 256, ph - 2);
+        ctx.fillStyle = '#3f2617';
+        ctx.fillRect(0, (i + 1) * ph - 2, 256, 2);
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+        ctx.beginPath();
+        ctx.moveTo(0, i * ph + ph * 0.4);
+        ctx.lineTo(256, i * ph + ph * 0.45);
+        ctx.stroke();
+      }
+    } else if (kind === 'slate') {
+      ctx.fillStyle = '#4c5761';
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.strokeStyle = 'rgba(18, 24, 30, 0.35)';
+      ctx.lineWidth = 2;
+      for (let y = 0; y < 256; y += 64) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(256, y);
+        ctx.stroke();
+      }
+      for (let x = 0; x < 256; x += 64) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, 256);
+        ctx.stroke();
+      }
+    } else {
+      ctx.fillStyle = '#d8cebc';
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.fillStyle = 'rgba(140, 125, 100, 0.08)';
+      for (let i = 0; i < 60; i++) {
+        ctx.fillRect((i * 37) % 240, (i * 53) % 240, 16, 4);
+      }
+      ctx.strokeStyle = 'rgba(90, 82, 68, 0.22)';
+      ctx.lineWidth = 2;
+      for (let y = 0; y < 256; y += 64) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(256, y);
+        ctx.stroke();
+      }
+      for (let x = 0; x < 256; x += 64) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, 256);
+        ctx.stroke();
+      }
+    }
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(3, 2);
+    return tex;
+  }
+
+  /* --------------------------------------------------------------------------
+     5. Three.js Interactive 3D Pool Studio
+     -------------------------------------------------------------------------- */
+  const poolStudio = (() => {
+    const canvas = document.getElementById('pool-canvas');
+    const stage = document.getElementById('pool-stage');
+    const fallback = document.getElementById('webgl-fallback');
+    const THREE = window.THREE;
+
+    if (!canvas || !stage || !THREE) {
+      if (fallback) fallback.hidden = false;
+      return { rebuild: () => {}, updateNight: () => {}, resetCamera: () => {}, zoom: () => {} };
+    }
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+    } catch (_err) {
+      if (fallback) fallback.hidden = false;
+      return { rebuild: () => {}, updateNight: () => {}, resetCamera: () => {}, zoom: () => {} };
+    }
+
+    if (!renderer || !renderer.getContext()) {
+      if (fallback) fallback.hidden = false;
+      return { rebuild: () => {}, updateNight: () => {}, resetCamera: () => {}, zoom: () => {} };
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0c2231);
+    scene.fog = new THREE.Fog(0x0c2231, 20, 44);
+
+    const camera = new THREE.PerspectiveCamera(36, 16 / 10, 0.1, 100);
+
+    // Camera spherical orbit state
+    const orbit = {
+      theta: 0.72,
+      phi: 0.96,
+      radius: 15.8,
+      targetTheta: 0.72,
+      targetPhi: 0.96,
+      targetRadius: 15.8,
+      dragging: false,
+      lastX: 0,
+      lastY: 0
+    };
+
+    // Lighting rig
+    const hemiLight = new THREE.HemisphereLight(0xd9eef8, 0x263945, 0.78);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight(0xfff4e0, 1.38);
+    sunLight.position.set(10, 14, 8);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.width = 1024;
+    sunLight.shadow.mapSize.height = 1024;
+    sunLight.shadow.camera.near = 2;
+    sunLight.shadow.camera.far = 36;
+    sunLight.shadow.camera.left = -12;
+    sunLight.shadow.camera.right = 12;
+    sunLight.shadow.camera.top = 12;
+    sunLight.shadow.camera.bottom = -12;
+    sunLight.shadow.bias = -0.001;
+    scene.add(sunLight);
+
+    const fillLight = new THREE.DirectionalLight(0x6fb7cb, 0.35);
+    fillLight.position.set(-9, 6, -7);
+    scene.add(fillLight);
+
+    // Underwater lights container
+    const underwaterLights = [];
+    const ledBulbs = [];
+
+    // Ground architectural plinth
+    const groundGeo = new THREE.PlaneGeometry(56, 56);
+    const groundMat = new THREE.MeshStandardMaterial({ color: 0x0b1c27, roughness: 0.95, metalness: 0.05 });
+    const ground = new THREE.Mesh(groundGeo, groundMat);
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -1.62;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    const poolRoot = new THREE.Group();
+    scene.add(poolRoot);
+
+    const textures = {
+      stone: createMaterialTexture('stone'),
+      slate: createMaterialTexture('slate'),
+      wood: createMaterialTexture('wood')
+    };
+
+    let waterMesh = null;
+    let waterBasePositions = null;
+    let nightBlend = 0;
+
+    function clearPoolGroup() {
+      while (poolRoot.children.length > 0) {
+        const obj = poolRoot.children[0];
+        poolRoot.remove(obj);
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose());
+          else obj.material.dispose();
+        }
+      }
+      underwaterLights.forEach((l) => scene.remove(l));
+      underwaterLights.length = 0;
+      ledBulbs.length = 0;
+      waterMesh = null;
+      waterBasePositions = null;
+    }
+
+    function buildPool() {
+      clearPoolGroup();
+
+      const d = DIMENSIONS[state.dim];
+      const m = MEMBRANES[state.membrane];
+      const c = COPINGS[state.coping];
+
+      // Scale 1m = 0.85 Three.js units so 12m pool fits comfortably
+      const S = 0.82;
+      const L = d.length * S;
+      const W = d.width * S;
+      const D = d.depth * S;
+      const copingW = 0.36;
+      const deckPadL = 2.1;
+      const deckPadW = 2.0;
+
+      const basinMat = new THREE.MeshStandardMaterial({
+        color: m.basinColor,
+        roughness: 0.42,
+        metalness: 0.06
+      });
+
+      const stepMat = new THREE.MeshStandardMaterial({
+        color: m.stepColor,
+        roughness: 0.38,
+        metalness: 0.05
+      });
+
+      const copingTex = textures[c.pattern] ? textures[c.pattern].clone() : null;
+      if (copingTex) {
+        copingTex.needsUpdate = true;
+        copingTex.repeat.set(4, 2);
+      }
+
+      const copingMat = new THREE.MeshStandardMaterial({
+        color: c.copingColor,
+        map: copingTex,
+        roughness: c.roughness,
+        metalness: 0.05
+      });
+
+      const terraceTex = textures[c.pattern] ? textures[c.pattern].clone() : null;
+      if (terraceTex) {
+        terraceTex.needsUpdate = true;
+        terraceTex.repeat.set(6, 4);
+      }
+
+      const terraceMat = new THREE.MeshStandardMaterial({
+        color: c.terraceColor,
+        map: terraceTex,
+        roughness: Math.min(0.95, c.roughness + 0.06),
+        metalness: 0.04
+      });
+
+      // Outer architectural foundation skirt
+      const outerL = L + deckPadL * 2;
+      const outerW = W + deckPadW * 2;
+      const plinthMat = new THREE.MeshStandardMaterial({ color: 0x1a303d, roughness: 0.88 });
+      const plinth = new THREE.Mesh(new THREE.BoxGeometry(outerL, 1.56, outerW), plinthMat);
+      plinth.position.set(0, -0.84, 0);
+      plinth.receiveShadow = true;
+      poolRoot.add(plinth);
+
+      // 4 Terrace slabs framing the pool opening cleanly (no z-fighting!)
+      const slabY = -0.04;
+      const slabH = 0.12;
+      const northSlab = new THREE.Mesh(new THREE.BoxGeometry(outerL, slabH, deckPadW), terraceMat);
+      northSlab.position.set(0, slabY, -(W / 2 + deckPadW / 2));
+      northSlab.receiveShadow = true;
+      poolRoot.add(northSlab);
+
+      const southSlab = new THREE.Mesh(new THREE.BoxGeometry(outerL, slabH, deckPadW), terraceMat);
+      southSlab.position.set(0, slabY, W / 2 + deckPadW / 2);
+      southSlab.receiveShadow = true;
+      poolRoot.add(southSlab);
+
+      const westSlab = new THREE.Mesh(new THREE.BoxGeometry(deckPadL, slabH, W), terraceMat);
+      westSlab.position.set(-(L / 2 + deckPadL / 2), slabY, 0);
+      westSlab.receiveShadow = true;
+      poolRoot.add(westSlab);
+
+      const eastSlab = new THREE.Mesh(new THREE.BoxGeometry(deckPadL, slabH, W), terraceMat);
+      eastSlab.position.set(L / 2 + deckPadL / 2, slabY, 0);
+      eastSlab.receiveShadow = true;
+      poolRoot.add(eastSlab);
+
+      // Raised Coping Stones around pool rim
+      const copingH = 0.065;
+      const copingY = 0.045;
+      const cNorth = new THREE.Mesh(new THREE.BoxGeometry(L + copingW * 2, copingH, copingW), copingMat);
+      cNorth.position.set(0, copingY, -(W / 2 + copingW / 2));
+      cNorth.castShadow = true;
+      cNorth.receiveShadow = true;
+      poolRoot.add(cNorth);
+
+      const cSouth = new THREE.Mesh(new THREE.BoxGeometry(L + copingW * 2, copingH, copingW), copingMat);
+      cSouth.position.set(0, copingY, W / 2 + copingW / 2);
+      cSouth.castShadow = true;
+      cSouth.receiveShadow = true;
+      poolRoot.add(cSouth);
+
+      const cWest = new THREE.Mesh(new THREE.BoxGeometry(copingW, copingH, W), copingMat);
+      cWest.position.set(-(L / 2 + copingW / 2), copingY, 0);
+      cWest.castShadow = true;
+      cWest.receiveShadow = true;
+      poolRoot.add(cWest);
+
+      const cEast = new THREE.Mesh(new THREE.BoxGeometry(copingW, copingH, W), copingMat);
+      cEast.position.set(L / 2 + copingW / 2, copingY, 0);
+      cEast.castShadow = true;
+      cEast.receiveShadow = true;
+      poolRoot.add(cEast);
+
+      // Pool interior floor & 4 concrete basin walls
+      const wallT = 0.08;
+      const floor = new THREE.Mesh(new THREE.BoxGeometry(L, 0.1, W), basinMat);
+      floor.position.set(0, -D, 0);
+      floor.receiveShadow = true;
+      poolRoot.add(floor);
+
+      const wNorth = new THREE.Mesh(new THREE.BoxGeometry(L, D, wallT), basinMat);
+      wNorth.position.set(0, -D / 2, -W / 2 + wallT / 2);
+      wNorth.receiveShadow = true;
+      poolRoot.add(wNorth);
+
+      const wSouth = new THREE.Mesh(new THREE.BoxGeometry(L, D, wallT), basinMat);
+      wSouth.position.set(0, -D / 2, W / 2 - wallT / 2);
+      wSouth.receiveShadow = true;
+      poolRoot.add(wSouth);
+
+      const wWest = new THREE.Mesh(new THREE.BoxGeometry(wallT, D, W), basinMat);
+      wWest.position.set(-L / 2 + wallT / 2, -D / 2, 0);
+      wWest.receiveShadow = true;
+      poolRoot.add(wWest);
+
+      const wEast = new THREE.Mesh(new THREE.BoxGeometry(wallT, D, W), basinMat);
+      wEast.position.set(L / 2 - wallT / 2, -D / 2, 0);
+      wEast.receiveShadow = true;
+      poolRoot.add(wEast);
+
+      // Immersed Architectural Staircase (4 steps on west-north corner)
+      const stepCount = 4;
+      const stepDepth = 0.34;
+      const stepWidth = Math.min(1.55, W * 0.48);
+      for (let i = 0; i < stepCount; i++) {
+        const sH = D - (i + 1) * (D / (stepCount + 1));
+        const stepGeo = new THREE.BoxGeometry(stepDepth, sH, stepWidth);
+        const step = new THREE.Mesh(stepGeo, stepMat);
+        step.position.set(
+          -L / 2 + wallT + stepDepth / 2 + i * stepDepth,
+          -D + sH / 2,
+          -W / 2 + wallT + stepWidth / 2
+        );
+        step.receiveShadow = true;
+        poolRoot.add(step);
+      }
+
+      // Optional Submerged Roller Shutter Slatted Bench (East end)
+      if (state.shutter) {
+        const benchW = 0.74;
+        const slatMat = new THREE.MeshStandardMaterial({
+          color: 0x8d6342,
+          roughness: 0.72,
+          metalness: 0.04
+        });
+        const slatCount = 5;
+        for (let s = 0; s < slatCount; s++) {
+          const slat = new THREE.Mesh(
+            new THREE.BoxGeometry(benchW / slatCount - 0.025, 0.045, W - wallT * 2.2),
+            slatMat
+          );
+          slat.position.set(
+            L / 2 - wallT - benchW + (s + 0.5) * (benchW / slatCount),
+            -0.06,
+            0
+          );
+          slat.castShadow = true;
+          slat.receiveShadow = true;
+          poolRoot.add(slat);
+        }
+        const beam = new THREE.Mesh(
+          new THREE.BoxGeometry(0.08, D * 0.9, W - wallT * 2),
+          basinMat
+        );
+        beam.position.set(L / 2 - wallT - benchW, -D / 2 - 0.04, 0);
+        poolRoot.add(beam);
+      }
+
+      // Mediterranean Limestone Low Feature Wall along north back edge
+      const backWallMat = new THREE.MeshStandardMaterial({
+        color: 0xd9d2c4,
+        roughness: 0.9,
+        metalness: 0.02
+      });
+      const backWall = new THREE.Mesh(new THREE.BoxGeometry(outerL * 0.78, 1.05, 0.28), backWallMat);
+      backWall.position.set(-outerL * 0.08, 0.52, -(W / 2 + deckPadW - 0.24));
+      backWall.castShadow = true;
+      backWall.receiveShadow = true;
+      poolRoot.add(backWall);
+
+      // Subtle architectural loungers on south terrace (minimalist silhouettes)
+      const loungerFrameMat = new THREE.MeshStandardMaterial({ color: 0x222c34, roughness: 0.5, metalness: 0.4 });
+      const cushionMat = new THREE.MeshStandardMaterial({ color: 0xe9e4da, roughness: 0.9 });
+      [-1.15, 0.15].forEach((offsetX) => {
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.14, 1.55), loungerFrameMat);
+        frame.position.set(offsetX, 0.09, W / 2 + deckPadW * 0.58);
+        frame.castShadow = true;
+        poolRoot.add(frame);
+
+        const cushion = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.07, 1.48), cushionMat);
+        cushion.position.set(offsetX, 0.19, W / 2 + deckPadW * 0.58);
+        cushion.castShadow = true;
+        poolRoot.add(cushion);
+      });
+
+      // Optional Heat Pump acoustic unit discreetly behind feature wall
+      if (state.heatpump) {
+        const hpMat = new THREE.MeshStandardMaterial({ color: 0x333c44, roughness: 0.45, metalness: 0.35 });
+        const hpBox = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.68, 0.42), hpMat);
+        hpBox.position.set(outerL * 0.38, 0.36, -(W / 2 + deckPadW - 0.36));
+        hpBox.castShadow = true;
+        poolRoot.add(hpBox);
+
+        const fanMat = new THREE.MeshStandardMaterial({ color: 0x141a1f, roughness: 0.7 });
+        const fan = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.04, 24), fanMat);
+        fan.rotation.x = Math.PI / 2;
+        fan.position.set(outerL * 0.36, 0.38, -(W / 2 + deckPadW - 0.58));
+        poolRoot.add(fan);
+      }
+
+      // Underwater LED spots along north wall (always present physically, lit in Night mode)
+      const spotCount = d.length >= 12 ? 3 : 2;
+      for (let i = 0; i < spotCount; i++) {
+        const frac = (i + 1) / (spotCount + 1);
+        const sx = -L / 2 + frac * L;
+        const bulbMat = new THREE.MeshStandardMaterial({
+          color: 0xb8eef6,
+          emissive: 0x45e1f5,
+          emissiveIntensity: state.nightLed ? 2.4 : 0.0,
+          roughness: 0.2
+        });
+        const bulb = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.04, 18), bulbMat);
+        bulb.rotation.x = Math.PI / 2;
+        bulb.position.set(sx, -0.52, -W / 2 + wallT + 0.01);
+        poolRoot.add(bulb);
+        ledBulbs.push(bulbMat);
+
+        const pLight = new THREE.PointLight(0x52e0f5, state.nightLed ? 2.6 : 0, 7.5, 1.6);
+        pLight.position.set(sx, -0.35, -W / 2 + 0.65);
+        scene.add(pLight);
+        underwaterLights.push(pLight);
+      }
+
+      // Animated Water Surface (subdivided plane for real sinusoidal ripples)
+      const waterGeo = new THREE.PlaneGeometry(L - wallT * 1.9, W - wallT * 1.9, 44, 22);
+      waterGeo.rotateX(-Math.PI / 2);
+      waterBasePositions = new Float32Array(waterGeo.attributes.position.array);
+
+      const waterMat = new THREE.MeshPhysicalMaterial({
+        color: m.waterColor,
+        transparent: true,
+        opacity: m.waterOpacity,
+        roughness: 0.09,
+        metalness: 0.08,
+        reflectivity: 0.85,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.08
+      });
+
+      waterMesh = new THREE.Mesh(waterGeo, waterMat);
+      waterMesh.position.set(0, -0.11, 0);
+      poolRoot.add(waterMesh);
+    }
+
+    function applyNightLighting(t) {
+      // Smoothly interpolate between Mediterranean day (0) and Aegean twilight night (1)
+      const dayBg = new THREE.Color(0x0f2b3d);
+      const nightBg = new THREE.Color(0x040d15);
+      const curBg = dayBg.lerp(nightBg, t);
+      scene.background = curBg;
+      scene.fog.color.copy(curBg);
+
+      sunLight.intensity = 1.38 * (1 - t) + 0.16 * t;
+      sunLight.color.setHex(t > 0.5 ? 0x6c8fb8 : 0xfff4e0);
+      hemiLight.intensity = 0.78 * (1 - t) + 0.22 * t;
+      fillLight.intensity = 0.35 * (1 - t) + 0.18 * t;
+
+      underwaterLights.forEach((l) => {
+        l.intensity = 2.75 * t;
+      });
+      ledBulbs.forEach((mat) => {
+        mat.emissiveIntensity = 2.6 * t;
+      });
+    }
+
+    function resize() {
+      const rect = stage.getBoundingClientRect();
+      const w = Math.max(1, Math.floor(rect.width));
+      const h = Math.max(1, Math.floor(rect.height));
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    }
+
+    buildPool();
+    applyNightLighting(state.nightLed ? 1 : 0);
+    resize();
+
+    const resizeObs = typeof ResizeObserver === 'function' ? new ResizeObserver(resize) : null;
+    if (resizeObs) resizeObs.observe(stage);
+    else window.addEventListener('resize', resize);
+
+    // Pointer drag orbit
+    const stageHint = document.getElementById('stage-hint');
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      orbit.dragging = true;
+      orbit.lastX = e.clientX;
+      orbit.lastY = e.clientY;
+      stage.setPointerCapture(e.pointerId);
+      if (stageHint) stageHint.classList.add('is-faded');
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+      if (!orbit.dragging) return;
+      const dx = e.clientX - orbit.lastX;
+      const dy = e.clientY - orbit.lastY;
+      orbit.lastX = e.clientX;
+      orbit.lastY = e.clientY;
+      orbit.targetTheta -= dx * 0.0075;
+      orbit.targetPhi = Math.max(0.32, Math.min(1.36, orbit.targetPhi - dy * 0.006));
+    });
+
+    const endDrag = () => { orbit.dragging = false; };
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+
+    // Animation loop
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const elapsed = clock.getElapsedTime();
+
+      if (state.autoRotate && !orbit.dragging && !prefersReducedMotion) {
+        orbit.targetTheta += 0.0018;
+      }
+
+      orbit.theta += (orbit.targetTheta - orbit.theta) * 0.08;
+      orbit.phi += (orbit.targetPhi - orbit.phi) * 0.08;
+      orbit.radius += (orbit.targetRadius - orbit.radius) * 0.08;
+
+      camera.position.set(
+        orbit.radius * Math.sin(orbit.phi) * Math.cos(orbit.theta),
+        orbit.radius * Math.cos(orbit.phi),
+        orbit.radius * Math.sin(orbit.phi) * Math.sin(orbit.theta)
+      );
+      camera.lookAt(0, -0.25, 0);
+
+      // Smooth night lighting transition
+      const targetNight = state.nightLed ? 1 : 0;
+      if (Math.abs(nightBlend - targetNight) > 0.002) {
+        nightBlend += (targetNight - nightBlend) * 0.08;
+        applyNightLighting(nightBlend);
+      }
+
+      // Gentle sinusoidal water ripples
+      if (waterMesh && waterBasePositions && !prefersReducedMotion) {
+        const pos = waterMesh.geometry.attributes.position;
+        const arr = pos.array;
+        for (let i = 0; i < arr.length; i += 3) {
+          const bx = waterBasePositions[i];
+          const bz = waterBasePositions[i + 2];
+          arr[i + 1] =
+            Math.sin(bx * 1.45 + elapsed * 1.65) * 0.017 +
+            Math.cos(bz * 1.9 - elapsed * 1.35) * 0.013;
+        }
+        pos.needsUpdate = true;
+        waterMesh.geometry.computeVertexNormals();
+      }
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    return {
+      rebuild: buildPool,
+      resetCamera: () => {
+        orbit.targetTheta = 0.72;
+        orbit.targetPhi = 0.96;
+        orbit.targetRadius = 15.8;
+      },
+      zoom: (delta) => {
+        orbit.targetRadius = Math.max(9.5, Math.min(22, orbit.targetRadius + delta));
+      }
+    };
+  })();
+
+  /* --------------------------------------------------------------------------
+     6. UI Sync (Controls, HUD, Fallback SVG, Contact Summary & A4 Print Sheet)
+     -------------------------------------------------------------------------- */
+  function syncUI() {
+    const d = DIMENSIONS[state.dim];
+    const m = MEMBRANES[state.membrane];
+    const c = COPINGS[state.coping];
+    const est = computeEstimate();
+
+    const setText = (id, text) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    };
+
+    setText('hud-dims', d.label);
+    setText('hud-surface', `${est.surface.toFixed(1).replace('.', ',')} m²`);
+    setText('hud-volume', `${est.volume} m³`);
+    setText('membrane-label', m.label);
+    setText('coping-label', c.label);
+    setText('est-delay', `Chantier : ${est.delay}`);
+    setText('est-price', `${formatEuro(est.min)} – ${formatEuro(est.max)}`);
+    setText('footnote-extras', `Margelles ${c.label} · Membrane ${m.label}`);
+
+    const dot = document.getElementById('scene-mode-dot');
+    if (dot) dot.classList.toggle('is-night', state.nightLed);
+    setText('scene-mode-label', state.nightLed ? 'Mode Crépuscule · LED sous-marines actives' : 'Lumière zénithale · Provence');
+
+    // Sync SVG fallback colors if visible
+    const fbWater = document.getElementById('fb-water');
+    const fbTerrace = document.getElementById('fb-terrace');
+    const fbCoping = document.getElementById('fb-coping');
+    if (fbWater) fbWater.setAttribute('fill', m.fbColor);
+    if (fbTerrace) fbTerrace.setAttribute('fill', c.fbTerrace);
+    if (fbCoping) fbCoping.setAttribute('fill', c.fbCoping);
+
+    // Options summary string
+    const opts = [];
+    if (state.shutter) opts.push('Volet immergé');
+    if (state.heatpump) opts.push('Pompe à chaleur');
+    if (state.nightLed) opts.push('Éclairage LED Nuit');
+    const optStr = opts.length ? opts.join(' · ') : 'Équipement hydraulique standard';
+
+    setText('summary-config-text', `${d.label} · Membrane ${m.label} · Margelles ${c.label} · ${optStr}`);
+    setText('summary-config-budget', `Estimation : ${formatEuro(est.min)} – ${formatEuro(est.max)} TTC`);
+
+    // Print A4 sheet sync
+    setText('print-date', new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' }));
+    setText('p-dim', `${d.label} (profondeur ${d.depth.toFixed(2).replace('.', ',')} m fond plat)`);
+    setText('p-surf', `${est.surface.toFixed(1).replace('.', ',')} m² · ${est.volume} m³`);
+    setText('p-membrane', `${m.label} (membrane armée 150/100e)`);
+    setText('p-coping', c.label);
+    setText('p-options', optStr);
+    setText('p-delay', est.delay);
+    setText('p-price', `${formatEuro(est.min)} – ${formatEuro(est.max)} TTC`);
+  }
+
+  // Bind dimension buttons
+  document.querySelectorAll('[data-dim]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.dim = btn.dataset.dim;
+      document.querySelectorAll('[data-dim]').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      poolStudio.rebuild();
+      syncUI();
+    });
+  });
+
+  // Bind membrane buttons
+  document.querySelectorAll('[data-membrane]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.membrane = btn.dataset.membrane;
+      document.querySelectorAll('[data-membrane]').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      poolStudio.rebuild();
+      syncUI();
+    });
+  });
+
+  // Bind coping buttons
+  document.querySelectorAll('[data-coping]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.coping = btn.dataset.coping;
+      document.querySelectorAll('[data-coping]').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      poolStudio.rebuild();
+      syncUI();
+    });
+  });
+
+  // Bind option checkboxes
+  const optShutter = document.getElementById('opt-shutter');
+  const optHeatpump = document.getElementById('opt-heatpump');
+  const optNightLed = document.getElementById('opt-nightled');
+
+  if (optShutter) {
+    optShutter.addEventListener('change', () => {
+      state.shutter = optShutter.checked;
+      poolStudio.rebuild();
+      syncUI();
+    });
+  }
+  if (optHeatpump) {
+    optHeatpump.addEventListener('change', () => {
+      state.heatpump = optHeatpump.checked;
+      poolStudio.rebuild();
+      syncUI();
+    });
+  }
+  if (optNightLed) {
+    optNightLed.addEventListener('change', () => {
+      state.nightLed = optNightLed.checked;
+      syncUI();
+    });
+  }
+
+  // Stage toolbar buttons
+  const btnAuto = document.getElementById('btn-autorotate');
+  if (btnAuto) {
+    btnAuto.addEventListener('click', () => {
+      state.autoRotate = !state.autoRotate;
+      btnAuto.setAttribute('aria-pressed', String(state.autoRotate));
+    });
+  }
+  const btnZoomIn = document.getElementById('btn-zoom-in');
+  const btnZoomOut = document.getElementById('btn-zoom-out');
+  const btnReset = document.getElementById('btn-reset-view');
+  if (btnZoomIn) btnZoomIn.addEventListener('click', () => poolStudio.zoom(-2.0));
+  if (btnZoomOut) btnZoomOut.addEventListener('click', () => poolStudio.zoom(2.0));
+  if (btnReset) btnReset.addEventListener('click', () => poolStudio.resetCamera());
+
+  const btnPrint = document.getElementById('btn-print-study');
+  if (btnPrint) {
+    btnPrint.addEventListener('click', () => {
+      syncUI();
+      window.print();
+    });
+  }
+
+  syncUI();
+
+  /* --------------------------------------------------------------------------
+     7. Asymmetric Gallery Architectural Lightbox
+     -------------------------------------------------------------------------- */
   const PROJECTS = [
     {
-      id: 'puyricard-couloir',
-      title: 'Couloir de la Touloubre',
-      city: 'Puyricard',
-      category: 'couloir',
-      categoryLabel: 'Couloir de nage',
-      image: '../../assets/img/gal_pool_mineral.jpg',
-      dimensions: '12 × 3,5 m',
-      finish: 'Membrane armée gris ardoise',
-      duration: '8 semaines',
-      budget: '46 500 € TTC',
-      filtration: 'Électrolyse sel & régulation pH',
-      description: 'Implanté en limite de restanque face aux oliviers, ce couloir de nage en béton banché intègre un volet immergé dissimulé sous un caillebotis en travertin vieilli.',
-      preset: { poolType: 'couloir', dimensions: '12x3.5', finish: 'membrane', plage: 35 }
+      title: 'Bastide de Bonnieux',
+      loc: 'Bonnieux · Lubéron · 2026',
+      img: '../../assets/img/gal_pool_mineral.jpg',
+      desc: 'Implantée en contrebas d’une bastide XVIIIe en pierre sèche, cette piscine miroir affleure la restanque pour refléter le massif du Grand Lubéron sans rupture visuelle.',
+      specs: [
+        ['Dimensions', '11,0 × 4,0 m · fond 1,50 m'],
+        ['Structure', 'Béton projeté C35/45 monobloc'],
+        ['Revêtement', 'Membrane armée Gris Anthracite'],
+        ['Margelles', 'Pierre de Ménerbes bouchardée'],
+        ['Traitement', 'Électrolyse sel doux & régulation pH']
+      ]
     },
     {
-      id: 'lourmarin-miroir',
-      title: 'Bastide du Luberon',
-      city: 'Lourmarin',
-      category: 'miroir',
-      categoryLabel: 'Bassin Miroir',
-      image: '../../assets/img/n4_azur_mineral_hero.jpg',
-      dimensions: '10 × 4 m',
-      finish: 'Enduit minéral sable',
-      duration: '10 semaines',
-      budget: '64 000 € TTC',
-      filtration: 'Bac tampon enterré · Pompe vitesse variable',
-      description: 'Un miroir d’eau affleurant la terrasse en pierre calcaire locale. La goulotte périphérique dissimulée sous les dalles offre une lecture architecturale parfaitement plane.',
-      preset: { poolType: 'miroir', dimensions: '10x4', finish: 'enduit', plage: 50 }
+      title: 'Mas de Gordes',
+      loc: 'Gordes · Vaucluse · 2025',
+      img: '../../assets/img/gal_pool_couloir.jpg',
+      desc: 'Couloir de nage étiré le long d’une allée d’oliviers centenaires. L’escalier d’angle discret et le volet immergé sous caillebotis bois préservent la pureté géométrique du plan d’eau.',
+      specs: [
+        ['Dimensions', '14,0 × 3,2 m · fond 1,45 m'],
+        ['Structure', 'Béton armé double nappe HA10'],
+        ['Revêtement', 'Membrane Gris Ardoise 150/100e'],
+        ['Margelles', 'Pierre Bleue du Hainaut flammée'],
+        ['Chauffage', 'Pompe à chaleur Inverter 17 kW']
+      ]
     },
     {
-      id: 'venelles-contemporain',
-      title: 'Villa Sainte-Victoire',
-      city: 'Venelles',
-      category: 'couloir',
-      categoryLabel: 'Couloir de nage',
-      image: '../../assets/img/gal_pool_couloir.jpg',
-      dimensions: '10 × 4 m',
-      finish: 'Pierre de Bali Sukabumi',
-      duration: '9 semaines',
-      budget: '58 400 € TTC',
-      filtration: 'Pompe à chaleur Full Inverter & Sel',
-      description: 'Bassin aux lignes tendues revêtu de pierre volcanique Sukabumi, créant une teinte émeraude profonde qui s’accorde aux cyprès et aux façades contemporaines.',
-      preset: { poolType: 'couloir', dimensions: '10x4', finish: 'bali', plage: 40 }
+      title: 'Propriété de Puyricard',
+      loc: 'Aix-en-Provence · 2025',
+      img: '../../assets/img/gal_pool_jardin.jpg',
+      desc: 'Conçue en dialogue étroit avec un paysagiste local, cette cuve teinte Vert Bali donne à l’eau des nuances d’étang minéral qui s’effacent dans le jardin méditerranéen.',
+      specs: [
+        ['Dimensions', '10,0 × 4,5 m · banquette immergée'],
+        ['Structure', 'Béton projeté voie sèche'],
+        ['Revêtement', 'Membrane armée Vert Bali'],
+        ['Plages', 'Travertin 1er choix format 60×90'],
+        ['Éclairage', '3 projecteurs LED blanc chaud 3000K']
+      ]
     },
     {
-      id: 'eguilles-renovation',
-      title: 'Mas des Cyprès',
-      city: 'Éguilles',
-      category: 'renovation',
-      categoryLabel: 'Rénovation',
-      image: '../../assets/img/gal_pool_jardin.jpg',
-      dimensions: '8 × 4 m',
-      finish: 'Enduit minéral sable',
-      duration: '5 semaines',
-      budget: '29 800 € TTC',
-      filtration: 'Reprise hydraulique complète & volet immergé',
-      description: 'Reprise totale d’un bassin des années 90 : création d’une banquette immergée, remplacement du réseau hydraulique, reprise d’étanchéité et plages neuves en travertin.',
-      preset: { poolType: 'traditionnelle', dimensions: '8x4', finish: 'enduit', plage: 30 }
-    },
-    {
-      id: 'st-marc-naturel',
-      title: 'Bassin des Roches Blanches',
-      city: 'Saint-Marc-Jaumegarde',
-      category: 'naturel',
-      categoryLabel: 'Bassin Naturel',
-      image: '../../assets/img/gal_pool_naturelle.jpg',
-      dimensions: '8 × 4 m',
-      finish: 'Pierre de Bali Sukabumi',
-      duration: '9 semaines',
-      budget: '54 200 € TTC',
-      filtration: 'Filtration minérale & UV basse consommation',
-      description: 'Intégration organique au pied d’un affleurement calcaire avec enrochements secs, eau traitée sans chlore chimique et palette végétale méditerranéenne.',
-      preset: { poolType: 'traditionnelle', dimensions: '8x4', finish: 'bali', plage: 25 }
-    },
-    {
-      id: 'rognes-miroir',
-      title: 'Terrasse de Rognes',
-      city: 'Rognes',
-      category: 'miroir',
-      categoryLabel: 'Bassin Miroir',
-      image: '../../assets/img/n4_terres_bosquets_hero.jpg',
-      dimensions: '6 × 3 m',
-      finish: 'Membrane armée gris ardoise',
-      duration: '8 semaines',
-      budget: '47 900 € TTC',
-      filtration: 'Débordement 4 côtés · PAC Inverter',
-      description: 'Bassin miroir de dimensions maîtrisées inséré dans un jardin en pierre sèche et bois, optimisé pour une faible empreinte hydrique et un chauffage rapide hors saison.',
-      preset: { poolType: 'miroir', dimensions: '6x3', finish: 'membrane', plage: 25 }
+      title: 'Domaine de Lourmarin',
+      loc: 'Lourmarin · Lubéron · 2024',
+      img: '../../assets/img/gal_pool_naturelle.jpg',
+      desc: 'Un bassin lumineux au revêtement Sable Minéral qui restitue l’éclat des calanques provençales tout en offrant un confort acoustique de 36 dB en local enterré.',
+      specs: [
+        ['Dimensions', '9,0 × 4,0 m · fond 1,40 m'],
+        ['Structure', 'Béton projeté C35/45'],
+        ['Revêtement', 'Membrane Sable Minéral'],
+        ['Margelles', 'Travertin adouci bords droits'],
+        ['Couverture', 'Volet immergé lames polycarbonate']
+      ]
     }
   ];
 
-  const projectsGrid = document.getElementById('projectsGrid');
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const modal = document.getElementById('projectModal');
-  const modalClose = document.getElementById('modalClose');
-  const modalImg = document.getElementById('modalImg');
-  const modalCategory = document.getElementById('modalCategory');
-  const modalTitle = document.getElementById('modalTitle');
-  const modalDesc = document.getElementById('modalDesc');
-  const modalSpecs = document.getElementById('modalSpecs');
-  const modalSimBtn = document.getElementById('modalSimBtn');
-  let activeProject = null;
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbLoc = document.getElementById('lb-loc');
+  const lbTitle = document.getElementById('lb-title');
+  const lbDesc = document.getElementById('lb-desc');
+  const lbSpecs = document.getElementById('lb-specs');
+  let activeProject = 0;
 
-  function renderProjects(filter) {
-    if (!projectsGrid) return;
-    const filtered = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
-    projectsGrid.innerHTML = '';
-
-    filtered.forEach((project) => {
-      const card = document.createElement('article');
-      card.className = 'project-card';
-      card.tabIndex = 0;
-      card.innerHTML = `
-        <div class="project-thumb">
-          <img src="${project.image}" alt="${project.title} à ${project.city}" loading="lazy">
-          <span class="project-tag">${project.categoryLabel}</span>
-        </div>
-        <div class="project-meta">
-          <div class="project-top">
-            <h3 class="project-title">${project.title}</h3>
-            <span class="project-city">${project.city}</span>
-          </div>
-          <p class="project-specs-line">${project.dimensions} · ${project.finish} · ${project.duration}</p>
-          <button type="button" class="project-link">Consulter la fiche technique</button>
-        </div>
-      `;
-      card.addEventListener('click', () => openProjectModal(project));
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openProjectModal(project);
-        }
-      });
-      projectsGrid.appendChild(card);
-    });
-  }
-
-  function openProjectModal(project) {
-    activeProject = project;
-    modalImg.src = project.image;
-    modalImg.alt = `${project.title} — ${project.city}`;
-    modalCategory.textContent = `${project.categoryLabel} · ${project.city}`;
-    modalTitle.textContent = project.title;
-    modalDesc.textContent = project.description;
-    modalSpecs.innerHTML = `
-      <div><dt>Dimensions</dt><dd>${project.dimensions}</dd></div>
-      <div><dt>Revêtement</dt><dd>${project.finish}</dd></div>
-      <div><dt>Durée travaux</dt><dd>${project.duration}</dd></div>
-      <div><dt>Budget indicatif</dt><dd>${project.budget}</dd></div>
-      <div><dt>Hydraulique</dt><dd>${project.filtration}</dd></div>
-      <div><dt>Commune</dt><dd>${project.city} (13 / 84)</dd></div>
-    `;
-    modal.hidden = false;
+  function openLightbox(index) {
+    if (!lightbox) return;
+    activeProject = (index + PROJECTS.length) % PROJECTS.length;
+    const p = PROJECTS[activeProject];
+    if (lbImg) { lbImg.src = p.img; lbImg.alt = p.title; }
+    if (lbLoc) lbLoc.textContent = p.loc;
+    if (lbTitle) lbTitle.textContent = p.title;
+    if (lbDesc) lbDesc.textContent = p.desc;
+    if (lbSpecs) {
+      lbSpecs.innerHTML = p.specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+    }
+    lightbox.hidden = false;
     document.body.style.overflow = 'hidden';
   }
 
-  function closeProjectModal() {
-    modal.hidden = true;
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.hidden = true;
     document.body.style.overflow = '';
   }
 
-  if (modalClose) modalClose.addEventListener('click', closeProjectModal);
-  if (modal) {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeProjectModal();
-    });
-  }
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal && !modal.hidden) closeProjectModal();
-  });
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach((b) => {
-        b.classList.remove('is-active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      btn.classList.add('is-active');
-      btn.setAttribute('aria-selected', 'true');
-      renderProjects(btn.dataset.filter);
-    });
-  });
-
-  renderProjects('all');
-
-  /* =========================================================
-     5-STEP POOL BUDGET SIMULATOR (French 2026 market pricing)
-     ========================================================= */
-  const POOL_TYPES = {
-    traditionnelle: {
-      label: 'Piscine béton armé traditionnelle',
-      structureBase: 16200,
-      hydraulicBase: 4600,
-      weeks: [6, 8]
-    },
-    couloir: {
-      label: 'Couloir de nage architectural',
-      structureBase: 19000,
-      hydraulicBase: 5100,
-      weeks: [7, 9]
-    },
-    miroir: {
-      label: 'Piscine miroir à débordement',
-      structureBase: 26400,
-      hydraulicBase: 8200,
-      weeks: [9, 11]
-    },
-    mini: {
-      label: 'Mini-piscine < 10 m² sans DP',
-      structureBase: 12200,
-      hydraulicBase: 3600,
-      weeks: [4, 6]
-    }
-  };
-
-  const DIMENSIONS = {
-    '4x2.4': { label: '4 × 2,4 m', area: 9.6, surfaceFactor: 0.72, earthwork: 2600 },
-    '6x3': { label: '6 × 3 m', area: 18, surfaceFactor: 0.86, earthwork: 3400 },
-    '8x4': { label: '8 × 4 m', area: 32, surfaceFactor: 1.0, earthwork: 4500 },
-    '10x4': { label: '10 × 4 m', area: 40, surfaceFactor: 1.17, earthwork: 5600 },
-    '12x3.5': { label: '12 × 3,5 m', area: 42, surfaceFactor: 1.22, earthwork: 5900 }
-  };
-
-  const FINISHES = {
-    membrane: { label: 'Membrane armée gris ardoise', perSqm: 85, baseAddon: 1800 },
-    enduit: { label: 'Enduit minéral sable', perSqm: 165, baseAddon: 2900 },
-    bali: { label: 'Pierre de Bali Sukabumi', perSqm: 315, baseAddon: 4200 }
-  };
-
-  const ACCESS_MODIFIERS = {
-    facile: { label: 'Accès aisé (> 2,5 m)', cost: 0 },
-    restreint: { label: 'Accès restreint (< 2 m, mini-pelle)', cost: 2400 },
-    pente: { label: 'Terrain en pente / restanque', cost: 4800 }
-  };
-
-  const form = document.getElementById('poolSimulatorForm');
-  const resultPanel = document.getElementById('resultPanel');
-  const stepPanels = document.querySelectorAll('[data-step-panel]');
-  const stepPills = document.querySelectorAll('.step-pill');
-  const prevBtn = document.getElementById('prevStepBtn');
-  const nextBtn = document.getElementById('nextStepBtn');
-  const submitBtn = document.getElementById('submitSimBtn');
-  const plageInput = document.getElementById('plageSurface');
-  const plageOutput = document.getElementById('plageOutput');
-  const dimHelper = document.getElementById('dimHelper');
-  const formError = document.getElementById('formError');
-
-  let currentStep = 1;
-
-  function formatEuro(amount) {
-    const rounded = Math.round(amount / 100) * 100;
-    return new Intl.NumberFormat('fr-FR').format(rounded) + ' €';
-  }
-
-  function getFormState() {
-    const poolType = form.querySelector('input[name="poolType"]:checked')?.value || 'traditionnelle';
-    const dimensions = form.querySelector('input[name="dimensions"]:checked')?.value || '8x4';
-    const finish = form.querySelector('input[name="finish"]:checked')?.value || 'membrane';
-    const optVolet = document.getElementById('optVolet').checked;
-    const optPac = document.getElementById('optPac').checked;
-    const optSel = document.getElementById('optSel').checked;
-    const plage = Number(plageInput.value) || 0;
-    const siteAccess = document.getElementById('siteAccess').value;
-    const horizon = document.getElementById('projectHorizon').value;
-    const city = document.getElementById('clientCity').value.trim();
-    const name = document.getElementById('clientName').value.trim();
-    const phone = document.getElementById('clientPhone').value.trim();
-    const email = document.getElementById('clientEmail').value.trim();
-
-    return {
-      poolType,
-      dimensions,
-      finish,
-      optVolet,
-      optPac,
-      optSel,
-      plage,
-      siteAccess,
-      horizon,
-      city,
-      name,
-      phone,
-      email
-    };
-  }
-
-  function syncDimensionOptions() {
-    const poolType = form.querySelector('input[name="poolType"]:checked')?.value || 'traditionnelle';
-    const dimCards = document.querySelectorAll('[data-dim-option]');
-
-    if (poolType === 'mini') {
-      dimCards.forEach((card) => {
-        const key = card.dataset.dimOption;
-        card.classList.toggle('is-hidden', key !== '4x2.4');
-      });
-      const miniRadio = form.querySelector('input[name="dimensions"][value="4x2.4"]');
-      if (miniRadio) miniRadio.checked = true;
-      dimHelper.textContent = 'Format réglementaire inférieur à 10 m² : dispensé de déclaration préalable hors secteur classé ou ABF.';
-    } else {
-      dimCards.forEach((card) => {
-        const key = card.dataset.dimOption;
-        card.classList.toggle('is-hidden', key === '4x2.4');
-      });
-      const checkedDim = form.querySelector('input[name="dimensions"]:checked');
-      if (!checkedDim || checkedDim.value === '4x2.4') {
-        const fallback = poolType === 'couloir' ? '12x3.5' : '8x4';
-        const target = form.querySelector(`input[name="dimensions"][value="${fallback}"]`);
-        if (target) target.checked = true;
+  document.querySelectorAll('.project-card').forEach((card) => {
+    const idx = Number(card.dataset.projectIndex || 0);
+    card.addEventListener('click', () => openLightbox(idx));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(idx);
       }
-      dimHelper.textContent = 'Les dimensions déterminent le volume de terrassement, la surface de revêtement et la puissance de filtration.';
-    }
-  }
+    });
+  });
 
-  function calculateEstimate(state) {
-    const typeCfg = POOL_TYPES[state.poolType];
-    const dimCfg = DIMENSIONS[state.dimensions];
-    const finishCfg = FINISHES[state.finish];
-    const accessCfg = ACCESS_MODIFIERS[state.siteAccess];
+  const lbClose = document.getElementById('lb-close');
+  const lbBackdrop = document.getElementById('lb-backdrop');
+  const lbPrev = document.getElementById('lb-prev');
+  const lbNext = document.getElementById('lb-next');
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lbBackdrop) lbBackdrop.addEventListener('click', closeLightbox);
+  if (lbPrev) lbPrev.addEventListener('click', () => openLightbox(activeProject - 1));
+  if (lbNext) lbNext.addEventListener('click', () => openLightbox(activeProject + 1));
 
-    const earthworkTotal = dimCfg.earthwork + accessCfg.cost;
-    const structureTotal = Math.round(typeCfg.structureBase * dimCfg.surfaceFactor);
-    const finishTotal = Math.round(finishCfg.baseAddon + finishCfg.perSqm * dimCfg.area);
-    const hydraulicTotal = typeCfg.hydraulicBase;
+  window.addEventListener('keydown', (e) => {
+    if (!lightbox || lightbox.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') openLightbox(activeProject - 1);
+    if (e.key === 'ArrowRight') openLightbox(activeProject + 1);
+  });
 
-    const voletCost = state.optVolet ? (state.poolType === 'mini' ? 5400 : 7800) : 0;
-    const pacCost = state.optPac ? 3400 : 0;
-    const selCost = state.optSel ? 2650 : 0;
-    const equipmentTotal = voletCost + pacCost + selCost;
-
-    const plageTotal = state.plage * 175;
-    const studiesPermit = state.poolType === 'mini' ? 950 : 1650;
-
-    const midTotal = earthworkTotal + structureTotal + finishTotal + hydraulicTotal + equipmentTotal + plageTotal + studiesPermit;
-    const lowTotal = midTotal * 0.93;
-    const highTotal = midTotal * 1.07;
-
-    let minWeeks = typeCfg.weeks[0];
-    let maxWeeks = typeCfg.weeks[1];
-    if (state.plage >= 40) {
-      minWeeks += 1;
-      maxWeeks += 1;
-    }
-    if (state.siteAccess === 'pente') {
-      maxWeeks += 1;
-    }
-
-    const permitLabel = dimCfg.area <= 10
-      ? 'Dispensé de DP (hors ABF)'
-      : 'Déclaration Préalable (1 mois)';
-
-    const lines = [
-      {
-        post: 'Terrassement & préparation terrain',
-        detail: `${dimCfg.label} · ${accessCfg.label}`,
-        cost: earthworkTotal
-      },
-      {
-        post: 'Structure béton armé & maçonnerie',
-        detail: `${typeCfg.label} · Radier & parois banchées`,
-        cost: structureTotal
-      },
-      {
-        post: 'Hydraulique & local technique',
-        detail: 'Filtration sable/verre, pompe vitesse variable, pièces à sceller',
-        cost: hydraulicTotal
-      },
-      {
-        post: 'Revêtement & étanchéité',
-        detail: finishCfg.label,
-        cost: finishTotal
+  /* --------------------------------------------------------------------------
+     8. Contact Form Validation & Feedback
+     -------------------------------------------------------------------------- */
+  const studyForm = document.getElementById('study-form');
+  const formFeedback = document.getElementById('form-feedback');
+  if (studyForm && formFeedback) {
+    studyForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = studyForm.elements.name.value.trim();
+      const phone = studyForm.elements.phone.value.trim();
+      const email = studyForm.elements.email.value.trim();
+      const city = studyForm.elements.city.value.trim();
+      if (!name || !phone || !email || !city) {
+        formFeedback.textContent = 'Merci de renseigner votre nom, téléphone, e-mail et commune du projet.';
+        return;
       }
-    ];
+      const d = DIMENSIONS[state.dim];
+      formFeedback.textContent = `Demande enregistrée pour ${city} (bassin ${d.label}). Notre conducteur de travaux vous rappelle sous 24h ouvrées.`;
+      studyForm.reset();
+    });
+  }
 
-    if (equipmentTotal > 0) {
-      const optNames = [];
-      if (state.optVolet) optNames.push('Volet immergé');
-      if (state.optPac) optNames.push('PAC Full Inverter');
-      if (state.optSel) optNames.push('Électrolyseur sel & pH');
-      lines.push({
-        post: 'Équipements confort & sécurité',
-        detail: optNames.join(' · '),
-        cost: equipmentTotal
+  /* --------------------------------------------------------------------------
+     9. Subtle GSAP Motion (Never Leaves Elements Invisible)
+     -------------------------------------------------------------------------- */
+  if (!prefersReducedMotion && window.gsap && window.ScrollTrigger) {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    window.gsap.utils.toArray('.spec-row, .project-card, .phase-list li').forEach((el) => {
+      window.gsap.from(el, {
+        y: 22,
+        opacity: 0,
+        duration: 0.7,
+        ease: 'power2.out',
+        immediateRender: false,
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 90%',
+          once: true
+        }
       });
-    }
-
-    if (plageTotal > 0) {
-      lines.push({
-        post: 'Plage minérale en travertin',
-        detail: `${state.plage} m² sur dalle béton armé (pose & joints compris)`,
-        cost: plageTotal
-      });
-    }
-
-    lines.push({
-      post: 'Étude, urbanisme & assurance décennale',
-      detail: `${permitLabel} · Mise en eau & formation`,
-      cost: studiesPermit
-    });
-
-    return {
-      lowTotal,
-      highTotal,
-      midTotal,
-      durationText: `${minWeeks} à ${maxWeeks} semaines`,
-      permitLabel,
-      lines
-    };
-  }
-
-  function updateLiveSummary() {
-    const state = getFormState();
-    const est = calculateEstimate(state);
-    const typeCfg = POOL_TYPES[state.poolType];
-    const dimCfg = DIMENSIONS[state.dimensions];
-    const finishCfg = FINISHES[state.finish];
-
-    plageOutput.textContent = `${state.plage} m²`;
-    document.getElementById('liveRange').textContent = `${formatEuro(est.lowTotal)} – ${formatEuro(est.highTotal)}`;
-    document.getElementById('sumType').textContent = typeCfg.label;
-    document.getElementById('sumDim').textContent = `${dimCfg.label} (${dimCfg.area} m²)`;
-    document.getElementById('sumFinish').textContent = finishCfg.label;
-    document.getElementById('sumPlage').textContent = state.plage > 0 ? `${state.plage} m²` : 'Sans plage';
-
-    const opts = [];
-    if (state.optVolet) opts.push('Volet immergé');
-    if (state.optPac) opts.push('PAC Inverter');
-    if (state.optSel) opts.push('Sel & pH');
-    document.getElementById('sumOptions').textContent = opts.length ? opts.join(', ') : 'Aucun équipement optionnel';
-    document.getElementById('sumDuration').textContent = est.durationText;
-  }
-
-  function goToStep(step) {
-    currentStep = Math.max(1, Math.min(5, step));
-    stepPanels.forEach((panel) => {
-      panel.classList.toggle('is-active', Number(panel.dataset.stepPanel) === currentStep);
-    });
-    stepPills.forEach((pill) => {
-      const idx = Number(pill.dataset.step);
-      pill.classList.toggle('is-active', idx === currentStep);
-      pill.classList.toggle('is-done', idx < currentStep);
-    });
-
-    prevBtn.hidden = currentStep === 1;
-    nextBtn.hidden = currentStep === 5;
-    submitBtn.hidden = currentStep !== 5;
-    formError.hidden = true;
-  }
-
-  prevBtn.addEventListener('click', () => goToStep(currentStep - 1));
-  nextBtn.addEventListener('click', () => goToStep(currentStep + 1));
-
-  stepPills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      if (!resultPanel.hidden) {
-        resultPanel.hidden = true;
-        form.hidden = false;
-      }
-      goToStep(Number(pill.dataset.step));
-    });
-  });
-
-  form.addEventListener('change', (e) => {
-    if (e.target.name === 'poolType') {
-      syncDimensionOptions();
-    }
-    updateLiveSummary();
-  });
-
-  plageInput.addEventListener('input', updateLiveSummary);
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const state = getFormState();
-
-    if (!state.city || !state.name || !state.phone || !state.email || !state.email.includes('@')) {
-      formError.textContent = 'Merci de renseigner votre commune, nom, téléphone et adresse email valide afin d’éditer votre fiche d’estimation.';
-      formError.hidden = false;
-      return;
-    }
-
-    const est = calculateEstimate(state);
-    const ref = 'AM-2026-' + String(Math.floor(1000 + Math.random() * 9000));
-    const todayStr = new Date().toLocaleDateString('fr-FR', {
-      day: '2-digit',
-      month: 'long',
-      year: 'numeric'
-    });
-
-    document.getElementById('refNumber').textContent = ref;
-    document.getElementById('resultMeta').textContent = `${state.name} · ${state.city} · Horizon : ${state.horizon}`;
-    document.getElementById('finalRange').textContent = `${formatEuro(est.lowTotal)} – ${formatEuro(est.highTotal)} TTC`;
-    document.getElementById('finalDuration').textContent = est.durationText;
-    document.getElementById('finalPermit').textContent = est.permitLabel;
-    document.getElementById('estimateDate').textContent = todayStr;
-
-    const tbody = document.getElementById('breakdownBody');
-    tbody.innerHTML = '';
-    est.lines.forEach((line) => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td><strong>${line.post}</strong></td>
-        <td>${line.detail}</td>
-        <td class="num">${formatEuro(line.cost)}</td>
-      `;
-      tbody.appendChild(tr);
-    });
-
-    document.getElementById('visitConfirmText').textContent =
-      `Votre dossier ${ref} a bien été transmis à notre conducteur de travaux basé à Aix-en-Provence. Nous vous contacterons sous 24 heures ouvrées au ${state.phone} (${state.email}) pour convenir d’une visite technique gratuite sur votre terrain à ${state.city}.`;
-
-    form.hidden = true;
-    resultPanel.hidden = false;
-    resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-
-  document.getElementById('printEstimateBtn').addEventListener('click', () => {
-    window.print();
-  });
-
-  document.getElementById('editEstimateBtn').addEventListener('click', () => {
-    resultPanel.hidden = true;
-    form.hidden = false;
-    goToStep(1);
-  });
-
-  /* Connect gallery modal button to pre-fill simulator */
-  if (modalSimBtn) {
-    modalSimBtn.addEventListener('click', () => {
-      if (!activeProject) return;
-      const preset = activeProject.preset;
-      const typeRadio = form.querySelector(`input[name="poolType"][value="${preset.poolType}"]`);
-      if (typeRadio) typeRadio.checked = true;
-      syncDimensionOptions();
-
-      const dimRadio = form.querySelector(`input[name="dimensions"][value="${preset.dimensions}"]`);
-      if (dimRadio) dimRadio.checked = true;
-
-      const finishRadio = form.querySelector(`input[name="finish"][value="${preset.finish}"]`);
-      if (finishRadio) finishRadio.checked = true;
-
-      plageInput.value = preset.plage;
-      resultPanel.hidden = true;
-      form.hidden = false;
-      goToStep(1);
-      updateLiveSummary();
-      closeProjectModal();
-      document.getElementById('simulateur').scrollIntoView({ behavior: 'smooth' });
     });
   }
-
-  /* Initialize simulator state */
-  syncDimensionOptions();
-  updateLiveSummary();
 })();

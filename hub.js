@@ -4,44 +4,46 @@ const NICHES = [
     number: '01',
     title: 'Portails Séminaires & Conventions B2B',
     clientTitle: 'Portails Digitaux pour Séminaires & Conventions',
-    eyebrow: 'SPÉCIALITÉ ÉVÉNEMENTIEL CORPORATE · MARQUE BLANCHE',
-    description: 'Mini-sites livrés en 48 h aux couleurs de chaque client : programme interactif, RSVP ateliers & allergies reliés au tableau de bord agence, pass QR, fichier calendrier et galerie photos post-événement.',
+    description: 'Mini-sites livrés en 48 h aux couleurs de chaque événement : compte à rebours temps réel, scénographie 3D WebGL, programme filtrable, RSVP avec pass QR SVG, export calendrier (.ics) et galerie privée.',
     roi: 'Offre partenaire 750 € HT/event — revendu 1 500 à 2 500 € HT sur le devis séminaire.',
     demos: [
       {
-        title: 'Méridien Industries — Annecy',
-        kicker: 'Convention annuelle · 180 cadres · Alpin éditorial',
+        title: 'Méridien Direction — Annecy',
+        meta: 'Convention annuelle · 140 cadres · Direction émeraude-noir',
+        tag: 'Compte à rebours live + QR Pass',
         path: 'seminaires/meridien-annecy/index.html',
         img: 'assets/img/n1_meridien_annecy_hero.jpg',
-        summary: 'Portail complet 3 jours au bord du lac d’Annecy avec gestion fine des ateliers, navettes et hébergements.',
+        summary: 'Portail éditorial 3 jours au bord du lac d’Annecy avec transitions chromatiques fluides, speakers N&B et accréditation immédiate.',
         features: [
-          'Programme filtrable sur 3 jours (Plénières, Ateliers, Soirées)',
-          'RSVP intelligent avec compteurs de places temps réel & pass QR',
-          'Export calendrier (.ics) + galerie souvenir protégée (code ANNECY27)'
+          'Compte à rebours temps réel (J : H : M : S) & jauge de places en direct',
+          'Agenda 3 jours interactif + tiroir RSVP générant badge QR SVG & .ics',
+          'Coffre photo privé post-événement déblocable (code ANNECY27)'
         ]
       },
       {
-        title: 'Maison Véra — Saint-Émilion',
-        kicker: 'Rencontres commerciales · 65 directeurs · Vignoble',
+        title: 'Atelier Solaire — Bordeaux',
+        meta: 'Convention équipe · 110 collaborateurs · Architecture affiche',
+        tag: 'Matrice 3 jours + Compte à rebours',
         path: 'seminaires/atelier-solaire-bordeaux/index.html',
         img: 'assets/img/n1_vera_bordeaux_hero.jpg',
-        summary: 'Expérience immersive 48 h dans un château viticole : choix d’activités team building, dégustation et dîner de gala.',
+        summary: 'Direction affiche encadrée sable-olive et bleu ciel chanfreiné avec navigation verticale latérale et parcours équipe.',
         features: [
-          'Sélecteur d’équipe Team Building (Rallye 2CV, Assemblage, Accords)',
-          'Préférences culinaires, transferts TGV & confirmation nominative',
-          'Trombinoscope intervenants & logistique complète'
+          'Héro affiche chanfreinée avec décompte temps réel vers le 24 juin 2027',
+          'Matrice programme 3 colonnes filtrable par parcours & séjour château',
+          'Formulaire d’accréditation minimaliste à filets soulignés + coffre BORDEAUX27'
         ]
       },
       {
-        title: 'Forum Nordia — Euratechnologies Lille',
-        kicker: 'Forum Direction & Innovation · 240 participants · Design suisse',
+        title: 'Sommet Nordia — Lille Grand Palais',
+        meta: 'Forum Industrie & IA · 450 dirigeants · Scène WebGL 3D',
+        tag: '3D WebGL + Index 90°',
         path: 'seminaires/sommet-nord-lille/index.html',
         img: 'assets/img/n1_sommet_lille_hero.jpg',
-        summary: 'Convention multi-salles avec agenda sur-mesure à composer et espace replays/supports post-conférence.',
+        summary: 'Conférence tech bleu nuit et violet électrique chirurgical avec relief 3D Three.js interactif et grille speakers éditoriale.',
         features: [
-          'Constructeur « Mon Parcours » multi-salles avec alerte chevauchement',
-          'Accréditation express et génération immédiate de badge QR',
-          'Onglets Replays, Slides PDF et FAQ accès TGV Lille-Europe'
+          'Scène topographique 3D Three.js réactive au curseur + compte à rebours live',
+          'Portraits N&B en quinconce avec index verticaux pivotés à 90°',
+          'Configurateur de pass (Dirigeant / Équipe / Presse) + QR SVG & .ics'
         ]
       }
     ]
@@ -51,44 +53,46 @@ const NICHES = [
     number: '02',
     title: 'Sites & Catalogues Conformes Qualiopi V10',
     clientTitle: 'Sites & Catalogues Conformes Qualiopi V10',
-    eyebrow: 'SPÉCIALITÉ ORGANISMES DE FORMATION & BILANS DE COMPÉTENCES',
-    description: 'Catalogues structurés conçus pour passer sereinement les audits Qualiopi V10 (Indicateurs 1, 2, 3, 4, 26 et 30) tout en convertissant davantage d’entreprises et de bénéficiaires CPF/OPCO.',
+    description: 'Catalogues éditoriaux pensés pour passer sereinement les audits Qualiopi RNQ V10 (Indicateurs 1, 2, 4, 26 et 30) tout en convertissant entreprises, DRH et bénéficiaires CPF/OPCO.',
     roi: '1 seul financement OPCO/CPF sécurisé (3 000 à 15 000 €) rentabilise 3 ans de site conforme.',
     demos: [
       {
-        title: 'Cap Direction Formation',
-        kicker: 'Management & RH · Lyon · Cabinet conseil',
+        title: 'Cap Direction — Executive',
+        meta: 'Leadership & Comex · Paris & Lyon · Éditorial suisse',
+        tag: 'Simulateur OPCO + Fiches V10',
         path: 'qualiopi/cap-direction/index.html',
         img: 'assets/img/n2_cap_direction_hero.jpg',
-        summary: 'Catalogue de 6 parcours certifiés avec fiches programmes imprimables 100 % conformes à l’Indicateur 1.',
+        summary: 'Catalogue exécutif cobalt et monochrome doté de fiches programmes RNQ V10 en tiroir latéral et d’un simulateur OPCO animé.',
         features: [
-          'Fiches programmes modales complètes (11 mentions RNQ + export PDF)',
-          'Tableau d’indicateurs de résultats datés (Ind. 2 : 97,4 % satisfaction)',
-          'Recueil besoins (Ind. 4), Référent Handicap (Ind. 26) & Réclamation (Ind. 30)'
+          'Tiroir latéral RNQ V10 complet (11 mentions obligatoires + impression A4)',
+          'Simulateur OPCO interactif avec barre de prise en charge ventilée en €',
+          'Indicateurs datés (97,4 % satisfaction), référent handicap & réclamation'
         ]
       },
       {
-        title: 'Prev’Ouest Formation',
-        kicker: 'SST, Incendie & Habilitations Électriques · Nantes',
+        title: 'PrévOuest — Sécurité Pro',
+        meta: 'SST, CACES & Risques industriels · Nantes & Rennes',
+        tag: 'Sessions live + Arbitre Intra',
         path: 'qualiopi/atelier-securite-pro/index.html',
         img: 'assets/img/n2_prevouest_hero.jpg',
-        summary: 'Portail sécurité industrielle orienté DRH/QSE avec calendrier inter-entreprises et estimation financement OPCO.',
+        summary: 'Interface industrielle haute lisibilité avec calendrier multi-villes en temps réel et comparateur économique Inter vs Intra.',
         features: [
-          'Catalogue filtrable par habilitation + places restantes inter',
-          'Simulateur de coût intra-entreprise & prise en charge OPCO',
-          'Conformité Qualiopi complète, n° NDA et taux de réussite 98,6 %'
+          'Calendrier filtrable Nantes / Rennes / Angers avec jauge de places restantes',
+          'Arbitre Inter vs Intra (1 à 12 salariés) calculant l’économie exacte en €',
+          'Conformité Qualiopi complète, codes INRS/CACES et pré-inscription directe'
         ]
       },
       {
-        title: 'La Clairière — Bilans & VAE',
-        kicker: 'Bilans de compétences & Reconversion · Bordeaux',
+        title: 'Clairière Bilan — Parcours CPF',
+        meta: 'Bilans de compétences & Reconversion · Bordeaux & Visio',
+        tag: 'Diagnostic CPF 4 étapes',
         path: 'qualiopi/clairiere-bilan/index.html',
         img: 'assets/img/n2_clairiere_bilan_hero.jpg',
-        summary: 'Univers apaisant et humain avec parcours d’éligibilité CPF et prise de rendez-vous d’entretien préliminaire gratuit.',
+        summary: 'Direction nordique apaisante intégrant un diagnostic CPF guidé, le calcul transparent du reste à charge et la réservation d’entretien.',
         features: [
-          'Quiz interactif d’éligibilité CPF, France Travail, FIFPL & plan employeur',
-          '3 formules 16 h / 20 h / 24 h avec délais légaux CPF (11 jours ouvrés)',
-          'Indicateurs bénéficiaires (4,9/5), accessibilité PSH et réclamation'
+          'Diagnostic interactif 4 étapes avec calcul participation CPF (102,23 €)',
+          'Séquence des 3 phases légales du bilan et indicateurs 98,2 % recommandation',
+          'Sélecteur de créneau entretien préliminaire gratuit + fichier .ics'
         ]
       }
     ]
@@ -96,46 +100,48 @@ const NICHES = [
   {
     key: 'imprimeurs',
     number: '03',
-    title: 'Pôle Web Express Marque Blanche (Imprimeurs & Enseignistes)',
+    title: 'Commerces & Artisans Locaux (Marque Blanche Imprimeurs)',
     clientTitle: 'Sites Vitrines Locaux « Print-to-Web » Livrés en 5 Jours',
-    eyebrow: 'SPÉCIALITÉ ARTISANS & COMMERCES DE PROXIMITÉ · MARQUE BLANCHE',
-    description: 'À partir de la charte graphique, de l’enseigne ou du flyer déjà conçu pour votre client, nous déployons en 5 jours un site local élégant, rapide et conçu pour déclencher appels, commandes et rendez-vous.',
+    description: 'Déclinés en 5 jours à partir de l’identité visuelle ou de l’enseigne du commerce : chaque métier reçoit une vraie direction artistique dédiée et un parcours direct de commande ou prise de rendez-vous.',
     roi: 'Achat marque blanche 650 € HT — revendu 1 400 à 1 800 € HT + marge récurrente mensuelle.',
     demos: [
       {
-        title: 'Maison Ferment — Boulangerie',
-        kicker: 'Boulangerie au levain naturel · Annecy Vieille Ville',
+        title: 'Boulangerie Ferment',
+        meta: 'Levain naturel & farines anciennes · Lyon Croix-Rousse',
+        tag: 'Compteur fournée + Click & Collect',
         path: 'imprimeurs/boulangerie-ferment/index.html',
         img: 'assets/img/n3_boulangerie_ferment_hero.jpg',
-        summary: 'Vitrine chaleureuse inspirée Le Fooding avec calendrier des fournées et pré-commande retrait boutique.',
+        summary: 'Magazine artisanal aux tons farine et fournil sombre avec décompte réel de la prochaine fournée et panier Click & Collect.',
         features: [
-          'Carte interactive du fournil + calendrier des pains spéciaux par jour',
-          'Module de pré-commande pains, tartes & plateaux entreprise',
-          'Statut Ouvert/Fermé dynamique, horaires et avis Google 4,9/5'
+          'Décompte en direct jusqu’à la prochaine fournée chaude (7h, 11h30, 16h30)',
+          'Commandeur Click & Collect avec choix entier/tranché et créneau de retrait',
+          'Filière meunière sur meule de pierre et reçu de commande instantané'
         ]
       },
       {
-        title: 'Carrosserie & Mécanique Bellanger',
-        kicker: 'Atelier indépendant toutes marques · Tours',
+        title: 'Atelier Bellanger — Automobile',
+        meta: 'Mécanique & préparation · Rennes · Studio sombre',
+        tag: 'Sélecteur véhicule SVG',
         path: 'imprimeurs/garage-bellanger/index.html',
-        img: 'assets/img/n3_garage_bellanger_hero.jpg',
-        summary: 'Site d’atelier propre et rassurant avec tarifs transparents, libre choix Loi Hamon et prise de RDV express.',
+        img: 'assets/img/gal_garage_studio.jpg',
+        summary: 'Direction studio automobile carbone et rouge compte-tours avec schéma véhicule interactif et forfaits transparents TTC.',
         features: [
-          'Grille prestations transparente (garantie constructeur préservée)',
-          'Estimateur rapide + prise de RDV atelier & véhicule de courtoisie',
-          'Rappel Loi Hamon assurances & avis clients vérifiés'
+          'Plan technique SVG cliquable (freinage, distribution, révision, géométrie)',
+          'Affichage immédiat du forfait TTC garanti constructeur et durée atelier',
+          'Prise de RDV express avec immatriculation et véhicule de courtoisie'
         ]
       },
       {
-        title: 'Atelier Verveine — Coiffure Végétale',
-        kicker: 'Salon botanique & Head Spa · Toulouse Carmes',
+        title: 'Atelier Verveine — Head Spa',
+        meta: 'Coiffure végétale & soins botaniques · Aix-en-Provence',
+        tag: 'Réservation 3 étapes + Carte cadeau',
         path: 'imprimeurs/atelier-verveine/index.html',
         img: 'assets/img/n3_atelier_verveine_hero.jpg',
-        summary: 'Atmosphère organique apaisante avec carte des rituels végétaux et réservation de créneau en 3 clics.',
+        summary: 'Sanctuaire travertin et sauge alliant carte des rituels filtrable, tiroir de réservation 3 étapes et carte cadeau personnalisable en direct.',
         features: [
-          'Carte des rituels & colorations 100 % végétales filtrable par soin',
-          'Réservation de créneau en ligne (prestation, coiffeuse, horaire)',
-          'Philosophie plantes bio Occitanie & accès quartier Carmes'
+          'Carte des rituels Head Spa & coloration végétale à filets éditoriaux',
+          'Tiroir de réservation 3 étapes (soin, praticienne, créneau + .ics)',
+          'Studio carte cadeau temps réel avec aperçu nominatif imprimable'
         ]
       }
     ]
@@ -143,46 +149,48 @@ const NICHES = [
   {
     key: 'artisans',
     number: '04',
-    title: 'Sites + Simulateurs de Devis (Piscines, Paysage & Pergolas)',
-    clientTitle: 'Sites & Simulateurs de Projets Extérieurs Haut de Gamme',
-    eyebrow: 'SPÉCIALITÉ PISCINISTES, PAYSAGISTES & VÉRANDALISTES',
-    description: 'Des sites architecturaux équipés d’un véritable simulateur de budget interactif pour capter vos propres leads qualifiés (sans partager le contact avec 3 concurrents sur un comparateur).',
+    title: 'Artisans Haut Panier : Piscines, Paysage & Pergolas',
+    clientTitle: 'Sites & Configurateurs 3D pour Projets Extérieurs',
+    description: 'Des vitrines architecturales équipées de configurateurs 3D Three.js et comparateurs Avant/Après interactifs pour capter des demandes qualifiées à fort panier moyen en direct.',
     roi: '1 seul chantier signé (15 000 à 45 000 €) rentabilise plus de 5 ans de site et de maintenance.',
     demos: [
       {
-        title: 'Azur & Minéral — Piscines Béton',
-        kicker: 'Piscines sur-mesure & couloirs de nage · Aix-en-Provence',
+        title: 'Azur Minéral — Piscines Béton',
+        meta: 'Couloirs de nage & bassins architecturés · Aix / Lubéron',
+        tag: 'Configurateur 3D Three.js',
         path: 'artisans/azur-mineral-piscines/index.html',
         img: 'assets/img/n4_azur_mineral_hero.jpg',
-        summary: 'Direction artistique Côté Sud + simulateur de budget piscine en 5 étapes avec fiche récapitulative imprimable.',
+        summary: 'Monographie méditerranéenne dotée d’une visionneuse 3D temps réel du bassin avec eau animée, choix de membrane et mode LED nocturne.',
         features: [
-          'Simulateur 5 étapes (bassin, dimensions, revêtement, options, terrain)',
-          'Fourchette réaliste marché FR 2026 ventilée par poste + export PDF',
-          'Galerie réalisations filtrable avec fiches techniques par chantier'
+          'Bassin 3D interactif orbitable (dimensions, membrane, margelle, mode nuit LED)',
+          'Fourchette budgétaire TTC synchronisée en temps réel + dossier A4 imprimable',
+          'Galerie réalisations plein-cadre avec lightbox et garantie décennale'
         ]
       },
       {
-        title: 'Terres & Bosquets — Paysagiste',
-        kicker: 'Architecture de jardin & terrasses · Lyon & Monts d’Or',
+        title: 'Terres & Bosquets — Paysagistes',
+        meta: 'Architecture de jardin · Versailles & Yvelines',
+        tag: 'Slider Avant/Après + 4 Saisons',
         path: 'artisans/terres-et-bosquets/index.html',
         img: 'assets/img/n4_terres_bosquets_hero.jpg',
-        summary: 'Études de cas chiffrées et estimateur complet d’aménagement extérieur (terrasse, murets, plantations, éclairage).',
+        summary: 'Galerie botanique muséale équipée d’un rideau Avant/Après glissable, d’une palette végétale 4 saisons et d’un simulateur chiffré.',
         features: [
-          'Estimateur interactif multi-postes (m², bois/pierre, végétal, éclairage)',
-          'Ventilation transparente Étude 3D / Maçonnerie / Terrasse / Végétal',
-          'Prise de RDV visite d’étude sur site & récapitulatif imprimable'
+          'Comparateur Avant/Après manipulable à la souris, au doigt et au clavier',
+          'Explorateur végétal 4 saisons (floraisons, teintes, essences adaptées)',
+          'Simulateur d’aménagement multi-postes avec export récapitulatif A4'
         ]
       },
       {
-        title: 'Atelier Clairière — Pergolas & Vérandas',
-        kicker: 'Pergolas bioclimatiques & extensions alu · Montpellier',
+        title: 'Verrières du Sud — Pergolas Alu',
+        meta: 'Pergolas bioclimatiques · Montpellier / Occitanie',
+        tag: 'Pergola 3D + Lames orientables',
         path: 'artisans/verrieres-du-sud/index.html',
         img: 'assets/img/n4_verrieres_sud_hero.jpg',
-        summary: 'Configurateur architectural interactif avec plan SVG dynamique aux dimensions et coloris RAL choisis.',
+        summary: 'Minimalisme industriel et configurateur 3D Three.js où chaque lame aluminium pivote de 0° à 135° avec ombres solaires en direct.',
         features: [
-          'Configurateur L × P avec schéma SVG dynamique + teintes RAL en direct',
-          'Options stores ZIP, parois vitrées, LED, pose adossée ou îlot',
-          'Budget TTC posé calculé en temps réel + demande d’étude solaire'
+          'Modèle 3D interactif : orientation des lames 0°–135°, largeur/avancée, teintes RAL',
+          'Toggles 3D en direct pour éclairage LED soirée et stores ZIP latéraux',
+          'Estimation budgétaire posée + fiche technique A4 imprimable'
         ]
       }
     ]
@@ -190,46 +198,48 @@ const NICHES = [
   {
     key: 'traiteurs',
     number: '05',
-    title: 'Sites + Configurateurs Pré-Devis (Traiteurs & Domaines)',
+    title: 'Traiteurs Gastronomiques & Domaines Événementiels',
     clientTitle: 'Sites Gastronomiques & Configurateurs de Réception',
-    eyebrow: 'SPÉCIALITÉ TRAITEURS ÉVÉNEMENTIELS & LIEUX DE RÉCEPTION',
-    description: 'Des cartes de saison lisibles sur mobile et un configurateur d’événement qui sort un pré-devis chiffré en 60 secondes — fini les 8 heures par semaine perdues à chiffrer des demandes hors budget.',
-    roi: '1 seul mariage (6 000–12 000 €) ou 2 cocktails corporate rentabilisent l’investissement dès le mois 1.',
+    description: 'Direction artistique hôtellerie-gastronomie avec cartes interactives, calendriers de disponibilités 2027–2028 et configurateurs de pré-devis HT/TTC pour qualifier instantanément mariages et réceptions.',
+    roi: '1 seul mariage (6 000–12 000 €) ou 2 cocktails corporate rentabilisent le site dès le mois 1.',
     demos: [
       {
-        title: 'Maison Sauge — Traiteur Mariages',
-        kicker: 'Gastronomie de réception · Avignon & Luberon',
+        title: 'Maison Sauge — Haute Gastronomie',
+        meta: 'Réceptions privées & mariages · Paris & Île-de-France',
+        tag: 'Menus vivants + Pro-Forma A4',
         path: 'traiteurs/maison-sauge/index.html',
         img: 'assets/img/n5_maison_sauge_hero.jpg',
-        summary: 'Univers provençal raffiné avec cartes Printemps/Été & Automne/Hiver et configurateur de pré-devis mariage.',
+        summary: 'Écrin noir obsidienne et laiton champagne avec livre de menus saisonniers (bascule 100 % végétale) et chiffrage instantané.',
         features: [
-          'Vérification instantanée de disponibilité de date 2027',
-          'Configurateur convives (30–250), formules, ateliers live & brunch',
-          'Calcul prix/convive + total HT/TTC + fiche pré-devis imprimable'
+          'Livre de menus interactif (Cocktail, Dîner 4 temps, Brunch) + filtre végétal',
+          'Configurateur 40 à 300 convives avec accord mets-vins & arts de la table',
+          'Ventilation €/convive, HT, TVA et TTC + pro-forma A4 imprimable'
         ]
       },
       {
-        title: 'La Table des Halles — Corporate',
-        kicker: 'Cocktails, plateaux & séminaires · Paris & IDF',
+        title: 'Table des Halles — Corporate',
+        meta: 'Cocktails & plateaux direction · Lyon Presqu’île',
+        tag: 'Constructeur B2B HT/TTC',
         path: 'traiteurs/table-des-halles/index.html',
         img: 'assets/img/gal_catering_cocktail.jpg',
-        summary: 'Bistro-chic parisien taillé pour les office managers : pré-devis corporate HT/TTC immédiat pour validation achats.',
+        summary: 'Bistronomie moderniste lie-de-vin taillée pour les office managers : calcul B2B immédiat avec livraison Lyon et ventilation TVA.',
         features: [
-          'Catalogue corporate (petits-déjeuners, plateaux, cocktails 12–24 p.)',
-          'Calculateur instantané HT / TVA 10% & 20% / TTC selon zone livraison',
-          'Options vaisselle porcelaine zéro-déchet & maître d’hôtel'
+          'Constructeur quantités sur 4 gammes (COMEX, coffrets, cocktail 18 p., ateliers)',
+          'Calcul automatique HT / TVA 10 % & 20 % / TTC selon zone de livraison',
+          'Barre récapitulative fixe et devis express prêt pour validation achats'
         ]
       },
       {
-        title: 'Domaine des Cyprès — Bastide & Table',
-        kicker: 'Orangerie 220 pers & 38 couchages · Bordeaux',
+        title: 'Domaine des Cyprès — Provence',
+        meta: 'Orangerie 220 pers. & 18 suites · Alpilles',
+        tag: 'Calendrier 2027-2028 + Espaces',
         path: 'traiteurs/domaine-des-cypres/index.html',
         img: 'assets/img/n5_domaine_cypres_hero.jpg',
-        summary: 'Présentation des espaces, calendrier des week-ends 2027 libres et estimateur privatisation + restauration.',
+        summary: 'Cinéma architectural provençal avec explorateur des espaces, calendrier interactif des week-ends 2027–2028 et estimateur privatisation.',
         features: [
-          'Calendrier interactif des disponibilités 2027 (libre / option / réservé)',
-          'Estimateur Mariage week-end, Séminaire résidentiel ou Soirée',
-          'Prise de rendez-vous visite privée du domaine'
+          'Calendrier mois par mois 2027–2028 cliquable (Disponible / Option / Réservé)',
+          'Explorateur des 3 espaces (Orangerie, Cour des Cyprès, Bastide 18 suites)',
+          'Estimateur privatisation transparent + demande de visite pré-remplie'
         ]
       }
     ]
@@ -243,6 +253,8 @@ let activeFilter = isClientView ? lockedNiche : 'all';
 
 const sectionsRoot = document.getElementById('sections-root');
 const filterBar = document.getElementById('filter-bar');
+const filterWrap = document.getElementById('filter-wrap');
+const heroMeta = document.getElementById('hero-meta');
 const copyNicheBtn = document.getElementById('copy-niche-link-btn');
 const viewAllLink = document.getElementById('view-all-link');
 const toastEl = document.getElementById('toast');
@@ -280,20 +292,23 @@ function applyClientHeader() {
   const crmLink = document.getElementById('crm-link');
   const isLocalHost = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
   if (!isClientView) {
+    filterWrap.hidden = false;
     filterBar.hidden = false;
     viewAllLink.hidden = true;
     if (crmLink) crmLink.hidden = !isLocalHost;
     return;
   }
   const niche = NICHES.find(n => n.key === lockedNiche);
+  filterWrap.hidden = true;
   filterBar.hidden = true;
+  heroMeta.hidden = true;
   copyNicheBtn.hidden = true;
   viewAllLink.hidden = true;
   if (crmLink) crmLink.hidden = true;
   document.title = `${niche.clientTitle} — Sélection de Réalisations`;
-  document.getElementById('brand-name').textContent = niche.clientTitle;
+  document.getElementById('brand-name').innerHTML = `${niche.clientTitle}<span class="brand-dot" aria-hidden="true"></span>`;
   document.getElementById('brand-sub').textContent = 'Sélection privée de démonstrations interactives';
-  document.getElementById('hero-eyebrow').textContent = niche.eyebrow;
+  document.getElementById('brand-link').removeAttribute('href');
   document.getElementById('hero-title').textContent = niche.clientTitle;
   document.getElementById('hero-lead').textContent = niche.description;
   document.getElementById('footer-hint').hidden = true;
@@ -309,7 +324,7 @@ function render() {
       copyNicheBtn.onclick = () => {
         const url = new URL(window.location.href);
         url.searchParams.set('niche', activeFilter);
-        copyText(url.href, 'Lien vitrine prospect (niche seule) copié.');
+        copyText(url.href, 'Lien vitrine prospect (spécialité seule) copié.');
       };
     } else {
       copyNicheBtn.hidden = true;
@@ -323,12 +338,12 @@ function render() {
       ${!isClientView ? `
         <div class="niche-header">
           <div>
-            <div class="niche-meta">Niche ${niche.number} · 3 démonstrations interactives</div>
+            <div class="niche-index">${niche.number} / 05 — 3 démonstrations interactives</div>
             <h2>${niche.title}</h2>
             <p class="niche-desc">${niche.description}</p>
             <div class="niche-roi"><strong>Argument ROI :</strong> ${niche.roi}</div>
           </div>
-          <button type="button" class="btn-outline share-niche-btn" data-niche="${niche.key}">
+          <button type="button" class="btn-outline-dark share-niche-btn" data-niche="${niche.key}">
             Copier lien vitrine « ${niche.key} »
           </button>
         </div>
@@ -338,9 +353,10 @@ function render() {
           <article class="demo-card">
             <a class="demo-thumb" href="${d.path}${isClientView ? '' : '?from=hub'}">
               <img src="${d.img}" alt="${d.title}" loading="lazy" />
+              <span class="demo-tag">${d.tag}</span>
             </a>
             <div class="demo-body">
-              <div class="demo-kicker">${d.kicker}</div>
+              <div class="demo-meta">${d.meta}</div>
               <h3 class="demo-title">${d.title}</h3>
               <p class="demo-summary">${d.summary}</p>
               <ul class="demo-features">
@@ -348,7 +364,7 @@ function render() {
               </ul>
               <div class="demo-actions">
                 <a class="btn-primary" href="${d.path}${isClientView ? '' : '?from=hub'}">Ouvrir la démo</a>
-                ${!isClientView ? `<button type="button" class="btn-outline copy-direct-btn" data-path="${d.path}" title="Copier le lien sans mention portfolio">Lien prospect</button>` : ''}
+                ${!isClientView ? `<button type="button" class="btn-secondary copy-direct-btn" data-path="${d.path}" title="Copier le lien sans mention portfolio">Lien prospect</button>` : ''}
               </div>
             </div>
           </article>
@@ -360,7 +376,7 @@ function render() {
 
   sectionsRoot.querySelectorAll('.copy-direct-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      copyText(buildAbsoluteUrl(btn.dataset.path), 'Lien direct prospect copié (sans bandeau portfolio).');
+      copyText(buildAbsoluteUrl(btn.dataset.path), 'Lien direct prospect copié (sans mention portfolio).');
     });
   });
 

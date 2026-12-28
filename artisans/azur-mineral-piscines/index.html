@@ -4,531 +4,328 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Azur &amp; Minéral — Piscines Béton &amp; Couloirs de Nage en Provence</title>
-  <meta name="description" content="Construction de piscines en béton armé, couloirs de nage et bassins miroir à Aix-en-Provence, dans le Luberon et le Pays d'Aix. Simulateur de budget détaillé 2026.">
+  <title>Azur Minéral — Piscines Béton Architecturées · Aix-en-Provence &amp; Lubéron</title>
+  <meta name="description" content="Conception et construction de piscines en béton armé architecturé en Provence et dans le Lubéron. Configurateur 3D temps réel et étude sur-mesure.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Playfair+Display:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Azur &amp; Minéral, accueil">
-        <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="2" y="5" width="28" height="22" stroke="currentColor" stroke-width="1.4"/>
-          <line x1="2" y1="19" x2="30" y2="19" stroke="#C4B093" stroke-width="1.4"/>
-          <line x1="8" y1="23" x2="24" y2="23" stroke="currentColor" stroke-width="1.2"/>
-        </svg>
-        <span class="brand-text">
-          <span class="brand-name">Azur &amp; Minéral</span>
-          <span class="brand-sub">Aix-en-Provence · Luberon</span>
-        </span>
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <!-- Retour Hub Portfolio (visible uniquement via ?from=hub) -->
+  <a id="hub-return" class="hub-return" href="../../index.html?niche=artisans" hidden>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    <span>Retour au catalogue</span>
+  </a>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="Azur Minéral — Accueil">
+        <span class="brand-name">AZUR MINÉRAL</span>
+        <span class="brand-loc">Aix · Lubéron</span>
       </a>
-
       <nav class="main-nav" aria-label="Navigation principale">
-        <a href="#savoir-faire">Savoir-faire</a>
-        <a href="#realisations">Réalisations</a>
-        <a href="#simulateur">Simulateur budget</a>
-        <a href="#processus">Méthode</a>
+        <a href="#monographie">Architecture</a>
+        <a href="#studio-3d">Studio 3D</a>
+        <a href="#realisations">Monographies</a>
+        <a href="#ingenierie">Décennale</a>
+        <a href="#etude" class="nav-cta">Étude terrain</a>
       </nav>
-
-      <div class="header-actions">
-        <a href="tel:+33442912480" class="header-phone">04 42 91 24 80</a>
-        <a href="#simulateur" class="btn btn-primary btn-sm">Estimer mon bassin</a>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </div>
-
-    <div class="mobile-nav" id="mobileNav" hidden>
-      <div class="container mobile-nav-inner">
-        <a href="#savoir-faire">Savoir-faire</a>
-        <a href="#realisations">Réalisations</a>
-        <a href="#simulateur">Simulateur de budget</a>
-        <a href="#processus">Notre méthode</a>
-        <a href="tel:+33442912480" class="mobile-phone">04 42 91 24 80</a>
-      </div>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Piscinier constructeur · Membre FPP · Garantie Décennale</p>
-          <h1>L’architecture de l’eau, façonnée en pierre et béton armé.</h1>
-          <p class="hero-lead">
-            Depuis vingt-quatre ans, Azur &amp; Minéral conçoit et bâtit des piscines sur-mesure, couloirs de nage et bassins miroir intégrés aux paysages du Pays d’Aix, de la Sainte-Victoire et du Luberon.
-          </p>
-          <div class="hero-cta">
-            <a href="#simulateur" class="btn btn-primary">Simuler mon budget 2026</a>
-            <a href="#realisations" class="btn btn-outline">Explorer les réalisations</a>
-          </div>
-        </div>
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <nav class="mobile-nav" aria-label="Navigation mobile">
+      <a href="#monographie">Architecture</a>
+      <a href="#studio-3d">Configurateur 3D</a>
+      <a href="#realisations">Monographies</a>
+      <a href="#ingenierie">Ingénierie &amp; Décennale</a>
+      <a href="#etude">Demander une visite terrain</a>
+    </nav>
+    <div class="mobile-drawer-meta">
+      <p>Atelier 14, Route du Tholonet — 13100 Aix-en-Provence</p>
+      <p>04 42 58 19 40 · atelier@azur-mineral.fr</p>
+    </div>
+  </div>
 
-        <figure class="hero-media">
-          <img
-            src="../../assets/img/n4_azur_mineral_hero.jpg"
-            alt="Piscine en pierre calcaire et travertin intégrée dans un jardin provençal à Aix-en-Provence"
-            width="1200"
-            height="800"
-          >
-          <figcaption class="hero-caption">
-            <span>Bastide des Pinchinats — Aix-en-Provence</span>
-            <span>Bassin 11 × 4 m · Pierre naturelle &amp; travertin</span>
-          </figcaption>
-        </figure>
+  <main id="main">
+    <!-- 1. HERO SCULPTURAL 100VH -->
+    <section class="hero" id="top">
+      <div class="hero-media" aria-hidden="true">
+        <img src="../../assets/img/n4_azur_mineral_hero.jpg" alt="Piscine architecturée en béton minéral dans une propriété provençale" loading="eager">
+        <div class="hero-scrim"></div>
       </div>
 
-      <div class="container">
-        <dl class="hero-metrics">
-          <div class="metric-item">
-            <dt>Structure monobloc</dt>
-            <dd>Béton armé banché &amp; ferraillage parasismique</dd>
-          </div>
-          <div class="metric-item">
-            <dt>340+ bassins livrés</dt>
-            <dd>Pays d’Aix, Luberon, Alpilles et Côte Bleue</dd>
-          </div>
-          <div class="metric-item">
-            <dt>Garantie décennale</dt>
-            <dd>Assurance construction structure et étanchéité</dd>
-          </div>
-          <div class="metric-item">
-            <dt>Devis transparent</dt>
-            <dd>Étude terrain &amp; chiffrage poste par poste</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="savoir-faire">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Maîtrise d’œuvre intégrale</p>
-          <h2>Une approche minérale et pérenne du bassin provençal</h2>
-          <p class="section-intro">
-            Nous refusons les coques standardisées. Chaque bassin est dessiné selon la topographie de votre parcelle, l’ensoleillement et la pierre locale, puis exécuté par nos propres équipes de maçons et hydrauliciens.
-          </p>
+      <div class="hero-content container">
+        <div class="hero-meta">
+          <span>43°31'N · 5°27'E</span>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <span>Aix-en-Provence &amp; Lubéron</span>
         </div>
 
-        <div class="pillars-grid">
-          <article class="pillar">
-            <span class="pillar-num">01</span>
-            <h3>Maçonnerie béton armé</h3>
-            <p>
-              Radier double treillis et parois banchées en béton vibré dosé à 350 kg/m³. Une structure conçue pour traverser les décennies, même sur les sols argilo-calcaires et restanques de Provence.
-            </p>
-          </article>
-          <article class="pillar">
-            <span class="pillar-num">02</span>
-            <h3>Matières &amp; nuances d’eau</h3>
-            <p>
-              Pierre de Bali Sukabumi, enduit minéral teinté sable ou membrane armée ardoise 150/100e. Nous calibrons la teinte du bassin pour dialoguer avec les façades ocres et la garrigue.
-            </p>
-          </article>
-          <article class="pillar">
-            <span class="pillar-num">03</span>
-            <h3>Hydraulique sobre</h3>
-            <p>
-              Pompes à vitesse variable, électrolyse basse salinité, régulation automatique du pH et volets immergés sous caillebotis travertin pour limiter l’évaporation estivale et la consommation énergétique.
-            </p>
-          </article>
+        <h1 class="hero-title">Bâtir le silence de l'eau en béton armé.</h1>
+
+        <p class="hero-lead">Nous concevons et réalisons des bassins minéraux sur mesure, ancrés dans la topographie provençale et pensés comme des œuvres d'architecture pérennes.</p>
+
+        <div class="hero-actions">
+          <a href="#studio-3d" class="btn btn-primary">Configurer un bassin en 3D</a>
+          <a href="#realisations" class="btn btn-ghost-light">Consulter les monographies</a>
+        </div>
+      </div>
+
+      <div class="hero-footer">
+        <div class="container hero-metrics">
+          <div class="metric-item">
+            <span class="metric-val">C35/45</span>
+            <span class="metric-label">Béton projeté voie sèche</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">14 / an</span>
+            <span class="metric-label">Chantiers sélectionnés</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">10 ans</span>
+            <span class="metric-label">Décennale structure AXA</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">36 dB</span>
+            <span class="metric-label">Filtration acoustique</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="realisations">
+    <!-- 2. MONOGRAPHIE & APPROCHE ARCHITECTURALE -->
+    <section class="section section-light" id="monographie">
       <div class="container">
-        <div class="section-head section-head-split">
+        <div class="mono-grid">
+          <div class="mono-left">
+            <h2 class="section-title">Un bassin n'est pas un équipement. C'est une pièce d'architecture.</h2>
+            <p class="mono-intro">Chaque propriété du Lubéron ou du Pays d'Aix possède sa propre lumière, sa roche et sa ligne d'horizon. Avant le premier coup de pelle, nous dessinons la cote altimétrique du miroir d'eau pour qu'il dialogue avec la bastide, les restanques et les cyprès.</p>
+            <figure class="mono-figure">
+              <img src="../../assets/img/gal_pool_mineral.jpg" alt="Détail d'un bassin minéral à débordement en pierre naturelle" loading="lazy">
+              <figcaption>Bastide des Chênes, Bonnieux — Miroir 11 × 4 m, membrane Gris Anthracite et pierre de Ménerbes.</figcaption>
+            </figure>
+          </div>
+
+          <div class="mono-right">
+            <dl class="spec-editorial-list">
+              <div class="spec-row">
+                <dt>Structure monobloc sans joint de reprise</dt>
+                <dd>Gunitage haute pression sur double ferraillage acier HA10. Aucune maçonnerie creuse : la cuve fait corps avec le sol rocheux ou argileux, éliminant tout risque de fissuration différentielle.</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Teinte d'eau travaillée par la matière</dt>
+                <dd>Nous écartons le bleu piscine artificiel. Nos membranes armées 150/100e minérales (Anthracite, Vert Bali, Sable, Blanc Pur) reflètent le ciel provençal et s'accordent au travertin ou à la pierre bleue.</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Hydraulique silencieuse &amp; sobriété</dt>
+                <dd>Pompes à vitesse variable pilotées, filtration sur verre activé haute finesse et traitement automatisé au sel doux ou hydrolyse réduisent la consommation électrique de 62 % sur la saison.</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Interlocuteur unique, du permis à la mise en eau</dt>
+                <dd>Déclaration préalable en zone ABF, étude géotechnique G2, terrassement, maçonnerie, hydraulique et aménagements de plages sont coordonnés en interne par notre conducteur de travaux.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CONFIGURATEUR 3D TEMPS RÉEL (THREE.JS) -->
+    <section class="section section-abyss" id="studio-3d">
+      <div class="container">
+        <div class="studio-header">
           <div>
-            <p class="eyebrow">Portfolio sélectif</p>
-            <h2>Réalisations récentes en Provence</h2>
+            <h2 class="section-title section-title-light">Atelier 3D — Esquissez votre bassin</h2>
+            <p class="studio-lead">Manipulez le modèle architectural en temps réel, ajustez la teinte minérale de l'eau, les margelles et testez la mise en lumière nocturne avant d'imprimer votre avant-projet.</p>
           </div>
-          <div class="filter-bar" role="tablist" aria-label="Filtrer les réalisations par typologie">
-            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">Toutes</button>
-            <button type="button" class="filter-btn" data-filter="couloir" role="tab" aria-selected="false">Couloir de nage</button>
-            <button type="button" class="filter-btn" data-filter="miroir" role="tab" aria-selected="false">Bassin Miroir</button>
-            <button type="button" class="filter-btn" data-filter="renovation" role="tab" aria-selected="false">Rénovation</button>
-            <button type="button" class="filter-btn" data-filter="naturel" role="tab" aria-selected="false">Bassin Naturel</button>
+          <div class="studio-status" aria-live="polite">
+            <span class="status-dot" id="scene-mode-dot"></span>
+            <span id="scene-mode-label">Lumière zénithale · Provence</span>
           </div>
         </div>
 
-        <div class="projects-grid" id="projectsGrid" aria-live="polite"></div>
-      </div>
-    </section>
+        <div class="configurator-grid">
+          <!-- Canvas 3D -->
+          <div class="stage-column">
+            <div class="canvas-stage" id="pool-stage">
+              <canvas id="pool-canvas" aria-label="Modèle 3D interactif de piscine béton architecturée"></canvas>
 
-    <section class="section section-simulator" id="simulateur">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Simulateur de budget 2026</p>
-          <h2>Estimez votre projet de piscine en cinq étapes</h2>
-          <p class="section-intro">
-            Base tarifaire réelle du marché français 2026 (TTC, hors sujétions géotechniques exceptionnelles). Obtenez une fourchette budgétaire détaillée par poste et votre fiche d’estimation imprimable.
-          </p>
-        </div>
-
-        <div class="stepper" id="stepperNav" aria-label="Progression du simulateur">
-          <button type="button" class="step-pill is-active" data-step="1">
-            <span class="step-idx">01</span>
-            <span class="step-label">Type de bassin</span>
-          </button>
-          <button type="button" class="step-pill" data-step="2">
-            <span class="step-idx">02</span>
-            <span class="step-label">Dimensions</span>
-          </button>
-          <button type="button" class="step-pill" data-step="3">
-            <span class="step-idx">03</span>
-            <span class="step-label">Revêtement</span>
-          </button>
-          <button type="button" class="step-pill" data-step="4">
-            <span class="step-idx">04</span>
-            <span class="step-label">Équipements</span>
-          </button>
-          <button type="button" class="step-pill" data-step="5">
-            <span class="step-idx">05</span>
-            <span class="step-label">Terrain &amp; Projet</span>
-          </button>
-        </div>
-
-        <div class="sim-layout">
-          <div class="sim-workspace">
-            <form id="poolSimulatorForm" novalidate>
-              <!-- Étape 1 -->
-              <fieldset class="sim-step is-active" data-step-panel="1">
-                <legend class="step-title">1. Quelle architecture de bassin envisagez-vous ?</legend>
-                <p class="step-desc">Chaque typologie correspond à une mise en œuvre structurelle et hydraulique dédiée.</p>
-                <div class="choice-grid choice-grid-2">
-                  <label class="choice-card">
-                    <input type="radio" name="poolType" value="traditionnelle" checked>
-                    <span class="choice-body">
-                      <span class="choice-kicker">Béton armé banché</span>
-                      <strong class="choice-name">Piscine traditionnelle</strong>
-                      <span class="choice-copy">Skimmers miroir, escalier maçonné toute largeur et plage immergée. L’équilibre intemporel.</span>
-                      <span class="choice-price">À partir de 27 500 € TTC</span>
-                    </span>
-                  </label>
-                  <label class="choice-card">
-                    <input type="radio" name="poolType" value="couloir">
-                    <span class="choice-body">
-                      <span class="choice-kicker">Ligne architecturale</span>
-                      <strong class="choice-name">Couloir de nage</strong>
-                      <span class="choice-copy">Géométrie élancée dédiée à la nage sportive et aux jardins structurés ou étroits.</span>
-                      <span class="choice-price">À partir de 32 000 € TTC</span>
-                    </span>
-                  </label>
-                  <label class="choice-card">
-                    <input type="radio" name="poolType" value="miroir">
-                    <span class="choice-body">
-                      <span class="choice-kicker">Débordement périphérique</span>
-                      <strong class="choice-name">Piscine miroir</strong>
-                      <span class="choice-copy">Ligne d’eau à fleur de pierre avec goulotte dissimulée et bac tampon enterré.</span>
-                      <span class="choice-price">À partir de 43 500 € TTC</span>
-                    </span>
-                  </label>
-                  <label class="choice-card">
-                    <input type="radio" name="poolType" value="mini">
-                    <span class="choice-body">
-                      <span class="choice-kicker">Surface &lt; 10 m² · Sans DP</span>
-                      <strong class="choice-name">Mini-piscine de ville</strong>
-                      <span class="choice-copy">Bassin d’agrément en béton armé dispensé de déclaration préalable hors secteur protégé.</span>
-                      <span class="choice-price">À partir de 20 800 € TTC</span>
-                    </span>
-                  </label>
-                </div>
-              </fieldset>
-
-              <!-- Étape 2 -->
-              <fieldset class="sim-step" data-step-panel="2">
-                <legend class="step-title">2. Quelles dimensions correspondent à votre jardin ?</legend>
-                <p class="step-desc" id="dimHelper">Les dimensions déterminent le volume de terrassement, la surface de revêtement et la puissance de filtration.</p>
-                <div class="choice-grid choice-grid-2" id="dimensionsContainer">
-                  <label class="choice-card" data-dim-option="4x2.4">
-                    <input type="radio" name="dimensions" value="4x2.4">
-                    <span class="choice-body">
-                      <span class="choice-kicker">9,6 m² · Sans déclaration préalable</span>
-                      <strong class="choice-name">4 × 2,4 m</strong>
-                      <span class="choice-copy">Idéal cour intérieure, maison de village ou petit jardin urbain.</span>
-                    </span>
-                  </label>
-                  <label class="choice-card" data-dim-option="6x3">
-                    <input type="radio" name="dimensions" value="6x3">
-                    <span class="choice-body">
-                      <span class="choice-kicker">18 m² · Format compact</span>
-                      <strong class="choice-name">6 × 3 m</strong>
-                      <span class="choice-copy">Convient aux parcelles de 400 à 600 m², chauffe rapide.</span>
-                    </span>
-                  </label>
-                  <label class="choice-card" data-dim-option="8x4">
-                    <input type="radio" name="dimensions" value="8x4" checked>
-                    <span class="choice-body">
-                      <span class="choice-kicker">32 m² · Standard familial</span>
-                      <strong class="choice-name">8 × 4 m</strong>
-                      <span class="choice-copy">La proportion de référence en Provence, confortable et équilibrée.</span>
-                    </span>
-                  </label>
-                  <label class="choice-card" data-dim-option="10x4">
-                    <input type="radio" name="dimensions" value="10x4">
-                    <span class="choice-body">
-                      <span class="choice-kicker">40 m² · Grand bassin</span>
-                      <strong class="choice-name">10 × 4 m</strong>
-                      <span class="choice-copy">Pour propriétés généreuses avec plage immergée et zone de nage.</span>
-                    </span>
-                  </label>
-                  <label class="choice-card" data-dim-option="12x3.5">
-                    <input type="radio" name="dimensions" value="12x3.5">
-                    <span class="choice-body">
-                      <span class="choice-kicker">42 m² · Perspective élancée</span>
-                      <strong class="choice-name">12 × 3,5 m</strong>
-                      <span class="choice-copy">Ligne de nage affirmée, particulièrement élégante en couloir ou miroir.</span>
-                    </span>
-                  </label>
-                </div>
-              </fieldset>
-
-              <!-- Étape 3 -->
-              <fieldset class="sim-step" data-step-panel="3">
-                <legend class="step-title">3. Choisissez le revêtement et la teinte d’eau</legend>
-                <p class="step-desc">Le revêtement signe l’esthétique minérale du bassin et garantit son étanchéité.</p>
-                <div class="choice-grid choice-grid-3">
-                  <label class="choice-card">
-                    <input type="radio" name="finish" value="membrane" checked>
-                    <span class="choice-body">
-                      <span class="swatch-bar swatch-ardoise" aria-hidden="true"></span>
-                      <span class="choice-kicker">Étanchéité 150/100e</span>
-                      <strong class="choice-name">Membrane armée gris ardoise</strong>
-                      <span class="choice-copy">Soudée sur place, finition structurée antidérapante, reflets bleu profond contemporains.</span>
-                      <span class="choice-price">Inclus dans base · Garantie 15 ans</span>
-                    </span>
-                  </label>
-                  <label class="choice-card">
-                    <input type="radio" name="finish" value="enduit">
-                    <span class="choice-body">
-                      <span class="swatch-bar swatch-sable" aria-hidden="true"></span>
-                      <span class="choice-kicker">Silico-marbreux artisanal</span>
-                      <strong class="choice-name">Enduit minéral sable</strong>
-                      <span class="choice-copy">Poudre de marbre et ciment blanc lissé à la main. Eau cristalline lagon doux.</span>
-                      <span class="choice-price">+ 3 800 € à 6 400 € selon surface</span>
-                    </span>
-                  </label>
-                  <label class="choice-card">
-                    <input type="radio" name="finish" value="bali">
-                    <span class="choice-body">
-                      <span class="swatch-bar swatch-bali" aria-hidden="true"></span>
-                      <span class="choice-kicker">Pierre volcanique naturelle</span>
-                      <strong class="choice-name">Pierre de Bali Sukabumi</strong>
-                      <span class="choice-copy">Carreaux de quartzite naturelle posés sur étanchéité liquide. Reflets vert émeraude uniques.</span>
-                      <span class="choice-price">+ 7 500 € à 13 800 € selon surface</span>
-                    </span>
-                  </label>
-                </div>
-              </fieldset>
-
-              <!-- Étape 4 -->
-              <fieldset class="sim-step" data-step-panel="4">
-                <legend class="step-title">4. Équipements de confort, sécurité et plage minérale</legend>
-                <p class="step-desc">Sélectionnez les équipements techniques à intégrer dès le gros œuvre.</p>
-
-                <div class="options-list">
-                  <label class="option-row">
-                    <input type="checkbox" name="optVolet" id="optVolet" checked>
-                    <span class="option-content">
-                      <strong>Volet immergé sous plage travertin</strong>
-                      <span>Coffre intégré dans le prolongement du bassin, lames polycarbonate, norme sécurité NF P90-308.</span>
-                    </span>
-                    <span class="option-cost">+ 7 800 €</span>
-                  </label>
-
-                  <label class="option-row">
-                    <input type="checkbox" name="optPac" id="optPac" checked>
-                    <span class="option-content">
-                      <strong>Pompe à chaleur Full Inverter silencieuse</strong>
-                      <span>Prolonge la baignade d’avril à fin octobre à 28 °C, niveau sonore &lt; 28 dB à 10 m.</span>
-                    </span>
-                    <span class="option-cost">+ 3 400 €</span>
-                  </label>
-
-                  <label class="option-row">
-                    <input type="checkbox" name="optSel" id="optSel" checked>
-                    <span class="option-content">
-                      <strong>Traitement au sel &amp; régulation automatique pH</strong>
-                      <span>Eau douce sans odeur de chlore, sonde pH et redox pour un pilotage autonome.</span>
-                    </span>
-                    <span class="option-cost">+ 2 650 €</span>
-                  </label>
-                </div>
-
-                <div class="range-box">
-                  <div class="range-head">
-                    <div>
-                      <label for="plageSurface" class="range-label">Plage périphérique en travertin 1er choix</label>
-                      <p class="range-sub">Dalle béton armé, pose collée et joints hydrofuges (175 € TTC / m²).</p>
-                    </div>
-                    <output for="plageSurface" id="plageOutput" class="range-value">30 m²</output>
-                  </div>
-                  <input type="range" id="plageSurface" name="plageSurface" min="0" max="80" step="5" value="30">
-                  <div class="range-scale">
-                    <span>0 m² (sans plage)</span>
-                    <span>40 m²</span>
-                    <span>80 m²</span>
-                  </div>
-                </div>
-              </fieldset>
-
-              <!-- Étape 5 -->
-              <fieldset class="sim-step" data-step-panel="5">
-                <legend class="step-title">5. Qualification du terrain et coordonnées</legend>
-                <p class="step-desc">Ces paramètres affinent le poste terrassement et nous permettent de préparer votre visite technique.</p>
-
-                <div class="field-grid">
-                  <div class="field-group">
-                    <label for="siteAccess">Accès engins de chantier</label>
-                    <select id="siteAccess" name="siteAccess">
-                      <option value="facile">Accès aisé (passage &gt; 2,5 m, terrain plat)</option>
-                      <option value="restreint">Accès restreint (passage &lt; 2 m, mini-pelle)</option>
-                      <option value="pente">Terrain en pente / restanque (soutènement léger)</option>
-                    </select>
-                  </div>
-
-                  <div class="field-group">
-                    <label for="projectHorizon">Horizon de travaux souhaité</label>
-                    <select id="projectHorizon" name="projectHorizon">
-                      <option value="Hiver 2026 / Printemps 2027">Hiver 2026 / Printemps 2027 (baignade été 2027)</option>
-                      <option value="Automne 2027">Automne 2027</option>
-                      <option value="Printemps 2028">Printemps 2028</option>
-                      <option value="Étude préliminaire / Achat terrain">Étude préliminaire ou projet d’acquisition</option>
-                    </select>
-                  </div>
-
-                  <div class="field-group">
-                    <label for="clientCity">Commune du projet *</label>
-                    <input type="text" id="clientCity" name="clientCity" placeholder="Ex. Puyricard, Lourmarin, Venelles..." required>
-                  </div>
-
-                  <div class="field-group">
-                    <label for="clientName">Nom &amp; Prénom *</label>
-                    <input type="text" id="clientName" name="clientName" placeholder="Ex. Claire &amp; Thomas Moreau" required>
-                  </div>
-
-                  <div class="field-group">
-                    <label for="clientPhone">Téléphone *</label>
-                    <input type="tel" id="clientPhone" name="clientPhone" placeholder="06 12 34 56 78" required>
-                  </div>
-
-                  <div class="field-group">
-                    <label for="clientEmail">Email *</label>
-                    <input type="email" id="clientEmail" name="clientEmail" placeholder="nom@domaine.fr" required>
-                  </div>
-                </div>
-
-                <p class="form-error" id="formError" role="alert" hidden></p>
-              </fieldset>
-
-              <div class="sim-nav-bar">
-                <button type="button" class="btn btn-outline" id="prevStepBtn" hidden>Étape précédente</button>
-                <div class="sim-nav-right">
-                  <button type="button" class="btn btn-primary" id="nextStepBtn">Continuer</button>
-                  <button type="submit" class="btn btn-primary" id="submitSimBtn" hidden>Générer mon estimation &amp; demander une visite</button>
-                </div>
+              <!-- Fallback architectural SVG si WebGL indisponible -->
+              <div class="webgl-fallback" id="webgl-fallback" hidden>
+                <svg viewBox="0 0 640 400" class="fallback-svg" role="img" aria-label="Vue axonométrique du bassin configuré">
+                  <rect width="640" height="400" fill="#0D2535"/>
+                  <polygon id="fb-terrace" points="70,220 320,90 570,220 320,350" fill="#D5CCB8" stroke="#091E2C" stroke-width="2"/>
+                  <polygon id="fb-coping" points="145,220 320,130 495,220 320,310" fill="#E3DBCA" stroke="#091E2C" stroke-width="1.5"/>
+                  <polygon id="fb-water" points="168,220 320,142 472,220 320,298" fill="#1E6F7E" fill-opacity="0.88"/>
+                  <polygon id="fb-steps" points="168,220 220,194 252,210 200,236" fill="#2A7F8E" fill-opacity="0.7"/>
+                  <text x="320" y="378" text-anchor="middle" fill="#9BB1BC" font-family="Satoshi, sans-serif" font-size="13" id="fb-caption">Aperçu architectural synchronisé (mode 2D)</text>
+                </svg>
               </div>
-            </form>
 
-            <!-- Confirmation & Fiche Estimation détaillée -->
-            <div class="result-panel" id="resultPanel" hidden>
-              <div class="result-header">
-                <div>
-                  <p class="eyebrow">Estimation générée · Dossier <span id="refNumber"></span></p>
-                  <h3>Synthèse budgétaire de votre projet</h3>
-                  <p class="result-meta" id="resultMeta"></p>
+              <!-- Overlay HUD minimaliste -->
+              <div class="stage-hud-top">
+                <div class="stage-readout" id="stage-readout">
+                  <span id="hud-dims">10 × 4 m</span>
+                  <span class="hud-sep" aria-hidden="true">/</span>
+                  <span id="hud-surface">40,0 m²</span>
+                  <span class="hud-sep" aria-hidden="true">/</span>
+                  <span id="hud-volume">58 m³</span>
                 </div>
-                <div class="result-actions no-print">
-                  <button type="button" class="btn btn-primary" id="printEstimateBtn">Imprimer / Exporter PDF</button>
-                  <button type="button" class="btn btn-outline" id="editEstimateBtn">Modifier mes choix</button>
+                <div class="stage-tools">
+                  <button type="button" class="stage-btn" id="btn-autorotate" aria-pressed="true" title="Activer ou suspendre la rotation lente">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+                    <span>Orbite</span>
+                  </button>
+                  <button type="button" class="stage-btn" id="btn-zoom-in" aria-label="Rapprocher la caméra">+</button>
+                  <button type="button" class="stage-btn" id="btn-zoom-out" aria-label="Éloigner la caméra">−</button>
+                  <button type="button" class="stage-btn" id="btn-reset-view" title="Réinitialiser l'angle de vue">Réinitialiser</button>
                 </div>
               </div>
 
-              <div class="result-highlight">
-                <div>
-                  <span class="highlight-label">Fourchette budgétaire estimée (TTC, clés en main)</span>
-                  <strong class="highlight-range" id="finalRange">—</strong>
-                </div>
-                <div class="highlight-sub">
-                  <div>
-                    <span>Durée prévisionnelle chantier</span>
-                    <strong id="finalDuration">—</strong>
-                  </div>
-                  <div>
-                    <span>Démarche urbanisme</span>
-                    <strong id="finalPermit">—</strong>
-                  </div>
-                </div>
+              <div class="stage-hint" id="stage-hint">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 9l-3 3 3 3"/><path d="M9 5l3-3 3 3"/><path d="M15 19l-3 3-3-3"/><path d="M19 9l3 3-3 3"/><path d="M2 12h20"/><path d="M12 2v20"/></svg>
+                <span>Glisser pour pivoter en 3D</span>
               </div>
+            </div>
 
-              <div class="breakdown-wrap">
-                <h4>Ventilation indicative par poste</h4>
-                <table class="breakdown-table">
-                  <thead>
-                    <tr>
-                      <th>Poste de travaux</th>
-                      <th>Détail technique</th>
-                      <th class="num">Estimation TTC</th>
-                    </tr>
-                  </thead>
-                  <tbody id="breakdownBody"></tbody>
-                </table>
-              </div>
-
-              <div class="visit-confirmation" id="visitConfirmation">
-                <h4>Demande de visite technique enregistrée</h4>
-                <p id="visitConfirmText"></p>
-              </div>
-
-              <p class="print-disclaimer">
-                Document estimatif établi le <span id="estimateDate"></span> sur la base des tarifs moyens constatés en Provence en 2026 (TVA 20 %). Ne se substitue pas à un devis définitif après visite topographique et analyse de sol. Azur &amp; Minéral — 420 Avenue de la Touloubre, 13540 Aix-en-Provence — Membre FPP — Garantie Décennale AXA Construction.
-              </p>
+            <div class="stage-footnote">
+              <span>Escalier d'angle immergé 4 marches inclus</span>
+              <span id="footnote-extras">Margelles Travertin adouci · Membrane Gris Anthracite</span>
             </div>
           </div>
 
-          <aside class="sim-summary" aria-label="Aperçu temps réel de votre estimation">
-            <div class="summary-sticky">
-              <p class="summary-kicker">Estimation en direct</p>
-              <div class="summary-price-block">
-                <span class="summary-label">Budget indicatif TTC</span>
-                <strong class="summary-range" id="liveRange">38 200 € – 44 600 €</strong>
+          <!-- Panneau de Contrôle -->
+          <aside class="controls-panel" aria-label="Paramètres du bassin 3D">
+            <!-- Dimensions -->
+            <div class="control-block">
+              <div class="control-head">
+                <span class="control-title">Format du bassin</span>
+                <span class="control-meta" id="dim-depth-meta">Profondeur 1,45 m fond plat</span>
               </div>
+              <div class="segmented-grid cols-3" role="radiogroup" aria-label="Format du bassin">
+                <button type="button" class="choice-btn" data-dim="8x4" aria-pressed="false">
+                  <span class="choice-main">8 × 4 m</span>
+                  <span class="choice-sub">32 m² · Familial</span>
+                </button>
+                <button type="button" class="choice-btn is-active" data-dim="10x4" aria-pressed="true">
+                  <span class="choice-main">10 × 4 m</span>
+                  <span class="choice-sub">40 m² · Équilibré</span>
+                </button>
+                <button type="button" class="choice-btn" data-dim="12x3.5" aria-pressed="false">
+                  <span class="choice-main">12 × 3,5 m</span>
+                  <span class="choice-sub">42 m² · Couloir</span>
+                </button>
+              </div>
+            </div>
 
-              <dl class="summary-specs" id="liveSpecs">
-                <div>
-                  <dt>Type</dt>
-                  <dd id="sumType">Piscine traditionnelle</dd>
-                </div>
-                <div>
-                  <dt>Dimensions</dt>
-                  <dd id="sumDim">8 × 4 m (32 m²)</dd>
-                </div>
-                <div>
-                  <dt>Revêtement</dt>
-                  <dd id="sumFinish">Membrane armée gris ardoise</dd>
-                </div>
-                <div>
-                  <dt>Plage travertin</dt>
-                  <dd id="sumPlage">30 m²</dd>
-                </div>
-                <div>
-                  <dt>Équipements</dt>
-                  <dd id="sumOptions">Volet immergé, PAC, Sel &amp; pH</dd>
-                </div>
-                <div>
-                  <dt>Délai travaux</dt>
-                  <dd id="sumDuration">7 à 9 semaines</dd>
-                </div>
-              </dl>
+            <!-- Membrane / Eau -->
+            <div class="control-block">
+              <div class="control-head">
+                <span class="control-title">Membrane &amp; teinte d'eau</span>
+                <span class="control-meta" id="membrane-label">Gris Anthracite</span>
+              </div>
+              <div class="swatch-grid" role="radiogroup" aria-label="Finition membrane et eau">
+                <button type="button" class="swatch-btn is-active" data-membrane="anthracite" aria-pressed="true">
+                  <span class="swatch-chip" style="background: linear-gradient(135deg, #2D3840 0%, #1C4B59 100%);"></span>
+                  <span>Gris Anthracite</span>
+                </button>
+                <button type="button" class="swatch-btn" data-membrane="bali" aria-pressed="false">
+                  <span class="swatch-chip" style="background: linear-gradient(135deg, #245B56 0%, #3E8E7E 100%);"></span>
+                  <span>Vert Bali</span>
+                </button>
+                <button type="button" class="swatch-btn" data-membrane="sable" aria-pressed="false">
+                  <span class="swatch-chip" style="background: linear-gradient(135deg, #C7B99E 0%, #579AA0 100%);"></span>
+                  <span>Sable Minéral</span>
+                </button>
+                <button type="button" class="swatch-btn" data-membrane="blanc" aria-pressed="false">
+                  <span class="swatch-chip" style="background: linear-gradient(135deg, #E8EEF0 0%, #6BBAD1 100%);"></span>
+                  <span>Blanc Pur</span>
+                </button>
+              </div>
+            </div>
 
-              <div class="summary-note">
-                <p>Inclut le dossier de déclaration préalable en mairie, la garantie décennale structure &amp; étanchéité et la mise en eau commentée.</p>
+            <!-- Margelles & Plage -->
+            <div class="control-block">
+              <div class="control-head">
+                <span class="control-title">Margelles &amp; terrasse</span>
+                <span class="control-meta" id="coping-label">Travertin adouci</span>
+              </div>
+              <div class="segmented-grid cols-3" role="radiogroup" aria-label="Matériau des margelles">
+                <button type="button" class="choice-btn is-active" data-coping="travertin" aria-pressed="true">
+                  <span class="choice-main">Travertin</span>
+                  <span class="choice-sub">Pierre calcaire</span>
+                </button>
+                <button type="button" class="choice-btn" data-coping="pierre-bleue" aria-pressed="false">
+                  <span class="choice-main">Pierre Bleue</span>
+                  <span class="choice-sub">Hainaut flammé</span>
+                </button>
+                <button type="button" class="choice-btn" data-coping="ipe" aria-pressed="false">
+                  <span class="choice-main">Bois Ipé</span>
+                  <span class="choice-sub">Lames massif</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Options techniques -->
+            <div class="control-block">
+              <div class="control-head">
+                <span class="control-title">Équipements &amp; lumière</span>
+              </div>
+              <div class="toggle-list">
+                <label class="toggle-row">
+                  <span class="toggle-info">
+                    <span class="toggle-name">Volet immergé sous caillebotis</span>
+                    <span class="toggle-price">+ 9 400 € TTC</span>
+                  </span>
+                  <input type="checkbox" id="opt-shutter" checked>
+                  <span class="toggle-track" aria-hidden="true"></span>
+                </label>
+
+                <label class="toggle-row">
+                  <span class="toggle-info">
+                    <span class="toggle-name">Pompe à chaleur Inverter silencieuse</span>
+                    <span class="toggle-price">+ 4 800 € TTC</span>
+                  </span>
+                  <input type="checkbox" id="opt-heatpump">
+                  <span class="toggle-track" aria-hidden="true"></span>
+                </label>
+
+                <label class="toggle-row toggle-row-highlight">
+                  <span class="toggle-info">
+                    <span class="toggle-name">Éclairage LED Nuit (scène crépuscule 3D)</span>
+                    <span class="toggle-price">+ 2 600 € TTC</span>
+                  </span>
+                  <input type="checkbox" id="opt-nightled">
+                  <span class="toggle-track" aria-hidden="true"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Estimation Budgétaire Live -->
+            <div class="budget-box">
+              <div class="budget-top">
+                <span class="budget-label">Estimation clé en main TTC</span>
+                <span class="budget-delay" id="est-delay">Chantier : 9 à 11 sem.</span>
+              </div>
+              <div class="budget-range" id="est-price">58 200 € – 64 800 €</div>
+              <p class="budget-note">Terrassement courant, gunitage béton C35/45, filtration verre activé, membrane armée et plage périphérique 20 m² inclus. Hors accès difficile ou roche mère.</p>
+              <div class="budget-actions">
+                <button type="button" class="btn btn-teal" id="btn-print-study">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  <span>Imprimer l'avant-projet A4</span>
+                </button>
+                <a href="#etude" class="btn btn-outline-light" id="btn-transfer-config">Demander une visite</a>
               </div>
             </div>
           </aside>
@@ -536,90 +333,300 @@
       </div>
     </section>
 
-    <section class="section" id="processus">
+    <!-- 4. RÉALISATIONS — GALERIE ARCHITECTURALE ASYMÉTRIQUE -->
+    <section class="section section-light" id="realisations">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Déroulement d’un chantier</p>
-          <h2>Quatre jalons maîtrisés, un interlocuteur unique</h2>
+        <div class="section-head-split">
+          <h2 class="section-title">Monographies choisies</h2>
+          <p class="section-sub">Quatre chantiers livrés entre 2024 et 2026 dans le Lubéron et le Pays d'Aix. Sélectionnez une réalisation pour consulter sa fiche technique détaillée.</p>
         </div>
 
-        <ol class="timeline">
-          <li>
-            <span class="tl-step">Étape 01</span>
-            <h3>Visite technique &amp; implantation</h3>
-            <p>Relevé altimétrique de votre parcelle, étude d’ensoleillement, vérification des accès engins et définition précise du niveau fini.</p>
-          </li>
-          <li>
-            <span class="tl-step">Étape 02</span>
-            <h3>Plans 3D &amp; urbanisme</h3>
-            <p>Élaboration des vues d’intégration paysagère et dépôt complet de votre déclaration préalable (ou permis en secteur ABF).</p>
-          </li>
-          <li>
-            <span class="tl-step">Étape 03</span>
-            <h3>Gros œuvre &amp; hydraulique</h3>
-            <p>Terrassement, radier armé, parois banchées, local technique pré-assemblé et essais de mise en pression du réseau hydraulique.</p>
-          </li>
-          <li>
-            <span class="tl-step">Étape 04</span>
-            <h3>Finitions &amp; mise en eau</h3>
-            <p>Pose du revêtement choisi, margelles en pierre naturelle, équilibrage de l’eau et suivi d’hivernage / remise en route en Provence.</p>
-          </li>
-        </ol>
+        <div class="gallery-asym">
+          <!-- Projet 1 (7 col) -->
+          <article class="project-card span-7" data-project-index="0" tabindex="0" role="button" aria-label="Ouvrir la monographie Bastide de Bonnieux">
+            <div class="project-media ratio-16-10">
+              <img src="../../assets/img/gal_pool_mineral.jpg" alt="Piscine miroir minérale à Bonnieux" loading="lazy">
+            </div>
+            <div class="project-meta">
+              <div>
+                <h3>Bastide de Bonnieux</h3>
+                <p>Miroir 11 × 4 m · Gris Anthracite &amp; pierre de Ménerbes</p>
+              </div>
+              <span class="project-year">2026</span>
+            </div>
+          </article>
+
+          <!-- Projet 2 (5 col) -->
+          <article class="project-card span-5 offset-down" data-project-index="1" tabindex="0" role="button" aria-label="Ouvrir la monographie Mas de Gordes">
+            <div class="project-media ratio-4-5">
+              <img src="../../assets/img/gal_pool_couloir.jpg" alt="Couloir de nage en béton et pierre bleue à Gordes" loading="lazy">
+            </div>
+            <div class="project-meta">
+              <div>
+                <h3>Mas de Gordes</h3>
+                <p>Couloir 14 × 3,2 m · Pierre Bleue flammée &amp; volet immergé</p>
+              </div>
+              <span class="project-year">2025</span>
+            </div>
+          </article>
+
+          <!-- Projet 3 (5 col) -->
+          <article class="project-card span-5" data-project-index="2" tabindex="0" role="button" aria-label="Ouvrir la monographie Propriété de Puyricard">
+            <div class="project-media ratio-4-5">
+              <img src="../../assets/img/gal_pool_jardin.jpg" alt="Piscine Vert Bali intégrée dans un jardin méditerranéen à Puyricard" loading="lazy">
+            </div>
+            <div class="project-meta">
+              <div>
+                <h3>Propriété de Puyricard</h3>
+                <p>Bassin 10 × 4,5 m · Vert Bali &amp; restanques d'oliviers</p>
+              </div>
+              <span class="project-year">2025</span>
+            </div>
+          </article>
+
+          <!-- Projet 4 (7 col) -->
+          <article class="project-card span-7 offset-up" data-project-index="3" tabindex="0" role="button" aria-label="Ouvrir la monographie Domaine de Lourmarin">
+            <div class="project-media ratio-16-10">
+              <img src="../../assets/img/gal_pool_naturelle.jpg" alt="Bassin minéral teinte sable et travertin à Lourmarin" loading="lazy">
+            </div>
+            <div class="project-meta">
+              <div>
+                <h3>Domaine de Lourmarin</h3>
+                <p>Bassin 9 × 4 m · Sable Minéral, travertin &amp; banquette immergée</p>
+              </div>
+              <span class="project-year">2024</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INGÉNIERIE & GARANTIE DÉCENNALE -->
+    <section class="section section-slate" id="ingenierie">
+      <div class="container">
+        <div class="eng-grid">
+          <div class="eng-intro">
+            <h2 class="section-title section-title-light">Cahier technique &amp; garantie décennale</h2>
+            <p class="eng-desc">Chaque ouvrage fait l'objet d'une attestation nominative de garantie décennale couvrant le gros œuvre, l'étanchéité de cuve et les réseaux hydrauliques enterrés.</p>
+            <div class="guarantee-sheet">
+              <div class="guarantee-row">
+                <span>Assureur décennal</span>
+                <strong>AXA France IARD · Contrat n° 104829140</strong>
+              </div>
+              <div class="guarantee-row">
+                <span>Norme béton projeté</span>
+                <strong>NF EN 14487-1 · Classe C35/45 XF1</strong>
+              </div>
+              <div class="guarantee-row">
+                <span>Étanchéité armée</span>
+                <strong>Membrane 150/100e soudée sur site (15 ans)</strong>
+              </div>
+              <div class="guarantee-row">
+                <span>Sécurité réglementaire</span>
+                <strong>NF P 90-308 (volet immergé conforme)</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Véritable séquence chronologique de chantier (1 à 4) -->
+          <div class="eng-phases">
+            <h3 class="phases-heading">Conduite d'un chantier en quatre temps</h3>
+            <ol class="phase-list">
+              <li>
+                <span class="phase-num">01</span>
+                <div>
+                  <h4>Relevé topographique &amp; autorisations</h4>
+                  <p>Visite sur parcelle, implantation au laser, étude de sol G2 si terrain argileux et dépôt de la déclaration préalable (incluant notice architecturale ABF).</p>
+                </div>
+              </li>
+              <li>
+                <span class="phase-num">02</span>
+                <div>
+                  <h4>Terrassement, ferraillage &amp; gunitage</h4>
+                  <p>Excavation réglée, pose des pièces à sceller en inox 316L ou ABS teinté masse, double treillis HA10 et projection continue du béton en une seule journée.</p>
+                </div>
+              </li>
+              <li>
+                <span class="phase-num">03</span>
+                <div>
+                  <h4>Local technique, plages &amp; membrane</h4>
+                  <p>Raccordement hydraulique pression PN16, collage des margelles pierre naturelle sur lit drainant et soudure à chaud de la membrane armée 150/100e.</p>
+                </div>
+              </li>
+              <li>
+                <span class="phase-num">04</span>
+                <div>
+                  <h4>Mise en eau, équilibrage &amp; prise en main</h4>
+                  <p>Remplissage contrôlé, réglage de l'électrolyseur et du régulateur pH, remise du dossier des ouvrages exécutés (DOE) et formation personnalisée.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ÉTUDE TERRAIN & CONTACT -->
+    <section class="section section-light" id="etude">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-copy">
+            <h2 class="section-title">Planifier une visite sur parcelle</h2>
+            <p class="contact-lead">Nous intervenons dans un rayon de 60 km autour d'Aix-en-Provence : Lubéron, Alpilles, Sainte-Victoire et Côte Bleue. L'étude d'implantation et le chiffrage détaillé sont remis sous dix jours ouvrés.</p>
+
+            <div class="contact-summary-card" id="contact-config-summary">
+              <div class="summary-card-head">
+                <span>Configuration 3D associée</span>
+                <a href="#studio-3d">Modifier</a>
+              </div>
+              <p id="summary-config-text">10 × 4 m · Membrane Gris Anthracite · Margelles Travertin · Volet immergé</p>
+              <strong id="summary-config-budget">Estimation : 58 200 € – 64 800 € TTC</strong>
+            </div>
+
+            <div class="contact-details">
+              <div>
+                <span class="detail-label">Atelier &amp; matériauthèque</span>
+                <p>14, Route du Tholonet — 13100 Aix-en-Provence</p>
+              </div>
+              <div>
+                <span class="detail-label">Ligne directe</span>
+                <p>04 42 58 19 40 · atelier@azur-mineral.fr</p>
+              </div>
+            </div>
+          </div>
+
+          <form class="study-form" id="study-form" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="f-name">Nom et prénom</label>
+                <input id="f-name" name="name" type="text" required placeholder="Claire &amp; Thomas Delacroix">
+              </div>
+              <div class="field">
+                <label for="f-phone">Téléphone</label>
+                <input id="f-phone" name="phone" type="tel" required placeholder="06 12 34 56 78">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="f-email">Adresse e-mail</label>
+                <input id="f-email" name="email" type="email" required placeholder="nom@domaine.fr">
+              </div>
+              <div class="field">
+                <label for="f-city">Commune du projet</label>
+                <input id="f-city" name="city" type="text" required placeholder="Bonnieux, Aix, Gordes...">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-horizon">Horizon souhaité de mise en eau</label>
+              <select id="f-horizon" name="horizon">
+                <option value="Printemps 2027">Printemps 2027</option>
+                <option value="Été 2027">Été 2027</option>
+                <option value="Automne / Hiver 2027">Automne / Hiver 2027</option>
+                <option value="2028 ou projet en cours d'acquisition">2028 ou projet en cours d'acquisition</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="f-notes">Topographie, accès ou remarques</label>
+              <textarea id="f-notes" name="notes" rows="3" placeholder="Terrain en pente, zone ABF, souhait de cuisine d'été attenante..."></textarea>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn btn-dark">Transmettre ma demande d'étude</button>
+              <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- Footer -->
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <p class="footer-brand">Azur &amp; Minéral</p>
-        <p class="footer-copy">
-          Construction de piscines en béton armé, couloirs de nage et bassins miroir.<br>
-          Interventions sur Aix-en-Provence, Luberon, Pays d’Aix et Alpilles.
-        </p>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">AZUR MINÉRAL</span>
+        <p>Piscines en béton armé architecturé · Pays d'Aix &amp; Lubéron</p>
       </div>
-      <div>
-        <p class="footer-heading">Bureau d’études &amp; Showroom</p>
-        <p class="footer-copy">
-          420 Avenue de la Touloubre<br>
-          13540 Puyricard — Aix-en-Provence<br>
-          Du mardi au samedi, sur rendez-vous
-        </p>
+      <div class="footer-links">
+        <a href="#monographie">Architecture</a>
+        <a href="#studio-3d">Studio 3D</a>
+        <a href="#realisations">Monographies</a>
+        <a href="#ingenierie">Décennale</a>
       </div>
-      <div>
-        <p class="footer-heading">Contact &amp; Agréments</p>
-        <p class="footer-copy">
-          Tél. 04 42 91 24 80<br>
-          etudes@azur-mineral-piscines.fr<br>
-          Membre FPP · Décennale AXA n° 8410293
-        </p>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <span>© 2026 Azur &amp; Minéral — Tous droits réservés</span>
-      <span>Site vitrine de démonstration · Chiffrage indicatif</span>
+      <p class="footer-legal">© 2026 Azur Minéral SAS — Décennale AXA France — Site de démonstration.</p>
     </div>
   </footer>
 
-  <!-- Modal Fiche Technique Réalisation -->
-  <div class="modal-backdrop" id="projectModal" hidden>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button type="button" class="modal-close" id="modalClose" aria-label="Fermer la fiche technique">&times;</button>
-      <div class="modal-media">
-        <img id="modalImg" src="" alt="">
-      </div>
-      <div class="modal-body">
-        <p class="eyebrow" id="modalCategory"></p>
-        <h3 id="modalTitle"></h3>
-        <p class="modal-desc" id="modalDesc"></p>
-        <dl class="modal-specs" id="modalSpecs"></dl>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-primary" id="modalSimBtn">Simuler un bassin similaire</button>
+  <!-- Lightbox Monographie -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="lightbox-backdrop" id="lb-backdrop"></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lb-close" id="lb-close" aria-label="Fermer la monographie">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+      </button>
+      <div class="lb-grid">
+        <div class="lb-media">
+          <img id="lb-img" src="" alt="">
+        </div>
+        <div class="lb-info">
+          <span class="lb-loc" id="lb-loc"></span>
+          <h3 id="lb-title"></h3>
+          <p id="lb-desc"></p>
+          <dl class="lb-specs" id="lb-specs"></dl>
+          <div class="lb-nav">
+            <button type="button" class="lb-nav-btn" id="lb-prev">Projet précédent</button>
+            <button type="button" class="lb-nav-btn" id="lb-next">Projet suivant</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Fiche Avant-Projet A4 (visible uniquement à l'impression) -->
+  <section class="print-sheet" id="print-sheet" aria-hidden="true">
+    <div class="print-head">
+      <div>
+        <h1>AZUR MINÉRAL</h1>
+        <p>Piscines Béton Architecturées — 14, Route du Tholonet, 13100 Aix-en-Provence</p>
+      </div>
+      <div class="print-meta">
+        <strong>AVANT-PROJET PERSONNALISÉ</strong>
+        <span id="print-date"></span>
+      </div>
+    </div>
+    <hr>
+    <div class="print-grid">
+      <div>
+        <h2>Spécifications du bassin configuré</h2>
+        <table class="print-table">
+          <tbody>
+            <tr><th>Format &amp; dimensions</th><td id="p-dim">10 × 4 m (profondeur 1,45 m)</td></tr>
+            <tr><th>Surface miroir / Volume</th><td id="p-surf">40,0 m² · 58 m³</td></tr>
+            <tr><th>Structure</th><td>Béton projeté voie sèche C35/45 · Double nappe HA10</td></tr>
+            <tr><th>Membrane &amp; teinte d'eau</th><td id="p-membrane">Gris Anthracite (150/100e armée)</td></tr>
+            <tr><th>Margelles &amp; plage (20 m²)</th><td id="p-coping">Travertin adouci</td></tr>
+            <tr><th>Options retenues</th><td id="p-options">Volet immergé sous caillebotis</td></tr>
+            <tr><th>Délai indicatif de chantier</th><td id="p-delay">9 à 11 semaines</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="print-budget">
+        <h2>Enveloppe budgétaire indicative</h2>
+        <div class="print-price" id="p-price">58 200 € – 64 800 € TTC</div>
+        <p>Inclut le terrassement sur terrain accessible hors roche mère, le gunitage béton armé, le local technique (pompe à vitesse variable + filtration verre activé), l'escalier immergé 4 marches et la garantie décennale nominative AXA France.</p>
+        <p class="print-contact">Contact étude terrain : 04 42 58 19 40 · atelier@azur-mineral.fr</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

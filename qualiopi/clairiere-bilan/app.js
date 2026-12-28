@@ -1,756 +1,655 @@
-'use strict';
+(() => {
+  'use strict';
 
-(function () {
-  const FORMULAS = [
-    {
-      id: 'essentiel',
-      ref: 'LC-BC-16',
-      name: 'Essentiel',
-      selectValue: 'Essentiel — 16h (1 650 €)',
-      badge: 'Évolution ou validation',
-      hours: '16 heures',
-      rythm: '8 à 10 semaines (dont 12h d\'entretiens individuels + 4h guidées)',
-      price: 1650,
-      priceLabel: '1 650 €',
-      featured: false,
-      updatedAt: '12/12/2026',
-      summary:
-        'Un format concentré pour faire le point sur vos compétences, confirmer une mobilité interne ou sécuriser un projet déjà esquissé.',
-      highlights: [
-        '6 séances individuelles de 2h en cabinet ou visio',
-        'Inventaire de valeurs, motivations et compétences clés',
-        '2 pistes professionnelles approfondies et vérifiées',
-        'Document de synthèse confidentiel + suivi à 6 mois inclus'
-      ],
-      audience: 'Salariés du secteur privé, demandeurs d\'emploi, indépendants et agents publics ayant déjà une première idée d\'évolution ou souhaitant faire un point ciblé.',
-      prerequisites: 'Aucun prérequis de diplôme ou d\'ancienneté (hors conditions réglementaires éventuelles de mobilisation de certains financements).',
-      accessDelay: '11 jours ouvrés obligatoires via Mon Compte Formation (CPF) ; 15 jours calendaires pour un financement hors CPF après entretien préliminaire.',
+  const LEGAL_CPF_FEE = 102.23;
+
+  const FORMULAS = {
+    essentiel: {
+      code: 'CB-18H',
+      title: 'Bilan de Compétences — Formule Essentiel (18 heures)',
+      shortTitle: 'Parcours Essentiel — 18 heures',
+      hours: '18 heures (12 h d’entretiens + 6 h travail guidé)',
+      durationWeeks: '6 à 8 semaines',
+      price: 1850,
+      audience: 'Salariés, cadres, indépendants ou demandeurs d’emploi souhaitant confirmer une évolution professionnelle ou un repositionnement ciblé.',
+      prerequisites: 'Aucun prérequis de diplôme. Entretien préliminaire gratuit obligatoire afin de valider l’adéquation de la prestation à votre besoin.',
+      accessDelay: '11 jours ouvrés légaux pour toute inscription via Mon Compte Formation (CPF) ; 7 jours ouvrés hors CPF.',
       objectives: [
-        'Analyser son parcours professionnel et personnel afin d\'identifier ses compétences transférables et ses moteurs.',
-        'Clarifier et vérifier la faisabilité d\'un projet d\'évolution interne, de mobilité ou de formation.',
-        'Formaliser un plan d\'action réaliste à 6 et 12 mois avec étapes concrètes.'
+        'Analyser vos compétences professionnelles, réalisations marquantes et aptitudes transférables.',
+        'Confirmer une piste d’évolution ou de mobilité cohérente avec vos motivations et contraintes.',
+        'Élaborer un plan d’action opérationnel à 6 et 18 mois accompagné d’une synthèse écrite confidentielle.'
       ],
-      phasesDetail: [
-        'Phase préliminaire (2h) : définition des objectifs, contractualisation et calendrier.',
-        'Phase d\'investigation (10h) : analyse du parcours, tests d\'intérêts (RIASEC / valeurs), confrontation marché.',
-        'Phase de conclusion (4h) : validation du projet, plan d\'action et remise de la synthèse écrite.'
+      phases: [
+        'Phase préliminaire (2 h) : analyse du besoin, cadre déontologique, définition des objectifs et du planning.',
+        'Phase d’investigation (13 h) : portefeuille de compétences, valeurs, confrontation marché et validation de piste.',
+        'Phase de conclusion (3 h) : plan d’action concret, remise de la synthèse confidentielle, suivi à 6 mois inclus.'
       ],
-      methods:
-        'Entretiens individuels en face-à-face (Bordeaux Chartrons) ou visioconférence sécurisée, carnet de bord numérique personnel, questionnaires psychométriques validés (Strong / RIASEC), fiches ROME et données emploi Nouvelle-Aquitaine.',
-      evaluation:
-        'Auto-évaluation initiale des attentes, points d\'étape à chaque fin de phase, questionnaire de satisfaction à chaud en fin de bilan, remise de la synthèse et de l\'attestation de réalisation, entretien d\'évaluation à froid à 6 mois.'
+      methods: 'Entretiens individuels dédiés avec la même consultante, tests validés (intérêts, valeurs, personnalité), espace documentaire privé.',
+      evaluation: 'Grilles d’avancement à chaque phase, remise du document de synthèse (propriété exclusive du bénéficiaire), questionnaire satisfaction à chaud et suivi à 6 mois.',
+      accessibility: 'Cabinet ERP accessible PMR à Bordeaux Chartrons (Tram B). Séances visio avec sous-titrage en direct et supports adaptés sur simple demande auprès de Camille Verneuil (psh@clairiere-bilan.fr · 05 56 44 28 19).',
+      indicators: 'Recommandation 2026 : 98,2 % · Projet engagé à 6 mois : 84 % · Complétion : 99,4 %.'
     },
-    {
-      id: 'approfondi',
-      ref: 'LC-BC-20',
-      name: 'Approfondi',
-      selectValue: 'Approfondi — 20h (2 050 €)',
-      badge: 'Formule la plus choisie',
-      hours: '20 heures',
-      rythm: '10 à 12 semaines (dont 15h d\'entretiens individuels + 5h guidées)',
-      price: 2050,
-      priceLabel: '2 050 €',
-      featured: true,
-      updatedAt: '12/12/2026',
-      summary:
-        'Le format complet pour explorer plusieurs horizons, mener des enquêtes métiers sur le terrain et bâtir une reconversion solide.',
-      highlights: [
-        '8 séances individuelles (cabinet Chartrons ou visio)',
-        'Test de personnalité professionnelle & intérêts validé',
-        'Protocole d\'enquêtes métiers (3 à 4 entretiens terrain)',
-        'Plan de financement formation + synthèse + suivi à 6 mois'
-      ],
-      audience: 'Toute personne active en questionnement profond, souhaitant ouvrir le champ des possibles et sécuriser une reconversion ou un changement de secteur.',
-      prerequisites: 'Aucun prérequis académique. Disponibilité d\'environ 1h30 à 2h par semaine pour les recherches entre deux séances.',
-      accessDelay: '11 jours ouvrés obligatoires via Mon Compte Formation (CPF) ; 15 jours calendaires hors CPF après entretien préliminaire gratuit.',
+    integral: {
+      code: 'CB-24H',
+      title: 'Bilan de Compétences — Formule Intégral (24 heures)',
+      shortTitle: 'Parcours Intégral — 24 heures',
+      hours: '24 heures (16 h d’entretiens + 8 h travail & enquêtes)',
+      durationWeeks: '8 à 12 semaines',
+      price: 2290,
+      audience: 'Professionnels en reconversion complète, projet de création/reprise d’activité ou repositionnement approfondi.',
+      prerequisites: 'Aucun prérequis académique. Entretien préliminaire gratuit de 30 minutes avant contractualisation.',
+      accessDelay: '11 jours ouvrés légaux sur Mon Compte Formation (CPF) ; 7 jours ouvrés en financement employeur ou personnel.',
       objectives: [
-        'Faire émerger l\'ensemble de ses aptitudes, valeurs, conditions d\'épanouissement et contraintes de vie.',
-        'Explorer et comparer 2 à 3 pistes professionnelles nouvelles grâce à des enquêtes terrain encadrées.',
-        'Construire un scénario principal et un plan B chiffrés (formation, financements PTP/CPF, calendrier).'
+        'Explorer en profondeur vos compétences, motivations intrinsèques et conditions d’équilibre durable.',
+        'Construire et confronter 2 à 3 scénarios métiers par des enquêtes terrain et l’analyse du marché régional.',
+        'Sécuriser le financement de votre transition (CPF, Projet de Transition Professionnelle, France Travail) et formaliser votre feuille de route.'
       ],
-      phasesDetail: [
-        'Phase préliminaire (2h) : recueil des attentes, cadre déontologique et planning personnalisé.',
-        'Phase d\'investigation (14h) : bilan de parcours, test psychométrique, exploration de 3 pistes, préparation et débriefing d\'enquêtes métiers.',
-        'Phase de conclusion (4h) : arbitrage final, rétroplanning, ingénierie de financement et synthèse écrite.'
+      phases: [
+        'Phase préliminaire (3 h) : exploration du parcours, formalisation des attentes, calendrier personnalisé.',
+        'Phase d’investigation (17 h) : bilan complet compétences/valeurs, exploration pistes, enquêtes métier et étude de faisabilité.',
+        'Phase de conclusion (4 h) : arbitrage du projet prioritaire, plan d’action détaillé, document de synthèse confidentiel et suivi à 6 mois.'
       ],
-      methods:
-        'Accompagnement individuel par la même consultante du début à la fin, accès à notre bibliothèque métiers et réseau d\'ambassadeurs locaux pour les enquêtes terrain, outils d\'aide à la décision.',
-      evaluation:
-        'Grille d\'évaluation des objectifs en phase 1 et phase 3, validation conjointe du document de synthèse, questionnaire de satisfaction Qualiopi à chaud et bilan de passage à l\'action à 6 mois.'
-    },
-    {
-      id: 'transition',
-      ref: 'LC-BC-24',
-      name: 'Transition & Création',
-      selectValue: 'Transition & Création — 24h (2 450 €)',
-      badge: 'Reconversion & Entrepreneuriat',
-      hours: '24 heures',
-      rythm: '12 à 16 semaines (dont 18h d\'entretiens individuels + 6h guidées)',
-      price: 2450,
-      priceLabel: '2 450 €',
-      featured: false,
-      updatedAt: '12/12/2026',
-      summary:
-        'La durée légale maximale (24h) pour les transitions exigeantes, les dossiers Projet de Transition Professionnelle ou la création d\'activité.',
-      highlights: [
-        '10 séances individuelles + atelier pitch / positionnement',
-        'Étude approfondie de viabilité (statut, marché, modèle)',
-        'Préparation dossier Transitions Pro (PTP) ou création',
-        'Document de synthèse complet + suivi renforcé à 6 mois'
-      ],
-      audience: 'Salariés préparant une reconversion longue (dossier PTP / démission-reconversion), cadres en transition ou futurs indépendants et créateurs d\'entreprise.',
-      prerequisites: 'Aucun prérequis. Recommandé lorsque le projet implique une création d\'activité, une reprise d\'études ou un changement complet de métier.',
-      accessDelay: '11 jours ouvrés obligatoires via Mon Compte Formation (CPF) ; 15 jours calendaires hors CPF après entretien préliminaire gratuit.',
-      objectives: [
-        'Conduire une investigation complète des compétences, du profil entrepreneurial ou des exigences d\'un nouveau métier.',
-        'Vérifier la viabilité économique, territoriale et financière du projet de reconversion ou de création.',
-        'Préparer les arguments et pièces clés d\'un dossier de financement (Transitions Pro, démissionnaire) ou d\'un lancement d\'activité.'
-      ],
-      phasesDetail: [
-        'Phase préliminaire (2h) : diagnostic de situation, enjeux personnels/financiers et plan de travail.',
-        'Phase d\'investigation (16h) : bilan approfondi, enquêtes terrain, étude de faisabilité économique ou ingénierie de formation longue.',
-        'Phase de conclusion (6h) : feuille de route 12 mois, pitch de présentation du projet, synthèse écrite et préparation du suivi.'
-      ],
-      methods:
-        'Entretiens individuels de 2h, outils d\'analyse entrepreneuriale et de positionnement marché, simulations de soutenance de projet, carnet de synthèse détaillé remis en main propre ou PDF sécurisé.',
-      evaluation:
-        'Positionnement initial, validation d\'étape à mi-parcours, présentation structurée du plan d\'action final, évaluation à chaud, attestation de réalisation et entretien de suivi à 6 mois.'
+      methods: '16 h d’entretiens individuels approfondis, inventaires psychométriques, guides d’enquêtes métiers, veille financements transitions.',
+      evaluation: 'Validation jalonnée des 3 phases réglementaires (art. R6313-4), remise de la synthèse confidentielle, enquête à chaud et entretien de suivi à 6 mois.',
+      accessibility: 'Locaux PMR Bordeaux Chartrons et visio accessible. Référente Handicap : Camille Verneuil (psh@clairiere-bilan.fr · 05 56 44 28 19).',
+      indicators: 'Recommandation 2026 : 98,2 % · Projet engagé à 6 mois : 84 % · Complétion : 99,4 %.'
     }
+  };
+
+  const SLOTS_DAYS = [
+    { iso: '2027-01-12', shortDay: 'Mar.', shortDate: '12 janv.', fullLabel: 'Mardi 12 janvier 2027', times: ['09:00', '12:30', '17:30', '18:30'] },
+    { iso: '2027-01-14', shortDay: 'Jeu.', shortDate: '14 janv.', fullLabel: 'Jeudi 14 janvier 2027', times: ['09:30', '12:30', '14:00', '18:00'] },
+    { iso: '2027-01-15', shortDay: 'Ven.', shortDate: '15 janv.', fullLabel: 'Vendredi 15 janvier 2027', times: ['09:00', '11:00', '12:30', '16:30'] },
+    { iso: '2027-01-19', shortDay: 'Mar.', shortDate: '19 janv.', fullLabel: 'Mardi 19 janvier 2027', times: ['08:30', '12:30', '17:30', '18:30'] },
+    { iso: '2027-01-21', shortDay: 'Jeu.', shortDate: '21 janv.', fullLabel: 'Jeudi 21 janvier 2027', times: ['10:00', '12:30', '15:00', '18:00'] }
   ];
 
-  const QUIZ_QUESTIONS = [
-    {
-      key: 'status',
-      question: '1. Quelle est votre situation professionnelle actuelle ?',
-      options: [
-        {
-          value: 'salarie',
-          title: 'Salarié(e) du secteur privé (CDI, CDD, intérim)',
-          desc: 'Droit au CPF, au plan employeur ou au dispositif démission-reconversion.'
-        },
-        {
-          value: 'demandeur',
-          title: 'Demandeur d\'emploi inscrit à France Travail',
-          desc: 'CPF mobilisable sans participation forfaitaire + abondement AIF possible.'
-        },
-        {
-          value: 'independant',
-          title: 'Indépendant, dirigeant TNS ou profession libérale',
-          desc: 'CPF cumulé + fonds d\'assurance formation (FAFCEA, FIFPL, AGEFICE).'
-        },
-        {
-          value: 'public',
-          title: 'Agent de la fonction publique (État, territoriale, hospitalière)',
-          desc: 'CPF Public (heures) ou Congé pour bilan de compétences pris en charge.'
-        }
-      ]
+  const STEP_TITLES = {
+    1: 'Votre situation professionnelle actuelle',
+    2: 'Votre objectif prioritaire',
+    3: 'Le rythme qui respecte votre agenda',
+    4: 'Votre solde CPF estimé',
+    5: 'Votre recommandation & chiffrage transparent'
+  };
+
+  const state = {
+    step: 1,
+    answers: {
+      status: 'salarie',
+      goal: 'reconversion',
+      pace: 'equilibre',
+      cpfBalance: 1900
     },
-    {
-      key: 'cpf',
-      question: '2. Quel est votre solde CPF estimé sur Mon Compte Formation ?',
-      options: [
-        {
-          value: 'high',
-          title: '2 100 € et plus',
-          desc: 'Permet de couvrir intégralement les formules Essentiel ou Approfondi.'
-        },
-        {
-          value: 'mid',
-          title: 'Entre 1 000 € et 2 099 €',
-          desc: 'Couvre une large part du bilan, complétable selon votre statut.'
-        },
-        {
-          value: 'low',
-          title: 'Moins de 1 000 € (ou je ne connais pas mon solde)',
-          desc: 'Des dispositifs complémentaires ou alternatifs existent.'
-        }
-      ]
+    recommendedKey: 'integral',
+    lastDiagnosticSummary: '',
+    activeRnqKey: 'integral',
+    booking: {
+      mode: 'Visioconférence sécurisée',
+      dayIndex: 0,
+      time: '12:30',
+      confirmedRef: '',
+      firstname: '',
+      lastname: '',
+      email: ''
     },
-    {
-      key: 'urgency',
-      question: '3. À quel horizon souhaitez-vous démarrer votre bilan ?',
-      options: [
-        {
-          value: 'fast',
-          title: 'Sous 2 à 3 semaines',
-          desc: 'Dès la fin du délai légal de rétractation CPF (11 jours ouvrés).'
-        },
-        {
-          value: 'medium',
-          title: 'Dans 1 à 2 mois',
-          desc: 'Laisse le temps de monter un abondement France Travail, FAF ou employeur.'
-        },
-        {
-          value: 'explore',
-          title: 'Je me renseigne pour plus tard',
-          desc: 'Première prise d\'information sans urgence.'
-        }
-      ]
-    },
-    {
-      key: 'formula',
-      question: '4. Quelle formule correspond le mieux à votre besoin actuel ?',
-      options: [
-        {
-          value: 'essentiel',
-          title: 'Essentiel — 16 heures (1 650 €)',
-          desc: 'Faire le point et valider une piste ou une évolution interne.'
-        },
-        {
-          value: 'approfondi',
-          title: 'Approfondi — 20 heures (2 050 €)',
-          desc: 'Explorer plusieurs pistes de reconversion avec enquêtes métiers.'
-        },
-        {
-          value: 'transition',
-          title: 'Transition & Création — 24 heures (2 450 €)',
-          desc: 'Reconversion complète, dossier PTP ou création d\'activité.'
-        }
-      ]
-    }
-  ];
+    lenis: null
+  };
 
-  const SLOTS = [
-    { id: 's1', day: 'Mardi 5 janv.', time: '09h30 – 10h15', consultant: 'Claire-Lise Vasseur' },
-    { id: 's2', day: 'Mardi 5 janv.', time: '17h30 – 18h15', consultant: 'Thomas Béraud' },
-    { id: 's3', day: 'Mercredi 6 janv.', time: '12h15 – 13h00', consultant: 'Claire-Lise Vasseur' },
-    { id: 's4', day: 'Jeudi 7 janv.', time: '18h00 – 18h45', consultant: 'Thomas Béraud' },
-    { id: 's5', day: 'Vendredi 8 janv.', time: '10h30 – 11h15', consultant: 'Claire-Lise Vasseur' },
-    { id: 's6', day: 'Lundi 11 janv.', time: '14h00 – 14h45', consultant: 'Thomas Béraud' }
-  ];
+  const fmtEurExact = (val) => `${val.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+  const fmtEurInt = (val) => `${Math.round(val).toLocaleString('fr-FR')} €`;
 
-  // Participation forfaitaire légale CPF (revalorisée, exonérée pour demandeurs d'emploi et abondements employeur)
-  const CPF_STATUTORY_FEE = 103.2;
-
-  let quizStep = 0;
-  let quizAnswers = {};
-  let lastFocusedEl = null;
-
-  const formulasGrid = document.getElementById('formulas-grid');
-  const quizStepLabel = document.getElementById('quiz-step-label');
-  const quizProgressBar = document.getElementById('quiz-progress-bar');
-  const quizBody = document.getElementById('quiz-body');
+  // =========================================================================
+  // 1. 4-STEP GUIDED CPF DIAGNOSTIC QUIZ
+  // =========================================================================
+  const quizSteps = document.querySelectorAll('.quiz-step');
   const quizResult = document.getElementById('quiz-result');
-  const quizResetBtn = document.getElementById('quiz-reset-btn');
-  const slotsGrid = document.getElementById('slots-grid');
-  const bkFormula = document.getElementById('bk-formula');
-  const bkNote = document.getElementById('bk-note');
+  const quizStepLabel = document.getElementById('quiz-step-label');
+  const quizStepTitle = document.getElementById('quiz-step-title');
+  const quizFill = document.getElementById('quiz-fill');
+  const btnPrev = document.getElementById('btn-quiz-prev');
+  const quizNavBar = document.getElementById('quiz-nav-bar');
+  const cpfRange = document.getElementById('cpf-balance');
+  const cpfOut = document.getElementById('cpf-balance-out');
 
-  const formulaModal = document.getElementById('formula-modal');
-  const formulaDoc = document.getElementById('formula-doc');
-  const btnCloseFormula = document.getElementById('btn-close-formula');
-  const btnPrintFormula = document.getElementById('btn-print-formula');
+  function showStep(stepNum) {
+    state.step = stepNum;
+    const isResult = stepNum === 5;
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  function formatEuro(val) {
-    const rounded = Math.round(val * 100) / 100;
-    return rounded % 1 === 0
-      ? `${rounded.toLocaleString('fr-FR')} €`
-      : `${rounded.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
-  }
-
-  // Rendu des 3 Formules
-  function renderFormulas() {
-    if (!formulasGrid) return;
-
-    formulasGrid.innerHTML = FORMULAS.map(
-      (f) => `
-      <article class="formula-card ${f.featured ? 'formula-card--featured' : ''}">
-        <div>
-          <p class="formula-card__tag">${escapeHtml(f.badge)}</p>
-          <h3>${escapeHtml(f.name)}</h3>
-          <div class="formula-card__price-row">
-            <span class="formula-card__price">${escapeHtml(f.priceLabel)}</span>
-            <span class="formula-card__duration">${escapeHtml(f.hours)}</span>
-          </div>
-          <p class="formula-card__desc">${escapeHtml(f.summary)}</p>
-          <ul class="formula-card__list">
-            ${f.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
-          </ul>
-          <p class="formula-card__legal">
-            Délai légal CPF : 11 jours ouvrés · 3 phases réglementaires · Confidentialité absolue · MAJ ${escapeHtml(f.updatedAt)}
-          </p>
-        </div>
-
-        <div class="formula-card__actions">
-          <button type="button" class="btn ${f.featured ? 'btn--forest' : 'btn--soft'}" data-choose-formula="${escapeHtml(f.id)}">
-            Choisir pour mon entretien gratuit
-          </button>
-          <button type="button" class="btn btn--soft btn--sm" data-open-formula="${escapeHtml(f.id)}">
-            Fiche programme Qualiopi (Ind. 1)
-          </button>
-        </div>
-      </article>
-    `
-    ).join('');
-
-    formulasGrid.querySelectorAll('[data-open-formula]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const formula = FORMULAS.find((f) => f.id === btn.dataset.openFormula);
-        if (formula) openFormulaModal(formula, btn);
-      });
+    quizSteps.forEach((el) => {
+      el.hidden = Number(el.dataset.step) !== stepNum;
     });
+    if (quizResult) quizResult.hidden = !isResult;
+    if (quizNavBar) quizNavBar.hidden = isResult;
 
-    formulasGrid.querySelectorAll('[data-choose-formula]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const formula = FORMULAS.find((f) => f.id === btn.dataset.chooseFormula);
-        if (formula && bkFormula) {
-          bkFormula.value = formula.selectValue;
-        }
-        const bookingSection = document.getElementById('entretien-gratuit');
-        if (bookingSection) bookingSection.scrollIntoView({ behavior: 'smooth' });
-      });
+    if (quizStepLabel) {
+      quizStepLabel.textContent = isResult ? 'Synthèse personnalisée' : `Étape ${stepNum} sur 4`;
+    }
+    if (quizStepTitle) {
+      quizStepTitle.textContent = STEP_TITLES[stepNum] || '';
+    }
+    if (quizFill) {
+      quizFill.style.width = `${isResult ? 100 : stepNum * 25}%`;
+    }
+    if (btnPrev) {
+      btnPrev.disabled = stepNum <= 1;
+    }
+
+    // Highlight previously chosen cards
+    document.querySelectorAll('.choice-card').forEach((card) => {
+      const k = card.dataset.key;
+      const v = card.dataset.val;
+      card.classList.toggle('is-selected', state.answers[k] === v);
     });
   }
 
-  // Modale Fiche Programme Bilan de Compétences (Ind. 1)
-  function openFormulaModal(formula, triggerEl) {
-    if (!formulaModal || !formulaDoc) return;
-    lastFocusedEl = triggerEl || document.activeElement;
+  document.querySelectorAll('.choice-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      const key = card.dataset.key;
+      const val = card.dataset.val;
+      state.answers[key] = val;
 
-    formulaDoc.innerHTML = `
-      <header class="fdoc-head">
-        <div>
-          <p class="eyebrow" style="margin-bottom:0.2rem;">La Clairière · NDA 75 33 14209 33 · Certifié Qualiopi (Bilans de compétences &amp; Actions de formation)</p>
-          <h2 id="formula-modal-title">Bilan de Compétences — Formule ${escapeHtml(formula.name)}</h2>
-          <p style="margin:0;color:#535A55;font-size:0.88rem;">Conforme aux articles L.6313-4 et R.6313-4 à R.6313-8 du Code du travail</p>
-        </div>
-        <div style="text-align:right;font-size:0.8rem;color:#535A55;white-space:nowrap;">
-          <div><strong>Réf. ${escapeHtml(formula.ref)}</strong></div>
-          <div>Mise à jour : ${escapeHtml(formula.updatedAt)}</div>
-          <div>Conforme RNQ V10 — Ind. 1</div>
-        </div>
-      </header>
+      // Smooth step progression
+      const currentStep = Number(card.closest('.quiz-step')?.dataset.step || 1);
+      showStep(currentStep + 1);
+    });
+  });
 
-      <dl class="fdoc-summary">
+  cpfRange?.addEventListener('input', (e) => {
+    state.answers.cpfBalance = Number(e.target.value);
+    if (cpfOut) cpfOut.textContent = fmtEurInt(state.answers.cpfBalance);
+  });
+
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const v = Number(btn.dataset.cpf);
+      state.answers.cpfBalance = v;
+      if (cpfRange) cpfRange.value = String(v);
+      if (cpfOut) cpfOut.textContent = fmtEurInt(v);
+    });
+  });
+
+  btnPrev?.addEventListener('click', () => {
+    if (state.step > 1) showStep(state.step - 1);
+  });
+
+  function computeDiagnostic() {
+    const { status, goal, pace, cpfBalance } = state.answers;
+
+    // Choix formule : 24h Intégral pour reconversion, création, cadre ou besoin approfondi ; 18h Essentiel pour évolution ciblée
+    const recommendIntegral = goal === 'reconversion' || goal === 'creation' || goal === 'alignement' || status === 'cadre';
+    const key = recommendIntegral ? 'integral' : 'essentiel';
+    state.recommendedKey = key;
+    const f = FORMULAS[key];
+
+    // Participation forfaitaire légale CPF : 102,23 € (exonérée pour les demandeurs d'emploi inscrits à France Travail)
+    const isExempt = status === 'demandeur';
+    const legalFee = isExempt ? 0 : LEGAL_CPF_FEE;
+
+    // Part finançable par CPF = min(solde CPF, tarif - legalFee)
+    const maxCpfEligible = Math.max(0, f.price - legalFee);
+    const cpfUsed = Math.min(cpfBalance, maxCpfEligible);
+    const remainingBeyondFee = Math.max(0, maxCpfEligible - cpfUsed);
+    const totalOutOfPocket = legalFee + remainingBeyondFee;
+
+    const statusLabels = {
+      salarie: 'Salarié du privé',
+      cadre: 'Cadre / dirigeant',
+      demandeur: 'Demandeur d’emploi (France Travail)',
+      independant: 'Indépendant / libéral'
+    };
+    const paceLabels = {
+      concentre: '6 à 8 semaines (soutenu)',
+      equilibre: '8 à 12 semaines (équilibré)',
+      'hors-temps': 'Hors temps de travail (12h30 / soir / samedi)'
+    };
+
+    document.getElementById('res-formula-title').textContent = f.shortTitle;
+    document.getElementById('res-rationale').textContent = recommendIntegral
+      ? `Pour un projet de ${goal === 'creation' ? 'création d’activité' : goal === 'alignement' ? 'réalignement professionnel' : 'reconversion'}, le format légal de 24 heures offre le temps nécessaire aux enquêtes métiers et à la sécurisation financière.`
+      : `Pour une évolution ciblée ou un repositionnement dans votre domaine, les 18 heures de la formule Essentiel suffisent à clarifier vos atouts et bâtir un plan d’action solide.`;
+
+    const pointsEl = document.getElementById('res-points');
+    pointsEl.innerHTML = `
+      <li><strong>Statut :</strong> ${statusLabels[status]}</li>
+      <li><strong>Rythme retenu :</strong> ${paceLabels[pace]}</li>
+      <li><strong>Volume :</strong> ${f.hours}</li>
+      <li><strong>Confidentialité :</strong> 100 % protégée (aucune information transmise à l’employeur hors temps de travail)</li>
+    `;
+
+    document.getElementById('res-total-price').textContent = fmtEurExact(f.price);
+    document.getElementById('res-cpf-used').textContent = fmtEurExact(cpfUsed);
+    document.getElementById('res-legal-fee').textContent = isExempt ? '0,00 € (exonéré)' : fmtEurExact(legalFee);
+    document.getElementById('res-out-of-pocket').textContent = fmtEurExact(totalOutOfPocket);
+
+    const legalNoteEl = document.getElementById('res-legal-note');
+    if (isExempt) {
+      legalNoteEl.textContent = remainingBeyondFee > 0
+        ? `En tant que demandeur d’emploi inscrit à France Travail, vous êtes légalement exonéré(e) de la participation forfaitaire de 102,23 €. Le complément de ${fmtEurExact(remainingBeyondFee)} peut faire l’objet d’une demande d’abondement France Travail (AIF) directement depuis Mon Compte Formation.`
+        : `Bonne nouvelle : votre solde CPF couvre 100 % du bilan et votre statut de demandeur d’emploi vous exonère légalement de la participation forfaitaire de 102,23 €. Reste à charge : 0,00 €.`;
+    } else {
+      legalNoteEl.textContent = remainingBeyondFee > 0
+        ? `La participation forfaitaire légale CPF est de 102,23 € (sauf exonération C2P, AT/MP ou prise en charge employeur). Pour le complément de ${fmtEurExact(remainingBeyondFee)}, nous étudions ensemble l’abondement employeur/OPCO ou un échelonnement sans frais.`
+        : `Votre solde CPF couvre intégralement le coût pédagogique. Seule la participation forfaitaire légale obligatoire de 102,23 € reste à régler sur Mon Compte Formation (sauf exonération légale C2P / abondement employeur).`;
+    }
+
+    state.lastDiagnosticSummary = `Diagnostic CPF : ${f.shortTitle} · Statut : ${statusLabels[status]} · Rythme : ${paceLabels[pace]} · Solde CPF estimé : ${fmtEurInt(cpfBalance)} (reste à charge estimé : ${fmtEurExact(totalOutOfPocket)}).`;
+    showStep(5);
+  }
+
+  document.getElementById('btn-show-result')?.addEventListener('click', computeDiagnostic);
+  document.getElementById('btn-quiz-restart')?.addEventListener('click', () => showStep(1));
+
+  document.getElementById('btn-res-book')?.addEventListener('click', () => {
+    const notes = document.getElementById('r-notes');
+    if (notes && state.lastDiagnosticSummary) {
+      notes.value = state.lastDiagnosticSummary;
+    }
+    document.getElementById('rendez-vous')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.getElementById('btn-res-rnq')?.addEventListener('click', () => {
+    openRnqDrawer(state.recommendedKey);
+  });
+
+  // =========================================================================
+  // 2. RNQ V10 DRAWER & A4 PRINT
+  // =========================================================================
+  const rnqBackdrop = document.getElementById('rnq-backdrop');
+  const rnqDrawer = document.getElementById('rnq-drawer');
+  const rnqBody = document.getElementById('rnq-body');
+  const printSheet = document.getElementById('print-sheet');
+
+  function openRnqDrawer(key) {
+    const f = FORMULAS[key];
+    if (!f || !rnqDrawer) return;
+    state.activeRnqKey = key;
+
+    document.getElementById('rnq-code').textContent = `${f.code} · RNQ V10 (Ind. 1)`;
+    document.getElementById('rnq-title').textContent = f.title;
+
+    rnqBody.innerHTML = `
+      <dl class="rnq-dl tabular">
         <div>
-          <dt>Durée</dt>
-          <dd>${escapeHtml(formula.hours)}</dd>
+          <dt>Volume &amp; durée</dt>
+          <dd>${f.hours}</dd>
         </div>
         <div>
-          <dt>Tarif net de taxe</dt>
-          <dd>${escapeHtml(formula.priceLabel)}</dd>
+          <dt>Tarif net (exo. TVA)</dt>
+          <dd>${fmtEurInt(f.price)} · Éligible CPF</dd>
         </div>
         <div>
-          <dt>Délai d'accès CPF</dt>
-          <dd>11 jours ouvrés</dd>
+          <dt>Cadence moyenne</dt>
+          <dd>${f.durationWeeks}</dd>
         </div>
         <div>
-          <dt>Satisfaction 2026</dt>
-          <dd>4,9 / 5 (148 pers.)</dd>
+          <dt>Délai d’accès</dt>
+          <dd>${f.accessDelay}</dd>
         </div>
       </dl>
 
-      <section class="fdoc-sec">
+      <div class="rnq-sec">
+        <h3>Public visé &amp; prérequis</h3>
+        <p><strong>Public :</strong> ${f.audience}</p>
+        <p><strong>Prérequis :</strong> ${f.prerequisites}</p>
+      </div>
+
+      <div class="rnq-sec">
         <h3>Objectifs du bilan de compétences</h3>
-        <ul>${formula.objectives.map((o) => `<li>${escapeHtml(o)}</li>`).join('')}</ul>
-      </section>
+        <ul>${f.objectives.map((o) => `<li>${o}</li>`).join('')}</ul>
+      </div>
 
-      <section class="fdoc-sec fdoc-2col">
-        <div>
-          <h3>Public visé</h3>
-          <p>${escapeHtml(formula.audience)}</p>
-        </div>
-        <div>
-          <h3>Prérequis</h3>
-          <p>${escapeHtml(formula.prerequisites)}</p>
-        </div>
-      </section>
+      <div class="rnq-sec">
+        <h3>Déroulé des 3 phases réglementaires (art. R6313-4)</h3>
+        <ul>${f.phases.map((p) => `<li>${p}</li>`).join('')}</ul>
+      </div>
 
-      <section class="fdoc-sec">
-        <h3>Déroulement des 3 phases réglementaires &amp; rythme</h3>
-        <p><strong>Rythme :</strong> ${escapeHtml(formula.rythm)}.</p>
-        <ul>${formula.phasesDetail.map((p) => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
-      </section>
+      <div class="rnq-sec">
+        <h3>Méthodes mobilisées &amp; évaluation</h3>
+        <p><strong>Méthodes :</strong> ${f.methods}</p>
+        <p><strong>Évaluation &amp; synthèse :</strong> ${f.evaluation}</p>
+      </div>
 
-      <section class="fdoc-sec fdoc-2col">
-        <div>
-          <h3>Délais d'accès &amp; confidentialité</h3>
-          <p>${escapeHtml(formula.accessDelay)}</p>
-          <p><strong>Confidentialité absolue :</strong> les résultats détaillés et la synthèse sont la propriété exclusive du bénéficiaire et ne peuvent être communiqués à un tiers sans son accord écrit.</p>
-        </div>
-        <div>
-          <h3>Tarif &amp; financements</h3>
-          <p><strong>${escapeHtml(formula.priceLabel)}</strong> nets de taxe (exonération TVA, art. 261-4-4° du CGI). Éligible CPF (Mon Compte Formation), AIF France Travail, FAFCEA/FIFPL/AGEFICE, Plan de développement des compétences et autofinancement.</p>
-        </div>
-      </section>
-
-      <section class="fdoc-sec fdoc-2col">
-        <div>
-          <h3>Méthodes &amp; outils mobilisés</h3>
-          <p>${escapeHtml(formula.methods)}</p>
-        </div>
-        <div>
-          <h3>Modalités d'évaluation &amp; suivi</h3>
-          <p>${escapeHtml(formula.evaluation)}</p>
-        </div>
-      </section>
-
-      <section class="fdoc-sec">
-        <h3>Accessibilité aux personnes en situation de handicap (Ind. 26)</h3>
-        <p>
-          Cabinet accessible PMR au rez-de-chaussée (27 rue Notre-Dame, Bordeaux Chartrons) ou accompagnement en visioconférence sous-titrée. Aménagements du rythme et des supports étudiés en amont avec notre référente handicap, <strong>Élodie Marchand</strong> : <strong>05 56 42 18 73</strong> ou <strong>referent-handicap@laclairiere-bilan.fr</strong>.
-        </p>
-      </section>
-
-      <footer class="fdoc-footer">
-        <span>La Clairière Conseil SAS — SIRET 903 487 215 00018 — NDA 75 33 14209 33 (Nouvelle-Aquitaine ; cet enregistrement ne vaut pas agrément de l'État) — Certificat Qualiopi n° FR-Q26-09231 (Bilans de compétences &amp; Actions de formation).</span>
-        <button type="button" class="btn btn--forest btn--sm no-print" id="modal-book-formula">Réserver l'entretien gratuit</button>
-      </footer>
+      <div class="rnq-sec">
+        <h3>Accessibilité handicap &amp; indicateurs (Ind. 2 &amp; 26)</h3>
+        <p>${f.accessibility}</p>
+        <p class="tabular"><strong>Indicateurs 2026 :</strong> ${f.indicators}</p>
+      </div>
     `;
 
-    const bookBtn = document.getElementById('modal-book-formula');
-    if (bookBtn) {
-      bookBtn.addEventListener('click', () => {
-        if (bkFormula) bkFormula.value = formula.selectValue;
-        closeFormulaModal();
-        const section = document.getElementById('entretien-gratuit');
-        if (section) section.scrollIntoView({ behavior: 'smooth' });
+    rnqBackdrop.hidden = false;
+    rnqDrawer.classList.add('is-open');
+    rnqDrawer.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (state.lenis) state.lenis.stop();
+  }
+
+  function closeRnqDrawer() {
+    rnqDrawer?.classList.remove('is-open');
+    rnqDrawer?.setAttribute('aria-hidden', 'true');
+    if (rnqBackdrop) rnqBackdrop.hidden = true;
+    document.body.style.overflow = '';
+    if (state.lenis) state.lenis.start();
+  }
+
+  document.querySelectorAll('.js-open-rnq').forEach((btn) => {
+    btn.addEventListener('click', () => openRnqDrawer(btn.dataset.formula));
+  });
+
+  document.querySelectorAll('.js-prefill-formula').forEach((link) => {
+    link.addEventListener('click', () => {
+      const notes = document.getElementById('r-notes');
+      if (notes) notes.value = `Intérêt pour la ${link.dataset.formula}.`;
+    });
+  });
+
+  document.getElementById('btn-close-rnq')?.addEventListener('click', closeRnqDrawer);
+  rnqBackdrop?.addEventListener('click', closeRnqDrawer);
+
+  document.getElementById('btn-rnq-book')?.addEventListener('click', () => {
+    const f = FORMULAS[state.activeRnqKey];
+    closeRnqDrawer();
+    const notes = document.getElementById('r-notes');
+    if (notes && f) notes.value = `Souhait d’échanger sur : ${f.title} (${fmtEurInt(f.price)}).`;
+    document.getElementById('rendez-vous')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.getElementById('btn-print-rnq')?.addEventListener('click', () => {
+    const f = FORMULAS[state.activeRnqKey];
+    if (!f || !printSheet) return;
+    printSheet.innerHTML = `
+      <div style="display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:6pt;margin-bottom:10pt;">
+        <div><strong>CLAIRIÈRE BILAN</strong> · Bordeaux Chartrons &amp; Visio<br><span style="font-size:8.5pt;">Qualiopi Bilans de compétences (FR-Q26-09341) · NDA 75 33 14820 33</span></div>
+        <div style="text-align:right;font-size:9pt;"><strong>Fiche Programme RNQ V10</strong><br>${f.code}</div>
+      </div>
+      <h1>${f.title}</h1>
+      <div class="p-meta">
+        <div><strong>Volume :</strong> ${f.hours}</div>
+        <div><strong>Tarif net (exo. TVA) :</strong> ${fmtEurInt(f.price)} (Éligible CPF)</div>
+        <div><strong>Durée moyenne :</strong> ${f.durationWeeks}</div>
+        <div><strong>Délai d’accès :</strong> ${f.accessDelay}</div>
+      </div>
+      <h2>Public &amp; prérequis</h2>
+      <p><strong>Public :</strong> ${f.audience}<br><strong>Prérequis :</strong> ${f.prerequisites}</p>
+      <h2>Objectifs</h2>
+      <ul>${f.objectives.map((o) => `<li>${o}</li>`).join('')}</ul>
+      <h2>Les 3 phases réglementaires (art. R6313-4)</h2>
+      <ul>${f.phases.map((p) => `<li>${p}</li>`).join('')}</ul>
+      <h2>Méthodes, confidentialité &amp; accessibilité</h2>
+      <p>${f.methods} ${f.evaluation}<br>${f.accessibility}</p>
+      <div class="p-foot">Clairière Bilan SASU · SIRET 894 217 650 00018 · 28 cours Balguerie-Stuttenberg, 33300 Bordeaux · 05 56 44 28 18 · bonjour@clairiere-bilan.fr. L’enregistrement de la déclaration d’activité ne vaut pas agrément de l’État.</div>
+    `;
+    window.print();
+  });
+
+  document.getElementById('btn-print-cert')?.addEventListener('click', () => {
+    if (!printSheet) return;
+    printSheet.innerHTML = `
+      <h1>Certificat Qualiopi — N° FR-Q26-09341</h1>
+      <p><strong>Organisme certificateur :</strong> ICPF Certification</p>
+      <p><strong>Titulaire :</strong> Clairière Bilan SASU · SIRET 894 217 650 00018 · NDA 75 33 14820 33</p>
+      <p><strong>Catégorie certifiée :</strong> Bilans de compétences (L.6313-1 - 2°)</p>
+      <p><strong>Validité :</strong> jusqu’au 20 septembre 2028.</p>
+      <div class="p-foot">L’enregistrement de la déclaration d’activité ne vaut pas agrément de l’État.</div>
+    `;
+    window.print();
+  });
+
+  // =========================================================================
+  // 3. INTERACTIVE 30-MIN DISCOVERY CALL SLOT PICKER + REAL .ICS DOWNLOAD
+  // =========================================================================
+  const daysGrid = document.getElementById('days-grid');
+  const timesGrid = document.getElementById('times-grid');
+  const slotSummary = document.getElementById('slot-summary-text');
+
+  function updateSlotSummary() {
+    const day = SLOTS_DAYS[state.booking.dayIndex];
+    if (slotSummary && day) {
+      slotSummary.textContent = `${day.fullLabel} à ${state.booking.time.replace(':', 'h')} — ${state.booking.mode}`;
+    }
+  }
+
+  function renderTimes() {
+    if (!timesGrid) return;
+    const day = SLOTS_DAYS[state.booking.dayIndex];
+    if (!day.times.includes(state.booking.time)) {
+      state.booking.time = day.times[0];
+    }
+    timesGrid.innerHTML = day.times.map((t) => `
+      <button type="button" class="time-btn ${t === state.booking.time ? 'is-active' : ''}" data-time="${t}">
+        ${t.replace(':', 'h')}
+      </button>
+    `).join('');
+
+    timesGrid.querySelectorAll('.time-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.booking.time = btn.dataset.time;
+        renderTimes();
+        updateSlotSummary();
       });
-    }
-
-    formulaModal.hidden = false;
-    document.body.classList.add('modal-open');
-    if (btnCloseFormula) btnCloseFormula.focus();
-  }
-
-  function closeFormulaModal() {
-    if (!formulaModal || formulaModal.hidden) return;
-    formulaModal.hidden = true;
-    document.body.classList.remove('modal-open');
-    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-      lastFocusedEl.focus();
-    }
-  }
-
-  if (btnCloseFormula) btnCloseFormula.addEventListener('click', closeFormulaModal);
-  if (formulaModal) {
-    formulaModal.addEventListener('click', (e) => {
-      if (e.target === formulaModal) closeFormulaModal();
     });
   }
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && formulaModal && !formulaModal.hidden) closeFormulaModal();
-  });
-  if (btnPrintFormula) {
-    btnPrintFormula.addEventListener('click', () => window.print());
+
+  function renderDays() {
+    if (!daysGrid) return;
+    daysGrid.innerHTML = SLOTS_DAYS.map((d, idx) => `
+      <button type="button" class="day-btn ${idx === state.booking.dayIndex ? 'is-active' : ''}" data-idx="${idx}">
+        <span>${d.shortDay}</span>
+        <strong>${d.shortDate}</strong>
+      </button>
+    `).join('');
+
+    daysGrid.querySelectorAll('.day-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.booking.dayIndex = Number(btn.dataset.idx);
+        renderDays();
+        renderTimes();
+        updateSlotSummary();
+      });
+    });
   }
 
-  // Quiz interactif "Quel financement pour votre bilan ?"
-  function renderQuizStep() {
-    if (!quizBody || !quizResult) return;
+  document.querySelectorAll('#mode-switch .mode-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.booking.mode = btn.dataset.mode;
+      document.querySelectorAll('#mode-switch .mode-btn').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-checked', String(active));
+      });
+      updateSlotSummary();
+    });
+  });
 
-    if (quizStep >= QUIZ_QUESTIONS.length) {
-      renderQuizResult();
+  const rdvForm = document.getElementById('rdv-form');
+  const rdvConfirmation = document.getElementById('rdv-confirmation');
+
+  rdvForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const firstname = document.getElementById('r-firstname').value.trim();
+    const lastname = document.getElementById('r-lastname').value.trim();
+    const email = document.getElementById('r-email').value.trim();
+    const phone = document.getElementById('r-phone').value.trim();
+
+    if (!firstname || !lastname || !email || !email.includes('@') || !phone) {
+      alert('Merci de renseigner votre prénom, nom, courriel personnel et téléphone pour confirmer le créneau.');
       return;
     }
 
-    quizBody.hidden = false;
-    quizResult.hidden = true;
+    const ref = `RDV-2027-${Math.floor(1000 + Math.random() * 9000)}`;
+    state.booking.confirmedRef = ref;
+    state.booking.firstname = firstname;
+    state.booking.lastname = lastname;
+    state.booking.email = email;
 
-    const current = QUIZ_QUESTIONS[quizStep];
-    const pct = Math.round(((quizStep + 1) / QUIZ_QUESTIONS.length) * 100);
-    quizStepLabel.textContent = `Question ${quizStep + 1} sur ${QUIZ_QUESTIONS.length}`;
-    quizProgressBar.style.width = `${pct}%`;
+    const day = SLOTS_DAYS[state.booking.dayIndex];
+    document.getElementById('conf-ref').textContent = ref;
+    document.getElementById('conf-title').textContent = `Merci ${firstname}, votre entretien est confirmé.`;
+    document.getElementById('conf-details').textContent = `${day.fullLabel} à ${state.booking.time.replace(':', 'h')} (30 min · gratuit) en ${state.booking.mode} avec Camille Verneuil. Un récapitulatif confidentiel est adressé à ${email}.`;
 
-    quizBody.innerHTML = `
-      <h3 class="quiz-question">${escapeHtml(current.question)}</h3>
-      <div class="quiz-options">
-        ${current.options
-          .map(
-            (opt) => `
-          <button type="button" class="quiz-option-btn" data-answer="${escapeHtml(opt.value)}">
-            <strong>${escapeHtml(opt.title)}</strong>
-            <span>${escapeHtml(opt.desc)}</span>
-          </button>
-        `
-          )
-          .join('')}
-      </div>
-      ${
-        quizStep > 0
-          ? `<div class="quiz-nav"><button type="button" class="text-btn" id="quiz-prev-btn">← Question précédente</button></div>`
-          : ''
-      }
-    `;
+    rdvForm.hidden = true;
+    rdvConfirmation.hidden = false;
+  });
 
-    quizBody.querySelectorAll('[data-answer]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        quizAnswers[current.key] = btn.dataset.answer;
-        quizStep += 1;
-        renderQuizStep();
-      });
-    });
+  document.getElementById('btn-new-slot')?.addEventListener('click', () => {
+    rdvConfirmation.hidden = true;
+    rdvForm.hidden = false;
+  });
 
-    const prevBtn = document.getElementById('quiz-prev-btn');
-    if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
-        quizStep = Math.max(0, quizStep - 1);
-        renderQuizStep();
-      });
-    }
+  function downloadIcs() {
+    const day = SLOTS_DAYS[state.booking.dayIndex];
+    const [hh, mm] = state.booking.time.split(':').map(Number);
+    const dateCompact = day.iso.replace(/-/g, '');
+    const pad = (n) => String(n).padStart(2, '0');
+
+    const startMinutes = hh * 60 + mm;
+    const endMinutes = startMinutes + 30;
+    const endH = Math.floor(endMinutes / 60);
+    const endM = endMinutes % 60;
+
+    const dtStart = `${dateCompact}T${pad(hh)}${pad(mm)}00`;
+    const dtEnd = `${dateCompact}T${pad(endH)}${pad(endM)}00`;
+    const location = state.booking.mode.includes('Cabinet')
+      ? 'Clairiere Bilan - 28 cours Balguerie-Stuttenberg, 33300 Bordeaux'
+      : 'Visioconference securisee Clairiere Bilan (lien envoye par courriel)';
+
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Clairiere Bilan//Entretien Preliminaire//FR',
+      'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT',
+      `UID:${state.booking.confirmedRef || 'RDV-CLAIRIERE'}@clairiere-bilan.fr`,
+      `DTSTAMP:20261228T120000Z`,
+      `DTSTART;TZID=Europe/Paris:${dtStart}`,
+      `DTEND;TZID=Europe/Paris:${dtEnd}`,
+      'SUMMARY:Entretien preliminaire Bilan de Competences - Clairiere Bilan',
+      `LOCATION:${location}`,
+      `DESCRIPTION:Entretien decouverte gratuit et confidentiel (30 min) avec Camille Verneuil. Ref: ${state.booking.confirmedRef}. Contact: 05 56 44 28 18.`,
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `entretien-clairiere-bilan-${day.iso}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  function computeFinancingRecommendation() {
-    const formula = FORMULAS.find((f) => f.id === quizAnswers.formula) || FORMULAS[1];
-    const price = formula.price;
-    const status = quizAnswers.status;
-    const cpf = quizAnswers.cpf;
-    const urgency = quizAnswers.urgency;
+  document.getElementById('btn-download-ics')?.addEventListener('click', downloadIcs);
 
-    const cpfEstimate = cpf === 'high' ? 2300 : cpf === 'mid' ? 1500 : 600;
-    let title = '';
-    let primaryDevice = '';
-    let remainder = 0;
-    let detail = '';
-    let delayNote = 'Délai légal CPF : 11 jours ouvrés après validation sur Mon Compte Formation.';
+  // =========================================================================
+  // 4. COMPLAINT FORM (IND. 30)
+  // =========================================================================
+  const complaintForm = document.getElementById('complaint-form');
+  const complaintStatus = document.getElementById('complaint-status');
 
-    if (status === 'salarie') {
-      if (cpfEstimate >= price) {
-        title = 'CPF 100 % (hors temps de travail — confidentialité totale)';
-        primaryDevice = 'Mon Compte Formation (CPF)';
-        remainder = CPF_STATUTORY_FEE;
-        detail = `Votre solde CPF couvre l'intégralité de la formule ${formula.name} (${formula.priceLabel}). Seule la participation forfaitaire légale obligatoire de ${formatEuro(CPF_STATUTORY_FEE)} reste à votre charge — ou 0 € si vous sollicitez un abondement de votre employeur ou passez par le Plan de développement des compétences.`;
-      } else {
-        const diff = Math.max(0, price - cpfEstimate);
-        title = 'CPF + Abondement Employeur (ou Plan de développement des compétences)';
-        primaryDevice = 'CPF + Co-financement / Plan employeur';
-        remainder = urgency === 'fast' ? diff + CPF_STATUTORY_FEE : 0;
-        detail =
-          urgency === 'fast'
-            ? `Votre CPF couvre environ ${formatEuro(cpfEstimate)}. Pour démarrer rapidement en toute confidentialité hors temps de travail, le complément estimé est d'environ ${formatEuro(diff + CPF_STATUTORY_FEE)} (échelonnement possible en 3 fois sans frais). Si vous souhaitez associer votre employeur, le Plan de développement des compétences permet un reste à charge de 0 €.`
-            : `Votre CPF couvre environ ${formatEuro(cpfEstimate)}. Votre horizon de 1 à 2 mois permet de solliciter un abondement employeur ou une prise en charge intégrale via le Plan de développement des compétences (reste à charge estimé : 0 €).`;
-      }
-    } else if (status === 'demandeur') {
-      if (cpfEstimate >= price) {
-        title = 'CPF 100 % — Exonéré de participation forfaitaire';
-        primaryDevice = 'Mon Compte Formation (CPF)';
-        remainder = 0;
-        detail = `En tant que demandeur d'emploi inscrit à France Travail, vous êtes légalement exonéré de la participation forfaitaire CPF. Votre solde couvre 100 % de la formule ${formula.name} (${formula.priceLabel}), soit un reste à charge de 0 €.`;
-      } else {
-        title = 'CPF + Abondement France Travail (AIF)';
-        primaryDevice = 'CPF + Abondement AIF France Travail';
-        remainder = 0;
-        detail = `Vous mobilisez d'abord votre solde CPF (environ ${formatEuro(cpfEstimate)}) et nous déposons avec vous une demande d'abondement France Travail directement sur Mon Compte Formation pour le complément (${formatEuro(price - cpfEstimate)}). Exonéré de participation forfaitaire : reste à charge estimé 0 €.`;
-        delayNote = 'Prévoyez 15 jours ouvrés pour la validation de l\'abondement France Travail + 11 jours ouvrés CPF.';
-      }
-    } else if (status === 'independant') {
-      if (cpfEstimate >= price) {
-        title = 'CPF 100 % Travailleur Indépendant (ou FAFCEA / FIFPL)';
-        primaryDevice = 'CPF ou Fonds FAF (FAFCEA / FIFPL / AGEFICE)';
-        remainder = CPF_STATUTORY_FEE;
-        detail = `Votre CPF couvre la formule ${formula.name} (${formula.priceLabel}), avec la participation forfaitaire légale de ${formatEuro(CPF_STATUTORY_FEE)}. Selon votre code NAF et vos cotisations CFP, vous pouvez aussi mobiliser votre fonds d'assurance formation (FIFPL, FAFCEA ou AGEFICE) pour préserver votre CPF.`;
-      } else {
-        const fafSupport = Math.min(price - cpfEstimate, 1000);
-        remainder = Math.max(0, price - cpfEstimate - fafSupport);
-        title = 'Combinaison CPF + Fonds Indépendants (FAFCEA / FIFPL / AGEFICE)';
-        primaryDevice = 'FAFCEA / FIFPL / AGEFICE + CPF';
-        detail = `Nous vous accompagnons dans le montage de votre dossier auprès de votre fonds d'assurance formation (prise en charge estimée jusqu'à ${formatEuro(fafSupport)} selon barème annuel de votre branche), complété par votre CPF ou facturable en charge professionnelle déductible.`;
-        delayNote = 'Délai d\'instruction FAF recommandé : 3 à 4 semaines avant le démarrage.';
-      }
-    } else {
-      title = 'CPF Fonction Publique ou Congé pour Bilan de Compétences';
-      primaryDevice = 'Employeur public / CPF Public';
-      remainder = 0;
-      detail = `Les agents publics peuvent mobiliser leurs heures CPF (converties par l'administration) ou un Congé pour bilan de compétences (décret n° 2007-1470). La Clairière établit la convention tripartite avec votre service RH pour une prise en charge jusqu'à 100 % (reste à charge estimé : 0 €).`;
-      delayNote = 'Délai administratif recommandé auprès de votre service formation : 4 à 6 semaines.';
+  complaintForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('c-name').value.trim();
+    const email = document.getElementById('c-email').value.trim();
+    const msg = document.getElementById('c-msg').value.trim();
+
+    if (!name || !email || !email.includes('@') || !msg) {
+      complaintStatus.hidden = false;
+      complaintStatus.classList.add('is-error');
+      complaintStatus.textContent = 'Merci de renseigner votre nom, votre courriel et l’objet précis de votre démarche.';
+      return;
     }
 
-    return { formula, title, primaryDevice, remainder, detail, delayNote };
+    const ref = `REC-CB-${Math.floor(1000 + Math.random() * 9000)}`;
+    complaintStatus.hidden = false;
+    complaintStatus.classList.remove('is-error');
+    complaintStatus.textContent = `Message enregistré au registre qualité sous la référence ${ref}. Un accusé de réception vous est transmis sous 48 h ouvrées et une réponse écrite sous 10 jours ouvrés.`;
+    complaintForm.reset();
+  });
+
+  // =========================================================================
+  // 5. MOBILE MENU & KEYBOARD ESC
+  // =========================================================================
+  const menuToggle = document.getElementById('menu-toggle');
+  const menuClose = document.getElementById('menu-close');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+
+  function setMobileMenu(open) {
+    if (!mobileDrawer || !menuToggle) return;
+    mobileDrawer.classList.toggle('is-open', open);
+    mobileDrawer.setAttribute('aria-hidden', String(!open));
+    menuToggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (state.lenis) open ? state.lenis.stop() : state.lenis.start();
   }
 
-  function renderQuizResult() {
-    const rec = computeFinancingRecommendation();
-    quizStepLabel.textContent = 'Résultat de votre simulation';
-    quizProgressBar.style.width = '100%';
-    quizBody.hidden = true;
-    quizResult.hidden = false;
+  menuToggle?.addEventListener('click', () => setMobileMenu(true));
+  menuClose?.addEventListener('click', () => setMobileMenu(false));
+  mobileDrawer?.addEventListener('click', (e) => {
+    if (e.target === mobileDrawer) setMobileMenu(false);
+  });
+  mobileDrawer?.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => setMobileMenu(false));
+  });
 
-    quizResult.innerHTML = `
-      <div class="quiz-result-card">
-        <p class="quiz-result-card__kicker">Dispositif recommandé pour votre profil</p>
-        <h3>${escapeHtml(rec.title)}</h3>
-        <p>${escapeHtml(rec.detail)}</p>
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (rnqDrawer?.classList.contains('is-open')) closeRnqDrawer();
+      if (mobileDrawer?.classList.contains('is-open')) setMobileMenu(false);
+    }
+  });
 
-        <dl class="quiz-result-figures">
-          <div>
-            <dt>Formule sélectionnée</dt>
-            <dd>${escapeHtml(rec.formula.name)} (${escapeHtml(rec.formula.hours)})</dd>
-          </div>
-          <div>
-            <dt>Tarif net de taxe</dt>
-            <dd>${escapeHtml(rec.formula.priceLabel)}</dd>
-          </div>
-          <div>
-            <dt>Reste à charge estimé</dt>
-            <dd>${formatEuro(rec.remainder)}</dd>
-          </div>
-        </dl>
+  // =========================================================================
+  // 6. LENIS + GSAP SCROLLTRIGGER (STATIC AUDITED KPIS) + HUB BACK LINK
+  // =========================================================================
+  function initMotion() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-        <p style="margin:0;font-size:0.84rem;color:#354E43;">
-          <strong>Délai d'accès :</strong> ${escapeHtml(rec.delayNote)}
-        </p>
+    if (window.Lenis) {
+      state.lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
+      if (window.gsap && window.ScrollTrigger) {
+        state.lenis.on('scroll', window.ScrollTrigger.update);
+        window.gsap.ticker.add((t) => state.lenis.raf(t * 1000));
+        window.gsap.ticker.lagSmoothing(0);
+      }
+    }
 
-        <div class="quiz-result-actions">
-          <button type="button" class="btn btn--forest" id="quiz-to-booking">
-            Réserver mon entretien gratuit avec cette simulation
-          </button>
-          <button type="button" class="btn btn--soft" id="quiz-restart-inline">
-            Modifier mes réponses
-          </button>
-        </div>
-      </div>
-    `;
+    if (window.gsap && window.ScrollTrigger) {
+      const { gsap, ScrollTrigger } = window;
+      gsap.registerPlugin(ScrollTrigger);
 
-    const toBookingBtn = document.getElementById('quiz-to-booking');
-    if (toBookingBtn) {
-      toBookingBtn.addEventListener('click', () => {
-        if (bkFormula) bkFormula.value = rec.formula.selectValue;
-        if (bkNote) {
-          bkNote.value = `Simulation financement : ${rec.primaryDevice} — Formule ${rec.formula.name} (${rec.formula.priceLabel}), reste à charge estimé ${formatEuro(rec.remainder)}.`;
-        }
-        const section = document.getElementById('entretien-gratuit');
-        if (section) section.scrollIntoView({ behavior: 'smooth' });
+      gsap.utils.toArray('.hero-figure, .quiz-shell, .formula-col, .slot-picker').forEach((el) => {
+        gsap.from(el, {
+          y: 20,
+          duration: 0.75,
+          ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: { trigger: el, start: 'top 92%', once: true }
+        });
       });
     }
-
-    const restartBtn = document.getElementById('quiz-restart-inline');
-    if (restartBtn) {
-      restartBtn.addEventListener('click', resetQuiz);
-    }
   }
 
-  function resetQuiz() {
-    quizStep = 0;
-    quizAnswers = {};
-    renderQuizStep();
-  }
-
-  if (quizResetBtn) {
-    quizResetBtn.addEventListener('click', resetQuiz);
-  }
-
-  // Créneaux Entretien Préliminaire Gratuit
-  function renderSlots() {
-    if (!slotsGrid) return;
-    slotsGrid.innerHTML = SLOTS.map(
-      (slot, index) => `
-      <label class="slot-option">
-        <input type="radio" name="meetingSlot" value="${escapeHtml(slot.day)} · ${escapeHtml(slot.time)} (${escapeHtml(slot.consultant)})" ${index === 0 ? 'checked' : ''}>
-        <span>
-          <strong>${escapeHtml(slot.day)} · ${escapeHtml(slot.time)}</strong>
-          <small>Avec ${escapeHtml(slot.consultant)}</small>
-        </span>
-      </label>
-    `
-    ).join('');
-  }
-
-  // Soumission prise de RDV Entretien Préliminaire Gratuit
-  const bookingForm = document.getElementById('booking-form');
-  const bookingFeedback = document.getElementById('booking-feedback');
-
-  if (bookingForm && bookingFeedback) {
-    bookingForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const name = bookingForm.name.value.trim();
-      const email = bookingForm.email.value.trim();
-      const phone = bookingForm.phone.value.trim();
-      const mode = document.querySelector('input[name="meetingMode"]:checked')?.value || 'Cabinet Bordeaux Chartrons';
-      const slot = document.querySelector('input[name="meetingSlot"]:checked')?.value || SLOTS[0].day;
-
-      if (!name || !email || !email.includes('@') || !phone) {
-        bookingFeedback.className = 'feedback-banner feedback-banner--err';
-        bookingFeedback.textContent = 'Merci d\'indiquer votre nom, votre adresse email et un numéro de téléphone pour confirmer le rendez-vous.';
-        bookingFeedback.hidden = false;
-        return;
-      }
-
-      const ref = `RDV-LC-2026-${Math.floor(1000 + Math.random() * 9000)}`;
-      const pshTxt = bookingForm.psh.checked
-        ? ' Votre souhait d\'échange confidentiel sur un aménagement PSH a bien été transmis à Élodie Marchand.'
-        : '';
-
-      bookingFeedback.className = 'feedback-banner feedback-banner--ok';
-      bookingFeedback.innerHTML = `
-        <strong>Entretien préliminaire gratuit confirmé — Réf. ${escapeHtml(ref)}</strong><br>
-        Bonjour ${escapeHtml(name)}, votre créneau du <strong>${escapeHtml(slot)}</strong> (${escapeHtml(mode)}) est réservé. Cet entretien de 45 min est entièrement gratuit, confidentiel et sans engagement. Un récapitulatif vous est envoyé à ${escapeHtml(email)}.${escapeHtml(pshTxt)}
+  function initHubBackLink() {
+    if (new URLSearchParams(window.location.search).get('from') === 'hub') {
+      const link = document.createElement('a');
+      link.className = 'hub-back-link';
+      link.href = '../../index.html?niche=qualiopi';
+      link.innerHTML = `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <span>Retour au portfolio</span>
       `;
-      bookingFeedback.hidden = false;
-      bookingForm.reset();
-      renderSlots();
-    });
+      document.body.appendChild(link);
+    }
   }
 
-  // Formulaire de réclamation horodaté (Ind. 30)
-  const claimForm = document.getElementById('claim-form');
-  const claimFeedback = document.getElementById('claim-feedback');
-
-  if (claimForm && claimFeedback) {
-    claimForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const name = claimForm.name.value.trim();
-      const email = claimForm.email.value.trim();
-      const message = claimForm.message.value.trim();
-
-      if (!name || !email || !email.includes('@') || !message) {
-        claimFeedback.className = 'feedback-banner feedback-banner--err';
-        claimFeedback.textContent = 'Veuillez renseigner votre identité, un email valide et l\'objet détaillé de votre réclamation.';
-        claimFeedback.hidden = false;
-        return;
-      }
-
-      const now = new Date();
-      const pad = (n) => String(n).padStart(2, '0');
-      const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
-      const ticket = `REC-LC-${stamp}-${Math.floor(1000 + Math.random() * 9000)}`;
-      const dateStr = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} à ${pad(now.getHours())}h${pad(now.getMinutes())}`;
-
-      claimFeedback.className = 'feedback-banner feedback-banner--ok';
-      claimFeedback.innerHTML = `
-        <strong>Réclamation enregistrée au registre qualité — Ticket ${escapeHtml(ticket)}</strong><br>
-        Horodatage : ${escapeHtml(dateStr)} · Déclarant : ${escapeHtml(name)} (${escapeHtml(claimForm.role.value)}) · Sujet : ${escapeHtml(claimForm.subject.value)}.<br>
-        Accusé de réception écrit sous 48h ouvrées et réponse motivée sous 10 jours ouvrés.
-      `;
-      claimFeedback.hidden = false;
-      claimForm.reset();
-    });
-  }
-
-  // Menu mobile
-  const navToggle = document.getElementById('nav-toggle');
-  const mainNav = document.getElementById('main-nav');
-  if (navToggle && mainNav) {
-    navToggle.addEventListener('click', () => {
-      const open = mainNav.classList.toggle('is-open');
-      navToggle.setAttribute('aria-expanded', String(open));
-    });
-    mainNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mainNav.classList.remove('is-open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  // Bouton discret retour au portfolio UNIQUEMENT si ?from=hub
-  if (new URLSearchParams(window.location.search).get('from') === 'hub') {
-    const backBtn = document.createElement('a');
-    backBtn.href = '../../index.html?niche=qualiopi';
-    backBtn.className = 'portfolio-back-btn';
-    backBtn.textContent = '← Retour au portfolio';
-    document.body.appendChild(backBtn);
-  }
-
-  renderFormulas();
-  renderQuizStep();
-  renderSlots();
+  showStep(1);
+  renderDays();
+  renderTimes();
+  updateSlotSummary();
+  initHubBackLink();
+  window.addEventListener('load', initMotion);
 })();

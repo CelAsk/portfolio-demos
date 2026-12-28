@@ -4,503 +4,643 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Domaine des Cyprès — Bastide XVIIIe, Orangerie &amp; Table de Saison près de Bordeaux</title>
-  <meta name="description" content="Domaine des Cyprès en Entre-deux-Mers, à 25 minutes de Bordeaux. Privatisation exclusive, Orangerie 220 convives, 16 chambres (38 couchages), calendrier 2027 et estimateur transparent.">
+  <title>Domaine des Cyprès — Mariages &amp; Réceptions Privées · Provence / Alpilles</title>
+  <meta name="description" content="Bastide provençale du XVIIIe siècle au cœur des Alpilles. Privatisation 2 ou 3 jours, Orangerie, Cour des Cyprès, 18 suites, calendrier 2027-2028 et estimateur transparent.">
+
+  <!-- Fonts: Instrument Serif + DM Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="site-header" id="top">
-    <div class="container header-inner">
+  <!-- Floating Back to Hub Pill (visible only with ?from=hub) -->
+  <a id="hub-back-link" class="hub-back-link" href="../../index.html?niche=traiteurs" hidden>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M19 12H5"></path>
+      <path d="M12 19l-7-7 7-7"></path>
+    </svg>
+    <span>Retour au portfolio</span>
+  </a>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
       <a href="#top" class="brand" aria-label="Domaine des Cyprès — Accueil">
         <span class="brand-name">Domaine des Cyprès</span>
-        <span class="brand-sub">Bastide XVIIIe · Entre-deux-Mers</span>
+        <span class="brand-region">Alpilles · Provence</span>
       </a>
 
       <nav class="main-nav" aria-label="Navigation principale">
-        <a href="#esprit">Le Domaine</a>
+        <a href="#domaine">Le Domaine</a>
         <a href="#espaces">Les Espaces</a>
-        <a href="#disponibilites">Calendrier 2027</a>
-        <a href="#estimateur">Estimateur</a>
+        <a href="#disponibilites">Calendrier 2027–2028</a>
+        <a href="#privatisation">Privatisation</a>
+        <a href="#visite">Visite Privée</a>
       </nav>
 
       <div class="header-actions">
-        <a href="#visite" class="btn btn-cypress btn-sm">Visite privée</a>
-        <button class="nav-toggle" id="navToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav">
+        <a href="#visite" class="btn-header">Planifier une visite</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Ouvrir la navigation" aria-expanded="false" aria-controls="mobile-drawer">
           <span></span>
           <span></span>
         </button>
       </div>
     </div>
-
-    <div class="mobile-nav" id="mobileNav" hidden>
-      <a href="#esprit">Le Domaine &amp; la Table</a>
-      <a href="#espaces">Les 4 Espaces</a>
-      <a href="#disponibilites">Calendrier 2027</a>
-      <a href="#estimateur">Estimateur Privatisation</a>
-      <a href="#visite">Réserver une visite privée</a>
-    </div>
   </header>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero" aria-label="Présentation du Domaine des Cyprès">
-      <div class="hero-backdrop">
-        <img src="../../assets/img/n5_domaine_cypres_hero.jpg" alt="Bastide XVIIIe et Orangerie du Domaine des Cyprès en Entre-deux-Mers" width="1600" height="800">
-        <div class="hero-overlay" aria-hidden="true"></div>
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="mobile-drawer-top">
+        <span class="brand-name">Domaine des Cyprès</span>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Fermer le menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-nav-links" aria-label="Navigation mobile">
+        <a href="#domaine">Le Domaine</a>
+        <a href="#espaces">Les Espaces</a>
+        <a href="#disponibilites">Disponibilités 2027–2028</a>
+        <a href="#privatisation">Estimateur Privatisation</a>
+        <a href="#visite">Demander une visite privée</a>
+      </nav>
+      <div class="mobile-drawer-meta">
+        <p>Route des Baux, 13210 Saint-Rémy-de-Provence</p>
+        <p>+33 (0)4 90 92 48 15 — accueil@domainedescypres.fr</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <!-- 1. Cinematic 100vh Estate Hero -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-media">
+        <img src="../../assets/img/gal_domaine_bastide.jpg" alt="Bastide provençale en pierre du XVIIIe siècle, oliviers et cyprès au Domaine des Cyprès" class="hero-img" id="hero-img">
+        <div class="hero-scrim"></div>
       </div>
 
-      <div class="container hero-inner">
-        <p class="eyebrow eyebrow-stone">Entre-deux-Mers · À 25 minutes de Bordeaux</p>
-        <h1 class="hero-title">Une bastide du XVIIIe siècle,<br><em>entre vignes, pierre blonde et orangerie.</em></h1>
-        <p class="hero-lead">Privatisez un domaine clos de quatre hectares le temps d'un week-end de mariage ou d'un séminaire résidentiel. Cuisine de saison élaborée sur place par notre chef résident, 220 convives sous verrière et 38 couchages au calme des coteaux.</p>
-
-        <div class="hero-actions">
-          <a href="#disponibilites" class="btn btn-stone">Consulter les week-ends 2027</a>
-          <a href="#estimateur" class="btn btn-outline-light">Estimer mon budget global</a>
+      <div class="hero-content container">
+        <div class="hero-editorial">
+          <div class="hero-coords">43°46'N · 4°50'E — Saint-Rémy-de-Provence</div>
+          <h1 class="hero-title">Une bastide du XVIIIe siècle, entre vignes et cyprès centenaires.</h1>
+          <p class="hero-lead">
+            Quatorze hectares de pierre calcaire, d'oliveraies et de lumière provençale entièrement privatisés pour vos mariages et réceptions sur deux ou trois jours.
+          </p>
+          <div class="hero-ctas">
+            <a href="#disponibilites" class="btn-gold">Voir les week-ends 2027–2028</a>
+            <a href="#espaces" class="btn-light-ghost">Explorer les espaces</a>
+          </div>
         </div>
-      </div>
 
-      <div class="hero-specs">
-        <div class="container specs-grid">
-          <div class="spec-item">
-            <strong>220 convives</strong>
-            <span>Assis dans l'Orangerie · sans limite horaire</span>
+        <div class="hero-strip">
+          <div class="hero-metric">
+            <span class="m-val num">280</span>
+            <span class="m-label">Convives en Cour des Cyprès</span>
           </div>
-          <div class="spec-item">
-            <strong>16 chambres · 38 lits</strong>
-            <span>Bastide &amp; Pavillon des Vignes sur place</span>
+          <div class="hero-metric">
+            <span class="m-val num">18 suites</span>
+            <span class="m-label">42 couchages sur le domaine</span>
           </div>
-          <div class="spec-item">
-            <strong>Table de saison</strong>
-            <span>Cuisine résidente, potager &amp; accords locaux</span>
-          </div>
-          <div class="spec-item">
-            <strong>25 min de Bordeaux</strong>
-            <span>Gare Saint-Jean · Aéroport à 35 min</span>
+          <div class="hero-metric">
+            <span class="m-val num">14 ha</span>
+            <span class="m-label">Exclusivité absolue sans vis-à-vis</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ESPRIT & PANORAMA VIGNOBLE -->
-    <section class="section spirit-section" id="esprit">
+    <!-- 2. Editorial Estate Narrative & Panoramic Vineyards (Sunlit Limestone) -->
+    <section class="section-limestone estate-intro" id="domaine">
       <div class="container">
-        <div class="spirit-header">
-          <div>
-            <p class="eyebrow">Hospitalité &amp; Patrimoine</p>
-            <h2 class="section-title">Un lieu habité, pensé pour prendre le temps.</h2>
-          </div>
-          <div class="spirit-text">
-            <p>Bâtie en 1764 au sommet d'un coteau calcaire de l'Entre-deux-Mers, la bastide des Cyprès a été restaurée dans le respect des matériaux d'origine : pierre de taille girondine, chaux aérienne, parquets de chêne massif et verrière d'orangerie ouverte sur le parc.</p>
-            <p>Contrairement aux salles de réception classiques, le domaine réunit sous un même toit l'hébergement de vos proches et une véritable table de saison pilotée par le chef Mathias Delmas — un seul interlocuteur, une cohérence rare, et la liberté d'un domaine entièrement vôtre du vendredi au dimanche.</p>
+        <div class="intro-grid reveal-el">
+          <h2 class="serif-h2">L'architecture de la lumière, du déjeuner sous les platanes jusqu'au dîner étoilé.</h2>
+          <div class="intro-body">
+            <p>
+              Restauré avec la pierre blonde des Baux et le fer forgé d'époque, le Domaine des Cyprès se vit au rythme du soleil provençal. Chaque moment de votre week-end trouve naturellement son décor : cérémonie laïque face aux vignes, cocktail près du bassin en pierre, dîner aux chandelles dans la cour ou sous les verrières de l'Orangerie.
+            </p>
+            <p class="muted">
+              Nous n'imposons aucun traiteur : notre office professionnel de 65 m² accueille librement la maison gastronomique de votre choix, tandis que notre régisseur vous accompagne sur chaque détail technique.
+            </p>
           </div>
         </div>
+      </div>
 
-        <figure class="panorama-figure">
-          <img src="../../assets/img/gal_domaine_vignes.jpg" alt="Vue panoramique sur les vignes et coteaux entourant le Domaine des Cyprès" width="1600" height="513" loading="lazy">
-          <figcaption>Les coteaux viticoles de l'Entre-deux-Mers en bordure du parc — lumière de fin d'après-midi.</figcaption>
-        </figure>
+      <!-- Panoramic full-width band matching 1600x513 native vineyard aspect ratio -->
+      <figure class="panoramic-band reveal-el">
+        <div class="panoramic-frame">
+          <img src="../../assets/img/gal_domaine_vignes.jpg" alt="Vignobles et collines des Alpilles entourant le Domaine des Cyprès" loading="lazy">
+        </div>
+        <figcaption class="container panoramic-caption">
+          <span>Vue sud depuis la terrasse de la Bastide — 14 hectares d'un seul tenant</span>
+          <span>Accès TGV Avignon à 22 minutes</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 3. Twilight Reception Editorial Interlude (Deep Cypress Night) -->
+    <section class="section-cypress twilight-section">
+      <div class="container">
+        <div class="twilight-grid reveal-el">
+          <div class="twilight-media">
+            <img src="../../assets/img/gal_domaine_nuit.jpg" alt="Dîner de mariage à la nuit tombée sous les guirlandes lumineuses du Domaine des Cyprès" loading="lazy">
+          </div>
+          <div class="twilight-copy">
+            <h2 class="serif-h2-light">Quand la nuit tombe sur les Alpilles.</h2>
+            <p>
+              Dès le crépuscule, les façades en pierre calcaire s'illuminent d'une lumière chaude 2700 K. La Cour des Cyprès accueille vos grandes tablées à la belle étoile jusqu'à minuit, avant que l'Orangerie vitrée et isolée acoustiquement ne prolonge la soirée dansante jusqu'à 4h00 du matin sans contrainte de voisinage.
+            </p>
+            <dl class="twilight-specs">
+              <div>
+                <dt>Sonorisation extérieure</dt>
+                <dd>Musique acoustique &amp; cocktail jusqu'à 00h00</dd>
+              </div>
+              <div>
+                <dt>Soirée dansante Orangerie</dt>
+                <dd>Double vitrage acoustique libre jusqu'à 04h00</dd>
+              </div>
+              <div>
+                <dt>Repli météo garanti</dt>
+                <dd>Basculable en 2 heures sans location de tente</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- DÉCOUVERTE DES 4 ESPACES -->
-    <section class="section spaces-section" id="espaces">
+    <!-- 4. Interactive Estate Spaces Explorer (Sunlit Limestone) -->
+    <section class="section-limestone spaces-section" id="espaces">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">Architecture &amp; Volumes</p>
-            <h2 class="section-title">Quatre espaces complémentaires, en toute saison.</h2>
-          </div>
-          <p class="section-intro">Du cocktail au soleil dans la cour pavée au dîner sous la verrière de l'Orangerie, chaque temps fort dispose d'un cadre naturel et d'un repli élégant en cas d'averse.</p>
+        <div class="spaces-header reveal-el">
+          <h2 class="serif-h2">Les Espaces du Domaine</h2>
+          <p class="spaces-lead">
+            Explorez les capacités assises, les surfaces utiles et les prestations techniques de chaque lieu privatisé.
+          </p>
         </div>
 
-        <div class="space-tabs" id="spaceTabs" role="tablist" aria-label="Espaces du domaine">
+        <!-- Tabs -->
+        <div class="space-tabs" role="tablist" aria-label="Espaces du domaine">
           <button type="button" class="space-tab is-active" role="tab" aria-selected="true" data-space="orangerie">
-            <span class="space-num">01</span>
-            <span class="space-tab-title">L'Orangerie</span>
-            <span class="space-tab-cap">220 convives assis</span>
+            <span class="st-title">L'Orangerie</span>
+            <span class="st-cap num">220 pers.</span>
           </button>
           <button type="button" class="space-tab" role="tab" aria-selected="false" data-space="cour">
-            <span class="space-num">02</span>
-            <span class="space-tab-title">La Cour d'Honneur</span>
-            <span class="space-tab-cap">Jusqu'à 250 pers.</span>
+            <span class="st-title">La Cour des Cyprès</span>
+            <span class="st-cap num">280 pers.</span>
           </button>
-          <button type="button" class="space-tab" role="tab" aria-selected="false" data-space="chambres">
-            <span class="space-num">03</span>
-            <span class="space-tab-title">16 Chambres &amp; Suites</span>
-            <span class="space-tab-cap">38 couchages sur place</span>
-          </button>
-          <button type="button" class="space-tab" role="tab" aria-selected="false" data-space="parc">
-            <span class="space-num">04</span>
-            <span class="space-tab-title">Parc, Vignes &amp; Piscine</span>
-            <span class="space-tab-cap">4 hectares clos</span>
+          <button type="button" class="space-tab" role="tab" aria-selected="false" data-space="bastide">
+            <span class="st-title">La Bastide</span>
+            <span class="st-cap num">18 suites</span>
           </button>
         </div>
 
-        <div class="space-stage" id="spaceStage" aria-live="polite">
-          <!-- Injecté par app.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- CALENDRIER DES DISPONIBILITÉS 2027 -->
-    <section class="section calendar-section" id="disponibilites">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">Disponibilités · Avril à Octobre 2027</p>
-            <h2 class="section-title">Sélectionnez un week-end 2027 pour chiffrer votre séjour.</h2>
-          </div>
-          <p class="section-intro">Notre agenda est mis à jour en temps réel. Cliquez sur un week-end disponible (du vendredi 15h au dimanche 16h) pour ajuster automatiquement le tarif saisonnier dans l'estimateur ci-dessous.</p>
-        </div>
-
-        <div class="cal-toolbar">
-          <div class="month-pills" id="monthTabs" role="tablist" aria-label="Filtrer par mois 2027">
-            <button type="button" class="month-pill is-active" data-month="all">Avr. – Oct.</button>
-            <button type="button" class="month-pill" data-month="4">Avril</button>
-            <button type="button" class="month-pill" data-month="5">Mai</button>
-            <button type="button" class="month-pill" data-month="6">Juin</button>
-            <button type="button" class="month-pill" data-month="7">Juillet</button>
-            <button type="button" class="month-pill" data-month="8">Août</button>
-            <button type="button" class="month-pill" data-month="9">Septembre</button>
-            <button type="button" class="month-pill" data-month="10">Octobre</button>
-          </div>
-
-          <div class="cal-right-tools">
-            <label class="only-free-toggle">
-              <input type="checkbox" id="onlyFreeToggle">
-              <span>Afficher uniquement les dates libres</span>
-            </label>
-            <div class="cal-legend" aria-label="Légende des statuts">
-              <span class="legend-item"><i class="dot dot-free"></i>Libre</span>
-              <span class="legend-item"><i class="dot dot-option"></i>Option</span>
-              <span class="legend-item"><i class="dot dot-booked"></i>Réservé</span>
+        <!-- Dynamic Explorer Panel -->
+        <div class="space-panel" id="space-panel" role="tabpanel" aria-live="polite">
+          <div class="space-visual-col">
+            <div class="space-photo-frame" id="space-photo-frame">
+              <img src="../../assets/img/n5_domaine_cypres_hero.jpg" alt="L'Orangerie du Domaine des Cyprès" id="space-img">
+            </div>
+            <div class="space-caption-bar">
+              <span id="space-photo-caption">Verrière fer forgé &amp; pierres des Baux — Ouverture complète sur les jardins</span>
+              <strong class="num" id="space-area-pill">320 m²</strong>
             </div>
           </div>
-        </div>
 
-        <div class="weekends-grid" id="weekendsGrid" aria-live="polite">
-          <!-- Injecté par app.js -->
-        </div>
+          <div class="space-specs-col">
+            <h3 class="space-name" id="space-name">L'Orangerie</h3>
+            <p class="space-desc" id="space-desc">
+              Baignée de lumière par ses sept grandes baies cintrées en acier noir, l'Orangerie conjugue volume cathédrale et acoustique maîtrisée. Elle accueille aussi bien vos dîners assis que la soirée dansante ou un repli élégant en cas de mistral.
+            </p>
 
-        <div class="selected-weekend-banner" id="selectedWeekendBanner">
-          <!-- Injecté par app.js -->
+            <div class="space-kpi-row">
+              <div class="space-kpi">
+                <span class="kpi-label">Dîner assis</span>
+                <strong class="kpi-val num" id="space-seated">220 pers.</strong>
+              </div>
+              <div class="space-kpi">
+                <span class="kpi-label">Cocktail</span>
+                <strong class="kpi-val num" id="space-cocktail">300 pers.</strong>
+              </div>
+              <div class="space-kpi">
+                <span class="kpi-label">Surface</span>
+                <strong class="kpi-val num" id="space-area">320 m²</strong>
+              </div>
+            </div>
+
+            <dl class="space-tech-ledger" id="space-tech-ledger">
+              <div class="tech-row">
+                <dt>Acoustique &amp; Horaires</dt>
+                <dd id="spec-acoustic">Isolation phonique intégrée, soirée DJ/Live autorisée jusqu'à 04h00 (98 dB intérieur).</dd>
+              </div>
+              <div class="tech-row">
+                <dt>Éclairage &amp; Scénographie</dt>
+                <dd id="spec-lighting">Variateurs LED chauds 2700 K, points d'accroche florale au faîtage, climatisation réversible discrète.</dd>
+              </div>
+              <div class="tech-row">
+                <dt>Logistique &amp; Accès</dt>
+                <dd id="spec-logistics">Office traiteur attenant 65 m² avec chambres froides, accès plain-pied PMR et parking 120 véhicules.</dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ESTIMATEUR PRIVATISATION + RESTAURATION -->
-    <section class="section estimator-section" id="estimateur">
+    <!-- 5. Interactive 2027–2028 Weekend Availability Calendar (Warm Stone) -->
+    <section class="section-stone calendar-section" id="disponibilites">
       <div class="container">
-        <div class="section-header">
+        <div class="calendar-top reveal-el">
           <div>
-            <p class="eyebrow">Estimateur Transparent · Lieu + Table</p>
-            <h2 class="section-title">Construisez le budget global de votre réception.</h2>
+            <h2 class="serif-h2">Disponibilités des Week-ends 2027 — 2028</h2>
+            <p class="calendar-lead">
+              Parcourez nos saisons de mai à octobre. Sélectionnez un week-end disponible pour pré-remplir instantanément l'estimateur de privatisation et votre demande de visite.
+            </p>
           </div>
-          <p class="section-intro">Privatisation architecturale, hébergement des proches et restauration de saison réunis dans une seule estimation claire, sans frais cachés ni droit de bouchon abusif.</p>
+
+          <div class="year-switcher" role="group" aria-label="Choisir l'année">
+            <button type="button" class="year-btn is-active" data-year="2027">Saison 2027</button>
+            <button type="button" class="year-btn" data-year="2028">Saison 2028</button>
+          </div>
+        </div>
+
+        <!-- Month Navigation Bar -->
+        <div class="month-nav-bar">
+          <button type="button" class="month-arrow" id="month-prev" aria-label="Mois précédent">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <div class="month-pills" id="month-pills" role="tablist" aria-label="Mois de la saison">
+            <button type="button" class="month-pill is-active" data-month="0">Mai</button>
+            <button type="button" class="month-pill" data-month="1">Juin</button>
+            <button type="button" class="month-pill" data-month="2">Juillet</button>
+            <button type="button" class="month-pill" data-month="3">Août</button>
+            <button type="button" class="month-pill" data-month="4">Septembre</button>
+            <button type="button" class="month-pill" data-month="5">Octobre</button>
+          </div>
+
+          <button type="button" class="month-arrow" id="month-next" aria-label="Mois suivant">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Legend & Active Month Title -->
+        <div class="calendar-subbar">
+          <div class="active-month-heading">
+            <strong id="cal-month-title">Mai 2027</strong>
+            <span id="cal-season-badge">Moyenne Saison</span>
+          </div>
+          <div class="status-legend">
+            <span class="leg-item"><i class="dot dot-avail"></i>Disponible</span>
+            <span class="leg-item"><i class="dot dot-opt"></i>Option posée</span>
+            <span class="leg-item"><i class="dot dot-booked"></i>Réservé</span>
+          </div>
+        </div>
+
+        <!-- Weekends List -->
+        <div class="weekends-grid" id="weekends-grid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+
+        <!-- Selected Weekend Confirmation Banner -->
+        <div class="selected-weekend-bar" id="selected-weekend-bar" hidden>
+          <div class="swb-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="1"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>Week-end présélectionné : <strong id="swb-label"></strong></span>
+          </div>
+          <div class="swb-actions">
+            <a href="#privatisation" class="swb-link">Chiffrer cette date</a>
+            <a href="#visite" class="swb-link is-solid">Demander une visite</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Transparent Privatisation Estimator & Printable A4 Recap (Deep Cypress Night) -->
+    <section class="section-cypress estimator-section" id="privatisation">
+      <div class="container">
+        <div class="estimator-head reveal-el">
+          <h2 class="serif-h2-light">Estimateur de Privatisation</h2>
+          <p class="estimator-lead">
+            Nos tarifs de privatisation sont publics, nets et sans commission cachée sur vos prestataires. Simulez votre week-end et imprimez votre récapitulatif A4.
+          </p>
         </div>
 
         <div class="estimator-layout">
-          <div class="estimator-controls">
-            <!-- 1. FORMAT -->
-            <fieldset class="est-block">
-              <legend class="est-legend"><span class="est-step">01</span> Format de privatisation</legend>
-              <div class="est-radio-grid" id="estFormatGroup">
-                <label class="est-card is-selected">
-                  <input type="radio" name="estFormat" value="mariage" checked>
-                  <span class="est-card-title">Mariage Week-end</span>
-                  <span class="est-card-sub">Du vendredi 15h au dimanche 16h · Exclusivité totale</span>
-                  <span class="est-card-price" id="mariagePriceTag">8 900 € TTC (haute saison)</span>
+          <!-- Controls -->
+          <div class="est-controls">
+
+            <!-- Synced Weekend Display -->
+            <div class="est-date-sync" id="est-date-sync">
+              <div>
+                <span class="sync-label">Week-end sélectionné depuis le calendrier</span>
+                <strong id="est-weekend-display">Aucun week-end précis sélectionné (estimation par saison)</strong>
+              </div>
+              <a href="#disponibilites" class="sync-change-link">Choisir une date</a>
+            </div>
+
+            <!-- Season -->
+            <div class="est-group">
+              <span class="est-label">Période de réception</span>
+              <div class="est-seg-2" id="season-group">
+                <button type="button" class="est-seg-btn is-active" data-season="haute">
+                  <strong>Haute Saison</strong>
+                  <span>Juin à Septembre</span>
+                </button>
+                <button type="button" class="est-seg-btn" data-season="basse">
+                  <strong>Moyenne &amp; Basse Saison</strong>
+                  <span>Avril, Mai &amp; Octobre</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Duration -->
+            <div class="est-group">
+              <span class="est-label">Durée de privatisation du domaine</span>
+              <div class="est-seg-2" id="duration-group">
+                <button type="button" class="est-seg-btn" data-days="2">
+                  <strong>2 Jours · Sam. &amp; Dim.</strong>
+                  <span>Mise en place samedi 9h — départ dimanche 17h</span>
+                </button>
+                <button type="button" class="est-seg-btn is-active" data-days="3">
+                  <strong>3 Jours · Ven. au Dim.</strong>
+                  <span>Installation sereine, dîner de bienvenue &amp; brunch</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Bastide 18 Suites -->
+            <div class="est-group">
+              <span class="est-label">Hébergement — La Bastide (18 suites · 42 couchages)</span>
+              <div class="est-radio-stack" id="suites-group">
+                <label class="est-radio is-selected">
+                  <input type="radio" name="suites" value="2" checked>
+                  <span class="er-main">
+                    <strong>Privatisation des 18 suites — 2 nuits (Ven. &amp; Sam.)</strong>
+                    <span>Petits-déjeuners provençaux servis en terrasse inclus</span>
+                  </span>
+                  <span class="er-price num" id="price-suites-2">7 800 €</span>
                 </label>
 
-                <label class="est-card">
-                  <input type="radio" name="estFormat" value="seminaire">
-                  <span class="est-card-title">Séminaire Résidentiel</span>
-                  <span class="est-card-sub">2 jours / 1 nuit en semaine · Salles équipées incluses</span>
-                  <span class="est-card-price">4 200 € HT privatisation</span>
+                <label class="est-radio">
+                  <input type="radio" name="suites" value="1">
+                  <span class="er-main">
+                    <strong>Privatisation des 18 suites — 1 nuit (Samedi soir)</strong>
+                    <span>Linge en lin lavé et petit-déjeuner du dimanche</span>
+                  </span>
+                  <span class="er-price num" id="price-suites-1">4 400 €</span>
                 </label>
 
-                <label class="est-card">
-                  <input type="radio" name="estFormat" value="soiree">
-                  <span class="est-card-title">Soirée d'Entreprise / Gala</span>
-                  <span class="est-card-sub">Privatisation Orangerie &amp; Cour d'Honneur (18h – 02h)</span>
-                  <span class="est-card-price">3 400 € HT privatisation</span>
+                <label class="est-radio">
+                  <input type="radio" name="suites" value="0">
+                  <span class="er-main">
+                    <strong>Sans hébergement (Suite des Mariés offerte)</strong>
+                    <span>Mise à disposition des salons de préparation uniquement</span>
+                  </span>
+                  <span class="er-price num">Inclus</span>
                 </label>
               </div>
-            </fieldset>
+            </div>
 
-            <!-- 2. CONVIVES -->
-            <fieldset class="est-block">
-              <legend class="est-legend"><span class="est-step">02</span> Nombre de convives</legend>
-              <div class="guest-box">
-                <div class="guest-box-top">
-                  <span>Capacité Orangerie : 40 à 220 convives assis</span>
-                  <div class="stepper">
-                    <button type="button" id="estMinus" aria-label="Retirer 5 convives">−</button>
-                    <output id="estGuestOut" for="estGuestRange">120</output>
-                    <span class="stepper-unit">convives</span>
-                    <button type="button" id="estPlus" aria-label="Ajouter 5 convives">+</button>
-                  </div>
-                </div>
-                <input type="range" id="estGuestRange" class="range-input" min="40" max="220" step="5" value="120" aria-label="Nombre de convives">
-                <div class="range-labels" aria-hidden="true">
-                  <span>40</span><span>85</span><span>130</span><span>175</span><span>220</span>
-                </div>
-              </div>
-            </fieldset>
-
-            <!-- 3. HEBERGEMENT -->
-            <fieldset class="est-block">
-              <legend class="est-legend"><span class="est-step">03</span> Hébergement sur place (petits-déjeuners inclus)</legend>
-              <div class="est-radio-grid" id="estLodgingGroup">
-                <label class="est-card">
-                  <input type="radio" name="estLodging" value="none">
-                  <span class="est-card-title">Sans hébergement</span>
-                  <span class="est-card-sub">Privatisation des espaces de réception uniquement</span>
-                  <span class="est-card-price">0 €</span>
+            <!-- Options -->
+            <div class="est-group">
+              <span class="est-label">Prestations complémentaires du domaine</span>
+              <div class="est-check-stack">
+                <label class="est-check">
+                  <input type="checkbox" id="opt-brunch" data-price="3200" data-label="Brunch provençal au bord de la piscine (Dimanche, base 100 pers.)" checked>
+                  <span class="est-box" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <span class="ec-main">
+                    <strong>Brunch provençal au bord de la piscine (Dimanche)</strong>
+                    <span>Mise en place complète, bar à jus, boulangerie &amp; spécialités des Alpilles (base 100 pers.)</span>
+                  </span>
+                  <span class="ec-price num">+3 200 €</span>
                 </label>
 
-                <label class="est-card">
-                  <input type="radio" name="estLodging" value="bastide">
-                  <span class="est-card-title">Bastide · 8 chambres</span>
-                  <span class="est-card-sub">18 couchages dont la Suite des Mariés · 2 nuits (1 nuit en séminaire)</span>
-                  <span class="est-card-price" id="lodgingBastidePrice">2 400 € TTC</span>
+                <label class="est-check">
+                  <input type="checkbox" id="opt-lights" data-price="1450" data-label="Illumination architecturale des cyprès & guirlandes guinguette">
+                  <span class="est-box" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <span class="ec-main">
+                    <strong>Illumination architecturale des cyprès &amp; guirlandes</strong>
+                    <span>Projecteurs chauds dans l'allée, cour et façades de la Bastide</span>
+                  </span>
+                  <span class="ec-price num">+1 450 €</span>
                 </label>
 
-                <label class="est-card is-selected">
-                  <input type="radio" name="estLodging" value="full" checked>
-                  <span class="est-card-title">Domaine complet · 16 chambres</span>
-                  <span class="est-card-sub">38 couchages (Bastide + Pavillon des Vignes) · Petits-déjeuners terrasse</span>
-                  <span class="est-card-price" id="lodgingFullPrice">4 400 € TTC</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <!-- 4. TABLE DE SAISON -->
-            <fieldset class="est-block">
-              <legend class="est-legend"><span class="est-step">04</span> Table de saison du Domaine (Chef Mathias Delmas)</legend>
-              <div class="menu-radio-list" id="estMenuGroup">
-                <label class="est-row-card">
-                  <input type="radio" name="estMenu" value="cocktail">
-                  <div>
-                    <strong>Cocktail Dînatoire &amp; Ateliers Sud-Ouest (20 pièces)</strong>
-                    <span>Huîtres du Bassin d'Arcachon, plancha magret, pièces végétales du potager et mignardises.</span>
-                  </div>
-                  <span class="est-row-price">78 € / pers.</span>
-                </label>
-
-                <label class="est-row-card is-selected">
-                  <input type="radio" name="estMenu" value="terroir" checked>
-                  <div>
-                    <strong>Dîner Terroir &amp; Vignoble (Cocktail 12 p. + 3 temps)</strong>
-                    <span>Pièces apéritives dans la cour, entrée de saison, plat chaud dressé minute, fromage ou dessert pâtissier, service inclus.</span>
-                  </div>
-                  <span class="est-row-price">96 € / pers.</span>
-                </label>
-
-                <label class="est-row-card">
-                  <input type="radio" name="estMenu" value="gastro">
-                  <div>
-                    <strong>Dîner Gastronomique de l'Orangerie (Cocktail 16 p. + 4 temps)</strong>
-                    <span>Cuisine d'auteur, 2 ateliers live, amuse-bouche, entrée, plat signature, fromages affinés et pièce montée ou dessert à l'assiette.</span>
-                  </div>
-                  <span class="est-row-price">126 € / pers.</span>
+                <label class="est-check">
+                  <input type="checkbox" id="opt-regie" data-price="950" data-label="Régisseur technique & gardiennage nocturne dédié">
+                  <span class="est-box" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <span class="ec-main">
+                    <strong>Régisseur technique &amp; gardiennage nocturne</strong>
+                    <span>Accueil des prestataires, gestion technique et sécurité parking jusqu'à 04h30</span>
+                  </span>
+                  <span class="ec-price num">+950 €</span>
                 </label>
               </div>
-            </fieldset>
+            </div>
 
-            <!-- 5. COMPLEMENTS -->
-            <fieldset class="est-block">
-              <legend class="est-legend"><span class="est-step">05</span> Compléments d'accueil</legend>
-              <div class="est-checks">
-                <label class="est-check-card is-checked">
-                  <input type="checkbox" name="estExtra" value="brunch" checked>
-                  <div>
-                    <strong>Brunch dominical autour de la piscine</strong>
-                    <span>Viennoiseries au levain, grillades légères, salades du potager, fromages et jus pressés.</span>
-                  </div>
-                  <span>+36 € / pers.</span>
-                </label>
-
-                <label class="est-check-card">
-                  <input type="checkbox" name="estExtra" value="vins">
-                  <div>
-                    <strong>Accords vins de l'Entre-deux-Mers &amp; Grands Crus</strong>
-                    <span>Sélection de notre cave : Bordeaux blancs secs, Saint-Émilion et Crémant de Bordeaux.</span>
-                  </div>
-                  <span>+32 € / pers.</span>
-                </label>
-
-                <label class="est-check-card">
-                  <input type="checkbox" name="estExtra" value="lumiere">
-                  <div>
-                    <strong>Mise en lumière architecturale &amp; sonorisation cour</strong>
-                    <span>Éclairage chaud de la façade XVIIIe, guirlandes guinguette et sonorisation cérémonie.</span>
-                  </div>
-                  <span>+950 €</span>
-                </label>
-              </div>
-            </fieldset>
+            <!-- Names for A4 Recap -->
+            <div class="est-group">
+              <label class="est-label" for="est-names">Noms pour le récapitulatif A4 (optionnel)</label>
+              <input type="text" id="est-names" class="est-text-input" placeholder="Ex. Claire & Julien — Mariage en Provence">
+            </div>
           </div>
 
-          <!-- FEUILLE ESTIMATION BUDGET -->
-          <aside class="budget-sheet" id="budgetSheet" aria-label="Budget global estimatif">
-            <div class="budget-head">
+          <!-- Right: Sunlit Limestone Recap Sheet (Printable A4) -->
+          <aside class="recap-sheet" id="recap-sheet" aria-live="polite">
+            <div class="recap-top">
               <div>
-                <span class="budget-brand">Domaine des Cyprès</span>
-                <span class="budget-sub">Estimation Privatisation &amp; Table</span>
+                <div class="recap-brand">Domaine des Cyprès · Alpilles</div>
+                <h3 class="recap-title">Récapitulatif de Privatisation</h3>
               </div>
-              <span class="budget-ref" id="budgetRef">DC-2027-0618</span>
+              <div class="recap-date num" id="recap-today"></div>
             </div>
 
-            <div class="budget-context">
-              <div><span>Date / Saison</span><strong id="ctxWeekend">18 – 20 juin 2027 (Haute saison)</strong></div>
-              <div><span>Format</span><strong id="ctxFormat">Mariage Week-end</strong></div>
-              <div><span>Convives</span><strong id="ctxGuests">120 personnes</strong></div>
-              <div><span>Couchages</span><strong id="ctxLodging">16 chambres (38 lits)</strong></div>
+            <div class="recap-event-banner">
+              <span class="recap-event-kicker" id="recap-event-kicker">Période de réception 2027–2028</span>
+              <strong class="recap-event-date num" id="recap-date-label">Haute Saison 2027–2028 · Juin à Sept.</strong>
             </div>
 
-            <table class="budget-table" aria-label="Détail du budget estimatif">
+            <div class="recap-meta">
+              <div class="rm-cell">
+                <span>Grille tarifaire</span>
+                <strong id="recap-season-label">Haute Saison</strong>
+              </div>
+              <div class="rm-cell">
+                <span>Format</span>
+                <strong id="recap-duration-label">3 jours · Vendredi au Dimanche</strong>
+              </div>
+              <div class="rm-cell" id="recap-names-row" hidden>
+                <span>Événement</span>
+                <strong id="recap-names-val"></strong>
+              </div>
+            </div>
+
+            <table class="recap-table">
               <thead>
                 <tr>
-                  <th scope="col">Poste</th>
-                  <th scope="col" class="num">Montant TTC</th>
+                  <th>Poste de privatisation</th>
+                  <th class="num">Montant TTC</th>
                 </tr>
               </thead>
-              <tbody id="budgetLines">
-                <!-- Injecté par app.js -->
+              <tbody id="recap-tbody">
+                <!-- Populated dynamically -->
               </tbody>
             </table>
 
-            <div class="budget-totals">
-              <div class="bt-row bt-muted">
-                <span>Estimation totale HT</span>
-                <span class="num" id="budgetHT">0 €</span>
+            <div class="recap-total-block">
+              <div class="rt-row">
+                <span>Estimation globale TTC</span>
+                <strong class="num" id="recap-total-ttc">23 900 €</strong>
               </div>
-              <div class="bt-row bt-muted">
-                <span>TVA applicable (10 % &amp; 20 %)</span>
-                <span class="num" id="budgetTVA">0 €</span>
-              </div>
-              <div class="bt-row bt-grand">
-                <span>Budget global TTC</span>
-                <strong class="num" id="budgetTTC">0 €</strong>
-              </div>
-              <div class="bt-per-guest">
-                <span>Moyenne globale par convive (lieu + table)</span>
-                <strong id="budgetPerGuest">0 € TTC</strong>
+              <div class="rt-sub">
+                <span>Acompte à la signature (30 %)</span>
+                <span class="num" id="recap-deposit">7 170 €</span>
               </div>
             </div>
 
-            <div class="budget-actions no-print">
-              <button type="button" class="btn btn-cypress btn-full" id="bookVisitFromEstBtn">
-                Réserver une visite privée pour cette date
-              </button>
-              <button type="button" class="btn btn-outline-dark btn-full" id="printEstimateBtn">
-                Imprimer cette estimation
-              </button>
+            <div class="recap-included">
+              <h4>Toujours inclus dans la privatisation</h4>
+              <ul>
+                <li>Exclusivité totale des 14 hectares, Orangerie, Cour &amp; piscines</li>
+                <li>Mobilier de cérémonie, tables rondes &amp; chaises bois naturel (220 pers.)</li>
+                <li>Office traiteur professionnel 65 m² — libre choix du traiteur sans droit de bouchon</li>
+                <li>Ménage complet fin de séjour et parking privé éclairé (120 places)</li>
+              </ul>
             </div>
 
-            <p class="budget-note">Estimation transparente 2027 incluant mobilier de réception (tables rondes ou banquet bois brut, chaises bistrot), nappage, vaisselle et coordination sur place. Aucun droit de bouchon sur vos bouteilles de champagne.</p>
+            <div class="recap-actions no-print">
+              <button type="button" class="btn-cypress-solid" id="btn-print-recap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                <span>Imprimer le récapitulatif A4</span>
+              </button>
+              <a href="#visite" class="btn-cypress-outline" id="btn-send-to-visit">Demander une visite avec cette simulation</a>
+            </div>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- AMBIANCE NOCTURNE -->
-    <section class="section night-section no-print">
-      <div class="container night-grid">
-        <figure class="night-photo">
-          <img src="../../assets/img/gal_domaine_nuit.jpg" alt="Bastide du Domaine des Cyprès illuminée à la tombée de la nuit" width="1600" height="900" loading="lazy">
-        </figure>
-        <div class="night-copy">
-          <p class="eyebrow eyebrow-stone">Du crépuscule au petit matin</p>
-          <h2 class="section-title section-title-light">Prolongez la soirée sans contrainte horaire.</h2>
-          <p>Isolé au milieu de ses vignes et doté d'une Orangerie acoustiquement traitée, le Domaine des Cyprès vous permet de danser jusqu'à l'aube sans coupure sonore. Vos proches regagnent leurs chambres à pied en deux minutes dans le silence du parc.</p>
-          <ul class="night-list">
-            <li>Aucun couvre-feu musical à l'intérieur de l'Orangerie</li>
-            <li>Parking privatif clos de 90 places &amp; navettes vers Bordeaux organisables</li>
-            <li>Brunch servi au bord du bassin chauffé de 11h à 15h le dimanche</li>
-          </ul>
+    <!-- 7. Private Visit Request Form (Sunlit Limestone) -->
+    <section class="section-limestone visit-section" id="visite">
+      <div class="container">
+        <div class="visit-grid">
+          <div class="visit-info reveal-el">
+            <h2 class="serif-h2">Organiser une Visite Privée</h2>
+            <p class="visit-lead">
+              Nous recevons exclusivement sur rendez-vous afin de vous faire découvrir la Bastide, l'Orangerie et les suites en toute confidentialité, en présentiel dans les Alpilles ou en visite filmée en direct.
+            </p>
+            <div class="visit-coords">
+              <div>
+                <span>Domaine</span>
+                <p>Route des Baux, 13210 Saint-Rémy-de-Provence</p>
+              </div>
+              <div>
+                <span>Direction des réceptions</span>
+                <p>+33 (0)4 90 92 48 15 — accueil@domainedescypres.fr</p>
+              </div>
+              <div>
+                <span>Accès</span>
+                <p>Gare TGV Avignon (22 min) · Aéroport Marseille-Provence (50 min)</p>
+              </div>
+            </div>
+          </div>
+
+          <form class="visit-form reveal-el" id="visit-form" novalidate>
+            <div class="vf-row-2">
+              <div class="vf-field">
+                <label for="v-names">Vos prénoms et noms</label>
+                <input type="text" id="v-names" name="names" required placeholder="Claire Moreau & Julien Fabre">
+              </div>
+              <div class="vf-field">
+                <label for="v-email">Adresse email</label>
+                <input type="email" id="v-email" name="email" required placeholder="claire.moreau@email.fr">
+              </div>
+            </div>
+
+            <div class="vf-row-2">
+              <div class="vf-field">
+                <label for="v-weekend">Week-end envisagé</label>
+                <input type="text" id="v-weekend" name="weekend" placeholder="Sélectionnez dans le calendrier ou indiquez une période">
+              </div>
+              <div class="vf-field">
+                <label for="v-guests">Nombre de convives estimé</label>
+                <input type="number" id="v-guests" name="guests" min="20" max="280" placeholder="140">
+              </div>
+            </div>
+
+            <div class="vf-field">
+              <label for="v-message">Votre projet &amp; format de visite souhaité</label>
+              <textarea id="v-message" name="message" rows="3" placeholder="Ex. Mariage sur 3 jours avec hébergement Bastide et brunch piscine..."></textarea>
+            </div>
+
+            <div class="vf-submit-row">
+              <button type="submit" class="btn-cypress-solid">Demander un rendez-vous de visite</button>
+              <span class="vf-note">Confirmation de créneau sous 24 heures.</span>
+            </div>
+
+            <div class="vf-feedback" id="vf-feedback" role="status" hidden></div>
+          </form>
         </div>
       </div>
     </section>
 
-    <!-- RÉSERVATION VISITE PRIVÉE -->
-    <section class="section visit-section no-print" id="visite">
-      <div class="container visit-grid">
-        <div class="visit-info">
-          <p class="eyebrow">Rendez-vous sur place</p>
-          <h2 class="section-title">Réservez votre visite privée du Domaine.</h2>
-          <p class="visit-lead">Nous recevons uniquement sur rendez-vous afin de vous consacrer une heure trente de découverte complète : Orangerie, chambres, cuisines et échanges autour de votre projet avec notre directrice de domaine.</p>
-
-          <div class="visit-recap" id="visitRecapBox">
-            <!-- Injecté par app.js -->
-          </div>
-
-          <div class="visit-address">
-            <strong>Domaine des Cyprès</strong>
-            <span>Lieu-dit La Gravette, 33670 Créon (Entre-deux-Mers)</span>
-            <span>25 min gare Bordeaux Saint-Jean · 05 56 30 18 42</span>
-          </div>
-        </div>
-
-        <form class="visit-form" id="visitForm" novalidate>
-          <div class="vform-row">
-            <div class="field-group">
-              <label for="visitName" class="field-label">Prénom &amp; Nom *</label>
-              <input type="text" id="visitName" class="text-input" placeholder="Alice &amp; Maxime Laurent" required>
-            </div>
-            <div class="field-group">
-              <label for="visitEmail" class="field-label">E-mail *</label>
-              <input type="email" id="visitEmail" class="text-input" placeholder="alice.laurent@exemple.fr" required>
-            </div>
-          </div>
-
-          <div class="vform-row">
-            <div class="field-group">
-              <label for="visitPhone" class="field-label">Téléphone *</label>
-              <input type="tel" id="visitPhone" class="text-input" placeholder="06 24 88 11 90" required>
-            </div>
-            <div class="field-group">
-              <label for="visitSlot" class="field-label">Créneau de visite souhaité</label>
-              <select id="visitSlot" class="text-input">
-                <option value="Mercredi · 11h00">Mercredi · 11h00</option>
-                <option value="Vendredi · 15h00" selected>Vendredi · 15h00</option>
-                <option value="Samedi · 10h00">Samedi · 10h00 (hors réceptions)</option>
-                <option value="Visioconférence préalable (30 min)">Visioconférence préalable (30 min)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field-group">
-            <label for="visitNotes" class="field-label">Votre projet en quelques mots</label>
-            <textarea id="visitNotes" class="text-input" rows="3" placeholder="Cérémonie laïque dans le parc, séminaire direction, besoins d'hébergement particuliers..."></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-cypress btn-full">Confirmer ma demande de visite privée</button>
-          <p class="visit-status" id="visitStatus" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
   </main>
 
-  <footer class="site-footer no-print">
-    <div class="container footer-inner">
-      <div>
-        <span class="footer-brand">Domaine des Cyprès</span>
-        <p>Bastide XVIIIe, Orangerie &amp; Table de Saison — Entre-deux-Mers, Bordeaux.</p>
+  <!-- Footer (Deep Cypress Night) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">Domaine des Cyprès</div>
+          <p class="footer-loc">Saint-Rémy-de-Provence · Massif des Alpilles</p>
+        </div>
+        <a href="mailto:accueil@domainedescypres.fr" class="footer-mail">accueil@domainedescypres.fr</a>
       </div>
-      <div class="footer-right">
-        <span>Lieu-dit La Gravette, 33670 Créon · contact@domaine-des-cypres.fr</span>
-        <span>© 2027 Domaine des Cyprès — Site démonstration</span>
+      <div class="footer-bottom">
+        <span>© 2026 Domaine des Cyprès — Démonstration éditoriale</span>
+        <div class="footer-links">
+          <a href="#espaces">Les Espaces</a>
+          <a href="#disponibilites">Calendrier 2027–2028</a>
+          <a href="#privatisation">Privatisation</a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <!-- Verified CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
