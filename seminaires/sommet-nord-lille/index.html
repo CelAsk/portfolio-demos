@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Forum Direction &amp; Transformation 2027 — Groupe Nordia · Euratechnologies Lille</title>
+  <meta name="description" content="Forum Direction & Transformation du Groupe Nordia & Filiales le 18 mars 2027 à Euratechnologies, Lille.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Groupe Nordia — Forum Direction & Transformation">
+        <span class="brand-square" aria-hidden="true">N</span>
+        <span class="brand-meta">
+          <strong>Groupe Nordia</strong>
+          <span>Forum Transformation · 18.03.27</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="main-nav" aria-label="Navigation principale">
+        <a href="#agenda">Agenda 3 salles</a>
+        <a href="#accreditation">Accréditation</a>
+        <a href="#ressources">Ressources &amp; FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-parcours" id="open-drawer-btn" aria-controls="parcours-drawer" aria-expanded="false">
+          Mon parcours <span class="parcours-count" id="header-parcours-count">0</span>
+        </button>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Architectural Suisse -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <p class="kicker">FORUM ANNUEL · GROUPE NORDIA &amp; FILIALES</p>
+            <h1>Forum Direction &amp; Transformation</h1>
+            <p class="hero-lead">
+              Une journée opérationnelle à Euratechnologies réunissant les 240 dirigeants, directeurs métiers et chefs de projets transformation de nos cinq filiales autour de trois salles thématiques.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#agenda" class="btn btn-black">Construire mon parcours</a>
+              <a href="#accreditation" class="btn btn-brick">Accréditation express</a>
+            </div>
+          </div>
+
+          <figure class="hero-right">
+            <div class="hero-img-frame">
+              <img src="../../assets/img/n1_sommet_lille_hero.jpg" alt="Auditorium en briques rouges à Euratechnologies Lille">
+            </div>
+            <figcaption class="hero-caption">
+              <span>BLANCHISSERIE EURATECHNOLOGIES · LILLE</span>
+              <span>50°38'N · 3°01'E</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="index-strip" aria-label="Repères du forum">
+          <div class="index-cell">
+            <span class="index-num">01</span>
+            <span class="index-label">Date</span>
+            <strong>Jeudi 18 mars 2027</strong>
+          </div>
+          <div class="index-cell">
+            <span class="index-num">02</span>
+            <span class="index-label">Lieu</span>
+            <strong>Euratechnologies, Lille</strong>
+          </div>
+          <div class="index-cell">
+            <span class="index-num">03</span>
+            <span class="index-label">Audience</span>
+            <strong>240 dirigeants &amp; filiales</strong>
+          </div>
+          <div class="index-cell">
+            <span class="index-num">04</span>
+            <span class="index-label">Format</span>
+            <strong>3 salles · 11 conférences</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agenda Multi-Salles Interactif -->
+    <section class="section" id="agenda">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">01 / PROGRAMME MULTI-SALLES</p>
+            <h2>Agenda interactif de la journée</h2>
+          </div>
+          <div class="section-head-right">
+            <p>
+              Sélectionnez les conférences qui correspondent à vos priorités. Les chevauchements horaires entre salles sont détectés automatiquement dans votre parcours personnalisé.
+            </p>
+          </div>
+        </div>
+
+        <div class="agenda-toolbar">
+          <div class="room-filters" role="tablist" aria-label="Filtrer par salle">
+            <button type="button" class="room-tab is-active" role="tab" aria-selected="true" data-room="all">Toutes les salles (11)</button>
+            <button type="button" class="room-tab" role="tab" aria-selected="false" data-room="Grande Halle">Grande Halle</button>
+            <button type="button" class="room-tab" role="tab" aria-selected="false" data-room="Salle Brique">Salle Brique</button>
+            <button type="button" class="room-tab" role="tab" aria-selected="false" data-room="Studio Lab">Studio Lab</button>
+          </div>
+
+          <div class="agenda-summary-bar">
+            <span id="agenda-conflict-indicator" class="conflict-inline" hidden>Conflit horaire dans votre sélection</span>
+            <button type="button" class="btn btn-outline-sm" id="inline-open-drawer">
+              Ouvrir mon parcours (<span id="inline-parcours-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div class="agenda-slots" id="agenda-slots" aria-live="polite">
+          <!-- Peuplé par app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Accréditation Express & Badge Nominatif QR SVG -->
+    <section class="section section-white" id="accreditation">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">02 / ACCRÉDITATION EXPRESS</p>
+            <h2>Obtenir votre badge nominatif</h2>
+          </div>
+          <div class="section-head-right">
+            <p>
+              Validez votre présence en trente secondes. Votre badge d'accès au format architectural avec QR code personnel est généré instantanément et inclut votre parcours sélectionné.
+            </p>
+          </div>
+        </div>
+
+        <div class="accred-grid">
+          <form class="accred-form" id="accred-form" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="n-firstname">Prénom <span class="req">*</span></label>
+                <input type="text" id="n-firstname" name="firstName" placeholder="Thomas" required>
+              </div>
+              <div class="field">
+                <label for="n-lastname">Nom <span class="req">*</span></label>
+                <input type="text" id="n-lastname" name="lastName" placeholder="Vermeulen" required>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="n-email">Email professionnel <span class="req">*</span></label>
+                <input type="email" id="n-email" name="email" placeholder="t.vermeulen@groupe-nordia.fr" required>
+              </div>
+              <div class="field">
+                <label for="n-entity">Filiale / Entité <span class="req">*</span></label>
+                <select id="n-entity" name="entity" required>
+                  <option value="">Sélectionner votre entité</option>
+                  <option value="Nordia Holding — Siège Lille">Nordia Holding — Siège Lille</option>
+                  <option value="Nordia Énergie &amp; Réseaux">Nordia Énergie &amp; Réseaux</option>
+                  <option value="Nordia Logistique &amp; Fret">Nordia Logistique &amp; Fret</option>
+                  <option value="Nordia Digital &amp; Data">Nordia Digital &amp; Data</option>
+                  <option value="Nordia Immobilier Industriel">Nordia Immobilier Industriel</option>
+                  <option value="Direction Invitée / Partenaire">Direction Invitée / Partenaire</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="n-role">Fonction <span class="req">*</span></label>
+                <input type="text" id="n-role" name="role" placeholder="Directeur des Opérations" required>
+              </div>
+              <div class="field">
+                <label for="n-lunch">Déjeuner sur place (12h15)</label>
+                <select id="n-lunch" name="lunch">
+                  <option value="Menu standard">Menu standard</option>
+                  <option value="Menu végétarien">Menu végétarien</option>
+                  <option value="Sans gluten / sans lactose">Sans gluten / sans lactose</option>
+                  <option value="Sans déjeuner">Sans déjeuner</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="checkbox-line">
+              <input type="checkbox" id="n-cocktail" name="cocktail" checked>
+              <span>Je participe au cocktail de clôture &amp; networking à la Grande Halle (18h15 – 20h00).</span>
+            </label>
+
+            <div class="form-alert" id="accred-error" role="alert" hidden></div>
+
+            <button type="submit" class="btn btn-brick btn-full">Générer mon badge d'accréditation</button>
+          </form>
+
+          <!-- Zone Badge -->
+          <div class="badge-stage" aria-live="polite">
+            <div class="badge-empty" id="badge-empty">
+              <span class="badge-empty-code">NRD · 27 · LIL</span>
+              <h3>Aperçu du badge d'accès</h3>
+              <p>
+                Complétez le formulaire ci-contre pour générer votre badge nominatif avec QR code de contrôle d'entrée à l'accueil d'Euratechnologies (ouverture des portes à 08h15).
+              </p>
+              <ul class="badge-specs">
+                <li>Entrée rapide par QR code sur mobile ou imprimé</li>
+                <li>Synchronisation automatique avec votre parcours 3 salles</li>
+                <li>Wi-Fi sécurisé imprimé au dos du badge sur place</li>
+              </ul>
+            </div>
+
+            <div class="badge-card" id="badge-card" hidden>
+              <div class="badge-top-band">
+                <span>GROUPE NORDIA</span>
+                <span id="badge-id">NRD-27-0000</span>
+              </div>
+
+              <div class="badge-body">
+                <p class="badge-event-title">FORUM DIRECTION &amp; TRANSFORMATION · 18.03.2027</p>
+                <h3 class="badge-person-name" id="badge-name">—</h3>
+                <p class="badge-person-role" id="badge-role">—</p>
+                <p class="badge-person-entity" id="badge-entity">—</p>
+
+                <div class="badge-qr-row">
+                  <div class="badge-qr-box" id="badge-qr" aria-label="QR code badge Nordia"></div>
+                  <div class="badge-meta-col">
+                    <div>
+                      <span>Lieu</span>
+                      <strong>Euratechnologies, Lille</strong>
+                    </div>
+                    <div>
+                      <span>Restauration</span>
+                      <strong id="badge-lunch">—</strong>
+                    </div>
+                    <div>
+                      <span>Networking 18h15</span>
+                      <strong id="badge-cocktail">—</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="badge-parcours-note" id="badge-parcours-note">
+                  <!-- Mis à jour dynamiquement selon la sélection agenda -->
+                </div>
+              </div>
+
+              <div class="badge-actions">
+                <button type="button" class="btn btn-black" id="btn-print-badge">Imprimer mon badge</button>
+                <button type="button" class="btn btn-outline-sm" id="btn-badge-ics">Agenda (.ics)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ressources, Replays & FAQ Logistique -->
+    <section class="section" id="ressources">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">03 / DOCUMENTATION &amp; ACCÈS</p>
+            <h2>Espace ressources &amp; logistique</h2>
+          </div>
+          <div class="section-head-right">
+            <p>
+              Retrouvez les supports de présentation, la synthèse exécutive préparatoire et toutes les informations d'accès depuis les gares Lille-Europe et Lille-Flandres.
+            </p>
+          </div>
+        </div>
+
+        <div class="resource-tabs" role="tablist" aria-label="Onglets ressources">
+          <button type="button" class="resource-tab is-active" role="tab" aria-selected="true" data-panel="panel-slides">Slides PDF</button>
+          <button type="button" class="resource-tab" role="tab" aria-selected="false" data-panel="panel-synthese">Synthèse</button>
+          <button type="button" class="resource-tab" role="tab" aria-selected="false" data-panel="panel-faq">FAQ logistique TGV Lille-Europe</button>
+        </div>
+
+        <!-- Tab 1: Slides PDF -->
+        <div class="resource-panel" id="panel-slides" role="tabpanel">
+          <div class="slides-list" id="slides-list">
+            <!-- Peuplé par app.js -->
+          </div>
+          <div class="slide-preview-box" id="slide-preview-box" hidden>
+            <div class="preview-head">
+              <strong id="preview-title"></strong>
+              <button type="button" class="text-btn" id="close-preview-btn">Fermer l'aperçu</button>
+            </div>
+            <p id="preview-summary"></p>
+            <ul id="preview-points"></ul>
+          </div>
+        </div>
+
+        <!-- Tab 2: Synthèse -->
+        <div class="resource-panel" id="panel-synthese" role="tabpanel" hidden>
+          <div class="synthese-grid">
+            <div class="synthese-text">
+              <h3>Note de cadrage — Transformation 2027</h3>
+              <p>
+                Le cycle 2025–2026 a posé le socle de convergence SI entre nos cinq filiales. L'édition 2027 du Forum consacre 60 % de son temps aux retours d'expérience mesurés sur le terrain : automatisation documentaire, pilotage énergétique des entrepôts et gouvernance des données clients.
+              </p>
+              <dl class="kpi-strip">
+                <div>
+                  <dt>Sites interconnectés</dt>
+                  <dd>34 plateformes</dd>
+                </div>
+                <div>
+                  <dt>Équipes formées IA &amp; Data</dt>
+                  <dd>620 collaborateurs</dd>
+                </div>
+                <div>
+                  <dt>Objectif sobriété 2027</dt>
+                  <dd>−18 % kWh / m²</dd>
+                </div>
+              </dl>
+              <p class="synthese-meta">
+                Les enregistrements vidéo intégraux de la Grande Halle et de la Salle Brique seront publiés sur l'intranet Nordia 48 heures après la clôture du forum.
+              </p>
+            </div>
+            <figure class="synthese-photo">
+              <img src="../../assets/img/gal_formation_atelier.jpg" alt="Session d'atelier collaboratif des équipes Groupe Nordia">
+              <figcaption>Session préparatoire inter-filiales · Studio Lab, Euratechnologies.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Tab 3: FAQ Logistique TGV Lille-Europe -->
+        <div class="resource-panel" id="panel-faq" role="tabpanel" hidden>
+          <div class="faq-list" id="faq-list">
+            <!-- Peuplé par app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Groupe Nordia &amp; Filiales</strong>
+        <p>Forum Direction &amp; Transformation · 18 mars 2027 · 165 Avenue de Bretagne, 59000 Lille</p>
+      </div>
+      <div class="footer-contact">
+        <span>Cellule Forum : forum2027@groupe-nordia.fr · +33 (0)3 20 91 44 10</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tiroir Mon Parcours Personnalisé -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="parcours-drawer" id="parcours-drawer" role="dialog" aria-modal="true" aria-label="Mon parcours personnalisé" hidden>
+    <div class="drawer-header">
+      <div>
+        <p class="kicker">MON PARCOURS PERSONNALISÉ</p>
+        <h3>Sélection du 18 mars (<span id="drawer-count">0</span>)</h3>
+      </div>
+      <button type="button" class="drawer-close" id="close-drawer-btn" aria-label="Fermer le panneau">Fermer</button>
+    </div>
+
+    <div class="drawer-conflict-banner" id="drawer-conflict-banner" hidden>
+      <strong>Chevauchement horaire détecté</strong>
+      <p id="drawer-conflict-text"></p>
+    </div>
+
+    <div class="drawer-body" id="drawer-list">
+      <!-- Peuplé par app.js -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="drawer-footer-actions">
+        <button type="button" class="btn btn-black" id="btn-print-parcours">Exporter / Imprimer mon parcours</button>
+        <button type="button" class="btn btn-outline-sm" id="btn-parcours-ics">Télécharger (.ics)</button>
+      </div>
+      <button type="button" class="text-btn" id="btn-clear-parcours">Réinitialiser ma sélection</button>
+    </div>
+  </aside>
+
+  <!-- Zone dédiée à l'impression propre du parcours -->
+  <section class="print-itinerary-sheet" id="print-itinerary-sheet" aria-hidden="true">
+    <div class="print-header">
+      <strong>GROUPE NORDIA — FORUM DIRECTION &amp; TRANSFORMATION</strong>
+      <span>Jeudi 18 mars 2027 · Euratechnologies Lille</span>
+    </div>
+    <h2>Mon parcours personnalisé</h2>
+    <div id="print-itinerary-content"></div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

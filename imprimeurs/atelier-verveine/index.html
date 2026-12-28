@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Atelier Verveine — Coiffure Végétale &amp; Head Spa · Quartier Carmes, Toulouse</title>
+  <meta name="description" content="Salon de coiffure végétale et Head Spa japonais au 28 rue des Filatiers, quartier des Carmes à Toulouse. Coloration 100 % plantes bio, soins à l'argile blanche, réservation en ligne.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Atelier Verveine, retour en haut">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 21V5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M12 15C7.5 14.5 5 11.2 5.5 7C9.6 7 12 10 12 15Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M12 12C16 11.5 18.5 8.5 18 4.5C14.3 4.8 12 7.5 12 12Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Atelier Verveine</span>
+          <span class="brand-sub">Coiffure Végétale &amp; Head Spa · Toulouse</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a href="#rituels">Rituels &amp; Tarifs</a>
+        <a href="#reservation">Réserver</a>
+        <a href="#philosophie">Philosophie</a>
+        <a href="#avis">Avis</a>
+        <a href="#salon">Le Salon</a>
+        <a href="#reservation" class="nav-cta">Prendre rendez-vous</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu-principal">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">28 rue des Filatiers · Quartier des Carmes, Toulouse</p>
+          <h1>Le soin du cheveu au rythme des plantes et de l'eau tiède.</h1>
+          <p class="hero-lead">
+            À l'abri de l'agitation du centre-ville, Atelier Verveine conjugue coupes sur mesure,
+            colorations 100 % végétales composées sur place et rituels Head Spa japonais pour apaiser
+            le cuir chevelu et redonner sa matière vivante à votre chevelure.
+          </p>
+          <div class="hero-actions">
+            <a href="#reservation" class="btn btn-primary">Réserver un créneau</a>
+            <a href="#rituels" class="btn btn-secondary">Parcourir la carte des rituels</a>
+          </div>
+          <dl class="hero-notes">
+            <div>
+              <dt>Formules pures</dt>
+              <dd>0 % ammoniaque · 0 % PPD</dd>
+            </div>
+            <div>
+              <dt>Circuit court</dt>
+              <dd>Plantes &amp; hydrolats d'Occitanie</dd>
+            </div>
+            <div>
+              <dt>Avis clientes</dt>
+              <dd>4,9 / 5 · 189 avis vérifiés</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-media">
+          <img src="../../assets/img/n3_atelier_verveine_hero.jpg" alt="Intérieur lumineux et végétal du salon Atelier Verveine rue des Filatiers à Toulouse" width="900" height="675">
+          <figcaption>Quatre fauteuils seulement, eau filtrée adoucie et infusions de verveine du Lauragais.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Menu des Rituels & Tarifs -->
+    <section class="section-rituals" id="rituels" aria-labelledby="rituels-titre">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Menu des rituels &amp; Tarifs transparents</p>
+            <h2 id="rituels-titre">Chaque soin est formulé à la minute selon la nature de votre cheveu.</h2>
+          </div>
+          <p class="section-intro">
+            Durée exacte, plantes actives utilisées et tarif tout compris : sélectionnez un rituel pour consulter les créneaux disponibles avec Camille ou Inès.
+          </p>
+        </div>
+
+        <div class="ritual-tabs" role="tablist" aria-label="Catégories de rituels">
+          <button class="ritual-tab is-active" type="button" role="tab" aria-selected="true" data-category="coupes">Coupes &amp; Soins</button>
+          <button class="ritual-tab" type="button" role="tab" aria-selected="false" data-category="coloration">Coloration 100 % Végétale</button>
+          <button class="ritual-tab" type="button" role="tab" aria-selected="false" data-category="headspa">Head Spa Japonais</button>
+          <button class="ritual-tab" type="button" role="tab" aria-selected="false" data-category="mariee">Forfaits Mariée</button>
+        </div>
+
+        <div class="rituals-list" id="rituals-list" role="tabpanel" aria-live="polite">
+          <!-- Peuplé en JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Réservation de créneau en ligne -->
+    <section class="section-booking" id="reservation" aria-labelledby="reservation-titre">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Réservation en ligne directe</p>
+            <h2 id="reservation-titre">Choisissez votre rituel, votre praticienne et votre créneau.</h2>
+          </div>
+          <p class="section-intro">
+            Confirmation immédiate sans acompte en ligne. Modification ou annulation simple jusqu'à 24 heures avant votre venue.
+          </p>
+        </div>
+
+        <div class="booking-shell">
+          <form id="verveine-booking-form" class="booking-steps" novalidate>
+            <!-- Étape 1 : Prestation -->
+            <div class="step-block">
+              <div class="step-head">
+                <span class="step-num">01</span>
+                <h3>Votre rituel</h3>
+              </div>
+              <div class="field">
+                <label for="booking-ritual-select">Prestation sélectionnée</label>
+                <select id="booking-ritual-select" name="ritualId"></select>
+              </div>
+              <p class="selected-ritual-meta" id="selected-ritual-meta"></p>
+            </div>
+
+            <!-- Étape 2 : Coiffeuse -->
+            <div class="step-block">
+              <div class="step-head">
+                <span class="step-num">02</span>
+                <h3>Votre coiffeuse</h3>
+              </div>
+              <div class="stylist-grid" id="stylist-grid" role="radiogroup" aria-label="Choix de la coiffeuse">
+                <button type="button" class="stylist-card is-active" data-stylist="camille" role="radio" aria-checked="true">
+                  <strong>Camille</strong>
+                  <span>Fondatrice · Coloration végétale &amp; coupes sur mesure</span>
+                </button>
+                <button type="button" class="stylist-card" data-stylist="ines" role="radio" aria-checked="false">
+                  <strong>Inès</strong>
+                  <span>Experte Head Spa japonais &amp; soins botaniques</span>
+                </button>
+                <button type="button" class="stylist-card" data-stylist="any" role="radio" aria-checked="false">
+                  <strong>Sans préférence</strong>
+                  <span>Affiche tous les créneaux disponibles du salon</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Étape 3 : Jour & Créneau -->
+            <div class="step-block">
+              <div class="step-head">
+                <span class="step-num">03</span>
+                <h3>Jour &amp; créneau disponible</h3>
+              </div>
+              <div class="day-picker" id="day-picker" role="radiogroup" aria-label="Choix du jour">
+                <!-- Généré en JS -->
+              </div>
+              <div class="slot-picker" id="slot-picker" role="radiogroup" aria-label="Choix du créneau horaire">
+                <!-- Généré en JS -->
+              </div>
+            </div>
+
+            <!-- Étape 4 : Coordonnées -->
+            <div class="step-block">
+              <div class="step-head">
+                <span class="step-num">04</span>
+                <h3>Vos coordonnées</h3>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="guest-name">Prénom &amp; Nom</label>
+                  <input type="text" id="guest-name" name="guestName" placeholder="Ex. Clara Delmas" required autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="guest-phone">Téléphone mobile</label>
+                  <input type="tel" id="guest-phone" name="guestPhone" placeholder="06 78 12 45 90" required autocomplete="tel">
+                </div>
+              </div>
+              <div class="field-row" style="margin-top: 0.9rem;">
+                <div class="field">
+                  <label for="guest-email">Email</label>
+                  <input type="email" id="guest-email" name="guestEmail" placeholder="clara.delmas@exemple.fr" required autocomplete="email">
+                </div>
+                <div class="field">
+                  <label for="guest-note">Note facultative (cheveux bouclés, 1re coloration végétale…)</label>
+                  <input type="text" id="guest-note" name="guestNote" placeholder="Ex. Première coloration aux plantes, cuir chevelu sensible">
+                </div>
+              </div>
+            </div>
+
+            <p class="form-error" id="booking-error" role="alert" hidden></p>
+
+            <button type="submit" class="btn btn-primary btn-full">Confirmer mon rendez-vous</button>
+          </form>
+
+          <!-- Récapitulatif / Confirmation -->
+          <aside class="booking-summary" aria-live="polite">
+            <div id="summary-live">
+              <p class="eyebrow">Récapitulatif en cours</p>
+              <h3 id="sum-ritual-name">Coupe Signature &amp; Soin Argile Blanche</h3>
+              <p class="summary-plants" id="sum-plants"></p>
+
+              <dl class="summary-dl">
+                <div>
+                  <dt>Durée prévue</dt>
+                  <dd id="sum-duration">1h00</dd>
+                </div>
+                <div>
+                  <dt>Praticienne</dt>
+                  <dd id="sum-stylist">Camille</dd>
+                </div>
+                <div>
+                  <dt>Date &amp; heure</dt>
+                  <dd id="sum-when">Sélectionnez un créneau</dd>
+                </div>
+                <div>
+                  <dt>Tarif salon</dt>
+                  <dd id="sum-price" class="summary-price">64 €</dd>
+                </div>
+              </dl>
+
+              <p class="summary-note">
+                Diagnostic personnalisé offert au début de chaque séance autour d'une tisane bio de verveine citronnée. Règlement sur place après le soin.
+              </p>
+            </div>
+
+            <div id="summary-confirmed" class="confirmation-view" hidden>
+              <p class="eyebrow">Rendez-vous confirmé</p>
+              <h3>Nous avons hâte de vous accueillir aux Carmes.</h3>
+              <div class="conf-ref-box">
+                <span>Numéro de réservation</span>
+                <strong id="conf-code">VERV-31-0000</strong>
+              </div>
+              <dl class="summary-dl">
+                <div>
+                  <dt>Rituel</dt>
+                  <dd id="conf-ritual"></dd>
+                </div>
+                <div>
+                  <dt>Praticienne</dt>
+                  <dd id="conf-stylist"></dd>
+                </div>
+                <div>
+                  <dt>Date &amp; horaire</dt>
+                  <dd id="conf-when"></dd>
+                </div>
+                <div>
+                  <dt>Durée &amp; tarif</dt>
+                  <dd id="conf-price"></dd>
+                </div>
+                <div>
+                  <dt>Réservé pour</dt>
+                  <dd id="conf-guest"></dd>
+                </div>
+              </dl>
+              <p class="summary-note">
+                Un rappel par SMS vous sera adressé la veille. Adresse : 28 rue des Filatiers, 31000 Toulouse (Métro Carmes, Ligne B).
+              </p>
+              <button type="button" class="btn btn-secondary btn-full" id="book-another-btn">Prendre un autre rendez-vous</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophie Maison & Herbier -->
+    <section class="section-philosophy" id="philosophie" aria-labelledby="philo-titre">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Philosophie maison &amp; Herbier</p>
+            <h2 id="philo-titre">Zéro chimie agressive, des plantes vivantes et un circuit court en Occitanie.</h2>
+          </div>
+          <p class="section-intro">
+            Contrairement aux colorations d'oxydation qui ouvrent et fragilisent la fibre, nos cataplasmes de plantes gainent le cheveu, respectent le microbiome du cuir chevelu et se patinent naturellement.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar">
+            <h3>0 % ammoniaque, 0 % résorcine, 0 % PPD</h3>
+            <p>Nos soins conviennent aux cuirs chevelus réactifs, aux femmes enceintes ou allaitantes, ainsi qu'en accompagnement post-traitement.</p>
+          </article>
+          <article class="pillar">
+            <h3>Sourcing Occitanie &amp; agriculture biologique</h3>
+            <p>Hydrolats de verveine et romarin distillés dans le Lauragais, argile blanche du Velay et poudres tinctoriales certifiées Cosmos Organic.</p>
+          </article>
+          <article class="pillar">
+            <h3>Un lieu calme, pensé pour déconnecter</h3>
+            <p>Quatre fauteuils espacés, bac Head Spa allongé dans une alcôve dédiée, serviettes en coton biologique et zéro odeur chimique dans l'air.</p>
+          </article>
+        </div>
+
+        <div class="herbarium">
+          <p class="herbarium-title">L'herbier de notre bar à plantes</p>
+          <div class="herbarium-grid">
+            <div class="herb-item">
+              <strong>Henné neutre (Cassia)</strong>
+              <span>Gaine la fibre sans colorer, apporte volume, densité et brillance miroir.</span>
+            </div>
+            <div class="herb-item">
+              <strong>Indigo pur &amp; Katam</strong>
+              <span>Nuances châtains profonds, bruns froids et couverture lumineuse des cheveux blancs.</span>
+            </div>
+            <div class="herb-item">
+              <strong>Camomille matricaire &amp; Curcuma</strong>
+              <span>Réveille les reflets blonds dorés et apaise durablement les cuirs chevelus sensibles.</span>
+            </div>
+            <div class="herb-item">
+              <strong>Argile blanche &amp; Verveine bio</strong>
+              <span>Détoxifie en douceur les résidus de silicones et rééquilibre la production de sébum.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avis Clientes -->
+    <section class="section-reviews" id="avis" aria-labelledby="avis-titre">
+      <div class="container">
+        <div class="reviews-header">
+          <div>
+            <p class="eyebrow">Avis clientes vérifiés</p>
+            <h2 id="avis-titre">Celles qui ont poussé la porte de la rue des Filatiers.</h2>
+          </div>
+          <div class="rating-box">
+            <strong>4,9<span>/5</span></strong>
+            <div>
+              <div class="stars" aria-label="Note de 4,9 sur 5">
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.3 5 17l1-5.6-4.1-4 5.6-.8L10 1.5z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.3 5 17l1-5.6-4.1-4 5.6-.8L10 1.5z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.3 5 17l1-5.6-4.1-4 5.6-.8L10 1.5z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.3 5 17l1-5.6-4.1-4 5.6-.8L10 1.5z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.3 5 17l1-5.6-4.1-4 5.6-.8L10 1.5z"/></svg>
+              </div>
+              <span>189 avis Google · Toulouse</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <p class="review-quote">« Je suis passée au végétal avec Camille il y a un an et mes cheveux n'ont jamais été aussi épais ni lumineux. Aucun effet racine brutal, une odeur d'herbes tièdes très agréable et un vrai calme dans le salon. »</p>
+            <footer>
+              <strong>Amélie R.</strong>
+              <span>Coloration 100 % Végétale · Avis Google</span>
+            </footer>
+          </article>
+          <article class="review-card">
+            <p class="review-quote">« Le Head Spa japonais d'1h15 avec Inès est une parenthèse hors du temps. Diagnostic au microscope, massage crânien profond, brume vapeur et argile blanche : je suis ressortie l'esprit léger et le cuir chevelu apaisé. »</p>
+            <footer>
+              <strong>Margaux C.</strong>
+              <span>Head Spa Japonais · Avis Google</span>
+            </footer>
+          </article>
+          <article class="review-card">
+            <p class="review-quote">« Camille a réalisé mon chignon bohème de mariée après un essai très à l'écoute. Tout a tenu jusqu'au bout de la nuit sans laque figée, avec un résultat naturel exactement fidèle à ce que je souhaitais. »</p>
+            <footer>
+              <strong>Lucie B.</strong>
+              <span>Forfait Mariée · Avis Google</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Salon, Horaires & Accès Métro Carmes -->
+    <section class="section-salon" id="salon" aria-labelledby="salon-titre">
+      <div class="container salon-grid">
+        <div>
+          <p class="eyebrow">Venir au salon · Quartier des Carmes</p>
+          <h2 id="salon-titre">À deux minutes du métro Carmes, au cœur de la rue des Filatiers.</h2>
+          <p class="salon-address">
+            <strong>Atelier Verveine</strong><br>
+            28 rue des Filatiers, 31000 Toulouse
+          </p>
+          <ul class="access-list">
+            <li>
+              <strong>Métro</strong>
+              <span>Ligne B arrêt « Carmes » à 2 minutes à pied, ou Ligne A arrêt « Esquirol » à 5 minutes.</span>
+            </li>
+            <li>
+              <strong>Stationnement &amp; Vélo</strong>
+              <span>Parking Indigo Place des Carmes à 180 mètres · Station VélôToulouse n° 25 rue Pharaon.</span>
+            </li>
+          </ul>
+          <div class="contact-links">
+            <a href="tel:+33561258419" class="btn btn-primary">05 61 25 84 19</a>
+            <a href="mailto:bonjour@atelier-verveine.fr" class="btn btn-secondary">bonjour@atelier-verveine.fr</a>
+          </div>
+        </div>
+
+        <div class="hours-card">
+          <h3>Horaires d'ouverture</h3>
+          <dl class="hours-list">
+            <div><dt>Mardi</dt><dd>09h30 – 19h00</dd></div>
+            <div><dt>Mercredi</dt><dd>09h30 – 19h00</dd></div>
+            <div><dt>Jeudi</dt><dd>09h30 – 20h00 (nocturne)</dd></div>
+            <div><dt>Vendredi</dt><dd>09h30 – 19h00</dd></div>
+            <div><dt>Samedi</dt><dd>09h00 – 17h30</dd></div>
+            <div><dt>Dimanche &amp; Lundi</dt><dd>Fermé</dd></div>
+          </dl>
+          <p class="hours-note">Le salon reçoit sur rendez-vous afin de préserver la tranquillité de chaque séance Head Spa.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Atelier Verveine — Toulouse</p>
+        <p class="footer-meta">Coiffure Végétale &amp; Head Spa · 28 rue des Filatiers, Quartier Carmes, 31000 Toulouse</p>
+      </div>
+      <div class="footer-right">
+        <p class="footer-meta">0 % ammoniaque · Plantes tinctoriales certifiées bio · Circuit court Occitanie</p>
+        <p class="footer-meta">© Atelier Verveine · Site vitrine démonstrateur</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

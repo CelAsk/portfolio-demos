@@ -1,0 +1,1561 @@
+/* ==========================================================================
+   Cap Direction Formation — Feuille de style éditoriale Qualiopi V10
+   Palette : Ivoire #FAF9F6 · Bleu marine #162942 · Ocre #B87D2F · Bordures #E4E0D8
+   Polices : Newsreader & Inter
+   ========================================================================== */
+
+:root {
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --surface-tint: #F3EFE8;
+  --navy: #162942;
+  --navy-deep: #0F1E32;
+  --ochre: #B87D2F;
+  --ochre-dark: #946221;
+  --ochre-soft: #F7EFE2;
+  --border: #E4E0D8;
+  --border-strong: #CFC8BC;
+  --text: #1B2736;
+  --text-muted: #566171;
+  --success: #1F5E3B;
+  --success-bg: #EEF6F1;
+  --error: #9B2C2C;
+  --error-bg: #FDF2F2;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --radius: 3px;
+  --shadow-modal: 0 24px 64px rgba(15, 30, 50, 0.22);
+  --max-width: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--navy);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--ochre-dark);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ochre);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 0.75rem 1.25rem;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Typographie éditoriale */
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  color: var(--navy);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2.15rem, 3.8vw, 3.25rem);
+  line-height: 1.12;
+  margin-bottom: 1.25rem;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 2.7vw, 2.35rem);
+  line-height: 1.18;
+  margin-bottom: 0.85rem;
+}
+
+h3 {
+  font-size: 1.32rem;
+  line-height: 1.3;
+  margin-bottom: 0.6rem;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ochre-dark);
+  margin: 0 0 0.85rem;
+}
+
+/* Barre réglementaire supérieure */
+.legal-topbar {
+  background-color: var(--navy);
+  color: #DCE3EC;
+  font-size: 0.78rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.legal-topbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+}
+
+.legal-topbar__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.legal-topbar__meta .sep {
+  opacity: 0.45;
+}
+
+.legal-topbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+}
+
+.topbar-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #F2E7D5;
+  font-size: 0.78rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(242, 231, 213, 0.4);
+  text-underline-offset: 3px;
+}
+
+.topbar-link:hover {
+  color: #FFFFFF;
+  text-decoration-color: #FFFFFF;
+}
+
+/* Header sticky */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(250, 249, 246, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 76px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand__name {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+
+.brand__sub {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.site-nav a:not(.btn) {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.site-nav a:not(.btn):hover {
+  color: var(--ochre-dark);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  padding: 0 9px;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 1.5px;
+  width: 100%;
+  background: var(--navy);
+}
+
+/* Boutons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.35rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.btn--sm {
+  padding: 0.54rem 1rem;
+  font-size: 0.84rem;
+}
+
+.btn--primary {
+  background-color: var(--navy);
+  color: #FFFFFF;
+  border-color: var(--navy);
+}
+
+.btn--primary:hover {
+  background-color: var(--navy-deep);
+  color: #FFFFFF;
+}
+
+.btn--secondary {
+  background-color: var(--surface);
+  color: var(--navy);
+  border-color: var(--border-strong);
+}
+
+.btn--secondary:hover {
+  border-color: var(--navy);
+  color: var(--navy);
+  background-color: var(--surface-tint);
+}
+
+.text-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-color: var(--ochre);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.text-link:hover {
+  color: var(--ochre-dark);
+}
+
+/* Hero éditorial */
+.hero {
+  padding: 4.5rem 0 4rem;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.hero__lead {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 56ch;
+  margin: 0 0 2rem;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 2.75rem;
+}
+
+.hero__facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding-top: 1.6rem;
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.hero__facts dt {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.hero__facts dd {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__media {
+  margin: 0;
+}
+
+.hero__img-frame {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.65rem;
+}
+
+.hero__img-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.hero__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding-top: 0.7rem;
+}
+
+/* Bandeau Qualiopi */
+.qualiopi-strip {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1.35rem 0;
+}
+
+.qualiopi-strip__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.qualiopi-seal {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.qualiopi-seal strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--navy);
+}
+
+.qualiopi-seal span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.qualiopi-strip__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Sections */
+.section {
+  padding: 4.75rem 0;
+}
+
+.section--tinted {
+  background-color: var(--surface-tint);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section--bordered {
+  border-top: 1px solid var(--border);
+}
+
+.section-header {
+  margin-bottom: 2.25rem;
+}
+
+.section-header--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 2rem;
+  align-items: end;
+}
+
+.section-header__note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Filtres Catalogue */
+.filters-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.filter-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-muted);
+}
+
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--navy);
+}
+
+.filter-btn.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #FFFFFF;
+}
+
+.catalog-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.catalog-meta p {
+  margin: 0;
+}
+
+/* Grille de formations */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.course-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.35rem;
+  transition: border-color 0.16s ease;
+}
+
+.course-card:hover {
+  border-color: var(--ochre);
+}
+
+.course-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.75rem;
+}
+
+.course-card__theme {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ochre-dark);
+}
+
+.course-card__ref {
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.course-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.28;
+  color: var(--navy);
+  margin: 0 0 0.65rem;
+}
+
+.course-card__summary {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin: 0 0 1.15rem;
+}
+
+.course-card__specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin: 0;
+}
+
+.course-card__specs dt {
+  font-size: 0.71rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.course-card__specs dd {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.course-card__formats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.95rem;
+}
+
+.format-tag {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.55rem;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  color: var(--navy);
+}
+
+.course-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.course-card__session {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  padding: 2.5rem;
+  text-align: center;
+}
+
+/* Indicateurs Qualiopi (Ind. 2) */
+.indicators-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.section-intro {
+  color: var(--text-muted);
+  margin: 0 0 2rem;
+  max-width: 60ch;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--navy);
+  padding: 1.4rem;
+}
+
+.kpi-card__value {
+  font-family: var(--font-serif);
+  font-size: 2.35rem;
+  line-height: 1.05;
+  color: var(--navy);
+  margin: 0 0 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-card__label {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ochre-dark);
+  margin: 0 0 0.45rem;
+}
+
+.kpi-card__detail {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.indicators-footnote {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-strong);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.editorial-figure {
+  margin: 0 0 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.6rem;
+}
+
+.editorial-figure img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.editorial-figure figcaption {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding: 0.7rem 0.25rem 0.25rem;
+}
+
+.methodology-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.4rem 1.5rem;
+}
+
+.methodology-box ul {
+  margin: 0.75rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.methodology-box li + li {
+  margin-top: 0.5rem;
+}
+
+/* Recueil des besoins (Ind. 4) */
+.needs-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 3.25rem;
+  align-items: start;
+}
+
+.process-steps {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.process-steps li {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  gap: 0.85rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.step-num {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--ochre-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.process-steps strong {
+  display: block;
+  color: var(--navy);
+  font-size: 0.94rem;
+  margin-bottom: 0.2rem;
+}
+
+.process-steps p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.direct-contact {
+  background: var(--surface-tint);
+  border-left: 3px solid var(--ochre);
+  padding: 1.1rem 1.25rem;
+  font-size: 0.88rem;
+}
+
+.direct-contact p {
+  margin: 0.2rem 0;
+}
+
+.direct-contact__title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.form-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2rem;
+}
+
+.form-row {
+  margin-bottom: 1.15rem;
+}
+
+.form-row--2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.35rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.68rem 0.8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: #FFFFFF;
+  font-size: 0.9rem;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--navy);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(22, 41, 66, 0.1);
+}
+
+.checkbox-field {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 0.9rem 1rem;
+  margin: 0;
+}
+
+.checkbox-field legend {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ochre-dark);
+  padding: 0 0.35rem;
+}
+
+.check-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.85rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.check-label input {
+  width: auto;
+  margin-top: 0.22rem;
+}
+
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+}
+
+.form-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.form-feedback {
+  margin-top: 1.25rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+}
+
+.form-feedback--success {
+  background: var(--success-bg);
+  border: 1px solid #B7DEC5;
+  color: var(--success);
+}
+
+.form-feedback--error {
+  background: var(--error-bg);
+  border: 1px solid #F2C0C0;
+  color: var(--error);
+}
+
+/* Onglets Qualité / Handicap / Réclamation */
+.tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border-strong);
+  margin-bottom: 2rem;
+  gap: 0.25rem;
+}
+
+.tab-btn {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 0.85rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+
+.tab-btn:hover {
+  color: var(--navy);
+}
+
+.tab-btn.is-active {
+  color: var(--navy);
+  font-weight: 600;
+  border-bottom-color: var(--ochre);
+}
+
+.psh-grid,
+.claim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.psh-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--ochre);
+  padding: 1.75rem;
+}
+
+.psh-card__role {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 600;
+  color: var(--ochre-dark);
+  margin: 0 0 0.35rem;
+}
+
+.contact-list,
+.sla-list {
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+
+.contact-list div,
+.sla-list div {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.contact-list dt,
+.sla-list dt {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.contact-list dd,
+.sla-list dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+  color: var(--navy);
+}
+
+.psh-details h4 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--navy);
+  margin: 0 0 1rem;
+}
+
+.clean-list {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.clean-list li {
+  margin-bottom: 0.75rem;
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.claim-form-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.75rem;
+}
+
+.ticket-box {
+  margin-top: 1.35rem;
+  background: var(--success-bg);
+  border: 1px solid #B7DEC5;
+  padding: 1.25rem;
+  color: var(--navy);
+  font-size: 0.88rem;
+}
+
+.ticket-box__code {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--success);
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket-box__meta {
+  margin: 0.5rem 0 0.85rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.84rem;
+}
+
+/* Certificat Qualiopi */
+.certificate-sheet {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  padding: 2rem;
+}
+
+.certificate-sheet__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+
+.cert-status {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--success);
+  background: var(--success-bg);
+  border: 1px solid #B7DEC5;
+  padding: 0.35rem 0.75rem;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+  margin: 0 0 1.5rem;
+}
+
+.cert-grid dt {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.cert-grid dd {
+  margin: 0.2rem 0 0;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.cert-legal-note {
+  margin: 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Pied de page */
+.site-footer {
+  background: var(--navy);
+  color: #D7DFE9;
+  padding: 3.75rem 0 2rem;
+  font-size: 0.86rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: #FFFFFF;
+  margin: 0 0 0.6rem;
+}
+
+.footer-desc,
+.footer-address {
+  margin: 0 0 0.75rem;
+  color: #C3CFDE;
+}
+
+.site-footer h4 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #E3C391;
+  margin: 0 0 0.9rem;
+}
+
+.footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-list li + li {
+  margin-top: 0.45rem;
+}
+
+.footer-list a,
+.footer-link-btn {
+  color: #E5ECF4;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.86rem;
+}
+
+.footer-list a:hover,
+.footer-link-btn:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  font-size: 0.8rem;
+  color: #A9B8CB;
+}
+
+/* Modale Fiche Programme Qualiopi Ind. 1 */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 30, 50, 0.64);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto;
+  padding: 2rem 1rem;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 880px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-modal);
+  margin: auto 0;
+}
+
+.modal-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.5rem;
+  background: var(--surface-tint);
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-toolbar__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--navy);
+}
+
+.modal-toolbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.modal-close {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: var(--navy);
+}
+
+.modal-close:hover {
+  border-color: var(--navy);
+}
+
+.program-document {
+  padding: 2.25rem 2.5rem 2.5rem;
+}
+
+.doc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 2px solid var(--navy);
+  margin-bottom: 1.5rem;
+}
+
+.doc-header__org {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 0 0 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.doc-header h2 {
+  font-size: 1.75rem;
+  margin: 0 0 0.4rem;
+}
+
+.doc-header__meta {
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.doc-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.75rem;
+}
+
+.doc-summary-grid dt {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.doc-summary-grid dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.doc-section {
+  margin-bottom: 1.45rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.doc-section:last-of-type {
+  border-bottom: 0;
+}
+
+.doc-section h3 {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ochre-dark);
+  margin: 0 0 0.65rem;
+}
+
+.doc-section p,
+.doc-section li {
+  font-size: 0.9rem;
+  margin: 0.25rem 0;
+}
+
+.doc-section ul {
+  margin: 0.35rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.doc-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.doc-modules {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.doc-module {
+  background: var(--bg);
+  border-left: 2px solid var(--navy);
+  padding: 0.7rem 0.95rem;
+}
+
+.doc-module strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--navy);
+  margin-bottom: 0.2rem;
+}
+
+.doc-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-strong);
+}
+
+.doc-legal-stamp {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* Bouton flottant discret Retour Portfolio (affiché uniquement si ?from=hub) */
+.portfolio-back-btn {
+  position: fixed;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.58rem 0.95rem;
+  background: var(--navy);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(15, 30, 50, 0.22);
+}
+
+.portfolio-back-btn:hover {
+  background: var(--navy-deep);
+  color: #FFFFFF;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .hero__grid,
+  .section-header--split,
+  .indicators-layout,
+  .needs-layout,
+  .psh-grid,
+  .claim-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .courses-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 3rem 0 2.75rem;
+  }
+
+  .hero__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .form-row--2,
+  .kpi-grid,
+  .cert-grid,
+  .doc-summary-grid,
+  .doc-two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .program-document {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .doc-header {
+    flex-direction: column;
+  }
+
+  .doc-header__meta {
+    text-align: left;
+  }
+}
+
+/* ==========================================================================
+   Impression propre PDF — Fiche Programme Qualiopi V10 (Ind. 1)
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 15mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+
+  .legal-topbar,
+  .site-header,
+  main,
+  .site-footer,
+  .portfolio-back-btn,
+  .no-print {
+    display: none !important;
+  }
+
+  .modal-backdrop {
+    position: static !important;
+    background: none !important;
+    padding: 0 !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .modal-sheet {
+    box-shadow: none !important;
+    border: 0 !important;
+    max-width: none !important;
+  }
+
+  .program-document {
+    padding: 0 !important;
+  }
+
+  .doc-section {
+    break-inside: avoid;
+  }
+
+  .doc-summary-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    background: #F8F8F8 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .doc-two-col {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Portfolio Privé — Démonstrations Web &amp; Micro-Apps Métiers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="hub.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <span class="brand-name" id="brand-name">Atelier Digital — Sélection Privée</span>
+          <span class="brand-sub" id="brand-sub">15 démonstrations métiers interactives · Accès sur lien direct</span>
+        </div>
+      </div>
+      <div class="topbar-actions" id="topbar-actions">
+        <a href="prospection/crm.html" class="btn-outline" id="crm-link">CRM 100 Prospects</a>
+        <button type="button" class="btn-outline" id="copy-niche-link-btn" hidden>Copier le lien vitrine de cette niche</button>
+        <a href="index.html" class="btn-outline" id="view-all-link" hidden>Voir les 5 niches</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow" id="hero-eyebrow">PORTFOLIO PRIVÉ · 5 SPÉCIALITÉS MÉTIERS</p>
+      <h1 id="hero-title">Des sites métiers qui convertissent, livrés en quelques jours.</h1>
+      <p class="hero-lead" id="hero-lead">
+        Chaque démonstration ci-dessous est entièrement interactive : simulateurs de devis en temps réel, configurateurs de menus, portails séminaires avec RSVP et passe QR, ou catalogues conformes Qualiopi V10.
+      </p>
+
+      <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filtrer par spécialité">
+        <button type="button" class="filter-tab is-active" data-niche="all" role="tab" aria-selected="true">Toutes les niches (15)</button>
+        <button type="button" class="filter-tab" data-niche="seminaires" role="tab" aria-selected="false">1. Séminaires B2B (3)</button>
+        <button type="button" class="filter-tab" data-niche="qualiopi" role="tab" aria-selected="false">2. Qualiopi V10 (3)</button>
+        <button type="button" class="filter-tab" data-niche="imprimeurs" role="tab" aria-selected="false">3. Imprimeurs MB (3)</button>
+        <button type="button" class="filter-tab" data-niche="artisans" role="tab" aria-selected="false">4. Piscines &amp; Paysage (3)</button>
+        <button type="button" class="filter-tab" data-niche="traiteurs" role="tab" aria-selected="false">5. Traiteurs &amp; Domaines (3)</button>
+      </div>
+    </section>
+
+    <div id="sections-root" class="niche-sections"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Démonstrations privées non indexées (<code>noindex, nofollow</code>) — conçues pour présentation client &amp; partenaire.</p>
+      <p id="footer-hint">Astuce : utilise <code>?niche=artisans</code> (ou <code>seminaires</code>, <code>qualiopi</code>, <code>imprimeurs</code>, <code>traiteurs</code>) pour envoyer une vitrine dédiée à un seul métier.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="hub.js"></script>
+</body>
+</html>

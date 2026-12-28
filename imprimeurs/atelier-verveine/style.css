@@ -1,0 +1,1163 @@
+:root {
+  --bg-linen: #FBF9F5;
+  --bg-stone: #F3EFE7;
+  --bg-card: #FFFFFF;
+  --olive: #465949;
+  --olive-dark: #354538;
+  --clay: #C28F7E;
+  --clay-dark: #9E6C5B;
+  --ink: #1E211E;
+  --ink-muted: #5C625B;
+  --border: #E4DDD1;
+  --border-strong: #CFC5B5;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --radius: 3px;
+  --container: 1160px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-linen);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 0.75rem 1.25rem;
+  background: var(--olive);
+  color: var(--bg-linen);
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.container {
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+}
+
+/* Typography */
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--ink);
+}
+
+h1 {
+  font-size: clamp(2.65rem, 5vw, 4.25rem);
+  margin-top: 0.75rem;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  margin-top: 0.45rem;
+}
+
+h3 {
+  font-size: 1.55rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--clay-dark);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--olive);
+  color: var(--bg-linen);
+  border-color: var(--olive);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background: var(--olive-dark);
+  border-color: var(--olive-dark);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  border-color: var(--olive);
+  color: var(--olive);
+  background: var(--bg-stone);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(251, 249, 245, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 78px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--olive);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+
+.brand-sub {
+  font-size: 0.71rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.site-nav a {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: color 0.18s ease;
+}
+
+.site-nav a:hover {
+  color: var(--olive);
+}
+
+.site-nav .nav-cta {
+  padding: 0.56rem 1.1rem;
+  border-radius: var(--radius);
+  background: var(--olive);
+  color: var(--bg-linen);
+}
+
+.site-nav .nav-cta:hover {
+  background: var(--olive-dark);
+  color: var(--bg-linen);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 0 9px;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 1.4px;
+  background: var(--ink);
+}
+
+/* Hero */
+.hero {
+  padding: clamp(3rem, 6vw, 5.4rem) 0 clamp(3.5rem, 6vw, 5.6rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.hero-lead {
+  margin: 1.35rem 0 0;
+  font-size: 1.02rem;
+  color: var(--ink-muted);
+  max-width: 52ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
+.hero-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 2.75rem 0 0;
+  padding-top: 1.65rem;
+  border-top: 1px solid var(--border);
+}
+
+.hero-notes dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clay-dark);
+}
+
+.hero-notes dd {
+  margin: 0.25rem 0 0;
+  font-size: 0.89rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.hero-media {
+  margin: 0;
+}
+
+.hero-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.hero-media figcaption {
+  margin-top: 0.65rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+/* Section heads */
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 1.25rem 3rem;
+  align-items: end;
+  margin-bottom: 2.4rem;
+}
+
+.section-intro {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+
+/* Rituals Menu */
+.section-rituals {
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.ritual-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.5rem;
+}
+
+.ritual-tab {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.65rem 1.2rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ritual-tab:hover {
+  border-color: var(--olive);
+  color: var(--olive);
+}
+
+.ritual-tab.is-active {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: var(--bg-linen);
+}
+
+.rituals-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ritual-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem 2rem;
+  align-items: center;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.ritual-main h3 {
+  font-size: 1.65rem;
+  line-height: 1.15;
+}
+
+.ritual-desc {
+  margin: 0.4rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  max-width: 66ch;
+}
+
+.ritual-plants {
+  margin: 0.55rem 0 0;
+  font-size: 0.81rem;
+  color: var(--olive);
+  font-weight: 500;
+}
+
+.ritual-plants span {
+  color: var(--clay-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  margin-right: 0.45rem;
+}
+
+.ritual-aside {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+
+.ritual-pricing {
+  text-align: right;
+}
+
+.ritual-price {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.ritual-duration {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-top: 0.15rem;
+}
+
+.ritual-choose-btn {
+  padding: 0.58rem 1.05rem;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ritual-choose-btn:hover {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: var(--bg-linen);
+}
+
+/* Booking section */
+.section-booking {
+  background: var(--bg-stone);
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.booking-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(2rem, 4vw, 3.25rem);
+  align-items: start;
+}
+
+.booking-steps {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.85rem;
+}
+
+.step-block {
+  padding-bottom: 1.65rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.step-block:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.step-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.step-num {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--clay-dark);
+}
+
+.selected-ritual-meta {
+  margin: 0.6rem 0 0;
+  font-size: 0.82rem;
+  color: var(--olive);
+}
+
+.stylist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.stylist-card {
+  text-align: left;
+  padding: 0.9rem;
+  background: var(--bg-linen);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: all 0.18s ease;
+}
+
+.stylist-card:hover {
+  border-color: var(--olive);
+}
+
+.stylist-card.is-active {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: var(--bg-linen);
+}
+
+.stylist-card strong {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.stylist-card span {
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+.stylist-card.is-active span {
+  color: rgba(251, 249, 245, 0.82);
+}
+
+.day-picker {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 1.15rem;
+}
+
+.day-pill {
+  padding: 0.7rem 0.5rem;
+  background: var(--bg-linen);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  transition: all 0.16s ease;
+}
+
+.day-pill:hover {
+  border-color: var(--olive);
+}
+
+.day-pill.is-active {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: var(--bg-linen);
+}
+
+.day-pill-dow {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+
+.day-pill-date {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.slot-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.slot-btn {
+  padding: 0.58rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.slot-btn:hover {
+  border-color: var(--olive);
+  color: var(--olive);
+}
+
+.slot-btn.is-active {
+  background: var(--clay-dark);
+  border-color: var(--clay-dark);
+  color: var(--bg-linen);
+}
+
+.slot-empty {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.field input,
+.field select {
+  padding: 0.72rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-linen);
+  font-size: 0.9rem;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: 2px solid var(--olive);
+  outline-offset: 1px;
+  background: var(--bg-card);
+}
+
+.form-error {
+  margin: 0;
+  padding: 0.72rem 0.9rem;
+  background: rgba(158, 108, 91, 0.12);
+  border: 1px solid var(--clay-dark);
+  border-radius: var(--radius);
+  color: #7D3F2E;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+/* Booking summary aside */
+.booking-summary {
+  position: sticky;
+  top: 96px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--olive);
+  border-radius: var(--radius);
+  padding: 1.85rem;
+}
+
+.booking-summary h3 {
+  margin-top: 0.35rem;
+  font-size: 1.6rem;
+}
+
+.summary-plants {
+  margin: 0.5rem 0 1.2rem;
+  font-size: 0.82rem;
+  color: var(--olive);
+}
+
+.summary-dl {
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.summary-dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+
+.summary-dl dt {
+  color: var(--ink-muted);
+}
+
+.summary-dl dd {
+  margin: 0;
+  font-weight: 500;
+  text-align: right;
+}
+
+.summary-price {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 500;
+  color: var(--olive);
+}
+
+.summary-note {
+  margin: 1.25rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.conf-ref-box {
+  margin: 1.2rem 0;
+  padding: 0.9rem 1rem;
+  background: var(--bg-stone);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.conf-ref-box span {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.conf-ref-box strong {
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: var(--olive);
+}
+
+.confirmation-view .btn {
+  margin-top: 1.25rem;
+}
+
+/* Philosophy & Herbarium */
+.section-philosophy {
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  padding-bottom: 2.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.pillar h3 {
+  font-size: 1.5rem;
+  color: var(--olive);
+}
+
+.pillar p {
+  margin: 0.65rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.herbarium {
+  margin-top: 2.5rem;
+}
+
+.herbarium-title {
+  margin: 0 0 1.25rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--clay-dark);
+}
+
+.herbarium-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.herb-item {
+  padding: 1.25rem;
+  background: var(--bg-stone);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.herb-item strong {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.herb-item span {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+/* Reviews */
+.section-reviews {
+  background: var(--bg-stone);
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.reviews-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 2.3rem;
+}
+
+.rating-box {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.rating-box strong {
+  font-family: var(--font-serif);
+  font-size: 2.35rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.rating-box strong span {
+  font-size: 1.1rem;
+  color: var(--ink-muted);
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+  color: var(--clay-dark);
+}
+
+.rating-box > div > span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.79rem;
+  color: var(--ink-muted);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.review-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.review-quote {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.review-card footer {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.review-card footer strong {
+  font-size: 0.88rem;
+}
+
+.review-card footer span {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* Salon & Hours */
+.section-salon {
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+}
+
+.salon-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.salon-address {
+  margin: 1.2rem 0 0;
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+}
+
+.salon-address strong {
+  color: var(--ink);
+}
+
+.access-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.4rem 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.access-list li {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.access-list strong {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--clay-dark);
+}
+
+.access-list span {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.hours-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.hours-list {
+  margin: 1rem 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.hours-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.hours-list dt {
+  font-weight: 500;
+}
+
+.hours-list dd {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.hours-note {
+  margin: 1.15rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+/* Footer */
+.site-footer {
+  background: var(--olive);
+  color: var(--bg-linen);
+  padding: 2.5rem 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.footer-brand {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+}
+
+.footer-meta {
+  margin: 0.25rem 0 0;
+  font-size: 0.81rem;
+  color: rgba(251, 249, 245, 0.76);
+}
+
+.footer-right {
+  text-align: right;
+}
+
+/* Floating Hub Return Button */
+.hub-back-btn {
+  position: fixed;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1rem;
+  background: rgba(70, 89, 73, 0.94);
+  color: #FBF9F5;
+  border: 1px solid rgba(251, 249, 245, 0.25);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  box-shadow: 0 6px 20px rgba(30, 33, 30, 0.18);
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.hub-back-btn:hover {
+  background: var(--clay-dark);
+  transform: translateY(-1px);
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .hero-grid,
+  .section-head,
+  .booking-shell,
+  .salon-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pillars-grid,
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .herbarium-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .booking-summary {
+    position: static;
+  }
+
+  .footer-right {
+    text-align: left;
+  }
+}
+
+@media (max-width: 780px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg-linen);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.75rem 1.25rem 1.25rem;
+    display: none;
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .site-nav a {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .site-nav .nav-cta {
+    margin-top: 0.75rem;
+    text-align: center;
+    border-bottom: none;
+  }
+
+  .hero-notes,
+  .stylist-grid,
+  .field-row,
+  .herbarium-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .day-picker {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ritual-row {
+    grid-template-columns: 1fr;
+  }
+
+  .ritual-aside {
+    justify-content: space-between;
+  }
+
+  .ritual-pricing {
+    text-align: left;
+  }
+}

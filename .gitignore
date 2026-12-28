@@ -1,0 +1,5 @@
+# Données internes de prospection & scripts locaux (ne pas exposer publiquement)
+prospection/
+deploy.sh
+HEBERGEMENT_GRATUIT.md
+.DS_Store
