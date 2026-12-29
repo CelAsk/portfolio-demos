@@ -1,0 +1,1197 @@
+/* ==========================================================================
+   CARMINE DESIGN FEST 2027 — Faithful Squarespace Fluid Engine Reproduction
+   Fonts: Manrope (Headings & Body) · Anonymous Pro (Meta)
+   Exact Palette:
+   --cream:    #E7E4D6 (Warm Cream)
+   --charcoal: #2B2C29 (Deep Warm Charcoal)
+   --lime:     #ECF250 (Chartreuse / Acid Lime)
+   --pink:     #E7A6D4 (Orchid Pink)
+   --olive:    #665E30 (Olive Moss)
+   ========================================================================== */
+
+:root {
+  --cream: #E7E4D6;
+  --charcoal: #2B2C29;
+  --lime: #ECF250;
+  --pink: #E7A6D4;
+  --olive: #665E30;
+  --font-main: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-meta: 'Anonymous Pro', monospace;
+  --gutter: 4vw;
+  --max-width: 1400px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background: var(--cream);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--font-main);
+  font-weight: 400;
+  line-height: 1.25;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 9999;
+  background: var(--charcoal);
+  color: var(--cream);
+  padding: 10px 16px;
+  border-radius: 9999px;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Floating Return to Hub (?from=hub only) */
+.hub-return {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--charcoal);
+  color: var(--cream);
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  transition: opacity 0.14s linear;
+}
+.hub-return:hover {
+  opacity: 0.85;
+}
+.hub-return[hidden] {
+  display: none !important;
+}
+
+/* Subtle Scroll Reveal */
+.cm-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1), transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.cm-reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .cm-marquee-track {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   HEADER (88px · Transparent over Cream · Nav Right · Tote Cart · Pill CTA)
+   ========================================================================== */
+.site-header {
+  position: relative;
+  z-index: 50;
+  height: 88px;
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+}
+
+.header-inner {
+  width: 100%;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.site-title {
+  font-size: 24.4px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--charcoal);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-link {
+  font-size: 17px;
+  color: var(--charcoal);
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid transparent;
+  transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+.nav-link:hover {
+  opacity: 0.72;
+}
+.nav-link.is-active {
+  border-bottom-color: var(--charcoal);
+}
+
+.header-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  padding: 4px;
+  color: var(--charcoal);
+  font-size: 17px;
+  cursor: pointer;
+  transition: opacity 0.12s linear;
+}
+.header-cart-btn:hover {
+  opacity: 0.7;
+}
+
+.tote-icon {
+  width: 22px;
+  height: 24px;
+  display: block;
+}
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--charcoal);
+  color: var(--cream);
+  border: 0;
+  border-radius: 9999px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity 0.1s linear;
+}
+.btn-pill:hover {
+  opacity: 0.8;
+}
+
+.btn-pill--sm {
+  height: 56px;
+  padding: 0 28px;
+  font-size: 17.5px;
+}
+
+.btn-pill--ticket {
+  flex: 1;
+  height: 54px;
+  padding: 0 28px;
+  font-size: 16.5px;
+}
+
+.btn-pill--full {
+  width: 100%;
+  height: 54px;
+  font-size: 17px;
+}
+
+.mobile-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  width: 38px;
+  height: 38px;
+  background: none;
+  border: 0;
+  padding: 4px;
+  cursor: pointer;
+}
+.mobile-burger span {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: var(--charcoal);
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: var(--cream);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.mobile-menu.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.mobile-menu-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  font-size: 32px;
+}
+
+/* ==========================================================================
+   SECTION 1 — HERO (Giant Centered Manrope Display + 3 Overlapping SVG Badges)
+   ========================================================================== */
+.sec-hero {
+  background: var(--cream);
+  padding: 58px var(--gutter) 86px;
+  overflow: hidden;
+}
+
+.hero-stage {
+  position: relative;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  min-height: clamp(360px, 41vw, 575px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-display {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(58px, 11.6vw, 167.2px);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  color: var(--charcoal);
+}
+
+.hero-dates {
+  position: absolute;
+  z-index: 2;
+  right: 8.5%;
+  bottom: 24%;
+  margin: 0;
+  font-size: clamp(16px, 1.8vw, 26px);
+  line-height: 1.22;
+  color: var(--charcoal);
+}
+
+/* Exact Overlapping Geometric SVG Shape Badges */
+.hero-badge {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-badge:hover {
+  transform: scale(1.045);
+}
+
+.badge-shape {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.badge-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(11px, 1.08vw, 15.5px);
+  line-height: 1.38;
+  letter-spacing: 0.01em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  padding: 10px;
+}
+
+.badge-label--dark {
+  color: var(--charcoal);
+}
+.badge-label--light {
+  color: var(--cream);
+}
+
+/* 1. Top-Right Tilted Chartreuse Ellipse */
+.hero-badge--ellipse {
+  z-index: 5;
+  top: -1%;
+  right: 12.5%;
+  width: clamp(150px, 18.8vw, 266px);
+  height: clamp(100px, 12.6vw, 178px);
+}
+
+/* 2. Left Orchid Pink 4-Petal Flower */
+.hero-badge--flower {
+  z-index: 3;
+  left: 5%;
+  bottom: 4%;
+  width: clamp(132px, 15vw, 212px);
+  height: clamp(132px, 15vw, 212px);
+}
+
+/* 3. Center Olive Moss Parallelogram */
+.hero-badge--para {
+  z-index: 4;
+  left: 38.5%;
+  bottom: 2%;
+  width: clamp(190px, 22.8vw, 322px);
+  height: clamp(88px, 10.5vw, 148px);
+}
+
+/* ==========================================================================
+   SECTION 2 — FULL-BLEED CHARCOAL MARQUEE (#2B2C29 bg · #ECF250 text)
+   ========================================================================== */
+.sec-marquee {
+  background: var(--charcoal);
+  color: var(--lime);
+  height: 107px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.cm-marquee-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.cm-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: cm-marquee-left 28s linear infinite;
+  will-change: transform;
+}
+
+.cm-marquee-wrap[data-pause-hover="true"]:hover .cm-marquee-track {
+  animation-play-state: paused;
+}
+
+.cm-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+  padding-right: 0.55em;
+  font-size: clamp(36px, 4.1vw, 58px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.cm-asterisk {
+  font-size: 0.85em;
+  line-height: 1;
+}
+
+@keyframes cm-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ==========================================================================
+   SECTIONS 3, 6, 8 — FULL-BLEED 50/50 STICKY SPLIT SECTIONS
+   ========================================================================== */
+.sec-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: clamp(540px, 54vw, 782px);
+}
+
+.sec-split--cream {
+  background: var(--cream);
+  color: var(--charcoal);
+}
+
+.sec-split--olive {
+  background: var(--olive);
+  color: var(--cream);
+}
+
+.sec-split--pink {
+  background: var(--pink);
+  color: var(--charcoal);
+}
+
+.split-media {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.split-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.split-copy-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(40px, 4.5vw, 68px) clamp(28px, 4.5vw, 68px);
+}
+
+.split-sticky {
+  position: sticky;
+  bottom: 52px;
+  max-width: 580px;
+}
+
+.lead-copy {
+  margin: 0 0 28px;
+  font-size: clamp(20px, 1.82vw, 26px);
+  font-weight: 400;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+}
+.lead-copy:last-child {
+  margin-bottom: 0;
+}
+.lead-copy--bold {
+  font-weight: 700;
+}
+.lead-copy--cream {
+  color: var(--cream);
+}
+
+/* Animated Orchid Pink Marker Highlight (TextShape-node sweep) */
+.pink-highlight {
+  background-image: linear-gradient(var(--pink), var(--pink));
+  background-repeat: no-repeat;
+  background-position: 0 84%;
+  background-size: 0% 0.88em;
+  padding: 0 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+.pink-highlight.is-highlighted {
+  background-size: 100% 0.88em;
+}
+
+/* ==========================================================================
+   SECTION 4 — FULL-BLEED DATE & VENUE STATEMENT (#2B2C29 bg · #ECF250 text)
+   ========================================================================== */
+.sec-dates {
+  background: var(--charcoal);
+  color: var(--lime);
+  padding: clamp(68px, 7.5vw, 110px) var(--gutter) clamp(76px, 8.5vw, 124px);
+}
+
+.dates-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.dates-h1 {
+  margin: 0;
+  font-size: clamp(48px, 11.5vw, 167.2px);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+}
+
+.dates-h2 {
+  margin: 8px 0 0;
+  font-size: clamp(34px, 6.9vw, 100px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.dates-dash {
+  margin: 22px 0;
+  font-size: clamp(48px, 11.5vw, 167.2px);
+  font-weight: 400;
+  line-height: 0.65;
+}
+
+/* ==========================================================================
+   SECTION 5 — #register TICKETS (#E7E4D6 bg · Pink & Chartreuse Cards)
+   ========================================================================== */
+.sec-register {
+  background: var(--cream);
+  color: var(--charcoal);
+  padding: clamp(68px, 6.5vw, 96px) var(--gutter) clamp(80px, 7.5vw, 116px);
+}
+
+.register-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.section-h2 {
+  margin: 0 0 46px;
+  font-size: clamp(44px, 6.9vw, 100px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--charcoal);
+}
+
+.tickets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.ticket-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 424px;
+  padding: clamp(32px, 3.8vw, 54px) clamp(28px, 3.8vw, 56px);
+  color: var(--charcoal);
+}
+
+.ticket-card--pink {
+  background: var(--pink);
+}
+
+.ticket-card--lime {
+  background: var(--lime);
+}
+
+.ticket-title {
+  margin: 0 0 12px;
+  font-size: clamp(24px, 2.3vw, 33px);
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+.ticket-price {
+  margin: 0 0 18px;
+  font-size: 17.5px;
+  line-height: 1.25;
+}
+
+.ticket-desc {
+  margin: 0 0 32px;
+  font-size: 16.5px;
+  line-height: 1.38;
+  max-width: 520px;
+}
+
+.ticket-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+}
+
+/* Pill Quantity Stepper */
+.pill-stepper {
+  display: grid;
+  grid-template-columns: 44px 48px 44px;
+  align-items: center;
+  height: 54px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.pill-stepper--on-pink {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.pill-stepper--on-lime {
+  background: var(--pink);
+}
+
+.pill-step-btn {
+  height: 100%;
+  background: transparent;
+  border: 0;
+  color: var(--charcoal);
+  font-size: 20px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.12s linear;
+}
+.pill-step-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.pill-step-val {
+  text-align: center;
+  font-size: 17px;
+  user-select: none;
+}
+
+/* ==========================================================================
+   SECTION 7 — SPEAKER LINEUP STATEMENT (#E7E4D6 bg · Giant 100px Text)
+   ========================================================================== */
+.sec-lineup {
+  background: var(--cream);
+  color: var(--charcoal);
+  padding: clamp(76px, 8vw, 128px) var(--gutter);
+}
+
+.lineup-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.lineup-statement {
+  margin: 0;
+  font-size: clamp(36px, 6.9vw, 100px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.024em;
+  color: var(--charcoal);
+}
+
+/* ==========================================================================
+   SECTION 9 — FOOTER (Giant Underlined Inscrivez-vous ✱ + 3 Pill Buttons)
+   ========================================================================== */
+.site-footer {
+  background: var(--cream);
+  color: var(--charcoal);
+  padding: clamp(64px, 6vw, 96px) var(--gutter) 44px;
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.footer-giant-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-bottom: 18px;
+  border-bottom: 1.5px solid var(--charcoal);
+  font-size: clamp(46px, 12vw, 176px);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.028em;
+  color: var(--charcoal);
+  transition: opacity 0.14s linear;
+}
+.footer-giant-link:hover {
+  opacity: 0.78;
+}
+
+.footer-asterisk {
+  font-size: 0.88em;
+  line-height: 1;
+}
+
+.footer-pills {
+  margin-top: clamp(40px, 5vw, 76px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.footer-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(72px, 7.6vw, 108px);
+  border-radius: 9999px;
+  background: var(--charcoal);
+  color: var(--cream);
+  font-size: 19px;
+  transition: opacity 0.1s linear;
+}
+.footer-pill:hover {
+  opacity: 0.8;
+}
+
+.footer-credit {
+  margin: 48px 0 0;
+  text-align: center;
+  font-size: 15.5px;
+  color: var(--charcoal);
+}
+
+/* ==========================================================================
+   SUBPAGES — SPEAKERS & SCHEDULE
+   ========================================================================== */
+.subpage-main {
+  background: var(--cream);
+  padding-top: 24px;
+}
+
+.subpage-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.subpage-h1 {
+  margin: 0 0 64px;
+  max-width: 1080px;
+  font-size: clamp(34px, 4.4vw, 64px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.subpage-label {
+  margin: 0 0 36px;
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.featured-speakers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-bottom: 104px;
+}
+
+.speaker-shape-box {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.speaker-shape-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.speaker-shape--para {
+  clip-path: url(#clip-parallelogram);
+}
+.speaker-shape--cloud {
+  clip-path: url(#clip-cloud);
+}
+.speaker-shape--oval {
+  clip-path: url(#clip-oval);
+}
+
+.featured-speaker-name {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.featured-speaker-role {
+  margin: 0;
+  font-size: 16px;
+  opacity: 0.78;
+}
+
+.all-speakers-section {
+  padding-bottom: 48px;
+}
+
+.directory-list {
+  border-top: 1px solid var(--charcoal);
+}
+
+.directory-row {
+  display: grid;
+  grid-template-columns: 112px 1fr auto;
+  align-items: center;
+  gap: 32px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--charcoal);
+}
+
+.directory-avatar {
+  width: 104px;
+  height: 104px;
+  overflow: hidden;
+}
+.directory-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.directory-name {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 2.6vw, 38px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.directory-role {
+  margin: 0;
+  font-size: 16.5px;
+}
+
+.directory-links {
+  display: flex;
+  gap: 22px;
+  font-size: 16px;
+}
+.directory-links a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.directory-links a:hover {
+  opacity: 0.65;
+}
+
+/* Schedule Day Marquee */
+.day-marquee-band {
+  padding: 34px 0 42px;
+  overflow: hidden;
+  background: var(--cream);
+  color: var(--charcoal);
+}
+
+.cm-marquee-track--day {
+  animation-duration: 24s;
+}
+
+.day-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36em;
+  padding-right: 0.45em;
+  font-size: clamp(44px, 6.2vw, 90px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.schedule-list-section {
+  padding-bottom: 64px;
+}
+
+.schedule-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr) 152px;
+  align-items: center;
+  gap: 28px;
+  padding: 28px 0;
+  border-top: 1px solid var(--charcoal);
+}
+.schedule-row:last-child {
+  border-bottom: 1px solid var(--charcoal);
+}
+
+.schedule-meta {
+  margin: 0 0 22px;
+  font-size: 15.5px;
+  color: var(--charcoal);
+}
+
+.schedule-title {
+  margin: 0;
+  font-size: clamp(28px, 3.4vw, 50px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+}
+
+.schedule-speaker-name {
+  margin: 0 0 4px;
+  font-size: 16.5px;
+  font-weight: 700;
+}
+
+.schedule-speaker-role {
+  margin: 0;
+  font-size: 16px;
+}
+
+.schedule-thumb {
+  width: 148px;
+  height: 148px;
+  overflow: hidden;
+  justify-self: end;
+}
+.schedule-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+/* ==========================================================================
+   CART DRAWER & TOAST
+   ========================================================================== */
+.cart-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 980;
+  background: rgba(43, 44, 41, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 990;
+  width: min(440px, 100vw);
+  background: var(--cream);
+  color: var(--charcoal);
+  border-left: 1px solid rgba(43, 44, 41, 0.2);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cart-drawer.is-open {
+  transform: translateX(0);
+}
+
+.cart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 28px 20px;
+  border-bottom: 1px solid rgba(43, 44, 41, 0.2);
+}
+
+.cart-heading {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.cart-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 1px solid var(--charcoal);
+  background: transparent;
+  color: var(--charcoal);
+  font-size: 16px;
+  cursor: pointer;
+}
+.cart-close:hover {
+  background: var(--charcoal);
+  color: var(--cream);
+}
+
+.cart-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 28px;
+}
+
+.cart-empty {
+  font-size: 16px;
+  opacity: 0.72;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(43, 44, 41, 0.18);
+}
+
+.cart-item-title {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.cart-item-meta {
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+.cart-item-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.cart-item-price {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.cart-remove-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 13px;
+  text-decoration: underline;
+  color: var(--charcoal);
+  cursor: pointer;
+}
+
+.cart-foot {
+  padding: 22px 28px 28px;
+  border-top: 1px solid rgba(43, 44, 41, 0.2);
+}
+
+.cart-subtotal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 18px;
+  font-size: 18px;
+}
+
+.cart-confirm-msg {
+  margin: 14px 0 0;
+  padding: 14px 16px;
+  background: var(--lime);
+  color: var(--charcoal);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.cm-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 960;
+  background: var(--charcoal);
+  color: var(--lime);
+  padding: 13px 22px;
+  border-radius: 9999px;
+  font-size: 14px;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+.cm-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 960px) {
+  .tickets-grid,
+  .featured-speakers-grid {
+    grid-template-columns: 1fr;
+  }
+  .sec-split {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .split-media {
+    aspect-ratio: 4 / 3;
+  }
+  .split-sticky {
+    position: static;
+  }
+  .schedule-row {
+    grid-template-columns: 1fr auto;
+  }
+  .schedule-speaker-col {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+  .schedule-thumb {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-nav {
+    display: none;
+  }
+  .mobile-burger {
+    display: flex;
+  }
+  .hero-stage {
+    min-height: 440px;
+    padding: 40px 0 110px;
+  }
+  .hero-dates {
+    position: static;
+    margin-top: 20px;
+    text-align: center;
+  }
+  .hero-badge--ellipse {
+    top: -6px;
+    right: 0;
+  }
+  .hero-badge--flower {
+    left: 0;
+    bottom: 0;
+  }
+  .hero-badge--para {
+    left: auto;
+    right: 0;
+    bottom: 8px;
+  }
+  .ticket-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pill-stepper {
+    width: 100%;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .footer-pills {
+    grid-template-columns: 1fr;
+  }
+  .directory-row {
+    grid-template-columns: 76px 1fr;
+  }
+  .directory-avatar {
+    width: 72px;
+    height: 72px;
+  }
+  .directory-links {
+    grid-column: 1 / -1;
+  }
+}

@@ -377,6 +377,8 @@ body {
 
 .demo-meta {
   font-size: 0.82rem;
+  line-height: 1.35;
+  min-height: 2.7em;
   color: var(--ink-muted);
   margin-bottom: 6px;
 }

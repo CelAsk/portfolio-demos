@@ -45,6 +45,45 @@ const NICHES = [
           'Portraits N&B en quinconce avec index verticaux pivotés à 90°',
           'Configurateur de pass (Dirigeant / Équipe / Presse) + QR SVG & .ics'
         ]
+      },
+      {
+        title: 'SINGULARITY — Festival & Horizon',
+        meta: 'Festival Tech & Musique · Brutalisme N&B · Marquees masqués',
+        tag: 'Marquee 3D + Billetterie live',
+        path: 'seminaires/singularity/index.html',
+        img: 'assets/img/n1_singularity_hero.jpg',
+        summary: 'Direction monochrome radicale à typographie ultra-condensée, montagne détourée au-dessus d’un marquee géant, collage cosmique et billetterie 4 niveaux.',
+        features: [
+          'Héro à marquee géant fondu sur les bords masqué par un sommet alpin détouré',
+          'Collage éditorial 24 colonnes à parallaxe subtile et coordonnées circulaires',
+          'Grille de 4 pass sans gouttière, prévente merchandising et tiroir panier live'
+        ]
+      },
+      {
+        title: 'Carmine Design Fest 2027',
+        meta: 'Festival Design & Art · Brooklyn · Crème, Chartreuse & Rose',
+        tag: 'Multi-pages + Masques SVG',
+        path: 'seminaires/carmine/index.html',
+        img: 'assets/img/n1_carmine_hero.jpg',
+        summary: 'Identité graphique audacieuse en Manrope à badges SVG superposés, bandeaux défilants, sections split sticky et sous-pages Conférenciers & Programme.',
+        features: [
+          'Héro à 3 formes géométriques SVG cliquables + surlignage rose animé au scroll',
+          'Cartes billetterie bicolores (Rose Orchidée & Chartreuse) reliées au panier',
+          'Sous-pages complètes Conférenciers (portraits masqués SVG) et Programme 2 jours'
+        ]
+      },
+      {
+        title: 'Wycoff — Célébration & RSVP',
+        meta: 'Soirée privée & remise de diplôme · Lavande & Archivo Black',
+        tag: 'Découpe vague SVG + RSVP dédié',
+        path: 'seminaires/wycoff/index.html',
+        img: 'assets/img/n1_wycoff_hero.jpg',
+        summary: 'Invitation événementielle joyeuse à typographie monumentale Archivo Black, découpe vague SVG plein écran, grille 4:5 alternée et formulaire RSVP dédié.',
+        features: [
+          'Héro festif plein cadre découpé par une onde SVG exacte et bouton pêche inversé',
+          'Mise en page éditoriale alternée 4:5 et composition diagonale géante RS / VP',
+          'Page RSVP dédiée à champs soulignés minimalistes avec validation interactive'
+        ]
       }
     ]
   },
@@ -338,7 +377,7 @@ function render() {
       ${!isClientView ? `
         <div class="niche-header">
           <div>
-            <div class="niche-index">${niche.number} / 05 — 3 démonstrations interactives</div>
+            <div class="niche-index">${niche.number} / 05 — ${niche.demos.length} démonstrations interactives</div>
             <h2>${niche.title}</h2>
             <p class="niche-desc">${niche.description}</p>
             <div class="niche-roi"><strong>Argument ROI :</strong> ${niche.roi}</div>

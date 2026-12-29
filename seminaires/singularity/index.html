@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SINGULARITY — Trois jours à l’horizon des événements</title>
+  <meta name="description" content="Trois jours à l’horizon des événements, sans début ni fin. Musique, gastronomie et progrès technologiques irréversibles.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#le-lieu">Aller au contenu principal</a>
+
+  <!-- Discreet Return to Portfolio Hub (?from=hub only) -->
+  <a id="hub-return" class="hub-return" href="../../index.html?niche=seminaires" hidden aria-label="Retour au portfolio Séminaires">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M10.5 3.5L6 8L10.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+    </svg>
+    <span>Retour Hub</span>
+  </a>
+
+  <!-- Header (Branding Center · Full Width · Black Transparent Theme) -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <div class="header-left" aria-hidden="true"></div>
+
+      <a href="#top" class="site-title" id="site-title">SINGULARITY</a>
+
+      <div class="header-actions">
+        <button type="button" class="header-cart-btn" id="open-cart-btn" aria-label="Ouvrir le panier" aria-controls="cart-drawer" aria-expanded="false">
+          PANIER (<span id="cart-count">0</span>)
+        </button>
+        <a href="#passes" class="header-cta-btn">ACHETER DES PASS</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SECTION 1 — HERO (Black Theme · Giant Masked Marquee behind Mountain Peak Cutout) -->
+    <section class="sec-hero" id="hero">
+      <div class="hero-space-glow" aria-hidden="true"></div>
+
+      <div class="hero-intro-wrap">
+        <p class="hero-intro">
+          Trois jours à l’horizon des événements, sans début ni fin. Avec de la musique, de la nourriture et des progrès technologiques irréversibles.
+        </p>
+      </div>
+
+      <!-- Giant Marquee Layer (z-index: 1, edge-faded mask, behind mountain peak) -->
+      <div class="hero-marquee-stage" aria-label="SINGULARITY">
+        <h1 class="sr-only">SINGULARITY</h1>
+        <div class="marquee-mask" aria-hidden="true">
+          <div class="marquee-track marquee-track--hero" data-speed="0.5">
+            <span class="marquee-hero-item">SINGULARITY</span>
+            <span class="marquee-hero-item">SINGULARITY</span>
+            <span class="marquee-hero-item">SINGULARITY</span>
+            <span class="marquee-hero-item">SINGULARITY</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Foreground Alpine Mountain Cutout (z-index: 2, overlaps giant marquee with subtle scroll parallax) -->
+      <div class="hero-mountain-layer" id="hero-mountain">
+        <img
+          src="img/mountain-cutout.png"
+          alt="Montagne enneigée en noir et blanc"
+          class="hero-mountain-img"
+          decoding="async"
+        >
+      </div>
+    </section>
+
+    <!-- SECTION 2 — LE LIEU (Dark Charcoal #1B1B1B · 24-Col Overlapping Collage + Coordinates Circle) -->
+    <section class="sec-venue" id="le-lieu">
+      <div class="fe-venue-grid">
+        <h2 class="sec-heading sec-heading--light venue-title preFade" data-delay="150">LE LIEU</h2>
+
+        <div class="venue-copy preFade" data-delay="162.5">
+          <p>Singularity existe à l’horizon des événements, là où même un simple grain de sable entre dans une boucle fermée de création.</p>
+          <p>L’endroit idéal pour vibrer au discours vivant de tout ce qui est passé, présent et futur.</p>
+        </div>
+
+        <!-- Razor-sharp 1px horizontal line crossing from text over the nebula photo -->
+        <div class="venue-rule preFade" data-delay="175" aria-hidden="true"></div>
+
+        <!-- Collage Layer 1 (z:6) — Deep Space Nebula -->
+        <figure class="venue-photo venue-photo--space preFade" data-delay="187.5" data-parallax="0.06">
+          <img src="img/space.jpg" alt="Image de l’espace et nébuleuse en noir et blanc" loading="lazy">
+        </figure>
+
+        <!-- Collage Layer 2 (z:2) — Desert Granite Boulders -->
+        <figure class="venue-photo venue-photo--rocks preFade" data-delay="200" data-parallax="-0.04">
+          <img src="img/rocks.jpg" alt="Rochers dans un paysage désertique en noir et blanc" loading="lazy">
+        </figure>
+
+        <!-- Collage Layer 3 (z:8) — Cracked Desert Horizon Overlapping Both -->
+        <figure class="venue-photo venue-photo--desert preFade" data-delay="212.5" data-parallax="0.09">
+          <img src="img/desert.jpg" alt="Paysage désertique craquelé en noir et blanc" loading="lazy">
+        </figure>
+
+        <!-- Collage Layer 4 (z:3 & z:4) — Thin White Circle + Coordinates -->
+        <div class="venue-coords-wrap preFade" data-delay="225">
+          <svg class="venue-circle-svg" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+            <circle cx="180" cy="180" r="178.5" stroke="#FFFFFF" stroke-width="1"/>
+          </svg>
+          <h4 class="venue-coords">
+            40° 43’ 46.6392" N<br>
+            74° 0’ 30.1572" MER.
+          </h4>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 — PASS D'INSCRIPTION (White #FFFFFF · 4 Zero-Gap 1px Bordered Cards) -->
+    <section class="sec-passes" id="passes">
+      <div class="passes-container">
+        <h2 class="sec-heading sec-heading--dark passes-heading preFade" data-delay="250">PASS D’INSCRIPTION</h2>
+
+        <div class="passes-grid">
+          <!-- Pass 1 -->
+          <article class="pass-card preFade" data-delay="262.5" data-product-id="pass-ga" data-product-name="Entrée générale" data-product-price="199">
+            <div class="pass-card-top">
+              <h3 class="pass-title">ENTRÉE GÉNÉRALE</h3>
+              <p class="pass-price">199,00 €</p>
+              <ul class="pass-perks">
+                <li>1 billet d’entrée générale</li>
+                <li>1 pass de stationnement (parkings F à K)</li>
+                <li>1 bon pour une boisson gratuite</li>
+                <li>1 tente</li>
+                <li>1 tasse commémorative</li>
+                <li>1 bon de réduction App Infinity</li>
+              </ul>
+            </div>
+            <div class="pass-card-controls">
+              <div class="qty-stepper qty-stepper--light" role="group" aria-label="Quantité Entrée générale">
+                <button type="button" class="qty-btn qty-dec" aria-label="Diminuer la quantité" disabled>−</button>
+                <span class="qty-val" aria-live="polite">1</span>
+                <button type="button" class="qty-btn qty-inc" aria-label="Augmenter la quantité">+</button>
+              </div>
+              <button type="button" class="pass-btn add-to-cart-trigger">S’inscrire</button>
+            </div>
+          </article>
+
+          <!-- Pass 2 -->
+          <article class="pass-card preFade" data-delay="287.5" data-product-id="pass-ga-plus" data-product-name="Entrée générale +" data-product-price="299">
+            <div class="pass-card-top">
+              <h3 class="pass-title">ENTRÉE GÉNÉRALE<br>+</h3>
+              <p class="pass-price">299,00 €</p>
+              <ul class="pass-perks">
+                <li>1 billet d’entrée générale</li>
+                <li>1 pass de stationnement (parkings A à E)</li>
+                <li>2 bons pour des boissons gratuites</li>
+                <li>1 tente + sacs de couchage</li>
+                <li>1 tasse commémorative</li>
+                <li>1 bon de réduction App Infinity</li>
+              </ul>
+            </div>
+            <div class="pass-card-controls">
+              <div class="qty-stepper qty-stepper--light" role="group" aria-label="Quantité Entrée générale +">
+                <button type="button" class="qty-btn qty-dec" aria-label="Diminuer la quantité" disabled>−</button>
+                <span class="qty-val" aria-live="polite">1</span>
+                <button type="button" class="qty-btn qty-inc" aria-label="Augmenter la quantité">+</button>
+              </div>
+              <button type="button" class="pass-btn add-to-cart-trigger">S’inscrire</button>
+            </div>
+          </article>
+
+          <!-- Pass 3 -->
+          <article class="pass-card preFade" data-delay="312.5" data-product-id="pass-vip" data-product-name="Le VIP Continuum" data-product-price="499">
+            <div class="pass-card-top">
+              <h3 class="pass-title">LE VIP<br>CONTINUUM</h3>
+              <p class="pass-price">499,00 €</p>
+              <ul class="pass-perks">
+                <li>1 billet VIP</li>
+                <li>1 pass de stationnement (parkings VIP)</li>
+                <li>2 bons pour des boissons gratuites</li>
+                <li>1 tente + matelas gonflable</li>
+                <li>1 tasse commémorative</li>
+                <li>2 bons de réduction App Infinity</li>
+              </ul>
+            </div>
+            <div class="pass-card-controls">
+              <div class="qty-stepper qty-stepper--light" role="group" aria-label="Quantité Le VIP Continuum">
+                <button type="button" class="qty-btn qty-dec" aria-label="Diminuer la quantité" disabled>−</button>
+                <span class="qty-val" aria-live="polite">1</span>
+                <button type="button" class="qty-btn qty-inc" aria-label="Augmenter la quantité">+</button>
+              </div>
+              <button type="button" class="pass-btn add-to-cart-trigger">S’inscrire</button>
+            </div>
+          </article>
+
+          <!-- Pass 4 -->
+          <article class="pass-card preFade" data-delay="337.5" data-product-id="pass-vip-plus" data-product-name="Le VIP Continuum +" data-product-price="599">
+            <div class="pass-card-top">
+              <h3 class="pass-title">LE VIP<br>CONTINUUM +</h3>
+              <p class="pass-price">599,00 €</p>
+              <ul class="pass-perks">
+                <li>1 billet VIP</li>
+                <li>1 pass de stationnement (parkings VIP)</li>
+                <li>3 bons pour un Happy Hour gratuit</li>
+                <li>1 villa</li>
+                <li>1 tasse commémorative</li>
+                <li>1 faisceau de lumière infinie</li>
+              </ul>
+            </div>
+            <div class="pass-card-controls">
+              <div class="qty-stepper qty-stepper--light" role="group" aria-label="Quantité Le VIP Continuum +">
+                <button type="button" class="qty-btn qty-dec" aria-label="Diminuer la quantité" disabled>−</button>
+                <span class="qty-val" aria-live="polite">1</span>
+                <button type="button" class="qty-btn qty-inc" aria-label="Augmenter la quantité">+</button>
+              </div>
+              <button type="button" class="pass-btn add-to-cart-trigger">S’inscrire</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 — VOIR LA PRÉVENTE (Black #000000 · T-Shirt Product Block) -->
+    <section class="sec-presale" id="prevente">
+      <div class="presale-grid">
+        <div class="presale-left">
+          <h2 class="sec-heading sec-heading--light presale-heading preFade" data-delay="462.5">VOIR LA PRÉVENTE</h2>
+
+          <div class="tshirt-block preFade" data-delay="487.5" data-product-id="merch-tshirt" data-product-name="T-shirt Singularity" data-product-price="77.77">
+            <h3 class="tshirt-title">T-SHIRT</h3>
+            <p class="tshirt-price">77,77 €</p>
+
+            <label for="tshirt-size" class="tshirt-label">Taille:</label>
+            <div class="select-wrap">
+              <select id="tshirt-size" class="tshirt-select" aria-label="Sélectionner Taille">
+                <option value="">Sélectionner Taille</option>
+                <option value="XS">XS</option>
+                <option value="Petit">Petit</option>
+                <option value="Moyen">Moyen</option>
+                <option value="Grand">Grand</option>
+                <option value="XL">XL</option>
+              </select>
+              <svg class="select-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 5.5L8 10.5L13 5.5" stroke="#FFFFFF" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <p class="size-error" id="size-error" role="alert" hidden>Veuillez sélectionner une taille avant d’ajouter au panier.</p>
+
+            <div class="tshirt-actions">
+              <div class="qty-stepper qty-stepper--dark" role="group" aria-label="Quantité T-shirt">
+                <button type="button" class="qty-btn qty-dec" aria-label="Diminuer la quantité" disabled>−</button>
+                <span class="qty-val" aria-live="polite">1</span>
+                <button type="button" class="qty-btn qty-inc" aria-label="Augmenter la quantité">+</button>
+              </div>
+              <button type="button" class="tshirt-cart-btn" id="tshirt-add-btn">AJOUTER AU PANIER</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="presale-right preFade" data-delay="500">
+          <figure class="tshirt-visual">
+            <img src="img/tshirt.jpg" alt="T-shirt blanc Singularity avec cercle noir texturé" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 — FULL-BLEED BOTTOM CTA MARQUEE (White #FFFFFF · S'INSCRIRE ☽☾) -->
+    <section class="sec-cta-marquee" aria-label="S’inscrire aux pass">
+      <a href="#passes" class="cta-marquee-link preFade" data-delay="525" aria-label="S’inscrire — Aller aux pass">
+        <div class="marquee-mask marquee-mask--cta" aria-hidden="true">
+          <div class="marquee-track marquee-track--cta" data-speed="1">
+            <span class="marquee-cta-group">
+              <span class="marquee-cta-word">S’INSCRIRE</span>
+              <span class="marquee-moons">
+                <svg viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18 18C68 18 102 54 102 100C102 146 68 182 18 182C54 170 78 138 78 100C78 62 54 30 18 18Z" stroke="#000000" stroke-width="5.5" fill="none"/>
+                  <path d="M202 18C152 18 118 54 118 100C118 146 152 182 202 182C166 170 142 138 142 100C142 62 166 30 202 18Z" stroke="#000000" stroke-width="5.5" fill="none"/>
+                </svg>
+              </span>
+            </span>
+            <span class="marquee-cta-group">
+              <span class="marquee-cta-word">S’INSCRIRE</span>
+              <span class="marquee-moons">
+                <svg viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18 18C68 18 102 54 102 100C102 146 68 182 18 182C54 170 78 138 78 100C78 62 54 30 18 18Z" stroke="#000000" stroke-width="5.5" fill="none"/>
+                  <path d="M202 18C152 18 118 54 118 100C118 146 152 182 202 182C166 170 142 138 142 100C142 62 166 30 202 18Z" stroke="#000000" stroke-width="5.5" fill="none"/>
+                </svg>
+              </span>
+            </span>
+            <span class="marquee-cta-group">
+              <span class="marquee-cta-word">S’INSCRIRE</span>
+              <span class="marquee-moons">
+                <svg viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18 18C68 18 102 54 102 100C102 146 68 182 18 182C54 170 78 138 78 100C78 62 54 30 18 18Z" stroke="#000000" stroke-width="5.5" fill="none"/>
+                  <path d="M202 18C152 18 118 54 118 100C118 146 152 182 202 182C166 170 142 138 142 100C142 62 166 30 202 18Z" stroke="#000000" stroke-width="5.5" fill="none"/>
+                </svg>
+              </span>
+            </span>
+            <span class="marquee-cta-group">
+              <span class="marquee-cta-word">S’INSCRIRE</span>
+              <span class="marquee-moons">
+                <svg viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18 18C68 18 102 54 102 100C102 146 68 182 18 182C54 170 78 138 78 100C78 62 54 30 18 18Z" stroke="#000000" stroke-width="5.5" fill="none"/>
+                  <path d="M202 18C152 18 118 54 118 100C118 146 152 182 202 182C166 170 142 138 142 100C142 62 166 30 202 18Z" stroke="#000000" stroke-width="5.5" fill="none"/>
+                </svg>
+              </span>
+            </span>
+          </div>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <!-- SECTION 6 — FOOTER (Black #000000) -->
+  <footer class="site-footer">
+    <div class="footer-inner preFade" data-delay="550">
+      <p class="footer-left">2023 – Infinity</p>
+      <p class="footer-right">Singularity · Horizon des événements</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Brutalist Cart Drawer -->
+  <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+    <div class="cart-head">
+      <h2 id="cart-drawer-title" class="cart-heading">PANIER</h2>
+      <button type="button" class="cart-close" id="close-cart-btn" aria-label="Fermer le panier">✕</button>
+    </div>
+    <div class="cart-body" id="cart-items-root">
+      <p class="cart-empty">Votre panier est vide.</p>
+    </div>
+    <div class="cart-foot" id="cart-foot" hidden>
+      <div class="cart-subtotal-row">
+        <span>Sous-total</span>
+        <strong id="cart-subtotal">0,00 €</strong>
+      </div>
+      <button type="button" class="cart-checkout-btn" id="cart-checkout-btn">VALIDER LA RÉSERVATION</button>
+      <p class="cart-confirm-msg" id="cart-confirm-msg" hidden></p>
+    </div>
+  </aside>
+
+  <!-- Toast Feedback -->
+  <div class="sg-toast" id="sg-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

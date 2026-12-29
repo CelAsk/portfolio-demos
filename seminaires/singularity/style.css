@@ -1,0 +1,1082 @@
+/* ==========================================================================
+   SINGULARITY — Faithful Fluid Engine Reproduction
+   Display: Big Shoulders Display (ultra-condensed gothic matching Rama Gothic)
+   Body/UI: Space Mono
+   Palette: #000000 (Black) · #1B1B1B (Dark Charcoal) · #FFFFFF (White) · #DCDCDC (Light CTA)
+   ========================================================================== */
+
+:root {
+  --bg-black: #000000;
+  --bg-dark: #1B1B1B;
+  --bg-white: #FFFFFF;
+  --fg-white: #FFFFFF;
+  --fg-black: #000000;
+  --cta-light: #DCDCDC;
+  --font-display: 'Big Shoulders Display', 'Impact', sans-serif;
+  --font-mono: 'Space Mono', 'IBM Plex Mono', 'Courier New', monospace;
+  --gutter: clamp(20px, 3vw, 44px);
+  --max-width: 1500px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background: var(--bg-black);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-black);
+  color: var(--fg-white);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, select {
+  font-family: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 9999;
+  background: #FFFFFF;
+  color: #000000;
+  padding: 10px 16px;
+  font-size: 13px;
+  border: 1px solid #000000;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Floating Return to Hub (?from=hub only) */
+.hub-return {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(0, 0, 0, 0.88);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.hub-return:hover {
+  background: #FFFFFF;
+  color: #000000;
+}
+.hub-return[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   SQUARESPACE GLOBAL STAGGERED FADE-IN SCROLL ANIMATIONS (.preFade -> .fadeIn)
+   Exact: transition-timing-function: ease; transition-duration: 0.9s;
+   ========================================================================== */
+.preFade {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.preFade.fadeIn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preFade {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   HEADER (Transparent over Hero · Center Logo · Right Cart + Outlined CTA)
+   ========================================================================== */
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: 146px;
+  display: flex;
+  align-items: center;
+}
+
+.header-inner {
+  width: 100%;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.site-title {
+  justify-self: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--fg-white);
+}
+
+.header-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.header-cart-btn {
+  background: none;
+  border: 0;
+  padding: 8px 4px;
+  color: var(--fg-white);
+  font-size: 13.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.18s linear;
+}
+.header-cart-btn:hover {
+  opacity: 0.72;
+}
+
+.header-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 196px;
+  height: 60px;
+  padding: 0 26px;
+  border: 1px solid var(--fg-white);
+  background: transparent;
+  color: var(--fg-white);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 0;
+  transition: background-color 0.14s linear, color 0.14s linear;
+}
+.header-cta-btn:hover {
+  background: #DFDFDF;
+  color: #000000;
+}
+
+/* ==========================================================================
+   SECTION 1 — HERO (Black · Giant Masked Marquee Behind Mountain Cutout)
+   ========================================================================== */
+.sec-hero {
+  position: relative;
+  background: var(--bg-black);
+  min-height: 100vh;
+  padding-top: 178px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.hero-space-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 42%, rgba(255, 255, 255, 0.045) 0%, rgba(0, 0, 0, 0) 68%),
+    linear-gradient(180deg, #000000 0%, #050505 70%, #000000 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-intro-wrap {
+  position: relative;
+  z-index: 4;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.hero-intro {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.94);
+  letter-spacing: -0.01em;
+}
+
+/* Marquee Stage */
+.hero-marquee-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-top: 26px;
+  margin-bottom: 18vh;
+  pointer-events: none;
+  user-select: none;
+}
+
+.marquee-mask {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee-track--hero {
+  animation: sg-marquee-left 34s linear infinite;
+}
+
+.marquee-hero-item {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(230px, 38vw, 590px);
+  line-height: 0.86;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  padding-right: 0.28em;
+  white-space: nowrap;
+}
+
+@keyframes sg-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Foreground Mountain Cutout (z-index: 2 OVER giant marquee z-index: 1) */
+.hero-mountain-layer {
+  position: absolute;
+  left: -1%;
+  right: -1%;
+  bottom: -2px;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-mountain-img {
+  width: 102%;
+  max-width: none;
+  height: auto;
+  min-height: 46vh;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+/* ==========================================================================
+   SECTION 2 — LE LIEU (Dark Charcoal #1B1B1B · 24-Column Overlapping Collage)
+   ========================================================================== */
+.sec-venue {
+  position: relative;
+  background: var(--bg-dark);
+  color: var(--fg-white);
+  padding: 108px var(--gutter) 128px;
+  overflow: hidden;
+}
+
+.fe-venue-grid {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  grid-auto-rows: minmax(28px, auto);
+  column-gap: 11px;
+  row-gap: 11px;
+  position: relative;
+}
+
+.sec-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(58px, 6.2vw, 94px);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.sec-heading--light {
+  color: #FFFFFF;
+}
+.sec-heading--dark {
+  color: #000000;
+}
+
+.venue-title {
+  grid-column: 1 / 19;
+  grid-row: 1 / 4;
+  z-index: 2;
+}
+
+.venue-copy {
+  grid-column: 1 / 9;
+  grid-row: 6 / 12;
+  z-index: 5;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.venue-copy p {
+  margin: 0 0 22px;
+}
+.venue-copy p:last-child {
+  margin-bottom: 0;
+}
+
+/* Razor-sharp 1px horizontal line crossing OVER left edge of nebula photo */
+.venue-rule {
+  grid-column: 9 / 17;
+  grid-row: 8 / 9;
+  align-self: center;
+  height: 1px;
+  background: #FFFFFF;
+  z-index: 7;
+}
+
+.venue-photo {
+  margin: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.venue-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.06);
+}
+
+/* Layer 1: Deep Space Nebula (Right, tall portrait, z: 6) */
+.venue-photo--space {
+  grid-column: 14 / 25;
+  grid-row: 5 / 28;
+  z-index: 6;
+  aspect-ratio: 608 / 911;
+}
+
+/* Layer 2: Desert Rocks (Mid-left, z: 2) */
+.venue-photo--rocks {
+  grid-column: 5 / 16;
+  grid-row: 11 / 24;
+  z-index: 2;
+  aspect-ratio: 608 / 510;
+}
+
+/* Layer 3: Cracked Desert Floor overlapping BOTH rocks & nebula (z: 8) */
+.venue-photo--desert {
+  grid-column: 10 / 16;
+  grid-row: 19 / 26;
+  z-index: 8;
+  aspect-ratio: 326 / 270;
+}
+
+/* Layer 4: Thin White Circle Outline + Coordinates (Bottom-left, z: 3/4) */
+.venue-coords-wrap {
+  grid-column: 1 / 8;
+  grid-row: 20 / 29;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  max-width: 350px;
+  width: 100%;
+  z-index: 4;
+}
+
+.venue-circle-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.venue-coords {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.05;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   SECTION 3 — PASS D'INSCRIPTION (White #FFFFFF · 4 Zero-Gap 1px Cards)
+   ========================================================================== */
+.sec-passes {
+  background: var(--bg-white);
+  color: var(--fg-black);
+  padding: 96px var(--gutter) 124px;
+}
+
+.passes-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.passes-heading {
+  margin-bottom: 64px;
+}
+
+.passes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid #000000;
+  border-left: 1px solid #000000;
+}
+
+.pass-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 574px;
+  padding: 54px 36px 56px;
+  border-right: 1px solid #000000;
+  border-bottom: 1px solid #000000;
+  background: #FFFFFF;
+}
+
+.pass-title {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(28px, 2.5vw, 37px);
+  line-height: 0.96;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.pass-price {
+  margin: 0 0 22px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.4;
+  color: #000000;
+}
+
+.pass-perks {
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  line-height: 1.72;
+  color: #111111;
+}
+
+.pass-perks li {
+  margin: 0;
+}
+
+.pass-card-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+}
+
+/* Quantity Stepper (Exact 1px Square Box) */
+.qty-stepper {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  height: 54px;
+  border-radius: 0;
+}
+
+.qty-stepper--light {
+  border: 1px solid #000000;
+  color: #000000;
+  background: #FFFFFF;
+}
+
+.qty-stepper--dark {
+  border: 1px solid #FFFFFF;
+  color: #FFFFFF;
+  background: #000000;
+  width: 118px;
+  flex-shrink: 0;
+}
+
+.qty-btn {
+  height: 100%;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-size: 18px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.14s linear;
+}
+.qty-btn:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+.qty-btn:not(:disabled):hover {
+  opacity: 0.65;
+}
+
+.qty-val {
+  text-align: center;
+  font-size: 14px;
+  user-select: none;
+}
+
+/* Pass Register Button (1px black outline -> solid #000 / #FFF on hover) */
+.pass-btn {
+  width: 100%;
+  height: 54px;
+  border: 1px solid #000000;
+  border-radius: 0;
+  background: transparent;
+  color: #000000;
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.14s linear, color 0.14s linear;
+}
+.pass-btn:hover {
+  background: #000000;
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   SECTION 4 — VOIR LA PRÉVENTE (Black #000000 · T-Shirt Product Block)
+   ========================================================================== */
+.sec-presale {
+  background: var(--bg-black);
+  color: var(--fg-white);
+  padding: 120px var(--gutter) 128px;
+}
+
+.presale-grid {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 96px);
+}
+
+.presale-heading {
+  margin-bottom: 120px;
+}
+
+.tshirt-block {
+  max-width: 448px;
+}
+
+.tshirt-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 0.96;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.tshirt-price {
+  margin: 0 0 22px;
+  font-size: 16px;
+  color: #FFFFFF;
+}
+
+.tshirt-label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.select-wrap {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.tshirt-select {
+  width: 100%;
+  height: 46px;
+  padding: 0 42px 0 14px;
+  background: #000000;
+  color: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  border-radius: 0;
+  font-size: 13px;
+  appearance: none;
+  cursor: pointer;
+}
+.tshirt-select:focus {
+  outline: 1px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+.select-chevron {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.size-error {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #FF8A80;
+}
+
+.tshirt-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.tshirt-cart-btn {
+  flex: 1;
+  height: 54px;
+  border: 1px solid var(--cta-light);
+  border-radius: 0;
+  background: var(--cta-light);
+  color: #000000;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.14s linear, border-color 0.14s linear;
+}
+.tshirt-cart-btn:hover {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.presale-right {
+  display: flex;
+  justify-content: center;
+}
+
+.tshirt-visual {
+  margin: 0;
+  width: min(100%, 552px);
+  aspect-ratio: 1 / 1;
+  background: #000000;
+}
+.tshirt-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   SECTION 5 — FULL-BLEED BOTTOM CTA MARQUEE (White #FFFFFF · S'INSCRIRE ☽☾)
+   ========================================================================== */
+.sec-cta-marquee {
+  background: var(--bg-white);
+  color: var(--fg-black);
+  padding: 112px 0;
+  overflow: hidden;
+}
+
+.cta-marquee-link {
+  display: block;
+  width: 100%;
+  color: #000000;
+}
+
+.marquee-track--cta {
+  animation: sg-marquee-left 22s linear infinite;
+}
+
+.cta-marquee-link:hover .marquee-track--cta {
+  animation-play-state: paused;
+}
+
+.marquee-cta-group {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(48px, 6vw, 108px);
+  padding-right: clamp(48px, 6vw, 108px);
+  white-space: nowrap;
+}
+
+.marquee-cta-word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(140px, 21.5vw, 330px);
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.marquee-moons {
+  display: inline-flex;
+  align-items: center;
+  height: clamp(110px, 16.8vw, 256px);
+  width: auto;
+}
+.marquee-moons svg {
+  height: 100%;
+  width: auto;
+}
+
+/* ==========================================================================
+   SECTION 6 — FOOTER (Black #000000)
+   ========================================================================== */
+.site-footer {
+  background: var(--bg-black);
+  color: var(--fg-white);
+  padding: 40px var(--gutter);
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 16px;
+}
+
+.footer-left,
+.footer-right {
+  margin: 0;
+}
+
+/* ==========================================================================
+   BRUTALIST SLIDE-OVER CART DRAWER
+   ========================================================================== */
+.cart-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 980;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 990;
+  width: min(440px, 100vw);
+  background: #000000;
+  color: #FFFFFF;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cart-drawer.is-open {
+  transform: translateX(0);
+}
+
+.cart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 28px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cart-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 38px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.cart-close {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #FFFFFF;
+  width: 38px;
+  height: 38px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.cart-close:hover {
+  background: #FFFFFF;
+  color: #000000;
+}
+
+.cart-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 28px;
+}
+
+.cart-empty {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 14px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.cart-item-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.cart-item-meta {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.cart-item-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.cart-item-price {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.cart-remove-btn {
+  background: none;
+  border: 0;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: underline;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0;
+}
+.cart-remove-btn:hover {
+  color: #FFFFFF;
+}
+
+.cart-foot {
+  padding: 22px 28px 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cart-subtotal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 18px;
+  font-size: 15px;
+}
+
+.cart-checkout-btn {
+  width: 100%;
+  height: 54px;
+  background: #DCDCDC;
+  color: #000000;
+  border: 1px solid #DCDCDC;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.14s linear;
+}
+.cart-checkout-btn:hover {
+  background: #FFFFFF;
+}
+
+.cart-confirm-msg {
+  margin: 14px 0 0;
+  padding: 12px;
+  border: 1px solid #FFFFFF;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #FFFFFF;
+}
+
+/* Toast */
+.sg-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 960;
+  background: #FFFFFF;
+  color: #000000;
+  border: 1px solid #000000;
+  padding: 12px 18px;
+  font-size: 12.5px;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+.sg-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1140px) {
+  .passes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pass-card {
+    min-height: 500px;
+    padding: 40px 32px 44px;
+  }
+}
+
+@media (max-width: 820px) {
+  .site-header {
+    height: 96px;
+  }
+  .header-inner {
+    grid-template-columns: auto 1fr;
+  }
+  .header-left {
+    display: none;
+  }
+  .site-title {
+    justify-self: start;
+    font-size: 24px;
+    white-space: nowrap;
+  }
+  .header-actions {
+    gap: 10px;
+  }
+  .header-cart-btn {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .header-cta-btn {
+    min-width: auto;
+    height: 40px;
+    padding: 0 11px;
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+  .sec-hero {
+    min-height: 82vh;
+    padding-top: 126px;
+  }
+  .hero-marquee-stage {
+    margin-bottom: 14vh;
+  }
+  .fe-venue-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .venue-rule {
+    width: 100%;
+    margin: 4px 0;
+  }
+  .venue-photo--space,
+  .venue-photo--rocks,
+  .venue-photo--desert {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+  .venue-coords-wrap {
+    margin: 12px auto 0;
+    max-width: 260px;
+  }
+  .passes-grid {
+    grid-template-columns: 1fr;
+  }
+  .pass-card {
+    min-height: auto;
+    padding: 36px 24px 40px;
+  }
+  .presale-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .presale-heading {
+    margin-bottom: 42px;
+  }
+  .presale-right {
+    order: -1;
+  }
+  .sec-cta-marquee {
+    padding: 72px 0;
+  }
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 14px;
+  }
+}

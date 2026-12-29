@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Carmine — Carmine Design Fest 2027</title>
+  <meta name="description" content="Carmine Design Fest 2027 · Du 10 au 11 août à Brooklyn—NY, Clarkson House. Conférences, démonstrations artisanales et soirée de clôture.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#manifesto">Aller au contenu principal</a>
+
+  <!-- Discreet Return to Portfolio Hub (?from=hub only) -->
+  <a id="hub-return" class="hub-return" href="../../index.html?niche=seminaires" hidden aria-label="Retour au portfolio Séminaires">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M10.5 3.5L6 8L10.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <span>Retour Hub</span>
+  </a>
+
+  <!-- Header (Transparent over #E7E4D6 · Nav Right + Trapezoid Tote Cart + Pill CTA) -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="site-title">Carmine</a>
+
+      <nav class="header-nav" aria-label="Navigation principale">
+        <a href="speakers.html" class="nav-link">Conférenciers</a>
+        <a href="schedule.html" class="nav-link">Programme</a>
+        <button type="button" class="header-cart-btn" id="open-cart-btn" aria-label="Ouvrir le panier" aria-controls="cart-drawer" aria-expanded="false">
+          <svg class="tote-icon" viewBox="0 0 126 143" fill="currentColor" aria-hidden="true">
+            <path d="M109.7 36.2L97 36.2C96.2 16 79.9 0 60 0C40.1 0 23.8 16 23 36.2L10.3 36.2L0 143L120 143L109.7 36.2ZM60 12C73.3 12 84.1 22.7 84.9 36.2L35.1 36.2C35.9 22.7 46.7 12 60 12Z"/>
+          </svg>
+          <span class="cart-count-num" id="cart-count">0</span>
+        </button>
+        <a href="#register" class="btn-pill btn-pill--sm">Obtenir des billets</a>
+      </nav>
+
+      <button type="button" class="mobile-burger" id="mobile-burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Overlay -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu-nav" aria-label="Navigation mobile">
+      <a href="index.html">Accueil</a>
+      <a href="speakers.html">Conférenciers</a>
+      <a href="schedule.html">Programme</a>
+      <a href="#register" class="btn-pill" data-close-menu>Obtenir des billets</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- SECTION 1 — HERO (Warm Cream #E7E4D6 · Giant Manrope Display + 3 Overlapping SVG Badges) -->
+    <section class="sec-hero" id="hero">
+      <div class="hero-stage">
+        <h1 class="hero-display cm-reveal">
+          Carmine Design<br>
+          Fest 2027
+        </h1>
+
+        <p class="hero-dates cm-reveal">
+          Du 10 au<br>
+          11 août
+        </p>
+
+        <!-- Badge 1: Top-Right Tilted Chartreuse Ellipse (#ECF250) -->
+        <a href="#register" class="hero-badge hero-badge--ellipse cm-reveal" aria-label="Obtenir votre pass">
+          <svg class="badge-shape" viewBox="0 0 150 100" aria-hidden="true">
+            <ellipse cx="75" cy="50" rx="72" ry="41" transform="rotate(-21.1 75 50)" fill="#ECF250"/>
+          </svg>
+          <span class="badge-label badge-label--dark">
+            OBTENIR<br>VOTRE PASS →
+          </span>
+        </a>
+
+        <!-- Badge 2: Left Orchid Pink 4-Petal Flower (#E7A6D4) -->
+        <a href="speakers.html" class="hero-badge hero-badge--flower cm-reveal" aria-label="Les intervenants">
+          <svg class="badge-shape" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M99.5 31.5A30 30 0 0050 8.7 30 30 0 007.3 50.5 30 30 0 0050 92.3a30 30 0 0042.7-41.8 29.9 29.9 0 006.8-19z" fill="#E7A6D4"/>
+          </svg>
+          <span class="badge-label badge-label--dark">
+            LES<br>INTERVENANTS →
+          </span>
+        </a>
+
+        <!-- Badge 3: Center Olive Moss Parallelogram (#665E30) -->
+        <a href="schedule.html" class="hero-badge hero-badge--para cm-reveal" aria-label="Programme de cette année">
+          <svg class="badge-shape" viewBox="0 0 241 111" aria-hidden="true">
+            <path d="M56.1335 0H240.266L184.132 111H0L56.1335 0Z" fill="#665E30"/>
+          </svg>
+          <span class="badge-label badge-label--light">
+            PROGRAMME<br>DE CETTE ANNÉE →
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 2 — FULL-BLEED CHARCOAL MARQUEE (#2B2C29 bg · #ECF250 text · Pauses on Hover) -->
+    <section class="sec-marquee" aria-label="Partenaires">
+      <div class="cm-marquee-wrap" data-pause-hover="true">
+        <div class="cm-marquee-track">
+          <span class="cm-marquee-item"><span class="cm-asterisk" aria-hidden="true">✱</span> Nom de l’entreprise</span>
+          <span class="cm-marquee-item"><span class="cm-asterisk" aria-hidden="true">✱</span> Nom de l’entreprise</span>
+          <span class="cm-marquee-item"><span class="cm-asterisk" aria-hidden="true">✱</span> Nom de l’entreprise</span>
+          <span class="cm-marquee-item"><span class="cm-asterisk" aria-hidden="true">✱</span> Nom de l’entreprise</span>
+          <span class="cm-marquee-item"><span class="cm-asterisk" aria-hidden="true">✱</span> Nom de l’entreprise</span>
+          <span class="cm-marquee-item"><span class="cm-asterisk" aria-hidden="true">✱</span> Nom de l’entreprise</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 — SPLIT MANIFESTO (50/50 · Left Rose Photo · Right Sticky Copy + Animated Pink Highlight) -->
+    <section class="sec-split sec-split--cream" id="manifesto">
+      <div class="split-media">
+        <img src="img/flower.jpg" alt="Rose rose sous cellophane dans une bouteille en verre sur fond sombre" loading="lazy">
+      </div>
+      <div class="split-copy-col">
+        <div class="split-sticky cm-reveal">
+          <p class="lead-copy">
+            Nous nous sommes rendus à des centaines de conférences sur le design, nous avons été inspirés par d’innombrables conférenciers et nous avons rencontré de nombreuses personnes... mais nous sommes toujours repartis avec l’impression de n’avoir parlé que d’une fraction de ce que les designers peuvent faire.
+          </p>
+          <p class="lead-copy lead-copy--bold">
+            <span class="pink-highlight" data-highlight>Cette conférence a été créée</span> pour pallier ce manque.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 — FULL-BLEED DATE & VENUE STATEMENT (#2B2C29 bg · #ECF250 text) -->
+    <section class="sec-dates" id="dates">
+      <div class="dates-inner cm-reveal">
+        <p class="dates-h1">Du vendredi 10</p>
+        <p class="dates-h2">au dimanche 11 août 2027</p>
+        <p class="dates-dash" aria-hidden="true">—</p>
+        <p class="dates-h1">Brooklyn—NY</p>
+        <p class="dates-h1">Clarkson House</p>
+      </div>
+    </section>
+
+    <!-- SECTION 5 — #register TICKETS (#E7E4D6 bg · Pink & Chartreuse Side-by-Side Cards) -->
+    <section class="sec-register" id="register">
+      <div class="register-inner">
+        <h2 class="section-h2 cm-reveal">Inscrivez-vous</h2>
+
+        <div class="tickets-grid">
+          <!-- Ticket 1: Orchid Pink Card (#E7A6D4) -->
+          <article class="ticket-card ticket-card--pink cm-reveal" data-product-id="carmine-conf" data-product-name="Billet pour la conférence" data-product-price="200">
+            <h3 class="ticket-title">Billet pour la conférence</h3>
+            <p class="ticket-price">200,00 €</p>
+            <p class="ticket-desc">
+              Accès à l’intégralité de l’événement, dont les conférences, les tables rondes et les séances de networking. Des collations et des boissons gratuites seront proposées tout au long de la journée.
+            </p>
+            <div class="ticket-controls">
+              <div class="pill-stepper pill-stepper--on-pink" role="group" aria-label="Quantité Billet pour la conférence">
+                <button type="button" class="pill-step-btn qty-dec" aria-label="Diminuer" disabled>−</button>
+                <span class="pill-step-val qty-val" aria-live="polite">1</span>
+                <button type="button" class="pill-step-btn qty-inc" aria-label="Augmenter">+</button>
+              </div>
+              <button type="button" class="btn-pill btn-pill--ticket add-to-cart-trigger">Ajouter au panier</button>
+            </div>
+          </article>
+
+          <!-- Ticket 2: Chartreuse Lime Card (#ECF250) with Orchid Pink Stepper -->
+          <article class="ticket-card ticket-card--lime cm-reveal" data-product-id="carmine-conf-party" data-product-name="Billet pour la conférence + Soirée" data-product-price="300">
+            <h3 class="ticket-title">Billet pour la conférence + Soirée</h3>
+            <p class="ticket-price">300,00 €</p>
+            <p class="ticket-desc">
+              Comprend tout ce qui est inclus dans le billet pour la conférence, plus une entrée à notre soirée de clôture : fêtez le week-end, faites-vous de nouveaux amis et terminez la conférence en beauté.
+            </p>
+            <div class="ticket-controls">
+              <div class="pill-stepper pill-stepper--on-lime" role="group" aria-label="Quantité Billet pour la conférence + Soirée">
+                <button type="button" class="pill-step-btn qty-dec" aria-label="Diminuer" disabled>−</button>
+                <span class="pill-step-val qty-val" aria-live="polite">1</span>
+                <button type="button" class="pill-step-btn qty-inc" aria-label="Augmenter">+</button>
+              </div>
+              <button type="button" class="btn-pill btn-pill--ticket add-to-cart-trigger">Ajouter au panier</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 — SPLIT PHILOSOPHY (#665E30 Olive bg · Left Sticky Cream Copy · Right Flash Mic Photo) -->
+    <section class="sec-split sec-split--olive">
+      <div class="split-copy-col">
+        <div class="split-sticky cm-reveal">
+          <p class="lead-copy lead-copy--cream">
+            On nous a toujours dit que l’art crée des problèmes et que le design les résout. Cette façon de penser n’est-elle pas réductrice ? Ne passons-nous pas à côté d’opportunités intéressantes en n’assumant pas notre rôle de perturbateurs ?
+          </p>
+        </div>
+      </div>
+      <div class="split-media">
+        <img src="img/mic.jpg" alt="Participante souriante tenant un microphone lors de la soirée Carmine" loading="lazy">
+      </div>
+    </section>
+
+    <!-- SECTION 7 — SPEAKER LINEUP STATEMENT (#E7E4D6 bg · Giant 100px Manrope Text) -->
+    <section class="sec-lineup" id="lineup">
+      <div class="lineup-inner cm-reveal">
+        <h2 class="lineup-statement">
+          Parmi les conférenciers, vous trouverez notamment Mark Novo, Sofia Pazari, Sandra Cami, Kevin Matsuya, Chase Nevins, Ida Kester et Helen Gates.
+        </h2>
+      </div>
+    </section>
+
+    <!-- SECTION 8 — SPLIT CRAFT DEMOS (#E7A6D4 Orchid Pink bg · Left Studio Photo · Right Sticky Copy) -->
+    <section class="sec-split sec-split--pink">
+      <div class="split-media">
+        <img src="img/studio.jpg" alt="Deux designers discutant autour d’une table d’atelier lumineuse" loading="lazy">
+      </div>
+      <div class="split-copy-col">
+        <div class="split-sticky cm-reveal">
+          <p class="lead-copy">
+            Assistez à des démonstrations de fabrication de papier, de calligraphie japonaise, de sérigraphie et d’autres traditions artisanales ayant trait à la fois à l’art et au design.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 9 — FOOTER (#E7E4D6 bg · Giant Underlined Inscrivez-vous ✱ + 3 Giant Pill Social Buttons) -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a href="#register" class="footer-giant-link cm-reveal">
+        <span>Inscrivez-vous</span>
+        <span class="footer-asterisk" aria-hidden="true">✱</span>
+      </a>
+
+      <div class="footer-pills cm-reveal">
+        <a href="#register" class="footer-pill">Facebook</a>
+        <a href="#register" class="footer-pill">Instagram</a>
+        <a href="#register" class="footer-pill">YouTube</a>
+      </div>
+
+      <p class="footer-credit">Carmine Design Fest 2027 · Brooklyn—NY</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Cart Drawer -->
+  <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+    <div class="cart-head">
+      <h2 id="cart-drawer-title" class="cart-heading">Panier</h2>
+      <button type="button" class="cart-close" id="close-cart-btn" aria-label="Fermer le panier">✕</button>
+    </div>
+    <div class="cart-body" id="cart-items-root">
+      <p class="cart-empty">Votre panier est vide.</p>
+    </div>
+    <div class="cart-foot" id="cart-foot" hidden>
+      <div class="cart-subtotal-row">
+        <span>Sous-total</span>
+        <strong id="cart-subtotal">0,00 €</strong>
+      </div>
+      <button type="button" class="btn-pill btn-pill--full" id="cart-checkout-btn">Confirmer mes billets</button>
+      <p class="cart-confirm-msg" id="cart-confirm-msg" hidden></p>
+    </div>
+  </aside>
+
+  <div class="cm-toast" id="cm-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
