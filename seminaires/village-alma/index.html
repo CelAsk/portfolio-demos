@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Le Village d'Alma — Offsite Annuel · 350 Collaborateurs</title>
+  <meta name="description" content="Portail participant du Village d'Alma : 3 jours de conférence en salle de cinéma, Place du Marché, Jeux d'Alma, Scène Ouverte, banquets et Bal du Village.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#esprit">Aller au contenu principal</a>
+
+  <!-- Discreet Demo Ribbon (transparent & tailored to Agence 45.8) -->
+  <div class="demo-ribbon" id="demo-ribbon" role="note">
+    <div class="container demo-ribbon-inner">
+      <p>
+        <span class="demo-pill">Maquette interactive</span>
+        <span>Aperçu sur-mesure du concept <strong>« Le Village d'Alma »</strong> (Agence 45.8) — démo non officielle entièrement testable.</span>
+      </p>
+      <button type="button" class="demo-ribbon-close" id="close-ribbon" aria-label="Masquer ce bandeau">×</button>
+    </div>
+  </div>
+
+  <!-- Floating Return to Hub (?from=hub only) -->
+  <a id="hub-return" class="hub-return" href="../../index.html?niche=seminaires" hidden aria-label="Retour au portfolio Séminaires">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M10.5 3.5L6 8L10.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <span>Retour Hub</span>
+  </a>
+
+  <!-- Sticky Editorial Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-mark" aria-label="Le Village d'Alma — Accueil">
+        <span class="brand-emblem" aria-hidden="true">A</span>
+        <span class="brand-copy">
+          <span class="brand-title">Le Village d'Alma</span>
+          <span class="brand-sub">Offsite Annuel · 350 collaborateurs</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#esprit">Le Village</a>
+        <a href="#programme">Programme</a>
+        <a href="#ateliers">Jeux &amp; Ateliers</a>
+        <a href="#pratique">Infos &amp; Accès</a>
+        <a href="#souvenirs">Photos</a>
+        <a href="#pass" class="btn btn-primary btn-sm">Mon Pass Village</a>
+      </nav>
+
+      <button type="button" class="mobile-toggle" id="mobile-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <path d="M3 6.5H19M3 11H19M3 15.5H19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-panel">
+      <div class="mobile-menu-head">
+        <span class="mobile-brand">Le Village d'Alma</span>
+        <button type="button" class="mobile-close" id="mobile-close" aria-label="Fermer le menu">×</button>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Navigation mobile">
+        <a href="#esprit" data-close-mobile>Le Village</a>
+        <a href="#programme" data-close-mobile>Programme des 3 jours</a>
+        <a href="#ateliers" data-close-mobile>Jeux &amp; Ateliers</a>
+        <a href="#pratique" data-close-mobile>Infos &amp; Accès</a>
+        <a href="#souvenirs" data-close-mobile>Coffre Photos</a>
+        <a href="#pass" class="btn btn-primary" data-close-mobile>Générer mon Pass QR</a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. HERO: FESTIVE EDITORIAL VILLAGE POSTER -->
+    <section class="section-hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>OFFSITE ANNUEL ALMA · 350 PARTICIPANTS</span>
+          </div>
+
+          <h1 class="hero-title">
+            Bienvenue au <span class="title-accent">Village d'Alma</span>
+          </h1>
+
+          <p class="hero-lead">
+            Trois jours hors les murs pour aligner notre stratégie, célébrer les talents d'Alma sur la Place du Marché, défendre son blason aux <strong>Jeux d'Alma</strong> et partager de grandes tablées sous les guirlandes.
+          </p>
+
+          <!-- Wooden signpost-inspired tags matching the official illustration -->
+          <div class="signpost-strip" aria-label="Les 5 univers du Village">
+            <a href="#programme" class="sign-tag tag-orange">★ Les Jeux d'Alma</a>
+            <a href="#programme" class="sign-tag tag-cream">Grand Banquet</a>
+            <a href="#programme" class="sign-tag tag-gold">Conférence Cinéma</a>
+            <a href="#programme" class="sign-tag tag-pink">Bal du Village</a>
+            <a href="#ateliers" class="sign-tag tag-sky">Apéro &amp; Pétanque</a>
+          </div>
+
+          <!-- Live Countdown -->
+          <div class="countdown-box" aria-label="Compte à rebours avant l'ouverture du Village">
+            <div class="countdown-label">Ouverture des portes du Village dans</div>
+            <div class="countdown-grid">
+              <div class="cd-item">
+                <span class="cd-value" id="cd-days">042</span>
+                <span class="cd-unit">Jours</span>
+              </div>
+              <span class="cd-sep" aria-hidden="true">:</span>
+              <div class="cd-item">
+                <span class="cd-value" id="cd-hours">08</span>
+                <span class="cd-unit">Heures</span>
+              </div>
+              <span class="cd-sep" aria-hidden="true">:</span>
+              <div class="cd-item">
+                <span class="cd-value" id="cd-mins">24</span>
+                <span class="cd-unit">Min</span>
+              </div>
+              <span class="cd-sep" aria-hidden="true">:</span>
+              <div class="cd-item">
+                <span class="cd-value" id="cd-secs">19</span>
+                <span class="cd-unit">Sec</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#pass" class="btn btn-primary btn-lg">Confirmer ma venue &amp; mon Pass</a>
+            <a href="#programme" class="btn btn-outline btn-lg">Découvrir les 3 jours</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="poster-frame">
+            <img
+              src="img/village-alma-illustration.jpg"
+              alt="Illustration officielle du Village d'Alma : guirlandes, banquet, piscine, terrain de pétanque, roue des jeux et panneaux directionnels"
+              class="hero-artwork"
+              fetchpriority="high"
+            >
+            <div class="poster-caption-bar">
+              <span>Place du Marché · Scène Ouverte · Banquets · Salle de Cinéma</span>
+              <span class="poster-badge">Édition Été</span>
+            </div>
+          </div>
+          <div class="hero-floating-card">
+            <span class="floating-kicker">Participation en direct</span>
+            <div class="floating-row">
+              <strong id="live-registered">318</strong>
+              <span>/ 350 inscrits confirmés</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="live-progress" style="width: 91%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. L'ESPRIT DU VILLAGE — REAL EVENT PHOTO MOSAIC & METRICS -->
+    <section class="section-esprit" id="esprit">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">01 · L'ESPRIT DU SÉMINAIRE</span>
+            <h2 class="section-title">Un domaine entier transformé en fête de village</h2>
+          </div>
+          <p class="section-intro">
+            Pas un séminaire d'hôtel classique : un véritable village éphémère conçu pour croiser nos 350 collaborateurs autour d'une vision commune, entre plénière cinéma, olympiades en équipes et grands banquets.
+          </p>
+        </div>
+
+        <!-- 4 Real Photos Bento Mosaic -->
+        <div class="mosaic-grid">
+          <figure class="mosaic-card mosaic-wide">
+            <img src="img/village-alma-groupe.jpg" alt="Les 350 collaborateurs réunis devant le domaine du Village d'Alma" loading="lazy">
+            <figcaption>
+              <span class="cap-tag">350 Collaborateurs</span>
+              <span class="cap-title">Tous les pôles d'Alma réunis devant le domaine privatisé</span>
+            </figcaption>
+          </figure>
+
+          <figure class="mosaic-card">
+            <img src="img/village-alma-enseigne.jpg" alt="Enseigne orange ALMA accrochée au mât en bois sous les fanions colorés" loading="lazy">
+            <figcaption>
+              <span class="cap-tag">Place du Marché</span>
+              <span class="cap-title">Scénographie village &amp; guirlandes guinguette</span>
+            </figcaption>
+          </figure>
+
+          <figure class="mosaic-card">
+            <img src="img/village-alma-keynote.jpg" alt="Keynote stratégique Alma en salle de cinéma devant l'écran géant orange" loading="lazy">
+            <figcaption>
+              <span class="cap-tag">Conférence</span>
+              <span class="cap-title">Keynote stratégie &amp; vision produit en salle de cinéma</span>
+            </figcaption>
+          </figure>
+
+          <figure class="mosaic-card mosaic-wide">
+            <img src="img/village-alma-blasons.jpg" alt="Le A géant orange d'Alma devant les blasons peints par les équipes sur la pelouse" loading="lazy">
+            <figcaption>
+              <span class="cap-tag">Les Jeux d'Alma</span>
+              <span class="cap-title">Le « A » géant, les blasons d'équipes peints à la main et la Roue des Jeux</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Key Figures Band -->
+        <div class="stats-strip" aria-label="Chiffres clés du Village d'Alma">
+          <div class="stat-box">
+            <span class="stat-num">350</span>
+            <span class="stat-label">Collaborateurs réunis</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">32</span>
+            <span class="stat-label">Équipes &amp; blasons</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">5</span>
+            <span class="stat-label">Quartiers du Village</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Carnet zéro papier</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROGRAMME INTERACTIF FILTRABLE -->
+    <section class="section-programme" id="programme">
+      <div class="container">
+        <div class="section-head section-head-programme">
+          <div>
+            <span class="kicker">02 · LE FIL ROUGE</span>
+            <h2 class="section-title">Le programme du Village</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filtrer le programme par moment">
+            <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">Tout voir</button>
+            <button type="button" class="filter-pill" data-filter="conference" aria-pressed="false">Conférence</button>
+            <button type="button" class="filter-pill" data-filter="village" aria-pressed="false">Place du Marché</button>
+            <button type="button" class="filter-pill" data-filter="jeux" aria-pressed="false">Jeux d'Alma</button>
+            <button type="button" class="filter-pill" data-filter="fete" aria-pressed="false">Banquet &amp; Bal</button>
+          </div>
+        </div>
+
+        <div class="schedule-grid" id="schedule-grid">
+          <!-- Day 1 -->
+          <div class="day-card">
+            <header class="day-head">
+              <span class="day-badge">JOUR 01</span>
+              <h3>Arrivée, Cinéma &amp; Grand Banquet</h3>
+              <p>Installation au Village &amp; cap stratégique</p>
+            </header>
+
+            <div class="slot-list">
+              <article class="slot" data-cat="village">
+                <div class="slot-meta">
+                  <span class="slot-time">10:00</span>
+                  <span class="slot-cat cat-village">Place du Marché</span>
+                </div>
+                <h4>Accueil café, check-in QR &amp; découverte du Village</h4>
+                <p>Récupération des clés de chambre, tour de la Place du Marché et annonce des équipes mixtes inter-pôles.</p>
+              </article>
+
+              <article class="slot" data-cat="conference">
+                <div class="slot-meta">
+                  <span class="slot-time">14:00</span>
+                  <span class="slot-cat cat-conference">Conférence</span>
+                </div>
+                <h4>Keynote stratégie dans la salle de cinéma</h4>
+                <p>Vision annuelle, lancements produit Alma, chiffres clés et session Q&amp;A ouverte avec les fondateurs.</p>
+              </article>
+
+              <article class="slot" data-cat="village">
+                <div class="slot-meta">
+                  <span class="slot-time">17:30</span>
+                  <span class="slot-cat cat-village">Place du Marché</span>
+                </div>
+                <h4>Apéro du Village, pétanque &amp; bord de piscine</h4>
+                <p>Premiers échanges informels, stands producteurs locaux et tirage au sort des poules des Jeux d'Alma.</p>
+              </article>
+
+              <article class="slot" data-cat="fete">
+                <div class="slot-meta">
+                  <span class="slot-time">20:00</span>
+                  <span class="slot-cat cat-fete">Banquet &amp; Bal</span>
+                </div>
+                <h4>Grand Banquet d'ouverture aux bougies</h4>
+                <p>Longues tablées en bois en plein air, cuisine de saison et lancement de la première soirée sous les guirlandes.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Day 2 -->
+          <div class="day-card day-card-featured">
+            <header class="day-head">
+              <span class="day-badge">JOUR 02</span>
+              <h3>Jeux d'Alma, Talents &amp; Bal du Village</h3>
+              <p>Cohésion, compétition amicale &amp; célébration</p>
+            </header>
+
+            <div class="slot-list">
+              <article class="slot" data-cat="jeux">
+                <div class="slot-meta">
+                  <span class="slot-time">09:30</span>
+                  <span class="slot-cat cat-jeux">Jeux d'Alma</span>
+                </div>
+                <h4>Atelier Blasons d'équipes au pied du « A » géant</h4>
+                <p>Chaque équipe imagine son nom, ses couleurs et peint son blason en bois avant le grand défilé d'ouverture.</p>
+              </article>
+
+              <article class="slot" data-cat="jeux">
+                <div class="slot-meta">
+                  <span class="slot-time">14:00</span>
+                  <span class="slot-cat cat-jeux">Jeux d'Alma</span>
+                </div>
+                <h4>Les Jeux d'Alma &amp; La Roue des Défis</h4>
+                <p>Épreuves collectives d'adresse, de logique et d'esprit d'équipe réparties dans tout le domaine jusqu'à la finale sur le deck.</p>
+              </article>
+
+              <article class="slot" data-cat="village">
+                <div class="slot-meta">
+                  <span class="slot-time">18:30</span>
+                  <span class="slot-cat cat-village">Place du Marché</span>
+                </div>
+                <h4>Scène Ouverte aux Talents d'Alma</h4>
+                <p>Micro libre, groupes live formés par les collaborateurs, performances surprises et remise du Trophée des Jeux.</p>
+              </article>
+
+              <article class="slot" data-cat="fete">
+                <div class="slot-meta">
+                  <span class="slot-time">21:00</span>
+                  <span class="slot-cat cat-fete">Banquet &amp; Bal</span>
+                </div>
+                <h4>Banquet festif &amp; Grand Bal du Village</h4>
+                <p>Grande tablée conviviale, brasero nocturne, DJ set sur la place centrale et piste de danse jusqu'au bout de la nuit.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Day 3 -->
+          <div class="day-card">
+            <header class="day-head">
+              <span class="day-badge">JOUR 03</span>
+              <h3>Ateliers Squads, Photo &amp; Départs</h3>
+              <p>Ancrage concret &amp; clôture en douceur</p>
+            </header>
+
+            <div class="slot-list">
+              <article class="slot" data-cat="conference">
+                <div class="slot-meta">
+                  <span class="slot-time">09:45</span>
+                  <span class="slot-cat cat-conference">Conférence</span>
+                </div>
+                <h4>Ateliers d'intelligence collective par squad</h4>
+                <p>Traduction concrète de la keynote en chantiers trimestriels dans les salons du domaine et en plein air.</p>
+              </article>
+
+              <article class="slot" data-cat="conference">
+                <div class="slot-meta">
+                  <span class="slot-time">11:30</span>
+                  <span class="slot-cat cat-conference">Conférence</span>
+                </div>
+                <h4>Clôture &amp; photo de famille (350 collaborateurs)</h4>
+                <p>Mot de clôture devant la façade en pierre du domaine et cliché panoramique de toute l'équipe Alma.</p>
+              </article>
+
+              <article class="slot" data-cat="fete">
+                <div class="slot-meta">
+                  <span class="slot-time">12:30</span>
+                  <span class="slot-cat cat-fete">Banquet &amp; Bal</span>
+                </div>
+                <h4>Déjeuner champêtre sur la Place du Marché</h4>
+                <p>Buffet de producteurs locaux, derniers cafés au soleil et ouverture du coffre photo souvenirs.</p>
+              </article>
+
+              <article class="slot" data-cat="village">
+                <div class="slot-meta">
+                  <span class="slot-time">14:30</span>
+                  <span class="slot-cat cat-village">Place du Marché</span>
+                </div>
+                <h4>Départs coordonnés des navettes gare TGV</h4>
+                <p>Rotations cadencées vers les trains de Paris, Lyon et les retours européens.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE LIVE-QUOTA WORKSHOPS & ALMA GAMES SELECTOR -->
+    <section class="section-ateliers" id="ateliers">
+      <div class="container">
+        <div class="ateliers-layout">
+          <div class="ateliers-intro">
+            <span class="kicker">03 · CHOIX À LA CARTE (SYNCHRONISÉ)</span>
+            <h2 class="section-title">Choisissez vos activités du Village</h2>
+            <p>
+              Fini les tableaux Excel qui circulent par mail : chaque participant sélectionne directement son activité préférée (jusqu'à 2 choix), voit les places restantes en direct, et sa sélection s'ajoute automatiquement à son Pass QR.
+            </p>
+
+            <div class="jeux-photo-card">
+              <img src="img/village-alma-jeux.jpg" alt="L'équipe gagnante soulevant la Roue trophée des Jeux d'Alma" loading="lazy">
+              <div class="jeux-photo-note">
+                <strong>La Roue des Jeux d'Alma</strong>
+                <span>Remise sur scène à l'équipe championne lors de la Scène Ouverte</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="activities-panel">
+            <div class="activities-status-bar">
+              <span>Sélectionnez jusqu'à <strong>2 activités</strong> :</span>
+              <span class="selected-counter" id="selected-counter">0 / 2 choisie</span>
+            </div>
+
+            <div class="activities-grid" id="activities-grid">
+              <button type="button" class="activity-card" data-activity="Atelier Blason & Étendard" data-max="60" data-current="51">
+                <div class="act-top">
+                  <span class="act-badge">Jeux d'Alma</span>
+                  <span class="act-seats"><strong class="seats-left">9</strong> places</span>
+                </div>
+                <h4>Atelier Blason &amp; Étendard</h4>
+                <p>Concevez et peignez le blason officiel de votre équipe au pied du grand « A ».</p>
+                <div class="act-bar"><span style="width:85%"></span></div>
+              </button>
+
+              <button type="button" class="activity-card" data-activity="Scène Ouverte — Talents d'Alma" data-max="25" data-current="18">
+                <div class="act-top">
+                  <span class="act-badge badge-pink">Scène Ouverte</span>
+                  <span class="act-seats"><strong class="seats-left">7</strong> places</span>
+                </div>
+                <h4>Scène Ouverte — Talents d'Alma</h4>
+                <p>Montez sur scène en solo ou en groupe : musique, jam session, stand-up ou quiz.</p>
+                <div class="act-bar"><span style="width:72%"></span></div>
+              </button>
+
+              <button type="button" class="activity-card" data-activity="Tournoi de Pétanque du Village" data-max="48" data-current="41">
+                <div class="act-top">
+                  <span class="act-badge badge-sky">Apéro &amp; Place</span>
+                  <span class="act-seats"><strong class="seats-left">7</strong> places</span>
+                </div>
+                <h4>Tournoi de Pétanque du Village</h4>
+                <p>Triplettes tirées au sort inter-équipes sur le boulodrome central dès 17h30.</p>
+                <div class="act-bar"><span style="width:85%"></span></div>
+              </button>
+
+              <button type="button" class="activity-card" data-activity="Défi Stratégie — La Roue d'Alma" data-max="80" data-current="64">
+                <div class="act-top">
+                  <span class="act-badge">Jeux d'Alma</span>
+                  <span class="act-seats"><strong class="seats-left">16</strong> places</span>
+                </div>
+                <h4>Capitaine d'équipe — Jeux d'Alma</h4>
+                <p>Menez votre équipe sur les épreuves phares et représentez votre blason à la Roue.</p>
+                <div class="act-bar"><span style="width:80%"></span></div>
+              </button>
+
+              <button type="button" class="activity-card" data-activity="Atelier Producteurs & Mixologie" data-max="40" data-current="31">
+                <div class="act-top">
+                  <span class="act-badge badge-green">Place du Marché</span>
+                  <span class="act-seats"><strong class="seats-left">9</strong> places</span>
+                </div>
+                <h4>Place du Marché — Producteurs &amp; Bar</h4>
+                <p>Dégustation locale, cocktails sans alcool maison et découverte des artisans du domaine.</p>
+                <div class="act-bar"><span style="width:77%"></span></div>
+              </button>
+
+              <button type="button" class="activity-card" data-activity="Backstage Keynote & Q&A Cinéma" data-max="35" data-current="27">
+                <div class="act-top">
+                  <span class="act-badge badge-gold">Conférence</span>
+                  <span class="act-seats"><strong class="seats-left">8</strong> places</span>
+                </div>
+                <h4>Question Live — Cinéma Q&amp;A</h4>
+                <p>Proposez un sujet ou posez votre question en direct lors de la keynote stratégique.</p>
+                <div class="act-bar"><span style="width:77%"></span></div>
+              </button>
+            </div>
+
+            <div class="activities-footer">
+              <p id="activities-hint">Cliquez sur vos activités pour les pré-remplir dans votre Pass Village.</p>
+              <a href="#pass" class="btn btn-primary btn-sm">Valider dans mon Pass ↓</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INFOS PRATIQUES & DÉMARCHE RESPONSABLE -->
+    <section class="section-pratique" id="pratique">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">04 · CARNET DE ROUTE PRATIQUE</span>
+            <h2 class="section-title">Accès, séjour &amp; esprit responsable</h2>
+          </div>
+          <p class="section-intro">
+            Tout ce qu'il faut savoir avant de boucler sa valise : mobilités douces, hébergement sur le domaine, dress-code estival et restauration locale.
+          </p>
+        </div>
+
+        <div class="pratique-grid">
+          <article class="pratique-card">
+            <span class="pratique-num">01</span>
+            <h3>Train &amp; Navettes Mobilité Douce</h3>
+            <p>Trajets groupés en train depuis Paris &amp; Lyon, puis navettes dédiées toutes les 20 minutes entre la gare et le Village. Votre créneau exact figure sur votre Pass QR.</p>
+          </article>
+
+          <article class="pratique-card">
+            <span class="pratique-num">02</span>
+            <h3>Hébergement au Domaine</h3>
+            <p>Chambres réparties entre la bâtisse principale en pierre et les pavillons du parc. Remise express de votre clé à l'accueil sur simple scan de votre Pass Village.</p>
+          </article>
+
+          <article class="pratique-card">
+            <span class="pratique-num">03</span>
+            <h3>Dress-Code Estival &amp; Jeux</h3>
+            <p>Baskets et tenue légère pour les Jeux d'Alma en extérieur, maillot de bain pour la piscine du Village, et une touche colorée ou veste légère pour le Bal du Village.</p>
+          </article>
+
+          <article class="pratique-card">
+            <span class="pratique-num">04</span>
+            <h3>Banquets Locaux &amp; Allergies</h3>
+            <p>Cuisine de saison en circuits courts avec options végétariennes, véganes et sans allergènes tracées nominativement dès votre inscription ci-dessous.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. COFFRE PHOTO PRIVÉ POST-ÉVÉNEMENT (CODE: ALMA26) -->
+    <section class="section-souvenirs" id="souvenirs">
+      <div class="container">
+        <div class="souvenirs-head">
+          <div>
+            <span class="kicker">05 · COFFRE SOUVENIRS PRIVÉ</span>
+            <h2 class="section-title">Les photos officielles du Village d'Alma</h2>
+            <p class="section-intro">Galerie réservée aux 350 participants — saisissez le code interne pour déverrouiller l'album HD et consulter les clichés en plein écran.</p>
+          </div>
+          <span class="vault-status" id="vault-status">Verrouillé</span>
+        </div>
+
+        <div class="vault-stage">
+          <div class="vault-grid is-locked" id="vault-grid">
+            <button type="button" class="vault-tile" data-photo-idx="0" disabled>
+              <img src="img/village-alma-groupe.jpg" alt="Photo de groupe des 350 collaborateurs Alma">
+              <span>Photo de famille · 350 participants</span>
+            </button>
+            <button type="button" class="vault-tile" data-photo-idx="1" disabled>
+              <img src="img/village-alma-keynote.jpg" alt="Keynote stratégique en salle de cinéma">
+              <span>Keynote · Salle de cinéma</span>
+            </button>
+            <button type="button" class="vault-tile" data-photo-idx="2" disabled>
+              <img src="img/village-alma-blasons.jpg" alt="Le A géant et les blasons peints par les équipes">
+              <span>Les Blasons &amp; le « A » géant</span>
+            </button>
+            <button type="button" class="vault-tile" data-photo-idx="3" disabled>
+              <img src="img/village-alma-jeux.jpg" alt="L'équipe vainqueur des Jeux d'Alma avec la Roue">
+              <span>Finale &amp; Trophée des Jeux d'Alma</span>
+            </button>
+            <button type="button" class="vault-tile" data-photo-idx="4" disabled>
+              <img src="img/village-alma-enseigne.jpg" alt="Enseigne ALMA et fanions du Village">
+              <span>Place du Marché · Guinguette</span>
+            </button>
+            <button type="button" class="vault-tile" data-photo-idx="5" disabled>
+              <img src="img/village-alma-illustration.jpg" alt="Affiche illustrée du Village d'Alma">
+              <span>Affiche officielle du Village</span>
+            </button>
+          </div>
+
+          <div class="vault-lock-overlay" id="vault-overlay">
+            <form class="vault-form" id="vault-form" novalidate>
+              <span class="vault-lock-icon" aria-hidden="true">🔒</span>
+              <h3>Accéder à l'album privé Alma</h3>
+              <p>Code collaborateur de démo : <strong>ALMA26</strong></p>
+              <div class="vault-input-row">
+                <input type="text" id="vault-input" placeholder="Saisir le code (ex : ALMA26)" autocomplete="off" aria-label="Code d'accès à la galerie privée">
+                <button type="submit" class="btn btn-primary">Déverrouiller</button>
+              </div>
+              <button type="button" class="btn-link" id="fill-demo-code">Remplir automatiquement ALMA26</button>
+              <p class="form-error" id="vault-error" hidden></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MON PASS VILLAGE (RSVP + QR SVG + .ICS + EXPORT AGENCE CSV) -->
+    <section class="section-pass" id="pass">
+      <div class="container">
+        <div class="pass-shell">
+          <div class="pass-left">
+            <span class="kicker">06 · ACCRÉDITATION &amp; LOGISTIQUE</span>
+            <h2 class="section-title">Générez votre Pass Village d'Alma</h2>
+            <p class="pass-lead">
+              En 30 secondes, confirmez votre venue, votre navette, vos préférences alimentaires et vos activités. Votre badge QR nominatif est prêt immédiatement — et vos infos remontent proprement dans le tableau de l'équipe projet.
+            </p>
+
+            <ul class="pass-benefits">
+              <li><strong>Pass QR nominatif</strong> instantané pour l'accueil &amp; les clés de chambre</li>
+              <li><strong>Export calendrier (.ics)</strong> en 1 clic pour bloquer les 3 jours</li>
+              <li><strong>Zéro ressaisie Excel</strong> : données structurées prêtes pour l'équipe 45.8</li>
+            </ul>
+          </div>
+
+          <div class="pass-right">
+            <!-- RSVP Form -->
+            <form class="rsvp-form" id="rsvp-form" novalidate>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="f-name">Prénom &amp; Nom *</label>
+                  <input type="text" id="f-name" placeholder="Ex : Camille Laurent" required>
+                </div>
+                <div class="field">
+                  <label for="f-email">Email professionnel *</label>
+                  <input type="email" id="f-email" placeholder="camille@getalma.eu" required>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="f-squad">Équipe / Pôle *</label>
+                  <select id="f-squad" required>
+                    <option value="">Choisir votre pôle…</option>
+                    <option value="Tech & Engineering">Tech &amp; Engineering</option>
+                    <option value="Product & Design">Product &amp; Design</option>
+                    <option value="Sales & Partnerships">Sales &amp; Partnerships</option>
+                    <option value="Operations & Risk">Operations &amp; Risk</option>
+                    <option value="Marketing & Brand">Marketing &amp; Brand</option>
+                    <option value="People & Finance">People &amp; Finance</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-shuttle">Transport &amp; Navette</label>
+                  <select id="f-shuttle">
+                    <option value="Train Paris + Navette 09h15">Train Paris + Navette 09h15</option>
+                    <option value="Train Lyon + Navette 09h30">Train Lyon + Navette 09h30</option>
+                    <option value="Covoiturage équipe">Covoiturage équipe</option>
+                    <option value="Accès direct autonome">Accès direct autonome</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="f-diet">Régime / Allergies (Banquets)</label>
+                  <select id="f-diet">
+                    <option value="Standard (aucune restriction)">Standard (aucune restriction)</option>
+                    <option value="Végétarien">Végétarien</option>
+                    <option value="Végan / Végétalien">Végan / Végétalien</option>
+                    <option value="Sans gluten">Sans gluten</option>
+                    <option value="Sans lactose">Sans lactose</option>
+                    <option value="Allergie spécifique (à préciser à l'accueil)">Allergie spécifique</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-activities">Activités choisies</label>
+                  <input type="text" id="f-activities" placeholder="Sélectionnez au-dessus ou laissez libre" readonly>
+                </div>
+              </div>
+
+              <p class="form-error" id="rsvp-error" hidden></p>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg btn-full">Générer mon Pass Village (QR)</button>
+              </div>
+            </form>
+
+            <!-- Generated QR Badge Panel -->
+            <div class="pass-result" id="pass-result" hidden>
+              <div class="ticket-card">
+                <div class="ticket-top">
+                  <div>
+                    <span class="ticket-kicker">PASS OFFICIEL · LE VILLAGE D'ALMA</span>
+                    <h3 id="pass-name">Camille Laurent</h3>
+                    <p id="pass-squad">Product &amp; Design</p>
+                  </div>
+                  <span class="ticket-code" id="pass-code">ALM-2026-4812</span>
+                </div>
+
+                <div class="ticket-body">
+                  <div class="ticket-qr" id="pass-qr" aria-label="QR Code nominatif"></div>
+                  <div class="ticket-details">
+                    <div>
+                      <span class="detail-label">Navette</span>
+                      <strong id="pass-shuttle">—</strong>
+                    </div>
+                    <div>
+                      <span class="detail-label">Banquet &amp; Régime</span>
+                      <strong id="pass-diet">—</strong>
+                    </div>
+                    <div>
+                      <span class="detail-label">Activités du Village</span>
+                      <strong id="pass-acts">—</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ticket-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-ics">Ajouter à mon agenda (.ics)</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-csv">Export CSV (vue agence 45.8)</button>
+                  <button type="button" class="btn-link" id="btn-edit">Modifier mes infos</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">Le Village d'Alma</strong>
+        <p class="footer-meta">Portail participant · Offsite annuel 350 collaborateurs</p>
+      </div>
+      <p class="footer-disclaimer">
+        Maquette interactive de démonstration non officielle, réalisée à partir des visuels publics du concept « Le Village d'Alma » (Agence 45.8) à des fins de présentation partenaire.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Visionneuse photo">
+    <button type="button" class="lb-close" id="lb-close" aria-label="Fermer">×</button>
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Photo précédente">‹</button>
+    <figure class="lb-figure">
+      <img src="" alt="" id="lb-img">
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Photo suivante">›</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
