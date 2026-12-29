@@ -64,10 +64,10 @@
       form.hidden = true;
       const statusCopy =
         attending === 'Oui'
-          ? `Nous avons hâte de célébrer le diplôme d’Olivia avec vous, ${first} ${last} (${guest}) — rendez-vous dimanche 1er septembre de 17 h à 21 h au Demo Bar & Grill !`
+          ? `Votre présence est confirmée, ${first} ${last} (${phone} · ${guest}) — rendez-vous jeudi 17 décembre de 19 h à minuit au Pavillon des Arts pour la soirée de fin d’année Solis !`
           : attending === 'Non'
-            ? `Merci pour votre réponse, ${first} ${last}. Vous nous manquerez le 1er septembre !`
-            : `Merci ${first} ${last}, votre statut (« ${attending} ») a bien été enregistré.`;
+            ? `Merci pour votre retour, ${first} ${last}. Votre absence a bien été transmise à l’équipe organisatrice de la soirée Solis.`
+            : `Merci ${first} ${last}, votre statut (« À confirmer ») a bien été enregistré pour la soirée de fin d’année Solis.`;
       successText.textContent = statusCopy;
       successBox.hidden = false;
     });

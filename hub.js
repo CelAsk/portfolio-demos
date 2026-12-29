@@ -73,16 +73,16 @@ const NICHES = [
         ]
       },
       {
-        title: 'Wycoff — Célébration & RSVP',
-        meta: 'Soirée privée & remise de diplôme · Lavande & Archivo Black',
+        title: 'Soirée Annuelle Solis — Fin d’année',
+        meta: 'Soirée de fin d’année d’entreprise · Paris · Lavande & Archivo Black',
         tag: 'Découpe vague SVG + RSVP dédié',
         path: 'seminaires/wycoff/index.html',
         img: 'assets/img/n1_wycoff_hero.jpg',
-        summary: 'Invitation événementielle joyeuse à typographie monumentale Archivo Black, découpe vague SVG plein écran, grille 4:5 alternée et formulaire RSVP dédié.',
+        summary: 'Mini-site d’invitation clé en main pour fête de fin d’année d’entreprise : typographie Archivo Black monumentale, découpe vague SVG et confirmation RSVP collaborateurs.',
         features: [
-          'Héro festif plein cadre découpé par une onde SVG exacte et bouton pêche inversé',
-          'Mise en page éditoriale alternée 4:5 et composition diagonale géante RS / VP',
-          'Page RSVP dédiée à champs soulignés minimalistes avec validation interactive'
+          'Héro festif plein cadre découpé par une onde SVG et bouton RSVP pêche inversé',
+          'Mise en page éditoriale alternée 4:5 (date, lieu parisien) et bloc diagonal RS / VP',
+          'Page RSVP collaborateurs dédiée (service, présence, régime / +1) avec confirmation live'
         ]
       }
     ]
