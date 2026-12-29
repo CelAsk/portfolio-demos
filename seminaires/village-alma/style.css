@@ -208,12 +208,11 @@ button, input, select {
   background: var(--border-strong);
 }
 
-.brand-sub {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--ink-muted);
-  font-weight: 700;
+.brand-logo-img {
+  height: 24px;
+  width: auto;
+  border-radius: 5px;
+  display: block;
 }
 
 .main-nav {
